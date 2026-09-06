@@ -2323,7 +2323,7 @@ See [cyl()] for more detailed usage and arguments.
 
 **Usage:** Specify wall thickness
 
-- tube(h|l, or|od=|ir=|id=, wall=, ...) [ATTACHMENTS];
+- tube(h|l, or|od=|ir|id=, wall=, ...) [ATTACHMENTS];
 
 **Usage:** Conical tubes
 
@@ -2338,20 +2338,46 @@ See [cyl()] for more detailed usage and arguments.
 **Description:** 
 
 Makes a hollow tube that can be cylindrical or conical by specifying inner and outer dimensions or by giving one dimension and
-wall thickness.
+wall thickness.  You can control the facet count of the inner tube explicitly using `ifn`, for example to create a square hole
+in a circular tube that respects `$fs` and `$fa`.
 
-Chamfering and rounding lengths are measured based on the corners of the object except for the inner diameter when `circum=true`, in
-which case chamfers and roundings are measured from the facets.  This matters only when `$fn` is small.
+When you give `wall`, it is the minimum distance between the inner and outer polygon surfaces.  The calculation takes
+into account the facet counts of both polygons and their relative alignment.  Thus `wall` is not precisely the difference
+between the inner and outer radii.  If you explicitly set `$fn` so that the inner and outer polygons have parallel edges
+then `wall` is the distance between those parallel edges (which is only the difference of the radii if they are circumscribing.
+(Versions prior to 2.0.752 had a bug where `wall` was interpreted as a change in radius, which for small facet
+count gives an undersized wall.  If you need the old behavior, specify `ir` and `or` instead of using `wall`.)
 
-Attachment to the tube places objects on the **outside** of the tube.
-If you need to anchor to the inside of a tube, use [`attach_part()`](attachments.scad#module-attach_part) with the part name "inside"
-to switch goeomtry to the inside.
+The `circum` parameter specifies that a radius/diamter be treated as circumscribing, so for example a circumscribing inner
+diameter guarantees that the hole is big enough to admit a cylinder of the specified diameter.  The options for `circum` are
+  * `false`: Dimensions treated as usual, which makes the faceted cylinder inside the ideal cylinder
+  * `"inner"`: The inner polygon circumscribes the idealized cylinder of the given radius/diameter
+  * `"outer"`: The outer polygon circumscribes the idealized cylinder of the given radius/diameter
+  * `"both"`: Both polygons circumscribe their idealized circle.
+  * `true`: Equivalent to `"inner"`.
 
-When the `realign` parameter is false the inner and outer cylinders each have an edge aligned with the X+ axis.
-If `realign` is true then the inner and outer cylindres each have a face is aligned with the X+ axis.  By default
-`realign` is false when `circum` is false and true if `circum` is true.  This means that when `$fn` is a multiple of four the approximate cylinder always
-has exactly correct dimensions on the X and Y axes regardless of the setting for circum, and it also means that cylinders match "octa"
-style spheroids on any of the coordinate planes.
+The `circum` applies only to dimensions you specify explicitly, not to dimensions derived from `wall`.  It is an error
+to specify `circum` for a dimension derived from `wall`, e.g. to give `ir` and `wall` with `circum="outer"`.
+For very small facet counts, specifying a circumscribing cylinder can enlarge the shape a lot.  This means that
+an apparently reasonable shape like `tube(ir=10, or=14, $fn=4, circum="inner")` is illegal because the effective inner radius
+is 14.14, which is larger than 14.
+
+The `ifn` parameter specifies the number of facets on the inner polygon.  If `ifn` is not given, the inner and outer facet
+counts are determined independently using `$fn`, `$fs` and `$fa` so they can be different.
+
+Attachment to the tube places objects on the outside of the tube.  Attachment geometry is based on the idealized circular
+dimensions, not on the polygon's vertices or facets.
+If you need to anchor to the inside of a tube, use [`attach_part()`](attachments.scad#module-attach_part) with the part name "inside" to switch to the inside.
+
+When `realign` is false the inner and outer cylinders each have an edge aligned with the X+ axis.
+If `realign` is true then the inner and outer cylinders each have a face aligned with the X+ axis.  The inner and outer
+cylinders are always aligned the same way.
+By default `realign` is false when `circum` is false and true otherwise, i.e. if either the inner or outer cylinder is
+circumscribing.  For a single cylinder, if `$fn` is a multiple of four
+the approximate cylinder always has exactly correct dimensions on the X and Y axes if realign is true when that cylinder is circumscribing
+and false otherwise.  This means that the tube will match dimensions on the X and Y axies by default if `circum=false` or if `circum="both"`.
+If `circum="inside"` or `circum=true` then the innter cylinder will match dimensions and if `circum="outer"` then the outer cylinder with
+match dimensions.  Similarly cylinders that match dimensions will match "octa" style spheroids.
 
 **Attachable Parts:** 
 
@@ -2364,17 +2390,17 @@ Attachable Part | What it is
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `h`                  / `l`                  / `height`             / `length`             | height of tube. Default: 1
-`or`                 | Outer radius of tube. Default: 1
-`ir`                 | Inner radius of tube.
-`center`             | A true value sets `anchor=CENTER`, false sets `anchor=DOWN`.  Default: `anchor=CENTER`
+`or`                 | Outer radius. Default: 1
+`ir`                 | Inner radius.
+`center`             | A true value sets `anchor=CENTER`, false sets `anchor=DOWN`. Default: `anchor=CENTER`
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`od`                 | Outer diameter of tube.
-`id`                 | Inner diameter of tube.
-`wall`               | horizontal thickness of tube wall. Default 1
-`or1`                | Outer radius of bottom of tube.  Default: value of r)
-`or2`                | Outer radius of top of tube.  Default: value of r)
+`od`                 | Outer diameter.
+`id`                 | Inner diameter.
+`wall`               | Wall thickness. Default: 1
+`or1`                | Outer radius of bottom of tube.
+`or2`                | Outer radius of top of tube.
 `od1`                | Outer diameter of bottom of tube.
 `od2`                | Outer diameter of top of tube.
 `ir1`                | Inner radius of bottom of tube.
@@ -2382,9 +2408,9 @@ Attachable Part | What it is
 `id1`                | Inner diameter of bottom of tube.
 `id2`                | Inner diameter of top of tube.
 `ifn`                | Set the number of facets on the inside of the tube.
-`circum`             | If true, the tube hole circumscribes the circle of the given size.  Otherwise inscribes.  Default: `false`
-`shift`              | [X,Y] amount to shift the center of the top end with respect to the center of the bottom end.
-`rounding`           | The radius of the rounding on the ends of the tube.  Default: none.
+`circum`             | `false`, `true`, `"inner"`, `"outer"`, or `"both"`.  Default: false
+`shift`              | [X,Y] amount to shift the center of the top end with respect to the center of the bottom end.  Default: [0,0]
+`rounding`           | The radius of the rounding on the ends of the tube. Default: none.
 `rounding1`          | The radius of the rounding on the bottom end of the tube.
 `rounding2`          | The radius of the rounding on the top end of the tube.
 `irounding`          | The radius of the rounding on the inside of the ends of the tube.
@@ -2394,7 +2420,7 @@ Attachable Part | What it is
 `orounding1`         | The radius of the rounding on the bottom outside end of the tube.
 `orounding2`         | The radius of the rounding on the top outside end of the tube.
 `rounding_fn`        | Set `$fn` for roundings.
-`chamfer`            | The size of the chamfer on the ends of the tube.  Default: none.
+`chamfer`            | The size of the chamfer on the ends of the tube. Default: none.
 `chamfer1`           | The size of the chamfer on the bottom end of the tube.
 `chamfer2`           | The size of the chamfer on the top end of the tube.
 `ichamfer`           | The size of the chamfer on the inside of the ends of the tube.
@@ -2403,13 +2429,12 @@ Attachable Part | What it is
 `ochamfer`           | The size of the chamfer on the outside of the ends of the tube.
 `ochamfer1`          | The size of the chamfer on the bottom outside end of the tube.
 `ochamfer2`          | The size of the chamfer on the top outside end of the tube.
-`teardrop`           | If given as a number, rounding around the bottom edges won't exceed this many degrees from the endcap, altering to a chamfer at that angle.  If true, the limit angle is 45 degrees.  Default: `false`
-`clip_angle`         | If given as a number, rounding around the bottom edges won't exceed this many degrees from the endcap, with the rounding stopping at the bottom of the shape.  Default: (no clipping)
-`realign`            | If false a vertical edge is aligned to the X+ axis.  If true a vertical face is aligned to the X+ axis. The inner and out parts of the tube are always aligned the same way.  Default: false if `circum=false` and true if `circum=true`
-`realign`            | If true, rotate the inner and outer parts tube by half the angle of one face so that a face is aligned at the X+ axis.  Default: false if `circum=false` and true if `circum=true`
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
-`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
-`orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+`teardrop`           | If given as a number, rounding around the bottom edges won't exceed this many degrees from the endcap, altering to a chamfer at that angle. If true, the limit angle is 45 degrees. Default: false
+`clip_angle`         | If given as a number, rounding around the bottom edges won't exceed this many degrees from the endcap, with the rounding stopping at the bottom of the shape. Default: (no clipping)
+`realign`            | If false a vertical edge is aligned to the X+ axis. If true a vertical face is aligned to the X+ axis. Default: false when circum=false, true otherwise.
+`anchor`             | Translate so anchor point is at origin (0,0,0). See [anchor](attachments.scad#subsection-anchor). Default: `CENTER`
+`spin`               | Rotate this many degrees around the Z axis after anchor. See [anchor](attachments.scad#subsection-spin). Default: `0`
+`orient`             | Vector to rotate top toward, after spin. See [orient](attachments.scad#subsection-orient). Default: `UP`
 
 **Example 1:** These all Produce the Same Tube
 
@@ -2512,31 +2537,40 @@ Attachable Part | What it is
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    back_half()
-      tube(ir=10,or=20,h=30, ochamfer1=-5,irounding1=-3, orounding2=6, ichamfer2=2);
+    tube(ir=10,or=20,h=30, ochamfer1=-5,irounding1=-3, orounding2=6, ichamfer2=2);
 
-**Example 11:** Tube with a square hole circumscribing its diameter
+**Example 11:** Tube with a square hole circumscribing its diameter; the blue cylinder fits in the hole
 
 <img align="left" alt="tube() Example 11" src="images/shapes3d/tube_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     tube(od=22, id=9, h=10, $fn=48, ifn=4, circum=true);
-    half_of(v=[-1,1]) color("lightblue") cyl(d=9, h=12, $fn=32);
+    color("lightblue") cyl(d=9, h=10, $fn=32);
 
 <br clear="all" /><br/>
 
-**Example 12:** Round ended hexagonal tube using `rounding_fn` to get sufficient facets on the roundings
+**Example 12:** Same as above but `wall` sets the minimum thickness of the tube wall, and we set realign to false so the corner aligns with the X axis
 
 <img align="left" alt="tube() Example 12" src="images/shapes3d/tube_12.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    tube(or=10, ir=7, h=10, $fn=6, rounding_fn=64, rounding=1.3, teardrop=true);
+    tube(wall=1, id=9, h=10, $fn=48, ifn=4, circum="inner", realign=false);
+    color("lightblue") cyl(d=9, h=10, $fn=32);
 
-**Example 13:** This example shows a regular attachment to the outside of the tube in light blue and then using [`attach_part()`](attachments.scad#module-attach\_part) to attach the pink cube to the inside of the tube.
+**Example 13:** Round ended hexagonal tube using `rounding_fn` to get sufficient facets on the roundings
 
 <img align="left" alt="tube() Example 13" src="images/shapes3d/tube_13.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    tube(or=10, ir=7, h=10, $fn=6, rounding_fn=64, rounding=1.3, teardrop=true);
+
+**Example 14:** This example shows a regular attachment to the outside of the tube in light blue and then using [`attach_part()`](attachments.scad#module-attach\_part) to attach the pink cube to the inside of the tube.
+
+<img align="left" alt="tube() Example 14" src="images/shapes3d/tube_14.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     tube(ir1=10,ir2=20,h=20, wall=3){
@@ -3402,7 +3436,7 @@ Anchor Name | Position
 
 **Usage:** 
 
-- text3d(text, [h], [size], [font], [language=], [script=], [direction=], [atype=], [anchor=], [spin=], [orient=]);
+- text3d(text, [h], [size], [font], [em=], [language=], [script=], [direction=], [atype=], [anchor=], [spin=], [orient=]);
 
 **Description:** 
 
@@ -3439,6 +3473,7 @@ go to the Help menu and select "Font List".
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`em`                 | Set the standard font size (the em) to this value without scaling by 0.72
 `spacing`            | The relative spacing multiplier between characters.  Default: `1.0`
 `direction`          | The text direction.  `"ltr"` for left to right.  `"rtl"` for right to left. `"ttb"` for top to bottom. `"btt"` for bottom to top.  Default: `"ltr"`
 `language`           | The language the text is in.  Default: `"en"`

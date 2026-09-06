@@ -1208,8 +1208,6 @@ as indicated by its argument.
 
 **Example 1:** 
 
-<img align="left" alt="no\_children() Example 1" src="images/utility/no_children.png" width="320" height="240">
-
     include <BOSL2/std.scad>
     module foo() {
         no_children($children);
@@ -1243,8 +1241,6 @@ children are present as indicated by its argument.
 `$children`          | number of children the module has.
 
 **Example 1:** 
-
-<img align="left" alt="req\_children() Example 1" src="images/utility/req_children.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     module foo() {
@@ -1297,8 +1293,6 @@ Asserts that the function, "name", only exists as a module.
 Asserts that the called module exists only as a function.
 
 **Example 1:** 
-
-<img align="left" alt="no\_module() Example 1" src="images/utility/no_module.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     module foo() { no_module(); }
@@ -1378,12 +1372,10 @@ Returns false if both 'got' and 'expected' are 'nan'.
 
 **Example 1:** 
 
-<img align="left" alt="assert\_approx() Example 1" src="images/utility/assert_approx.png" width="320" height="240">
-
-<br clear="all" />
-
     include <BOSL2/std.scad>
     assert_approx(1/3, 0.333333333333333, str("number=",1,", denom=",3));
+
+<br clear="all" /><br/>
 
 ---
 
@@ -1414,8 +1406,6 @@ Returns true if both 'got' and 'expected' are 'nan'.
 `info`               | Extra info to print out to make the error clearer.
 
 **Example 1:** 
-
-<img align="left" alt="assert\_equal() Example 1" src="images/utility/assert_equal.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     assert_equal(3*9, 27, str("a=",3,", b=",9));

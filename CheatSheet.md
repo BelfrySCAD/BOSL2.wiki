@@ -437,7 +437,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>[tube](shapes3d.scad#module-tube)(h|l, or, ir, [center|anchor=], [realign=], [spin=],[orient=]) [ATTACHMENTS];</code>  
 ><code>[tube](shapes3d.scad#module-tube)(h|l, od=, id=, ...)  [ATTACHMENTS];</code>  
-><code>[tube](shapes3d.scad#module-tube)(h|l, or|od=|ir=|id=, wall=, ...) [ATTACHMENTS];</code>  
+><code>[tube](shapes3d.scad#module-tube)(h|l, or|od=|ir|id=, wall=, ...) [ATTACHMENTS];</code>  
 ><code>[tube](shapes3d.scad#module-tube)(h|l, ir1=|id1=, ir2=|id2=, or1=|od1=, or2=|od2=, ...) [ATTACHMENTS];</code>  
 ><code>[tube](shapes3d.scad#module-tube)(h|l, or1=|od1=, or2=|od2=, wall=, ...) [ATTACHMENTS];</code>  
 ><code>[tube](shapes3d.scad#module-tube)(..., [rounding=], [irounding=], [orounding=], [rounding1=], [rounding2=], [irounding1=], [irounding2=], [orounding1=], [orounding2=], [teardrop=], [clip\_angle=]);</code>  
@@ -486,7 +486,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Text
 
-><code>[text3d](shapes3d.scad#module-text3d)(text, [h], [size], [font], [language=], [script=], [direction=], [atype=], [anchor=], [spin=], [orient=]);</code>  
+><code>[text3d](shapes3d.scad#module-text3d)(text, [h], [size], [font], [em=], [language=], [script=], [direction=], [atype=], [anchor=], [spin=], [orient=]);</code>  
 
 ><code>[path\_text](shapes3d.scad#module-path_text)(path, text, [size], [thickness], [font], [lettersize=], [offset=], [reverse=], [normal=], [top=], [textmetrics=], [kern=])</code>  
 
