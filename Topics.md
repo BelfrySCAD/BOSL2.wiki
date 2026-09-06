@@ -42,7 +42,7 @@ An index of topics, with related functions, modules, and constants.
 
 **U**: [Undef Handling](#undef-handling)
 
-**V**: [VNF Generators](#vnf-generators), [VNF Manipulation](#vnf-manipulation), [Vectors](#vectors), [Versioning](#versioning)
+**V**: [VNF Generators](#vnf-generators), [VNF Manipulation](#vnf-manipulation), [Vectors](#vectors), [Versioning](#versioning), [versioning](#versioning)
 
 **W**: [Walls](#walls), [Wiring](#wiring)
 
@@ -2523,6 +2523,7 @@ An index of topics, with related functions, modules, and constants.
 
 ### Versioning
 
+- [`assert_supported()`](version.scad#function-assert_supported) Func – Asserts that a language extension feature is supported.
 - [`bosl_required()`](version.scad#module-bosl_required) Mod – Asserts that the current version of the library is at least the given version.
 - [`bosl_version()`](version.scad#function-bosl_version) Func – Returns the BOSL2 version as a list.
 - [`bosl_version_num()`](version.scad#function-bosl_version_num) Func – Returns the BOSL2 version as a float.
@@ -2531,6 +2532,10 @@ An index of topics, with related functions, modules, and constants.
 - [`version_to_list()`](version.scad#function-version_to_list) Func – Splits a version into a list of integer version parts.
 - [`version_to_num()`](version.scad#function-version_to_num) Func – Coerces a version into a standard version float.
 - [`version_to_str()`](version.scad#function-version_to_str) Func – Coerces a version into a standard version string.
+
+### versioning
+
+- [`supports()`](version.scad#function-supports) Func – Checks if a language extension feature is supported.
 
 ### Walls
 

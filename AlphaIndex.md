@@ -56,6 +56,7 @@ An index of Functions, Modules, and Constants by name.
 - [`asinh()`](math.scad#function-asinh) Func – Returns the hyperbolic arc-sine of the given value.
 - [`assert_approx()`](utility.scad#module-assert_approx) Mod – Assert that a value is approximately what was expected.
 - [`assert_equal()`](utility.scad#module-assert_equal) Mod – Assert that a value is expected.
+- [`assert_supported()`](version.scad#function-assert_supported) Func – Asserts that a language extension feature is supported.
 - [`associate_vertices()`](skin.scad#function-associate_vertices) Func – Create vertex association to control how [`skin()`](#functionmodule-skin) links vertices. <sup title="Can return a list of Paths.">[<abbr>PathList</abbr>]</sup>
 - [`atanh()`](math.scad#function-atanh) Func – Returns the hyperbolic arc-tangent of the given value.
 - [`attach()`](attachments.scad#module-attach) Mod – Attaches children to a parent object at an anchor point and with anchor orientation. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
@@ -871,6 +872,7 @@ An index of Functions, Modules, and Constants by name.
 - [`sum()`](math.scad#function-sum) Func – Returns the sum of a list of values.
 - [`sum_of_sines()`](math.scad#function-sum_of_sines) Func – Returns the sum of one or more sine waves at a given angle.
 - [`supershape()`](shapes2d.scad#functionmodule-supershape) Func/Mod – Creates a 2D [Superformula](https://en.wikipedia.org/wiki/Superformula) shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`supports()`](version.scad#function-supports) Func – Checks if a language extension feature is supported.
 - [`surface_normals()`](paths.scad#function-surface_normals) Func – Estimates the normals to a surface defined by a [point](Glossary#point) array
 - [`swap_columns()`](linalg.scad#function-swap_columns) Func – Swap two columns of a matrix
 - [`sweep()`](skin.scad#functionmodule-sweep) Func/Mod – Construct a 3d object from arbitrary transformations of a 2d polygon path. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>

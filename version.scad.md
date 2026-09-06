@@ -19,6 +19,8 @@ To use, add the following lines to the beginning of your file:
     - [`version_to_str()`](#function-version_to_str) – Coerces a version into a standard version string.
     - [`version_to_num()`](#function-version_to_num) – Coerces a version into a standard version float.
     - [`version_cmp()`](#function-version_cmp) – Compares two versions.
+    - [`supports()`](#function-supports) – Checks if a language extension feature is supported.
+    - [`assert_supported()`](#function-assert_supported) – Asserts that a language extension feature is supported.
 
 
 ## Section: BOSL Library Version Functions
@@ -237,6 +239,64 @@ Returns an integer <0 if a<b.  Returns 0 if a==b.  Returns an integer >0 if a>b.
     cmp3 = version_cmp(2.010034, "2.1.35");  // Returns: <0
 
 <br clear="all" /><br/>
+
+---
+
+### Function: supports()
+
+**Synopsis:** Checks if a language extension feature is supported.
+
+**Topics:** [versioning](Topics#versioning)
+
+**See Also:** [version\_to\_num()](#function-version_to_num), [version\_to\_str()](#function-version_to_str), [version\_to\_list()](#function-version_to_list), [version\_cmp()](#function-version_cmp), [bosl\_required()](#module-bosl_required)
+
+**Usage:** 
+
+- is_supported = supports(feature, [minlev]);
+
+**Description:** 
+
+Checks if a feature is supported by the running OpenSCAD interpreter, at a given level.
+Returns true if the feature is supported at the given level, false otherwise.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`feature`            | name of the feature to check
+`minlev`             | minimum level of support required (default: 1)
+
+**Example 1:** 
+
+    include <BOSL2/std.scad>
+    assert(supports("simplify-op"), "simplify() not supported in this OpenSCAD interpreter");
+
+<br clear="all" /><br/>
+
+---
+
+### Function: assert\_supported()
+
+**Synopsis:** Asserts that a language extension feature is supported.
+
+**Topics:** [Versioning](Topics#versioning)
+
+**See Also:** [version\_to\_num()](#function-version_to_num), [version\_to\_str()](#function-version_to_str), [version\_to\_list()](#function-version_to_list), [version\_cmp()](#function-version_cmp), [bosl\_required()](#module-bosl_required)
+
+**Usage:** 
+
+- assert_supported(feature, [minlev]);
+
+**Description:** 
+
+Asserts that a feature is supported by the running OpenSCAD interpreter, at a
+given level.  If the feature is not supported, an error is raised.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`feature`            | name of the feature to check
 
 ---
 

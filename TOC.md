@@ -1090,6 +1090,8 @@ Parse and compare semantic versions.
     - [`version_to_str()`](version.scad#function-version_to_str) Func – Coerces a version into a standard version string.
     - [`version_to_num()`](version.scad#function-version_to_num) Func – Coerces a version into a standard version float.
     - [`version_cmp()`](version.scad#function-version_cmp) Func – Compares two versions.
+    - [`supports()`](version.scad#function-supports) Func – Checks if a language extension feature is supported.
+    - [`assert_supported()`](version.scad#function-assert_supported) Func – Asserts that a language extension feature is supported.
     
 
 ## 28. [comparisons.scad](comparisons.scad)

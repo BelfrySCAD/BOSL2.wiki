@@ -1882,6 +1882,10 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>cmp = [version\_cmp](version.scad#function-version_cmp)(a,b);</code>  
 
+><code>is\_supported = [supports](version.scad#function-supports)(feature, [minlev]);</code>  
+
+><code>[assert\_supported](version.scad#function-assert_supported)(feature, [minlev]);</code>  
+
 
 ## LibFile: comparisons.scad
 
