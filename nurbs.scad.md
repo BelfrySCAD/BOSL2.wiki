@@ -16,11 +16,14 @@ To use, add the following lines to the beginning of your file:
 ## File Contents
 
 1. [Section: NURBS Curves](#section-nurbs-curves)
+    - [`nurbs_curve_breaks()`](#function-nurbs_curve_breaks) – Returns the parameter-space breakpoints of a NURBS curve.
     - [`nurbs_curve()`](#function-nurbs_curve) – Computes one or more points (or derivatives) on a NURBS curve. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`debug_nurbs()`](#module-debug_nurbs) – Shows a NURBS curve and its control points, knots and weights <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`nurbs_interp()`](#function-nurbs_interp) – Finds a NURBS curve passing through a point list with optional derivative constraints.
     - [`debug_nurbs_interp()`](#module-debug_nurbs_interp) – Interpolates a NURBS using [`nurbs_interp()`](#function-nurbs\_interp) and displays the curve with informative overlays.
     - [`nurbs_elevate_degree()`](#function-nurbs_elevate_degree) – Raises the degree of a clamped or open NURBS.
+    - [`nurbs_length()`](#function-nurbs_length) – Approximates the arc length of a NURBS curve.
+    - [`nurbs_find_u()`](#function-nurbs_find_u) – Finds the parameter value at a given arc length along a NURBS curve.
 
 2. [Section: NURBS Surfaces](#section-nurbs-surfaces)
     - [`is_nurbs_patch()`](#function-is_nurbs_patch) – Returns true if the given item looks like a NURBS patch.
@@ -33,6 +36,51 @@ To use, add the following lines to the beginning of your file:
 
 ## Section: NURBS Curves
 
+
+### Function: nurbs\_curve\_breaks()
+
+**Synopsis:** Returns the parameter-space breakpoints of a NURBS curve.
+
+**Topics:** [NURBS Curves](Topics#nurbs-curves)
+
+**See Also:** [nurbs\_curve()](#function-nurbs_curve), [nurbs\_length()](#function-nurbs_length)
+
+**Usage:** 
+
+- breaks = nurbs_curve_breaks(control, degree, [mult=], [type=], [knots=]);
+- breaks = nurbs_curve_breaks(nurbs_param_list);
+
+**Description:** 
+
+Returns the breakpoints of the curve in the public `u` parameter space `[0,1]`.
+These are the parameter values where knot spans meet.  For `type="closed"` both
+`0` and `1` are returned; they represent the same geometric point at the seam.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`control`            | list of control points in any dimension or a NURBS parameter list
+`degree`             | degree of NURBS
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mult`               | list of multiplicities of the knots.  Default: all 1
+`type`               | One of "clamped", "closed" or "open" to define end point handling of the spline.  Default: "clamped"
+`knots`              | List of knot values.  Default: uniform
+
+**Example 1:** Show the breakpoints of a curve in parameter space
+
+<img align="left" alt="nurbs\_curve\_breaks() Example 1" src="images/nurbs/nurbs_curve_breaks.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/nurbs.scad>
+    pts = [[13,43],[30,52],[49,22],[24,3]];
+    echo(nurbs_curve_breaks(pts, 2));
+
+<br clear="all" /><br/>
+
+---
 
 ### Function: nurbs\_curve()
 
@@ -1312,6 +1360,138 @@ NURBS parameter list: `[type, degree, control, knots, mult, weights]`.
 `type`               | `"clamped"` or `"open"`.  Default: `"clamped"`
 `times`              | Number of degree-elevation steps.  Default: `1`
 `weights`            | Weight at each control point
+
+---
+
+### Function: nurbs\_length()
+
+**Synopsis:** Approximates the arc length of a NURBS curve.
+
+**Topics:** [NURBS Curves](Topics#nurbs-curves)
+
+**See Also:** [nurbs\_curve()](#function-nurbs_curve), [nurbs\_curve\_breaks()](#function-nurbs_curve_breaks)
+
+**Usage:** 
+
+- len = nurbs_length(control, degree, [mult=], [weights=], [type=], [knots=], [start_u=], [end_u=], [tol=], [maxdepth=]);
+- len = nurbs_length(nurbs_param_list, [start_u=], [end_u=], [tol=], [maxdepth=]);
+
+**Description:** 
+
+Approximates the length of the curve between `start_u` and `end_u`.
+For closed curves, if `end_u < start_u` the length wraps across the seam.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`control`            | list of control points in any dimension or a NURBS parameter list
+`degree`             | degree of NURBS
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mult`               | list of multiplicities of the knots.  Default: all 1
+`weights`            | vector whose length is the same as control giving weights at each control point.  Default: all 1
+`type`               | One of "clamped", "closed" or "open" to define end point handling of the spline.  Default: "clamped"
+`knots`              | List of knot values.  Default: uniform
+`start_u`            | start of the interval in [0,1].  Default: 0
+`end_u`              | end of the interval in [0,1].  Default: 1
+`tol`                | requested numerical tolerance controlling adaptive refinement.  Smaller values usually improve accuracy but increase runtime.  This is not a strict bound on the final arc-length error.  Default: 1e-6
+`maxdepth`           | maximum adaptive subdivision depth.  Default: 10
+
+**Example 1:** Compute the length of a curve
+
+<img align="left" alt="nurbs\_length() Example 1" src="images/nurbs/nurbs_length.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/nurbs.scad>
+    control = [[5,0],[0,20],[33,43],[37,88],[60,62],[44,22],[77,44],[79,22],[44,3],[22,7]];
+    echo(nurbs_length(control, 2));
+
+**Example 2:** Partial length on a closed curve
+
+<img align="left" alt="nurbs\_length() Example 2" src="images/nurbs/nurbs_length_2.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/nurbs.scad>
+    pts = [[13,43],[30,52],[49,22],[24,3]];
+    echo(nurbs_length(pts, 2, type="closed", start_u=0.75, end_u=0.25));
+
+---
+
+### Function: nurbs\_find\_u()
+
+**Synopsis:** Finds the parameter value at a given arc length along a NURBS curve.
+
+**Topics:** [NURBS Curves](Topics#nurbs-curves)
+
+**See Also:** [nurbs\_length()](#function-nurbs_length), [nurbs\_curve()](#function-nurbs_curve), [nurbs\_curve\_breaks()](#function-nurbs_curve_breaks)
+
+**Usage:** 
+
+- u = nurbs_find_u(dist, control, degree, [mult=], [weights=], [type=], [knots=], [start_u=], [tol=], [u_tol=], [maxdepth=], [maxiter=]);
+- u = nurbs_find_u(dist, nurbs_param_list, [start_u=], [tol=], [u_tol=], [maxdepth=], [maxiter=]);
+
+**Description:** 
+
+Finds the parameter value `u` reached by traveling a signed distance `dist`
+along the curve starting from `start_u`.  Positive distances move forward
+in increasing curve parameter; negative distances move backward.  For
+closed curves, the search wraps around the seam as needed in either
+direction.  For clamped or open curves, an error is raised if the
+requested distance exceeds the available curve length in the chosen direction.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`dist`               | signed distance to travel along the curve
+`control`            | list of control points in any dimension or a NURBS parameter list
+`degree`             | degree of NURBS
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mult`               | list of multiplicities of the knots.  Default: all 1
+`weights`            | vector whose length is the same as control giving weights at each control point.  Default: all 1
+`type`               | One of "clamped", "closed" or "open" to define end point handling of the spline.  Default: "clamped"
+`knots`              | List of knot values.  Default: uniform
+`start_u`            | start of the search interval in [0,1].  Default: 0
+`tol`                | requested numerical tolerance controlling the internal arc-length calculations.  Smaller values usually improve accuracy but increase runtime.  This is not a strict bound on the final error in `u`.  Default: 1e-6
+`u_tol`              | stopping tolerance in parameter space for the inverse search.  Default: 1e-8
+`maxdepth`           | maximum adaptive subdivision depth used by the length calculations.  Default: 10
+`maxiter`            | maximum number of bisection steps in the inverse search.  Default: 50
+
+**Example 1:** Find the point 50 units forward along a curve
+
+<img align="left" alt="nurbs\_find\_u() Example 1" src="images/nurbs/nurbs_find_u.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/nurbs.scad>
+    control = [[5,0],[0,20],[33,43],[37,88],[60,62],[44,22],[77,44],[79,22],[44,3],[22,7]];
+    u = nurbs_find_u(50, control, 2);
+    pt = nurbs_curve(control, 2, u=u);
+    stroke(nurbs_curve(control, 2, splinesteps=16));
+    color("red") move(pt) circle(r=1.5, $fn=16);
+
+**Example 2:** Go backward from a starting point
+
+<img align="left" alt="nurbs\_find\_u() Example 2" src="images/nurbs/nurbs_find_u_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/nurbs.scad>
+    pts = [[13,43],[30,52],[49,22],[24,3]];
+    u = nurbs_find_u(-20, pts, 2, start_u=0.6, type="closed");
+    pt = nurbs_curve(pts, 2, u=u, type="closed");
+    stroke(nurbs_curve(pts, 2, splinesteps=16, type="closed"));
+    color("red") move(pt) circle(r=1.5, $fn=16);
+
+<br clear="all" /><br/>
 
 ---
 

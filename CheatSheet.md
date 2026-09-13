@@ -1214,6 +1214,9 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: NURBS Curves
 
+><code>breaks = [nurbs\_curve\_breaks](nurbs.scad#function-nurbs_curve_breaks)(control, degree, [mult=], [type=], [knots=]);</code>  
+><code>breaks = [nurbs\_curve\_breaks](nurbs.scad#function-nurbs_curve_breaks)(nurbs\_param\_list);</code>  
+
 ><code>pts = [nurbs\_curve](nurbs.scad#function-nurbs_curve)(control, degree, splinesteps, [mult=], [weights=], [type=], [knots=], [close\_loop=]);</code>  
 ><code>pts = [nurbs\_curve](nurbs.scad#function-nurbs_curve)(control, degree, u=, [mult=], [weights=], [type=], [knots=], [close\_loop=]);</code>  
 ><code>dpts = [nurbs\_curve](nurbs.scad#function-nurbs_curve)(control, degree, splinesteps, deriv=d, [two\_sided=], [close\_loop=], ...);</code>  
@@ -1229,6 +1232,12 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>result = [nurbs\_elevate\_degree](nurbs.scad#function-nurbs_elevate_degree)(control, degree, [knots=], [mult=], [type=], [times=], [weights=]);</code>  
 ><code>result = [nurbs\_elevate\_degree](nurbs.scad#function-nurbs_elevate_degree)(nurbs\_param\_list, [times=]);</code>  
+
+><code>len = [nurbs\_length](nurbs.scad#function-nurbs_length)(control, degree, [mult=], [weights=], [type=], [knots=], [start\_u=], [end\_u=], [tol=], [maxdepth=]);</code>  
+><code>len = [nurbs\_length](nurbs.scad#function-nurbs_length)(nurbs\_param\_list, [start\_u=], [end\_u=], [tol=], [maxdepth=]);</code>  
+
+><code>u = [nurbs\_find\_u](nurbs.scad#function-nurbs_find_u)(dist, control, degree, [mult=], [weights=], [type=], [knots=], [start\_u=], [tol=], [u\_tol=], [maxdepth=], [maxiter=]);</code>  
+><code>u = [nurbs\_find\_u](nurbs.scad#function-nurbs_find_u)(dist, nurbs\_param\_list, [start\_u=], [tol=], [u\_tol=], [maxdepth=], [maxiter=]);</code>  
 
 
 ### Section: NURBS Surfaces
@@ -2202,6 +2211,8 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>str = [str\_strip](strings.scad#function-str_strip)(s,c,[start],[end]);</code>  
 
 ><code>padded = [str\_pad](strings.scad#function-str_pad)(str, length, char, [left]);</code>  
+
+><code>newstr = [str\_replace](strings.scad#function-str_replace)(str, search, replace);</code>  
 
 ><code>newstr = [str\_replace\_char](strings.scad#function-str_replace_char)(str, char, replace);</code>  
 

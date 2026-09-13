@@ -592,9 +592,12 @@ An index of Functions, Modules, and Constants by name.
 - [`num_defined()`](utility.scad#function-num_defined) Func – Returns the number of defined values in the the argument list.
 - [`num_true()`](utility.scad#function-num_true) Func – Returns the number of true entries in the arguemnt list.
 - [`nurbs_curve()`](nurbs.scad#function-nurbs_curve) Func – Computes one or more points (or derivatives) on a NURBS curve. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`nurbs_curve_breaks()`](nurbs.scad#function-nurbs_curve_breaks) Func – Returns the parameter-space breakpoints of a NURBS curve.
 - [`nurbs_elevate_degree()`](nurbs.scad#function-nurbs_elevate_degree) Func – Raises the degree of a clamped or open NURBS.
+- [`nurbs_find_u()`](nurbs.scad#function-nurbs_find_u) Func – Finds the parameter value at a given arc length along a NURBS curve.
 - [`nurbs_interp()`](nurbs.scad#function-nurbs_interp) Func – Finds a NURBS curve passing through a point list with optional derivative constraints.
 - [`nurbs_interp_surface()`](nurbs.scad#functionmodule-nurbs_interp_surface) Func/Mod – Returns a NURBS surface that passes through a grid of 3D data points. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`nurbs_length()`](nurbs.scad#function-nurbs_length) Func – Approximates the arc length of a NURBS curve.
 - [`nurbs_normals()`](nurbs.scad#function-nurbs_normals) Func – Computes unit normal(s) of a NURBS surface patch, tracking per-sector normals at creases.
 - [`nurbs_patch_points()`](nurbs.scad#function-nurbs_patch_points) Func – Computes specified point(s) on a NURBS surface patch
 - [`nurbs_sheet()`](nurbs.scad#function-nurbs_sheet) Func – Creates a thin sheet from a NURBS patch by offsetting along the patch normals. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
@@ -854,6 +857,7 @@ An index of Functions, Modules, and Constants by name.
 - [`str_find()`](strings.scad#function-str_find) Func – Finds a substring in a string.
 - [`str_join()`](strings.scad#function-str_join) Func – Joints a list of strings into a single string.
 - [`str_pad()`](strings.scad#function-str_pad) Func – Pads a string to a given length.
+- [`str_replace()`](strings.scad#function-str_replace) Func – Replace all occurrences of the specified substring in a string with another string.
 - [`str_replace_char()`](strings.scad#function-str_replace_char) Func – Replace specified character in a string with a string.
 - [`str_split()`](strings.scad#function-str_split) Func – Splits a longer string wherever a given substring occurs.
 - [`str_strip()`](strings.scad#function-str_strip) Func – Strips given leading and trailing characters from a string.

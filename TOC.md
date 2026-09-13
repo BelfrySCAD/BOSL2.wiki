@@ -709,11 +709,14 @@ Bezier curves and surfaces.
 
 NURBS and B-spline curves and surfaces.  
 - [NURBS Curves](nurbs.scad#section-nurbs-curves)  
+    - [`nurbs_curve_breaks()`](nurbs.scad#function-nurbs_curve_breaks) Func – Returns the parameter-space breakpoints of a NURBS curve.
     - [`nurbs_curve()`](nurbs.scad#function-nurbs_curve) Func – Computes one or more points (or derivatives) on a NURBS curve. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`debug_nurbs()`](nurbs.scad#module-debug_nurbs) Mod – Shows a NURBS curve and its control points, knots and weights <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`nurbs_interp()`](nurbs.scad#function-nurbs_interp) Func – Finds a NURBS curve passing through a point list with optional derivative constraints.
     - [`debug_nurbs_interp()`](nurbs.scad#module-debug_nurbs_interp) Mod – Interpolates a NURBS using [`nurbs_interp()`](#function-nurbs\_interp) and displays the curve with informative overlays.
     - [`nurbs_elevate_degree()`](nurbs.scad#function-nurbs_elevate_degree) Func – Raises the degree of a clamped or open NURBS.
+    - [`nurbs_length()`](nurbs.scad#function-nurbs_length) Func – Approximates the arc length of a NURBS curve.
+    - [`nurbs_find_u()`](nurbs.scad#function-nurbs_find_u) Func – Finds the parameter value at a given arc length along a NURBS curve.
     
 - [NURBS Surfaces](nurbs.scad#section-nurbs-surfaces)  
     - [`is_nurbs_patch()`](nurbs.scad#function-is_nurbs_patch) Func – Returns true if the given item looks like a NURBS patch.
@@ -1275,6 +1278,7 @@ String manipulation functions.
     - [`str_join()`](strings.scad#function-str_join) Func – Joints a list of strings into a single string.
     - [`str_strip()`](strings.scad#function-str_strip) Func – Strips given leading and trailing characters from a string.
     - [`str_pad()`](strings.scad#function-str_pad) Func – Pads a string to a given length.
+    - [`str_replace()`](strings.scad#function-str_replace) Func – Replace all occurrences of the specified substring in a string with another string.
     - [`str_replace_char()`](strings.scad#function-str_replace_char) Func – Replace specified character in a string with a string.
     - [`str_collapse_char()`](strings.scad#function-str_collapse_char) Func – Collapse a specific repeating character in a string.
     - [`downcase()`](strings.scad#function-downcase) Func – Lowercases all characters in a string.

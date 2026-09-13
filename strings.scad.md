@@ -23,6 +23,7 @@ To use, add the following lines to the beginning of your file:
     - [`str_join()`](#function-str_join) – Joints a list of strings into a single string.
     - [`str_strip()`](#function-str_strip) – Strips given leading and trailing characters from a string.
     - [`str_pad()`](#function-str_pad) – Pads a string to a given length.
+    - [`str_replace()`](#function-str_replace) – Replace all occurrences of the specified substring in a string with another string.
     - [`str_replace_char()`](#function-str_replace_char) – Replace specified character in a string with a string.
     - [`str_collapse_char()`](#function-str_collapse_char) – Collapse a specific repeating character in a string.
     - [`downcase()`](#function-downcase) – Lowercases all characters in a string.
@@ -140,7 +141,7 @@ By default `str_find()` returns the index of the first match in `str`.  If `last
 If the pattern is the empty string the first match is at zero and the last match is the last character of the `str`.
 If `start` is set then the search begins at index start, working either forward and backward from that position.  If you set `start`
 and `last` is true then the search finds the pattern if it begins at index `start`. If no match exists, returns `undef`.
-If you set `all` to true then `str_find()` returns all of the matches in a list, or an empty list if there are no matches.
+If you set `all` to true then `str_find()` returns all of the matches as a list, or an empty list if there are no matches.
 
 **Arguments:** 
 
@@ -167,11 +168,12 @@ If you set `all` to true then `str_find()` returns all of the matches in a list,
     g=str_find("abc123def123abc","b",last=true);    // Returns 13
     h=str_find("abc123def123abc","1234",last=true); // Returns undef
     i=str_find("abc","",last=true);                 // Returns 3
-    j=str_find("abc123def123", "123", start=8, last=true));  // Returns 3
+    j=str_find("abc123def123", "123", start=8, last=true);  // Returns 3
     k=str_find("abc123def123abc","123",all=true);   // Returns [3,9]
     l=str_find("abc123def123abc","b",all=true);     // Returns [1,13]
     m=str_find("abc123def123abc","1234",all=true);  // Returns []
     n=str_find("abc","",all=true);                  // Returns [0,1,2]
+    o=str_find("abd{{bz}}fij", "{{b}}", all=true);  // returns []
 
 <br clear="all" /><br/>
 
@@ -450,6 +452,41 @@ is returned unchanged.
 
 ---
 
+### Function: str\_replace()
+
+**Synopsis:** Replace all occurrences of the specified substring in a string with another string.
+
+**Topics:** [Strings](Topics#strings)
+
+**See Also:** [str\_find()](#function-str_find), [substr\_match()](#function-substr_match), [str\_replace\_char()](#function-str_replace_char)
+
+**Usage:** 
+
+- newstr = str_replace(str, search, replace);
+
+**Description:** 
+
+Replace every occurence of `search` in the input string
+with the string `replace`, which can be any string.
+
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`str`                | string to process
+`search`             | single character string to search for
+`replace`            | string that replaces all copies of `search`
+
+**Example 1:** 
+
+    include <BOSL2/std.scad>
+    s1 = str_replace_char("abcdefgabcdefg","bc","XYZ");     // Returns: "aXYZdefgaXYZdefg"
+
+<br clear="all" /><br/>
+
+---
+
 ### Function: str\_replace\_char()
 
 **Synopsis:** Replace specified character in a string with a string.
@@ -478,7 +515,7 @@ with the string `replace`, which can be any string.
 **Example 1:** 
 
     include <BOSL2/std.scad>
-    s1 = str_replace_char("abcdcba","c","_123_");     // Returns: "ab123d123ba"
+    s1 = str_replace_char("abcdcba","c","_123_");     // Returns: "ab_123_d_123_ba"
     s2 = str_replace_char(" s t r i n g ", " ", "");  // Returns: "string"
 
 <br clear="all" /><br/>
