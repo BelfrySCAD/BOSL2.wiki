@@ -23,7 +23,7 @@ To use, add the following lines to the beginning of your file:
     - [`debug_nurbs_interp()`](#module-debug_nurbs_interp) – Interpolates a NURBS using [`nurbs_interp()`](#function-nurbs\_interp) and displays the curve with informative overlays.
     - [`nurbs_elevate_degree()`](#function-nurbs_elevate_degree) – Raises the degree of a clamped or open NURBS.
     - [`nurbs_length()`](#function-nurbs_length) – Approximates the arc length of a NURBS curve.
-    - [`nurbs_find_u()`](#function-nurbs_find_u) – Finds the parameter value at a given arc length along a NURBS curve.
+    - [`nurbs_cut()`](#function-nurbs_cut) – Finds the parameter value at a given arc length along a NURBS curve.
 
 2. [Section: NURBS Surfaces](#section-nurbs-surfaces)
     - [`is_nurbs_patch()`](#function-is_nurbs_patch) – Returns true if the given item looks like a NURBS patch.
@@ -1373,13 +1373,15 @@ NURBS parameter list: `[type, degree, control, knots, mult, weights]`.
 
 **Usage:** 
 
-- len = nurbs_length(control, degree, [mult=], [weights=], [type=], [knots=], [start_u=], [end_u=], [tol=], [maxdepth=]);
-- len = nurbs_length(nurbs_param_list, [start_u=], [end_u=], [tol=], [maxdepth=]);
+- len = nurbs_length(control, degree, [u=], [mult=], [weights=], [type=], [knots=], [tol=], [maxdepth=]);
+- len = nurbs_length(nurbs_param_list, [u=], [tol=], [maxdepth=]);
 
 **Description:** 
 
-Approximates the length of the curve between `start_u` and `end_u`.
-For closed curves, if `end_u < start_u` the length wraps across the seam.
+Approximates the length of the curve over the parameter interval `u=[u0,u1]`, using
+adaptive Gauss-Legendre quadrature: each knot span in the interval is integrated with
+both a 3-point and a 5-point rule, and only subdivided further where the two estimates
+disagree beyond `tol`.  For closed curves, if `u1 < u0` the length wraps across the seam.
 
 **Arguments:** 
 
@@ -1390,12 +1392,11 @@ For closed curves, if `end_u < start_u` the length wraps across the seam.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`u`                  | [u0, u1] specifying the parameter interval.  Default: [0, 1]
 `mult`               | list of multiplicities of the knots.  Default: all 1
 `weights`            | vector whose length is the same as control giving weights at each control point.  Default: all 1
 `type`               | One of "clamped", "closed" or "open" to define end point handling of the spline.  Default: "clamped"
 `knots`              | List of knot values.  Default: uniform
-`start_u`            | start of the interval in [0,1].  Default: 0
-`end_u`              | end of the interval in [0,1].  Default: 1
 `tol`                | requested numerical tolerance controlling adaptive refinement.  Smaller values usually improve accuracy but increase runtime.  This is not a strict bound on the final arc-length error.  Default: 1e-6
 `maxdepth`           | maximum adaptive subdivision depth.  Default: 10
 
@@ -1414,16 +1415,16 @@ For closed curves, if `end_u < start_u` the length wraps across the seam.
 
 <img align="left" alt="nurbs\_length() Example 2" src="images/nurbs/nurbs_length_2.png" width="320" height="240">
 
-<br clear="all" />
-
     include <BOSL2/std.scad>
     include <BOSL2/nurbs.scad>
     pts = [[13,43],[30,52],[49,22],[24,3]];
-    echo(nurbs_length(pts, 2, type="closed", start_u=0.75, end_u=0.25));
+    echo(nurbs_length(pts, 2, type="closed", u=[0.75,0.25]));
+
+<br clear="all" /><br/>
 
 ---
 
-### Function: nurbs\_find\_u()
+### Function: nurbs\_cut()
 
 **Synopsis:** Finds the parameter value at a given arc length along a NURBS curve.
 
@@ -1433,13 +1434,13 @@ For closed curves, if `end_u < start_u` the length wraps across the seam.
 
 **Usage:** 
 
-- u = nurbs_find_u(dist, control, degree, [mult=], [weights=], [type=], [knots=], [start_u=], [tol=], [u_tol=], [maxdepth=], [maxiter=]);
-- u = nurbs_find_u(dist, nurbs_param_list, [start_u=], [tol=], [u_tol=], [maxdepth=], [maxiter=]);
+- u2 = nurbs_cut(dist, control, degree, [mult=], [weights=], [type=], [knots=], [u=], [tol=], [u_tol=], [maxdepth=], [maxiter=]);
+- u2 = nurbs_cut(dist, nurbs_param_list, [u=], [tol=], [u_tol=], [maxdepth=], [maxiter=]);
 
 **Description:** 
 
-Finds the parameter value `u` reached by traveling a signed distance `dist`
-along the curve starting from `start_u`.  Positive distances move forward
+Finds the parameter value reached by traveling a signed distance `dist`
+along the curve starting from `u`.  Positive distances move forward
 in increasing curve parameter; negative distances move backward.  For
 closed curves, the search wraps around the seam as needed in either
 direction.  For clamped or open curves, an error is raised if the
@@ -1459,35 +1460,35 @@ requested distance exceeds the available curve length in the chosen direction.
 `weights`            | vector whose length is the same as control giving weights at each control point.  Default: all 1
 `type`               | One of "clamped", "closed" or "open" to define end point handling of the spline.  Default: "clamped"
 `knots`              | List of knot values.  Default: uniform
-`start_u`            | start of the search interval in [0,1].  Default: 0
-`tol`                | requested numerical tolerance controlling the internal arc-length calculations.  Smaller values usually improve accuracy but increase runtime.  This is not a strict bound on the final error in `u`.  Default: 1e-6
+`u`                  | start of the search interval in [0,1].  Default: 0
+`tol`                | requested numerical tolerance controlling the internal arc-length calculations.  Smaller values usually improve accuracy but increase runtime.  This is not a strict bound on the final error in the result.  Default: 1e-6
 `u_tol`              | stopping tolerance in parameter space for the inverse search.  Default: 1e-8
 `maxdepth`           | maximum adaptive subdivision depth used by the length calculations.  Default: 10
 `maxiter`            | maximum number of bisection steps in the inverse search.  Default: 50
 
 **Example 1:** Find the point 50 units forward along a curve
 
-<img align="left" alt="nurbs\_find\_u() Example 1" src="images/nurbs/nurbs_find_u.png" width="320" height="240">
+<img align="left" alt="nurbs\_cut() Example 1" src="images/nurbs/nurbs_cut.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/nurbs.scad>
     control = [[5,0],[0,20],[33,43],[37,88],[60,62],[44,22],[77,44],[79,22],[44,3],[22,7]];
-    u = nurbs_find_u(50, control, 2);
-    pt = nurbs_curve(control, 2, u=u);
+    u2 = nurbs_cut(50, control, 2);
+    pt = nurbs_curve(control, 2, u=u2);
     stroke(nurbs_curve(control, 2, splinesteps=16));
     color("red") move(pt) circle(r=1.5, $fn=16);
 
 **Example 2:** Go backward from a starting point
 
-<img align="left" alt="nurbs\_find\_u() Example 2" src="images/nurbs/nurbs_find_u_2.png" width="320" height="240">
+<img align="left" alt="nurbs\_cut() Example 2" src="images/nurbs/nurbs_cut_2.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     include <BOSL2/nurbs.scad>
     pts = [[13,43],[30,52],[49,22],[24,3]];
-    u = nurbs_find_u(-20, pts, 2, start_u=0.6, type="closed");
-    pt = nurbs_curve(pts, 2, u=u, type="closed");
+    u2 = nurbs_cut(-20, pts, 2, u=0.6, type="closed");
+    pt = nurbs_curve(pts, 2, u=u2, type="closed");
     stroke(nurbs_curve(pts, 2, splinesteps=16, type="closed"));
     color("red") move(pt) circle(r=1.5, $fn=16);
 
@@ -1640,8 +1641,8 @@ Uniqueness is decided by comparing the sector normals themselves, not from knot 
 surface that is geometrically smooth across a parametric crease (for example, a surface built from
 rational circle arcs, where the tangent speed jumps but its direction does not) reports a unique
 normal there.  At clamped or open patch boundaries only one side of the surface exists and the
-one-sided normal is reported as the normal; directions of type "closed" are periodic, so both sides
-exist everywhere including the seam, and a clamped direction whose first and last control points
+one-sided normal is reported as the normal; surfaces are periodic in the closed direction, so both sides
+exist everywhere including the seam, and a clamped surface whose first and last control points
 coincide row-by-row is likewise treated as periodic at its boundary (see [`nurbs_curve()`](#function-nurbs_curve)).
 
 **Arguments:** 
@@ -1895,7 +1896,7 @@ Instead of providing separate parameters you can give a first parameter as a NUR
 
 **Usage:** 
 
-- vnf = nurbs_sheet(patch, degree, delta, [splinesteps=], [edge=], [roundsteps=], [style=], [weights=], [type=], [mult=], [knots=]);
+- vnf = nurbs_sheet(delta, patch, degree, [splinesteps=], [edge=], [style=], [weights=], [type=], [mult=], [knots=]);
 
 **Description:** 
 
@@ -1912,17 +1913,18 @@ Unlike bezier patches, NURBS surfaces can contain creases (knots with multiplici
 degree, including those produced by `row_edges=`/`col_edges=` in [`nurbs_interp_surface()`](#functionmodule-nurbs_interp_surface)), where
 the surface normal is not unique and a plain normal offset would leave a gap (or an overlap) along
 the crease.  The `edge` parameter selects how the offset surface is joined across creases:
-- `edge="sharp"` (default) — the offset preserves the sharp crease, like `delta=` with sharp corners
+- `edge="chamfer"` (default) — the two one-sided offset surfaces along a crease are connected with a flat
+  strip, beveling the offset edge.  This is the simplest and most robust treatment.  Where two
+  creases cross, the corner is closed with a single flat facet.
+- `edge="sharp"` — the offset preserves the sharp crease, like `delta=` with sharp corners
   in [`offset()`](regions.scad#function-offset): each point on a crease is offset along the miter direction that keeps it at the
   correct offset distance from the surface on every side of the crease.  Where two creases cross,
   the corner point is placed at the best-fit (least-squares) miter of all sector normals.  Note that
   just as with sharp corners in offset(), the miter distance grows without bound as a crease
   approaches a fold-back, so very sharp creases produce long spikes.
-- `edge="chamfer"` — the two one-sided offset surfaces along a crease are connected with a flat
-  strip, beveling the offset edge.  This is the simplest and most robust treatment.  Where two
-  creases cross, the corner is closed with a single flat facet.
 - `edge="round"` — the gap along a crease is filled with a circular arc of radius equal to the
-  offset distance, centered on the crease, using `roundsteps` segments; crease crossings are closed
+  offset distance, centered on the crease; the number of segments is determined by $fn (if set)
+  or calculated from $fa (similar to how OpenSCAD generates circle segments); crease crossings are closed
   with a spherically blended corner patch.
 
 Creases are detected from the computed sector normals of [`nurbs_normals()`](#function-nurbs_normals), not from the knot
@@ -1933,8 +1935,8 @@ well, where they produce a small inverted bevel; keep offsets small relative to 
 to avoid self-intersection there.
 
 The patch may be given as a control-point grid with the usual NURBS parameters, or as a NURBS
-parameter list such as the output of [`nurbs_interp_surface()`](#functionmodule-nurbs_interp_surface).  Directions of type "closed" are
-supported: the sheet wraps around closed directions and boundary walls are created only along
+parameter list such as the output of [`nurbs_interp_surface()`](#functionmodule-nurbs_interp_surface).  Closed surfaces are
+supported: the sheet wraps around closed directions and flat edges are created only along
 clamped or open edges.  Surfaces with degenerate points (zero tangents, e.g. an edge collapsed to a
 point) cannot be offset and produce an error.
 
@@ -1943,26 +1945,26 @@ with its `caps` parameter to create automatic caps. To cap the open ends of a sh
 then manually add boundary caps by extracting the boundary points with [`nurbs_patch_points()`](#function-nurbs_patch_points) at `u=[0]` or `u=[1]`, forming
 them into faces with [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_array), and joining them using [`vnf_join()`](vnf.scad#function-vnf_join). See the "Creating a capped sheet" example below.
 
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
+`delta`              | a 2-vector specifying two different offsets from the patch, in any order.  Positive values offset toward the patch "exterior" side, negative values toward the "interior" side.
 `patch`              | rectangular list of 3D control points, or a NURBS parameter list
 `degree`             | a scalar or 2-vector giving the degree of the NURBS in the two directions
-`delta`              | a 2-vector specifying two different offsets from the patch, in any order.  Positive values offset toward the patch "exterior" side, negative values toward the "interior" side.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `splinesteps`        | a scalar or 2-vector giving the number of segments between each knot in the two directions.  Default: 16
-`edge`               | crease treatment, one of "sharp", "chamfer" or "round".  Default: "sharp"
-`roundsteps`         | number of segments in the rounded arc across a crease when `edge="round"`.  Default: 4
+`edge`               | crease treatment, one of "sharp", "chamfer" or "round".  Default: "chamfer"
 `style`              | [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_array) style to use.  Default: "default"
 `weights`            | a matrix whose size corresponds to `patch` giving the weight at each control point.  Default: all 1
 `type`               | a single string or pair of strings giving the NURBS type, where each entry is one of "clamped", "open" or "closed".  Default: "clamped"
 `mult`               | a single list or pair of lists giving the knot multiplicity in the two directions.  Default: all 1
 `knots`              | a single list or pair of lists giving the knot vector in each of the two directions.  Default: uniform
 
-**Example 1:** A sheet from a smooth patch.  With `delta=[0,-10]` the original surface (green) is unchanged on top.
+**Example 1:** A sheet from a smooth patch.  With `delta=[0,-10]` the original surface is unchanged on top.
 
 <img align="left" alt="nurbs\_sheet() Example 1" src="images/nurbs/nurbs_sheet.png" width="320" height="240">
 
@@ -1977,11 +1979,11 @@ them into faces with [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_a
         [[-50,-50,  0], [-16,-50,  20], [ 16,-50,  20], [50,-50,  0]],
     ];
     color("lime") nurbs_vnf(patch, 3);
-    vnf_polyhedron(nurbs_sheet(patch, 3, [0,-10]));
+    vnf_polyhedron(nurbs_sheet([0,-10], patch, 3));
 
-**Example 2:** The three crease treatments on a surface with creases in both directions: sharp (left), chamfer (center), round (right).  The sheet is offset upward, toward the convex side of the ridges, so the crease treatment is visible along the offset ridge lines.
+**Example 2:** A sheet with chamfer crease treatment (the default).  The two one-sided offset surfaces along creases are connected with a flat strip, beveling the offset edge.
 
-<img align="left" alt="nurbs\_sheet() Example 2" src="images/nurbs/nurbs_sheet_2.png" width="640" height="480">
+<img align="left" alt="nurbs\_sheet() Example 2" src="images/nurbs/nurbs_sheet_2.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -1995,15 +1997,47 @@ them into faces with [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_a
       [[-50,-50, 0], [-30,-50,  0], [ 0,-50, 25], [30,-50,  0], [50,-50, 0]],
     ];
     S = nurbs_interp_surface(surface, 3, row_edges=2, col_edges=2);
-    xdistribute(120) {
-        vnf_polyhedron(nurbs_sheet(S, delta=[-8,0], splinesteps=8, edge="sharp"));
-        vnf_polyhedron(nurbs_sheet(S, delta=[-8,0], splinesteps=8, edge="chamfer"));
-        vnf_polyhedron(nurbs_sheet(S, delta=[-8,0], splinesteps=8, edge="round"));
-    }
+    vnf_polyhedron(nurbs_sheet([-8,0], S, splinesteps=8, edge="chamfer"));
 
-**Example 3:** A cylindrical sheet closed in one direction (the u-direction).  No boundary walls are created at the u ends because the surface wraps around continuously.  The v-direction remains clamped, so walls appear at the v ends.
+**Example 3:** A sheet with sharp crease treatment.  The surface has creases in both directions and the sheet is offset upward, toward the convex side of the ridges, so the sharp crease treatment is visible along the offset ridge lines.
 
 <img align="left" alt="nurbs\_sheet() Example 3" src="images/nurbs/nurbs_sheet_3.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/nurbs.scad>
+    surface = [
+      [[-50, 50, 0], [-30, 50,  0], [ 0, 50, 25], [30, 50,  0], [50, 50, 0]],
+      [[-50, 25, 0], [-30, 25, 10], [ 0, 25, 30], [30, 25, 10], [50, 25, 0]],
+      [[-50,  0,25], [-30,  0, 30], [ 0,  0, 50], [30,  0, 30], [50,  0,25]],
+      [[-50,-25, 0], [-30,-25, 10], [ 0,-25, 30], [30,-25, 10], [50,-25, 0]],
+      [[-50,-50, 0], [-30,-50,  0], [ 0,-50, 25], [30,-50,  0], [50,-50, 0]],
+    ];
+    S = nurbs_interp_surface(surface, 3, row_edges=2, col_edges=2);
+    vnf_polyhedron(nurbs_sheet([-8,0], S, splinesteps=8, edge="sharp"));
+
+**Example 4:** A sheet with round crease treatment.  The gap along a crease is filled with a circular arc, creating smooth rounded ridges.
+
+<img align="left" alt="nurbs\_sheet() Example 4" src="images/nurbs/nurbs_sheet_4.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/nurbs.scad>
+    surface = [
+      [[-50, 50, 0], [-30, 50,  0], [ 0, 50, 25], [30, 50,  0], [50, 50, 0]],
+      [[-50, 25, 0], [-30, 25, 10], [ 0, 25, 30], [30, 25, 10], [50, 25, 0]],
+      [[-50,  0,25], [-30,  0, 30], [ 0,  0, 50], [30,  0, 30], [50,  0,25]],
+      [[-50,-25, 0], [-30,-25, 10], [ 0,-25, 30], [30,-25, 10], [50,-25, 0]],
+      [[-50,-50, 0], [-30,-50,  0], [ 0,-50, 25], [30,-50,  0], [50,-50, 0]],
+    ];
+    S = nurbs_interp_surface(surface, 3, row_edges=2, col_edges=2);
+    vnf_polyhedron(nurbs_sheet([-8,0], S, splinesteps=8, edge="round"));
+
+**Example 5:** A cylindrical sheet closed in one direction (the u-direction).  The v-direction is clamped, so flat edges appear at the v ends.
+
+<img align="left" alt="nurbs\_sheet() Example 5" src="images/nurbs/nurbs_sheet_5.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -2014,11 +2048,11 @@ them into faces with [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_a
         [[30, 0, 0], [21, 21, 0], [0, 30, 0], [-21, 21, 0], [-30, 0, 0], [30, 0, 0]],
         [[30, 0, 25], [21, 21, 25], [0, 30, 25], [-21, 21, 25], [-30, 0, 25], [30, 0, 25]],
     ];
-    vnf_polyhedron(nurbs_sheet(patch, 2, [0, -3], type=["closed", "clamped"]));
+    vnf_polyhedron(nurbs_sheet([0, -3], patch, 2, type=["closed", "clamped"]));
 
-**Example 4:** A nurbs\_sheet created from a rotated star cross-section surface closed in one direction, with the bottom capped. The cap is created by duplicating the [`nurbs_curve()`](#function-nurbs\_curve) used by [`nurbs_interp_surface()`](#functionmodule-nurbs\_interp\_surface) and sweeping it to the sheet thickness using [`linear_sweep()`](skin.scad#functionmodule-linear\_sweep). Note: [`nurbs_sheet()`](#function-nurbs\_sheet) uses the function form of [`nurbs_interp_surface()`](#functionmodule-nurbs\_interp\_surface) and therefore cannot offset surfaces with degenerate rows (where all control points are identical).
+**Example 6:** A nurbs\_sheet created from a rotated star cross-section surface closed in one direction, with the bottom capped. The cap is created by duplicating the [`nurbs_curve()`](#function-nurbs\_curve) used by [`nurbs_interp_surface()`](#functionmodule-nurbs\_interp\_surface) and sweeping it to the sheet thickness using [`linear_sweep()`](skin.scad#functionmodule-linear\_sweep). Note: [`nurbs_sheet()`](#function-nurbs\_sheet) uses the function form of [`nurbs_interp_surface()`](#functionmodule-nurbs\_interp\_surface) and therefore cannot offset surfaces with degenerate rows (where all control points are identical).
 
-<img align="left" alt="nurbs\_sheet() Example 4" src="images/nurbs/nurbs_sheet_4.png" width="480" height="360">
+<img align="left" alt="nurbs\_sheet() Example 6" src="images/nurbs/nurbs_sheet_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -2028,7 +2062,7 @@ them into faces with [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_a
     star_pts = star(or=25, ir=21, n=7);
     surface = [ for(i=[0:4]) zrot(i*10,path3d(star_pts,i*5)), ];
     S = nurbs_interp_surface(surface, 3, col_wrap=true);
-    sheet = nurbs_sheet(S, delta=[0, -thickness]);
+    sheet = nurbs_sheet([0, -thickness], S);
     star_region = [nurbs_curve(nurbs_interp(star_pts, 3, closed=true))];
     cap = linear_sweep(star_region, thickness, anchor=BOT);
     vnf_polyhedron(vnf_join([sheet, cap]));
@@ -2058,7 +2092,7 @@ exactly through every data point in a grid of 3D points.  The result has
 uniform weights but non-uniform knots so it is actually a non-uniform B-spline.
 When called as a function, the return value is a NURBS parameter list
 `[type, degree, ctrl_grid, knots, undef, undef, uv]` that can be passed
-directly to `[`nurbs_vnf()`](#functionmodule-nurbs_vnf)`.  The extra return value `uv`,
+directly to `{{nurbs_vnf()}}`.  The extra return value `uv`,
 described in detail below, enables you to locate your input points in the computed spline
 When called as a module, renders the NURBS surface as geometry.
 

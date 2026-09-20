@@ -593,8 +593,8 @@ An index of Functions, Modules, and Constants by name.
 - [`num_true()`](utility.scad#function-num_true) Func – Returns the number of true entries in the arguemnt list.
 - [`nurbs_curve()`](nurbs.scad#function-nurbs_curve) Func – Computes one or more points (or derivatives) on a NURBS curve. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`nurbs_curve_breaks()`](nurbs.scad#function-nurbs_curve_breaks) Func – Returns the parameter-space breakpoints of a NURBS curve.
+- [`nurbs_cut()`](nurbs.scad#function-nurbs_cut) Func – Finds the parameter value at a given arc length along a NURBS curve.
 - [`nurbs_elevate_degree()`](nurbs.scad#function-nurbs_elevate_degree) Func – Raises the degree of a clamped or open NURBS.
-- [`nurbs_find_u()`](nurbs.scad#function-nurbs_find_u) Func – Finds the parameter value at a given arc length along a NURBS curve.
 - [`nurbs_interp()`](nurbs.scad#function-nurbs_interp) Func – Finds a NURBS curve passing through a point list with optional derivative constraints.
 - [`nurbs_interp_surface()`](nurbs.scad#functionmodule-nurbs_interp_surface) Func/Mod – Returns a NURBS surface that passes through a grid of 3D data points. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`nurbs_length()`](nurbs.scad#function-nurbs_length) Func – Approximates the arc length of a NURBS curve.

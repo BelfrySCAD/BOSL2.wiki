@@ -1233,11 +1233,11 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>result = [nurbs\_elevate\_degree](nurbs.scad#function-nurbs_elevate_degree)(control, degree, [knots=], [mult=], [type=], [times=], [weights=]);</code>  
 ><code>result = [nurbs\_elevate\_degree](nurbs.scad#function-nurbs_elevate_degree)(nurbs\_param\_list, [times=]);</code>  
 
-><code>len = [nurbs\_length](nurbs.scad#function-nurbs_length)(control, degree, [mult=], [weights=], [type=], [knots=], [start\_u=], [end\_u=], [tol=], [maxdepth=]);</code>  
-><code>len = [nurbs\_length](nurbs.scad#function-nurbs_length)(nurbs\_param\_list, [start\_u=], [end\_u=], [tol=], [maxdepth=]);</code>  
+><code>len = [nurbs\_length](nurbs.scad#function-nurbs_length)(control, degree, [u=], [mult=], [weights=], [type=], [knots=], [tol=], [maxdepth=]);</code>  
+><code>len = [nurbs\_length](nurbs.scad#function-nurbs_length)(nurbs\_param\_list, [u=], [tol=], [maxdepth=]);</code>  
 
-><code>u = [nurbs\_find\_u](nurbs.scad#function-nurbs_find_u)(dist, control, degree, [mult=], [weights=], [type=], [knots=], [start\_u=], [tol=], [u\_tol=], [maxdepth=], [maxiter=]);</code>  
-><code>u = [nurbs\_find\_u](nurbs.scad#function-nurbs_find_u)(dist, nurbs\_param\_list, [start\_u=], [tol=], [u\_tol=], [maxdepth=], [maxiter=]);</code>  
+><code>u2 = [nurbs\_cut](nurbs.scad#function-nurbs_cut)(dist, control, degree, [mult=], [weights=], [type=], [knots=], [u=], [tol=], [u\_tol=], [maxdepth=], [maxiter=]);</code>  
+><code>u2 = [nurbs\_cut](nurbs.scad#function-nurbs_cut)(dist, nurbs\_param\_list, [u=], [tol=], [u\_tol=], [maxdepth=], [maxiter=]);</code>  
 
 
 ### Section: NURBS Surfaces
@@ -1251,7 +1251,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>vnf = [nurbs\_vnf](nurbs.scad#functionmodule-nurbs_vnf)(patch, degree, [splinesteps], [mult=], [knots=], [weights=], [type=], [style=], [reverse=], [triangulate=], [caps=], [cap1=], [cap2=]);</code>  
 ><code>[nurbs\_vnf](nurbs.scad#functionmodule-nurbs_vnf)(patch, degree, [splinesteps], [mult=], [knots=], [weights=], [type=], [style=], [reverse=], [triangulate=], [caps=], [cap1=], [cap2=], [convexity=], [cp=], [anchor=], [spin=], [orient=], [atype=], ...) CHILDREN;</code>  
 
-><code>vnf = [nurbs\_sheet](nurbs.scad#function-nurbs_sheet)(patch, degree, delta, [splinesteps=], [edge=], [roundsteps=], [style=], [weights=], [type=], [mult=], [knots=]);</code>  
+><code>vnf = [nurbs\_sheet](nurbs.scad#function-nurbs_sheet)(delta, patch, degree, [splinesteps=], [edge=], [style=], [weights=], [type=], [mult=], [knots=]);</code>  
 
 ><code>nurbs\_param = [nurbs\_interp\_surface](nurbs.scad#functionmodule-nurbs_interp_surface)(points, degree, [method=], [row\_wrap=], [col\_wrap=], [normal1=], [normal2=], [flat\_edges=], [flat\_end1=], [flat\_end2=], [row\_edges=], [col\_edges=], [extra\_pts=], [smooth=], [first\_row\_deriv=], [last\_row\_deriv=], [first\_col\_deriv=], [last\_col\_deriv=]);</code>  
 ><code>[nurbs\_interp\_surface](nurbs.scad#functionmodule-nurbs_interp_surface)(points, degree, [splinesteps=], [row\_wrap=], [col\_wrap=], [method=], [extra\_pts=], [smooth=], ...) CHILDREN;</code>  

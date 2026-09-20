@@ -1414,8 +1414,8 @@ An index of topics, with related functions, modules, and constants.
 - [`debug_nurbs_interp()`](nurbs.scad#module-debug_nurbs_interp) Mod – Interpolates a NURBS using [`nurbs_interp()`](#function-nurbs\_interp) and displays the curve with informative overlays.
 - [`nurbs_curve()`](nurbs.scad#function-nurbs_curve) Func – Computes one or more points (or derivatives) on a NURBS curve. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`nurbs_curve_breaks()`](nurbs.scad#function-nurbs_curve_breaks) Func – Returns the parameter-space breakpoints of a NURBS curve.
+- [`nurbs_cut()`](nurbs.scad#function-nurbs_cut) Func – Finds the parameter value at a given arc length along a NURBS curve.
 - [`nurbs_elevate_degree()`](nurbs.scad#function-nurbs_elevate_degree) Func – Raises the degree of a clamped or open NURBS.
-- [`nurbs_find_u()`](nurbs.scad#function-nurbs_find_u) Func – Finds the parameter value at a given arc length along a NURBS curve.
 - [`nurbs_interp()`](nurbs.scad#function-nurbs_interp) Func – Finds a NURBS curve passing through a point list with optional derivative constraints.
 - [`nurbs_length()`](nurbs.scad#function-nurbs_length) Func – Approximates the arc length of a NURBS curve.
 

@@ -716,7 +716,7 @@ NURBS and B-spline curves and surfaces.
     - [`debug_nurbs_interp()`](nurbs.scad#module-debug_nurbs_interp) Mod – Interpolates a NURBS using [`nurbs_interp()`](#function-nurbs\_interp) and displays the curve with informative overlays.
     - [`nurbs_elevate_degree()`](nurbs.scad#function-nurbs_elevate_degree) Func – Raises the degree of a clamped or open NURBS.
     - [`nurbs_length()`](nurbs.scad#function-nurbs_length) Func – Approximates the arc length of a NURBS curve.
-    - [`nurbs_find_u()`](nurbs.scad#function-nurbs_find_u) Func – Finds the parameter value at a given arc length along a NURBS curve.
+    - [`nurbs_cut()`](nurbs.scad#function-nurbs_cut) Func – Finds the parameter value at a given arc length along a NURBS curve.
     
 - [NURBS Surfaces](nurbs.scad#section-nurbs-surfaces)  
     - [`is_nurbs_patch()`](nurbs.scad#function-is_nurbs_patch) Func – Returns true if the given item looks like a NURBS patch.
