@@ -835,6 +835,8 @@ components cross each other.
 
 **Description:** 
 
+This is documentation for the BOSL2 function form of `offset()`.  [Click Here for documentation for the builtin module.](https://github.com/BelfrySCAD/BelfrySCAD/wiki/Language-Transformations#offset)
+
 Takes a 2D input [path](Glossary#path), [polygon](Glossary#polygon) or [region](Glossary#region) and returns a path offset by the specified amount.  As with the built-in
 offset() module, you can use `r` to specify rounded offset and `delta` to specify offset with
 corners.  If you used `delta` you can set `chamfer` to true to get chamfers.
@@ -1393,6 +1395,8 @@ the specified region.
 - filled = fill(region);
 
 **Description:** 
+
+This is documentation for the BOSL2 function form of `fill()`.  [Click Here for documentation for the builtin module.](https://github.com/BelfrySCAD/BelfrySCAD/wiki/Language-Other-Modules#fill)
 
 Given a [region](Glossary#region), fill in any internal holes in the components of the region.  This returns the outside border of each region component, and
 is equivalent to [`hull()`](geometry.scad#function-hull) for region components whose outside boundary is convex.
