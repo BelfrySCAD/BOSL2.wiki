@@ -292,6 +292,7 @@ Attachable circles, squares, polygons, teardrop.  Can make geometry or paths.
     - [`egg()`](shapes2d.scad#functionmodule-egg) Func/Mod – Creates an egg-shaped 2d object. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`ring()`](shapes2d.scad#functionmodule-ring) Func/Mod – Draws a 2D ring or partial ring or returns a region or path <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`glued_circles()`](shapes2d.scad#functionmodule-glued_circles) Func/Mod – Creates a shape of two circles joined by a curved waist. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`semicircle()`](shapes2d.scad#functionmodule-semicircle) Func/Mod – Creates a semicircle with optional roundings or chamfers <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`squircle()`](shapes2d.scad#functionmodule-squircle) Func/Mod – Creates a shape between a circle and a square. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`keyhole()`](shapes2d.scad#functionmodule-keyhole) Func/Mod – Creates a 2D keyhole shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`reuleaux_polygon()`](shapes2d.scad#functionmodule-reuleaux_polygon) Func/Mod – Creates a constant-width shape that is not circular. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -325,6 +326,9 @@ Attachable cubes, cylinders, spheres, ruler, and text.  Many can produce a VNF.
     - [`xcyl()`](shapes3d.scad#functionmodule-xcyl) Func/Mod – Creates a cylinder oriented along the X axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`ycyl()`](shapes3d.scad#functionmodule-ycyl) Func/Mod – Creates a cylinder oriented along the y axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`zcyl()`](shapes3d.scad#module-zcyl) Mod – Creates a cylinder oriented along the y axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`hemicyl()`](shapes3d.scad#module-hemicyl) Mod – Creates a half cylinder, with optional rounding or chamfers on the flat face.
+    - [`_hemicyl_end_corner()`](shapes3d.scad#function-_hemicyl_end_corner) Func
+    - [`_hemicyl_end_profile()`](shapes3d.scad#function-_hemicyl_end_profile) Func
     - [`tube()`](shapes3d.scad#module-tube) Mod – Creates a cylindrical or conical tube. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`pie_slice()`](shapes3d.scad#functionmodule-pie_slice) Func/Mod – Creates a pie slice shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     

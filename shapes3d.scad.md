@@ -28,6 +28,9 @@ To use, add the following lines to the beginning of your file:
     - [`xcyl()`](#functionmodule-xcyl) – Creates a cylinder oriented along the X axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`ycyl()`](#functionmodule-ycyl) – Creates a cylinder oriented along the y axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`zcyl()`](#module-zcyl) – Creates a cylinder oriented along the y axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`hemicyl()`](#module-hemicyl) – Creates a half cylinder, with optional rounding or chamfers on the flat face.
+    - [`_hemicyl_end_corner()`](#function-_hemicyl_end_corner)
+    - [`_hemicyl_end_profile()`](#function-_hemicyl_end_profile)
     - [`tube()`](#module-tube) – Creates a cylindrical or conical tube. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`pie_slice()`](#functionmodule-pie_slice) – Creates a pie slice shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 
@@ -2305,6 +2308,368 @@ See [cyl()] for more detailed usage and arguments.
     }
 
 <br clear="all" /><br/>
+
+---
+
+### Module: hemicyl()
+
+**Synopsis:** Creates a half cylinder, with optional rounding or chamfers on the flat face.
+
+**Topics:** [Shapes (3D)](Topics#shapes-3d), [Cylinders](Topics#cylinders), [Attachable](Topics#attachable), [Rounding](Topics#rounding), [Chamfers](Topics#chamfers)
+
+**See Also:** [cyl()](#functionmodule-cyl), [semicircle()](shapes2d.scad#functionmodule-semicircle), [arc()](drawing.scad#functionmodule-arc), [teardrop()](#functionmodule-teardrop)
+
+**Usage:** Half cylinder
+
+- hemicyl(h|l|height|length, r, [anchor=], [spin=], [orient=]) [ATTACHMENTS];
+- hemicyl(h|l|height|length, d=, ...) [ATTACHMENTS];
+
+**Usage:** Other circular segments
+
+- hemicyl(h|l|height|length, r|d=, thickness=, ...) [ATTACHMENTS];
+- hemicyl(h|l|height|length, r|d=, width=, [long=], ...) [ATTACHMENTS];
+- hemicyl(h|l|height|length, r|d=, angle=, ...) [ATTACHMENTS];
+- hemicyl(h|l|height|length, angle=, width=, ...) [ATTACHMENTS];
+- hemicyl(h|l|height|length, angle=, thickness=, ...) [ATTACHMENTS];
+- hemicyl(h|l|height|length, width=, thickness=, ...) [ATTACHMENTS];
+
+**Usage:** Rounded, chamfered or flared edges
+
+- hemicyl(..., [rounding=], [chamfer=], [end_rounding=], [end_chamfer=], [k=], [extra=]) [ATTACHMENTS];
+
+**Description:** 
+
+Creates a half-cylinder or an extrusion of a circular segment.
+The flat face is on the LEFT, and the curved surface extends toward RIGHT.
+Giving a radius or diameter specifies a half cylinder.  To get other fractions of the cylinder specify exactly
+two of `r`/`d`, `angle`, `width`, and `thickness`.  The angle is the span of the circular arc.  The width is the width
+of the flat face, and thickness is the distance from the flat face to the opposite side of the shape.
+Combining radius and width gives two possible truncated cylinders, one smaller than 180 degrees and one larger.
+The default is the smaller segment; `long=true` chooses the larger.  At width equal to the diameter both
+choices give a half cylinder.  For a full cylinder use [`cyl()`](#functionmodule-cyl).
+Height is required and is the first positional argument; radius is the second.  Name the remaining arguments.
+
+You can independently chamfer and round each of the four edges of the flat face.  The edges where the curved surface
+meets the flat face can be treated using `rounding=` or `chamfer=`, set to a scalar to treat both equally
+or a list `[front,back]`.  Negative roundings and chamfers extend outward as usual.  Use `end_rounding=` and
+`end_chamfer=` on the edges where two flat faces meet; a vector is interpreted as `[bottom,top]`.
+You may mix signs, chamfers and roundings, but cannot give a nonzero chamfer and rounding for the same edge.
+These parameters do not treat the curved rims at the cylinder ends.
+
+Rounding and chamfer sizes are joint lengths: the straight distance along the flat face and the matching
+arc length along the curved surface.  For negative values the flat endpoint moves outward, but the circle
+endpoint still moves along the retained arc.  End treatments use equal straight distances on their two faces.
+Positive long-edge joints share the flat-face width; joints of either sign share the available arc length.
+Positive end joints share the height and individually cannot exceed the thickness.  Joints may meet exactly,
+provided the construction is valid and the shape does not collapse.  An exterior long-edge chamfer that crosses
+the circle is an error; reduce its magnitude.
+
+The roundings are continuous curvature fourth degree beziers, but unlike the continuous curvature roundings elsewhere in the library,
+these roundings mate with a circle at once end, which means they have nonzero curvature at that end of the joint.
+This requires a different bezier definition, which means that the `k` parameter behaves somewhat differently, but
+it is still between 0 and 1 and still controls the shape in the same general manner, with small `k` values giving pointier roundings
+that hug the base curve, and large `k` giving blunter roundings.  The default is `k=0.75`.
+
+Bezier sampling uses the segment count for a quarter circle whose radius equals the joint length
+with a minimum of four segments.  Thus `$fn`, `$fa` and `$fs` control the count, not the actual angles or
+lengths of the Bezier segments.
+
+The `extra` parameter extends the remaining flat face toward LEFT by the specified distance, without moving
+any anchors.  It is useful when subtracting or unioning the shape to avoid coincident faces.
+
+Anchors describe the nominal shape without roundings, chamfers or extra, so an anchor need not lie on the
+modified surface.  CENTER is midway between the flat face and the bulge at the right, at mid-height.
+The named anchor "center" is instead on the axis of the cylinder that generates the shape.
+
+Anchor directions whose XY components lie within the span of the arc attach to the curved surface as for a
+cylinder.  Directions outside the span snap to the nearest of LEFT, LEFT+FWD, LEFT+BACK, FWD and BACK that is
+also outside the span.  Ties snap toward LEFT, the middle of the flat face.  Use "front_edge" and "back_edge"
+to reach the original flat-face edges at any angle.  The `_top` and `_bot` named variants change the position,
+not the sideways direction.  Spin and orient rotate about the selected anchor.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`h`                  / `l`                  / `height`             / `length`             | Height of the half-cylinder
+`r`                  | Radius of the half-cylinder
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`d`                  | Diameter of the half-cylinder
+`thickness`          | Distance along X from the flat face to the farthest point of the arc.
+`width`              | width of the flat face (in the Y direction)
+`angle`              | Span of the circular arc, in degrees, strictly between 0 and 360.  Default: 180 when only `r` or `d` specifies the cross-section.
+`long`               | With `r`/`d` and `width`, select the larger segment when true.  Otherwise has no effect.  Default: false
+`rounding`           | Rounding joint length for the vertical edges: a number or `[front,back]`.  Default: 0
+`chamfer`            | Chamfer joint length  for the vertical edges: a number or `[front,back]`.  Default: 0
+`end_rounding`       | Rounding joint length at the top and bottom of the flat face: a number or `[bottom,top]`.  Default: 0
+`end_chamfer`        | Chamfer joint length at the top and bottom of the flat face: a number or `[bottom,top]`.  Default: 0
+`extra`              | Nonnegative extension of the flat face toward LEFT; ignored by anchoring.  Default: 0
+`k`                  | Bluntness of all Bezier roundings, from 0 (pointiest) to 1 (bluntest).  Default: 0.75
+`anchor`             | Translate so anchor point is at origin (0,0,0). See [anchor](attachments.scad#subsection-anchor). Default: `CENTER`
+`spin`               | Rotate this many degrees around the Z axis after anchor. See [anchor](attachments.scad#subsection-spin). Default: `0`
+`orient`             | Vector to rotate top toward, after spin. See [orient](attachments.scad#subsection-orient). Default: `UP`
+
+**Named Anchors:** 
+
+Anchor Name | Position
+----------- | --------
+"center" | Cylinder axis at mid-height.  Points UP.
+"center_top" | Cylinder axis at the nominal top.  Points UP.
+"center_bot" | Cylinder axis at the nominal bottom.  Points UP, not DOWN.
+"front_edge" | Middle of the nominal front long edge.  Points along the flat/curved-face bisector, with spin up along the edge.
+"front_edge_top" | Top of the nominal front long edge.  Same direction and spin as "front_edge".
+"front_edge_bot" | Bottom of the nominal front long edge.  Same direction and spin as "front_edge".
+"back_edge" | Middle of the nominal back long edge.  Points along the flat/curved-face bisector, with spin up along the edge.
+"back_edge_top" | Top of the nominal back long edge.  Same direction and spin as "back_edge".
+"back_edge_bot" | Bottom of the nominal back long edge.  Same direction and spin as "back_edge".
+
+**Example 1:** A half cylinder: height first, then radius.
+
+<img align="left" alt="hemicyl() Example 1" src="images/shapes3d/hemicyl.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    hemicyl(20, 10);
+
+<br clear="all" /><br/>
+
+**Example 2:** Named height aliases and diameter.  These specify the same half cylinder.
+
+<img align="left" alt="hemicyl() Example 2" src="images/shapes3d/hemicyl_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    xdistribute(25) {
+        hemicyl(l=20, d=20);
+        hemicyl(height=20, r=10);
+        hemicyl(length=20, d=20);
+    }
+
+<br clear="all" /><br/>
+
+**Example 3:** A thin segment, a half cylinder, and a larger segment, specified by thickness.
+
+<img align="left" alt="hemicyl() Example 3" src="images/shapes3d/hemicyl_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    xdistribute(25) {
+        hemicyl(16, 10, thickness=4);
+        hemicyl(16, 10, thickness=10);
+        hemicyl(16, 10, thickness=16);
+    }
+
+<br clear="all" /><br/>
+
+**Example 4:** Specifying the arc angle: 90, 180 and 270 degrees.
+
+<img align="left" alt="hemicyl() Example 4" src="images/shapes3d/hemicyl_4.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    xdistribute(25) {
+        hemicyl(16, 10, angle=90);
+        hemicyl(16, 10, angle=180);
+        hemicyl(16, 10, angle=270);
+    }
+
+<br clear="all" /><br/>
+
+**Example 5:** The two segments with radius 10 and chord width 16.  `long=true` selects the larger one.
+
+<img align="left" alt="hemicyl() Example 5" src="images/shapes3d/hemicyl_5.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    xdistribute(30) {
+        hemicyl(16, 10, width=16);
+        hemicyl(16, d=20, width=16, long=true);
+    }
+
+<br clear="all" /><br/>
+
+**Example 6:** Inferring the radius.  All three combinations give radius 10 and arc angle 120 degrees.
+
+<img align="left" alt="hemicyl() Example 6" src="images/shapes3d/hemicyl_6.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    xdistribute(25) {
+        hemicyl(16, angle=120, width=10*sqrt(3));
+        hemicyl(16, angle=120, thickness=5);
+        hemicyl(16, width=10*sqrt(3), thickness=5);
+    }
+
+<br clear="all" /><br/>
+
+**Example 7:** Positive rounding on all four flat-face edges.  The curved end rims remain sharp.
+
+<img align="left" alt="hemicyl() Example 7" src="images/shapes3d/hemicyl_7.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
+    hemicyl(24, 12, rounding=3, end_rounding=2);
+
+<br clear="all" /><br/>
+
+**Example 8:** Different rounding sizes on the same shape: front 1, back 5, bottom 3, top 1.
+
+<img align="left" alt="hemicyl() Example 8" src="images/shapes3d/hemicyl_8.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
+    hemicyl(24, 12, rounding=[1,5], end_rounding=[3,1]);
+
+<br clear="all" /><br/>
+
+**Example 9:** Unequal chamfers on all four edges.
+
+<img align="left" alt="hemicyl() Example 9" src="images/shapes3d/hemicyl_9.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    hemicyl(24, 12, chamfer=[2,4], end_chamfer=[1,3]);
+
+<br clear="all" /><br/>
+
+**Example 10:** Mixing rounding and chamfer: round front/top, chamfer back/bottom.  Zeros select which parameter controls each edge.
+
+<img align="left" alt="hemicyl() Example 10" src="images/shapes3d/hemicyl_10.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
+    hemicyl(24, 12, rounding=[4,0], chamfer=[0,2],
+                    end_rounding=[0,3], end_chamfer=[1,0]);
+
+<br clear="all" /><br/>
+
+**Example 11:** Round only the back long edge; the other three flat-face edges are unchanged.
+
+<img align="left" alt="hemicyl() Example 11" src="images/shapes3d/hemicyl_11.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
+    hemicyl(24, 12, rounding=[0,4]);
+
+<br clear="all" /><br/>
+
+**Example 12:** Negative rounding adds flares.  Long-edge and end flares meet in miter creases.
+
+<img align="left" alt="hemicyl() Example 12" src="images/shapes3d/hemicyl_12.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
+    hemicyl(24, 12, rounding=-3, end_rounding=-3);
+
+<br clear="all" /><br/>
+
+**Example 13:** Unequal negative treatments: a rounded flare on front/top and a flared chamfer on back/bottom.
+
+<img align="left" alt="hemicyl() Example 13" src="images/shapes3d/hemicyl_13.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
+    hemicyl(24, 12, rounding=[-2,0], chamfer=[0,-4],
+                    end_rounding=[0,-3], end_chamfer=[-1,0]);
+
+<br clear="all" /><br/>
+
+**Example 14:** Mixed signs are also supported: front/top flare outward, while back/bottom round inward.
+
+<img align="left" alt="hemicyl() Example 14" src="images/shapes3d/hemicyl_14.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
+    hemicyl(24, 12, rounding=[-3,2], end_rounding=[1,-2]);
+
+<br clear="all" /><br/>
+
+**Example 15:** A top rounding uses the entire height.
+
+<img align="left" alt="hemicyl() Example 15" src="images/shapes3d/hemicyl_15.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    hemicyl(8, 12, end_rounding=[0,8]);
+
+<br clear="all" /><br/>
+
+**Example 16:** Bottom and top roundings meet, using the entire height.
+
+<img align="left" alt="hemicyl() Example 16" src="images/shapes3d/hemicyl_16.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    hemicyl(20, 12, end_rounding=[8,12]);
+
+<br clear="all" /><br/>
+
+**Example 17:** Combined roundings that use more that half the space
+
+<img align="left" alt="hemicyl() Example 17" src="images/shapes3d/hemicyl_17.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
+    hemicyl(8, 12, rounding=[0,17], end_rounding=[0,8]);
+
+<br clear="all" /><br/>
+
+**Example 18:** Increasing bluntness, from left to right: k=0, 0.5, 0.75 and 1.  The last has degenerate endpoint handles.
+
+<img align="left" alt="hemicyl() Example 18" src="images/shapes3d/hemicyl_18.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    ks = [0.25,0.95];
+    for (i=[0:1])
+        right(30*(i-1/2))
+            hemicyl(24, 12, rounding=5, end_rounding=3, k=ks[i]);
+
+<br clear="all" /><br/>
+
+**Example 19:** Extra material extends LEFT without moving the nominal flat-face anchor.
+
+<img align="left" alt="hemicyl() Example 19" src="images/shapes3d/hemicyl_19.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    hemicyl(24, 12, rounding=-3, extra=0, anchor=LEFT);
+
+<br clear="all" /><br/>
+
+**Example 20:** Subtracting a through groove.  Negative rounding eases the mouth; `extra` avoids a coincident face at the block's top.
+
+<img align="left" alt="hemicyl() Example 20" src="images/shapes3d/hemicyl_20.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    diff()
+        cuboid([40,40,20])
+            attach(TOP, LEFT, inside=true)
+                tag("remove") hemicyl(42, 10, rounding=-3, extra=1);
+
+**Example 21:** A blind recess with flares on all four sides of its mouth.  The miter creases at the corners are intentional.
+
+<img align="left" alt="hemicyl() Example 21" src="images/shapes3d/hemicyl_21.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    $fs=0.5;$fa=1;
+    diff()
+        cuboid([30,30,20])
+            attach(TOP, LEFT, inside=true)
+                hemicyl(20, 8, rounding=-2, end_rounding=-2, extra=1);
+
+---
+
+### Function: \_hemicyl\_end\_corner()
+
+**Description:** 
+
+Curve replacing the sharp corner of the flat face at one end of the extrusion, in the XZ plane (as x,y).
+Returns a curve from the point on the flat plane to the point on the end face, or the corner alone if the size is zero.
+
+---
+
+### Function: \_hemicyl\_end\_profile()
+
+**Description:** 
+
+Polygon in the XZ plane (as x,y) that is extruded along Y and intersected with the side sweep to make the end roundings.
+The `bottom` and `top` arguments are lists `[size, use_chamfer]`.
 
 ---
 

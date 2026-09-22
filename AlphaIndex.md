@@ -7,6 +7,8 @@ An index of Functions, Modules, and Constants by name.
 ## 0
 
 - [`$slop`](constants.scad#constant-slop) Const – The slop amount to make printed items fit closely. `0.0` by default.
+- [`_hemicyl_end_corner()`](shapes3d.scad#function-_hemicyl_end_corner) Func
+- [`_hemicyl_end_profile()`](shapes3d.scad#function-_hemicyl_end_profile) Func
 
 ## A
 
@@ -399,6 +401,7 @@ An index of Functions, Modules, and Constants by name.
 - [`half_of()`](partitions.scad#functionmodule-half_of) Func/Mod – Masks half of an object at a cut plane. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`hashmap()`](fnliterals.scad#function-hashmap) Func – Creates a hashmap manipulation function.
 - [`helix()`](drawing.scad#function-helix) Func – Creates a 2d spiral or 3d helical path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`hemicyl()`](shapes3d.scad#module-hemicyl) Mod – Creates a half cylinder, with optional rounding or chamfers on the flat face.
 - [`hex_drive_mask()`](screw_drive.scad#module-hex_drive_mask) Mod – Creates a mask for a hex drive recess. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`hex_panel()`](walls.scad#module-hex_panel) Mod – Create a hexagon braced panel of any shape <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`hexagon()`](shapes2d.scad#functionmodule-hexagon) Func/Mod – Creates a regular hexagon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -799,6 +802,7 @@ An index of Functions, Modules, and Constants by name.
 - [`segment_distance()`](geometry.scad#function-segment_distance) Func – Find smallest distance between two line semgnets.
 - [`segs()`](utility.scad#function-segs) Func – Returns the number of sides for a circle given `$fn`, `$fa`, and `$fs`.
 - [`select()`](lists.scad#function-select) Func – Returns one or more items from a list, with wrapping.
+- [`semicircle()`](shapes2d.scad#functionmodule-semicircle) Func/Mod – Creates a semicircle with optional roundings or chamfers <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`set_difference()`](lists.scad#function-set_difference) Func – Returns a list of unique items that are in list A, but not in list B.
 - [`set_intersection()`](lists.scad#function-set_intersection) Func – Returns a list of unique items that are in both given lists.
 - [`set_union()`](lists.scad#function-set_union) Func – Merges two lists, returning a list of unique items.

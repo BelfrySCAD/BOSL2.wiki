@@ -324,6 +324,13 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[glued\_circles](shapes2d.scad#functionmodule-glued_circles)(r/d=, [spread], [r1=/d1=], [r2=/d2=], [tangent=], [bulge=], [width=], [blendR=/blendD=], anchor=, spin=) [ATTACHMENTS];</code>  
 ><code>path = [glued\_circles](shapes2d.scad#functionmodule-glued_circles)(r/d=, [spread], [r1=/d1=], [r2=/d2=], [tangent=], [bulge=], [width=], [blendR=/blendD=], anchor=, spin=) [ATTACHMENTS];</code>  
 
+><code>[semicircle](shapes2d.scad#functionmodule-semicircle)(r, [anchor=], [spin=]) [ATTACHMENTS];</code>  
+><code>[semicircle](shapes2d.scad#functionmodule-semicircle)(d=, ...) [ATTACHMENTS];</code>  &nbsp; &nbsp; <code>path = [semicircle](shapes2d.scad#functionmodule-semicircle)(r|d=, ...);</code>  
+><code>[semicircle](shapes2d.scad#functionmodule-semicircle)(r|d=, thickness=, ...);</code>  &nbsp; &nbsp; <code>[semicircle](shapes2d.scad#functionmodule-semicircle)(r|d=, width=, [long=], ...);</code>  
+><code>[semicircle](shapes2d.scad#functionmodule-semicircle)(r|d=, angle=, ...);</code>  &nbsp; &nbsp; <code>[semicircle](shapes2d.scad#functionmodule-semicircle)(angle=, width=, ...);</code>  
+><code>[semicircle](shapes2d.scad#functionmodule-semicircle)(angle=, thickness=, ...);</code>  &nbsp; &nbsp; <code>[semicircle](shapes2d.scad#functionmodule-semicircle)(width=, thickness=, ...);</code>  
+><code>[semicircle](shapes2d.scad#functionmodule-semicircle)(..., [rounding=], [chamfer=], [k=], [extra=]);</code>  
+
 ><code>[squircle](shapes2d.scad#functionmodule-squircle)(size, [squareness], [style=]) [ATTACHMENTS];</code>  
 ><code>path = [squircle](shapes2d.scad#functionmodule-squircle)(size, [squareness], [style=]);</code>  
 
@@ -434,6 +441,16 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>[zcyl](shapes3d.scad#module-zcyl)(l|h|length|height, r|d=, [anchor=], ...) [ATTACHMENTS];</code>  
 ><code>[zcyl](shapes3d.scad#module-zcyl)(l|h|length|height, r1=|d1=, r2=|d2=, [anchor=], ...) [ATTACHMENTS];</code>  
+
+><code>[hemicyl](shapes3d.scad#module-hemicyl)(h|l|height|length, r, [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+><code>[hemicyl](shapes3d.scad#module-hemicyl)(h|l|height|length, d=, ...) [ATTACHMENTS];</code>  
+><code>[hemicyl](shapes3d.scad#module-hemicyl)(h|l|height|length, r|d=, thickness=, ...) [ATTACHMENTS];</code>  
+><code>[hemicyl](shapes3d.scad#module-hemicyl)(h|l|height|length, r|d=, width=, [long=], ...) [ATTACHMENTS];</code>  
+><code>[hemicyl](shapes3d.scad#module-hemicyl)(h|l|height|length, r|d=, angle=, ...) [ATTACHMENTS];</code>  
+><code>[hemicyl](shapes3d.scad#module-hemicyl)(h|l|height|length, angle=, width=, ...) [ATTACHMENTS];</code>  
+><code>[hemicyl](shapes3d.scad#module-hemicyl)(h|l|height|length, angle=, thickness=, ...) [ATTACHMENTS];</code>  
+><code>[hemicyl](shapes3d.scad#module-hemicyl)(h|l|height|length, width=, thickness=, ...) [ATTACHMENTS];</code>  
+><code>[hemicyl](shapes3d.scad#module-hemicyl)(..., [rounding=], [chamfer=], [end\_rounding=], [end\_chamfer=], [k=], [extra=]) [ATTACHMENTS];</code>  
 
 ><code>[tube](shapes3d.scad#module-tube)(h|l, or, ir, [center|anchor=], [realign=], [spin=],[orient=]) [ATTACHMENTS];</code>  
 ><code>[tube](shapes3d.scad#module-tube)(h|l, od=, id=, ...)  [ATTACHMENTS];</code>  

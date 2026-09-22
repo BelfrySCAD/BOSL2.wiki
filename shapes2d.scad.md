@@ -36,6 +36,7 @@ To use, add the following lines to the beginning of your file:
     - [`egg()`](#functionmodule-egg) – Creates an egg-shaped 2d object. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`ring()`](#functionmodule-ring) – Draws a 2D ring or partial ring or returns a region or path <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`glued_circles()`](#functionmodule-glued_circles) – Creates a shape of two circles joined by a curved waist. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`semicircle()`](#functionmodule-semicircle) – Creates a semicircle with optional roundings or chamfers <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`squircle()`](#functionmodule-squircle) – Creates a shape between a circle and a square. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`keyhole()`](#functionmodule-keyhole) – Creates a 2D keyhole shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`reuleaux_polygon()`](#functionmodule-reuleaux_polygon) – Creates a constant-width shape that is not circular. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -2180,6 +2181,298 @@ shape.  In this case the shape is convex.  The width parameter cannot be in betw
 
     include <BOSL2/std.scad>
     glued_circles(r1=25, r2=10, spread=40, width=50);
+
+<br clear="all" /><br/>
+
+---
+
+### Function/Module: semicircle()
+
+**Synopsis:** Creates a semicircle with optional roundings or chamfers <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+
+**Topics:** [Shapes (2D)](Topics#shapes-2d), [Paths (2D)](Topics#paths-2d), [Path Generators](Topics#path-generators), [Attachable](Topics#attachable), [Rounding](Topics#rounding), [Chamfers](Topics#chamfers)
+
+**See Also:** [circle()](#functionmodule-circle), [arc()](drawing.scad#functionmodule-arc), [hemicyl()](shapes3d.scad#module-hemicyl), [teardrop2d()](#functionmodule-teardrop2d)
+
+**Usage:** As a Module
+
+- semicircle(r, [anchor=], [spin=]) [ATTACHMENTS];
+- semicircle(d=, ...) [ATTACHMENTS];
+
+**Usage:** As a Function
+
+- path = semicircle(r|d=, ...);
+
+**Usage:** Other Circular Segments
+
+- semicircle(r|d=, thickness=, ...);
+- semicircle(r|d=, width=, [long=], ...);
+- semicircle(r|d=, angle=, ...);
+- semicircle(angle=, width=, ...);
+- semicircle(angle=, thickness=, ...);
+- semicircle(width=, thickness=, ...);
+
+**Usage:** Rounded, Chamfered or Flared Corners
+
+- semicircle(..., [rounding=], [chamfer=], [k=], [extra=]);
+
+**Description:** 
+
+Creates a semicircle or a circular segment.  The flat side is on the LEFT and the curved side extends toward RIGHT.
+The module creates a filled shape; the function returns a clockwise polygon path without repeating the first point.
+Giving a radius or diameter specifies a semicircle.  To get other fractions of the circle specify exactly
+two of `r`/`d`, `angle`, `width`, and `thickness`.  The angle is the span of the circular arc.  The width is the
+length of the flat side, and thickness is the distance from the flat side to the opposite side of the shape.
+Combining radius and width gives two possible segments, one smaller than 180 degrees and one larger.
+The default is the smaller segment; `long=true` chooses the larger.  At width equal to the diameter both
+choices give a semicircle.  For a full circle use [`circle()`](#functionmodule-circle).
+
+You can independently round or chamfer the two corners using `rounding=` or `chamfer=`, set to a scalar
+to treat both equally or a list `[front,back]`.  Negative roundings and chamfers extend outward as usual.
+You may mix signs, chamfers and roundings, but cannot give a nonzero chamfer and rounding for the same corner.
+
+Rounding and chamfer sizes are joint lengths: the straight distance along the flat side and the matching
+arc length along the curved side.  For negative values the flat endpoint moves outward, but the circle
+endpoint still moves along the retained arc.  Positive joints share the available flat-side length;
+joints of either sign share the available arc length.  A single joint may use more than half of either.
+Joints may meet exactly, provided the construction is valid and the shape does not collapse.
+An exterior chamfer that crosses the circle is an error; reduce its magnitude.
+
+The roundings are continuous-curvature fourth-degree Beziers.  Unlike the continuous-curvature roundings
+elsewhere in the library, they mate with a circle at one end and have nonzero curvature at that end.
+The `k` parameter therefore behaves differently, but is still between 0 and 1: small values give pointier
+roundings that hug the base curve, and larger values give blunter roundings.  The default is `k=0.75`.
+At `k=1` an endpoint handle vanishes and the continuous-curvature property does not apply.
+Control points may be adjusted to obtain a valid joint, or an infeasible joint rejected.  The circle-side
+check is local and does not guarantee exact containment of the entire curve.
+
+Bezier sampling uses the segment count for a quarter circle whose radius equals the joint magnitude,
+with a minimum of four segments.  Thus `$fn`, `$fa` and `$fs` control the count, not the actual angles or
+lengths of the Bezier segments.  The circular arc uses these settings in the usual way.
+
+The `extra` parameter extends the remaining flat side toward LEFT without moving any anchors.
+It is useful when subtracting or unioning the shape to avoid coincident boundaries.
+
+The output path is clockwise with `path[0]` set to the top-most point on the flat edge.
+
+Anchors describe the nominal shape without roundings, chamfers or extra, so they need not lie on the
+modified boundary.  CENTER is midway between the flat side and the bulge at the right; the named anchor
+"center" is the center of the circle that generates the shape.  Both forms support `anchor` and `spin`.
+Directions within the arc's span attach radially to the circle.  Other directions snap to the nearest of
+LEFT, LEFT+FWD, LEFT+BACK, FWD and BACK that is also outside the span.  Ties snap toward LEFT, the middle
+of the flat side.  Use "front_corner" and "back_corner" to reach the original corners at any angle.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`r`                  | radius that defines the semicircle
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`d`                  | diameter that defines the semicircle
+`thickness`          | Distance along X axis from the straight side to the farthest point of the arc.
+`width`              | Length of the flat edge.  (Cannot exceed the diameter.)
+`angle`              | Arc span in degrees, strictly between 0 and 360.  Default: 180 when only `r` or `d` is given.
+`long`               | With radius/diameter and width, selects the larger segment.  Ignored for other size combinations.  Default: false
+`rounding`           | Joint length at the corners, a scalar or `[front,back]`.  Positive rounds inward; negative flares outward.  Default: 0
+`chamfer`            | Chamfer joint lengths at the corners, in the same form as rounding.  Default: 0
+`extra`              | Nonnegative extension past the straight side toward LEFT.  Anchors ignore this extension.  Default: 0
+`k`                  | Bezier bluntness from 0 (pointiest) to 1 (bluntest).  Does not affect chamfers.  Default: 0.75
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
+
+**Named Anchors:** 
+
+Anchor Name | Position
+----------- | --------
+"center" | Center of the notional circle.  Points BACK.
+"front_corner" | Original corner at the FWD end of the straight side.  Points along the corner bisector.
+"back_corner" | Original corner at the BACK end of the straight side.  Points along the corner bisector.
+
+**Example 1:** A semicircle, a smaller segment and a larger segment.
+
+<img align="left" alt="semicircle() Example 1" src="images/shapes2d/semicircle.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    semicircle(10);
+    right(15) semicircle(10, thickness=4);
+    left(18) semicircle(10, thickness=16);
+
+<br clear="all" /><br/>
+
+**Example 2:** Radius and width admit two segments.
+
+<img align="left" alt="semicircle() Example 2" src="images/shapes2d/semicircle_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    left(8) semicircle(10, width=12);
+    right(8) semicircle(10, width=12, long=true);
+
+<br clear="all" /><br/>
+
+**Example 3:** A segment defined without a radius.
+
+<img align="left" alt="semicircle() Example 3" src="images/shapes2d/semicircle_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    semicircle(width=20, thickness=6);
+
+<br clear="all" /><br/>
+
+**Example 4:** Rounding the corners
+
+<img align="left" alt="semicircle() Example 4" src="images/shapes2d/semicircle_4.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fs=.5;$fa=1;
+    left(14) semicircle(r=10, rounding=2);
+
+<br clear="all" /><br/>
+
+**Example 5:** Negative rounding
+
+<img align="left" alt="semicircle() Example 5" src="images/shapes2d/semicircle_5.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fs=.5;$fa=1;
+    left(14) semicircle(r=10, rounding=-2);
+
+<br clear="all" /><br/>
+
+**Example 6:** Unequal positive rounding on the two corners.
+
+<img align="left" alt="semicircle() Example 6" src="images/shapes2d/semicircle_6.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fs=.5;$fa=1;
+    semicircle(12, rounding=[6,2]);
+
+<br clear="all" /><br/>
+
+**Example 7:** Chamfers
+
+<img align="left" alt="semicircle() Example 7" src="images/shapes2d/semicircle_7.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    left(17) semicircle(12, chamfer=[4,2]);
+
+<br clear="all" /><br/>
+
+**Example 8:** Negative chamfers.
+
+<img align="left" alt="semicircle() Example 8" src="images/shapes2d/semicircle_8.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    right(17) semicircle(12, chamfer=[-4,-2]);
+
+<br clear="all" /><br/>
+
+**Example 9:** A rounded front corner and a chamfered back corner.
+
+<img align="left" alt="semicircle() Example 9" src="images/shapes2d/semicircle_9.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fs=.5;$fa=1;
+    semicircle(12, rounding=[4,0], chamfer=[0,2]);
+
+<br clear="all" /><br/>
+
+**Example 10:** Extra material extends the straight edge
+
+<img align="left" alt="semicircle() Example 10" src="images/shapes2d/semicircle_10.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fs=.5;$fa=1;
+    semicircle(12, rounding=-3, extra=2, anchor=LEFT);
+
+<br clear="all" /><br/>
+
+**Example 11:** Subtracting a flared recess, with extra material outside the rectangle.
+
+<img align="left" alt="semicircle() Example 11" src="images/shapes2d/semicircle_11.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fs=.5;$fa=1;
+    difference() {
+        rect([24,36], anchor=LEFT);
+        semicircle(10, rounding=-3, extra=1, anchor=LEFT);
+    }
+
+<br clear="all" /><br/>
+
+**Example 12:** Using attachments
+
+<img align="left" alt="semicircle() Example 12" src="images/shapes2d/semicircle_12.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    $fs=.5;$fa=1;
+    diff()
+      pentagon(side=15) {
+        attach("side3",LEFT)
+          semicircle(d=9,rounding=-2);
+        attach("side4",LEFT,inside=true)
+          semicircle(d=9,rounding=-2);
+      }
+
+<br clear="all" /><br/>
+
+**Example 13:** Use as a function
+
+<img align="left" alt="semicircle() Example 13" src="images/shapes2d/semicircle_13.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    path = semicircle(12, rounding=[4,0], chamfer=[0,2], $fn=64);
+    stroke(path, closed=true, width=0.4);
+
+<br clear="all" /><br/>
+
+**Example 14:** Attaching at a named corner and an arbitrary radial direction.
+
+<img align="left" alt="semicircle() Example 14" src="images/shapes2d/semicircle_14.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    semicircle(15, angle=300) {
+        attach("front_corner", FWD) rect([2,5]);
+        attach([cos(30),sin(30)], FWD) rect([2,5]);
+    }
+
+<br clear="all" /><br/>
+
+**Example 15:** A one-sided rounding can pass the middle of the circular arc.
+
+<img align="left" alt="semicircle() Example 15" src="images/shapes2d/semicircle_15.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    semicircle(10, rounding=[0,18]);
+
+<br clear="all" /><br/>
+
+**Example 16:** The two positive roundings consume the entire flat side.
+
+<img align="left" alt="semicircle() Example 16" src="images/shapes2d/semicircle_16.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    semicircle(10, rounding=[10,10]);
+
+<br clear="all" /><br/>
+
+**Example 17:** The two flares consume the entire arc and meet at RIGHT.
+
+<img align="left" alt="semicircle() Example 17" src="images/shapes2d/semicircle_17.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    semicircle(10, rounding=-5*PI);
+
+<br clear="all" /><br/>
+
+**Example 18:** A one-sided chamfer uses the full flat-side length (original shape shown in gray)
+
+<img align="left" alt="semicircle() Example 18" src="images/shapes2d/semicircle_18.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    %semicircle(10);
+    semicircle(10, chamfer=[0,20]);
 
 <br clear="all" /><br/>
 
