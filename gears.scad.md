@@ -370,7 +370,7 @@ It is possible to design the worm to follow the curved shape of its mated gear, 
 in an enveloping (also called "globoid") worm.  This type of worm makes better contact with
 the worm gear, but is less often used due to manufacturing complexity and consequent expense.
 
-**Figure 1.6.2:** A cylindrical worm appears on the left in green.  Note its straight sides.  The enveloping (globoid) worm gears appears on the right in green.  Its sides curve so several teeth can mate with the worm gear, and it requires a complex tooth form.
+**Figure 1.6.2:** The enveloping (globoid) worm appears on the left in green.  Its sides curve so several teeth can mate with the worm gear, and it requires a complex tooth form.  A cylindrical worm appears on the right in blue.  Note its straight sides.
 
 <img align="left" alt="Worm Drive Figure 1.6.2" src="images/gears/figure_1_6_2.png" width="640" height="480">
 
