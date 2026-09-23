@@ -327,8 +327,6 @@ Attachable cubes, cylinders, spheres, ruler, and text.  Many can produce a VNF.
     - [`ycyl()`](shapes3d.scad#functionmodule-ycyl) Func/Mod – Creates a cylinder oriented along the y axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`zcyl()`](shapes3d.scad#module-zcyl) Mod – Creates a cylinder oriented along the y axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`hemicyl()`](shapes3d.scad#module-hemicyl) Mod – Creates a half cylinder, with optional rounding or chamfers on the flat face.
-    - [`_hemicyl_end_corner()`](shapes3d.scad#function-_hemicyl_end_corner) Func
-    - [`_hemicyl_end_profile()`](shapes3d.scad#function-_hemicyl_end_profile) Func
     - [`tube()`](shapes3d.scad#module-tube) Mod – Creates a cylindrical or conical tube. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`pie_slice()`](shapes3d.scad#functionmodule-pie_slice) Func/Mod – Creates a pie slice shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     

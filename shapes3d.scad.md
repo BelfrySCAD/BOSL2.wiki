@@ -29,8 +29,6 @@ To use, add the following lines to the beginning of your file:
     - [`ycyl()`](#functionmodule-ycyl) – Creates a cylinder oriented along the y axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`zcyl()`](#module-zcyl) – Creates a cylinder oriented along the y axis. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`hemicyl()`](#module-hemicyl) – Creates a half cylinder, with optional rounding or chamfers on the flat face.
-    - [`_hemicyl_end_corner()`](#function-_hemicyl_end_corner)
-    - [`_hemicyl_end_profile()`](#function-_hemicyl_end_profile)
     - [`tube()`](#module-tube) – Creates a cylindrical or conical tube. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`pie_slice()`](#functionmodule-pie_slice) – Creates a pie slice shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 
@@ -2612,6 +2610,7 @@ Anchor Name | Position
 <img align="left" alt="hemicyl() Example 18" src="images/shapes3d/hemicyl_18.png" width="320" height="240">
 
     include <BOSL2/std.scad>
+    $fa = 1;$fs = 0.5;
     ks = [0.25,0.95];
     for (i=[0:1])
         right(30*(i-1/2))
@@ -2652,24 +2651,6 @@ Anchor Name | Position
         cuboid([30,30,20])
             attach(TOP, LEFT, inside=true)
                 hemicyl(20, 8, rounding=-2, end_rounding=-2, extra=1);
-
----
-
-### Function: \_hemicyl\_end\_corner()
-
-**Description:** 
-
-Curve replacing the sharp corner of the flat face at one end of the extrusion, in the XZ plane (as x,y).
-Returns a curve from the point on the flat plane to the point on the end face, or the corner alone if the size is zero.
-
----
-
-### Function: \_hemicyl\_end\_profile()
-
-**Description:** 
-
-Polygon in the XZ plane (as x,y) that is extruded along Y and intersected with the side sweep to make the end roundings.
-The `bottom` and `top` arguments are lists `[size, use_chamfer]`.
 
 ---
 

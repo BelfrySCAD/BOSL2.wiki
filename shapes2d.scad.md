@@ -2427,48 +2427,39 @@ Anchor Name | Position
 
 <br clear="all" /><br/>
 
-**Example 14:** Attaching at a named corner and an arbitrary radial direction.
+**Example 14:** A one-sided rounding can pass the middle of the circular arc.
 
 <img align="left" alt="semicircle() Example 14" src="images/shapes2d/semicircle_14.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    semicircle(15, angle=300) {
-        attach("front_corner", FWD) rect([2,5]);
-        attach([cos(30),sin(30)], FWD) rect([2,5]);
-    }
-
-<br clear="all" /><br/>
-
-**Example 15:** A one-sided rounding can pass the middle of the circular arc.
-
-<img align="left" alt="semicircle() Example 15" src="images/shapes2d/semicircle_15.png" width="320" height="240">
-
-    include <BOSL2/std.scad>
+    $fs=0.5;$fa=1;
     semicircle(10, rounding=[0,18]);
 
 <br clear="all" /><br/>
 
-**Example 16:** The two positive roundings consume the entire flat side.
+**Example 15:** The two positive roundings consume the entire flat side.
 
-<img align="left" alt="semicircle() Example 16" src="images/shapes2d/semicircle_16.png" width="320" height="240">
+<img align="left" alt="semicircle() Example 15" src="images/shapes2d/semicircle_15.png" width="320" height="240">
 
     include <BOSL2/std.scad>
+    $fs=0.5;$fa=1;
     semicircle(10, rounding=[10,10]);
 
 <br clear="all" /><br/>
 
-**Example 17:** The two flares consume the entire arc and meet at RIGHT.
+**Example 16:** The two flares consume the entire arc and meet at RIGHT.
 
-<img align="left" alt="semicircle() Example 17" src="images/shapes2d/semicircle_17.png" width="320" height="240">
+<img align="left" alt="semicircle() Example 16" src="images/shapes2d/semicircle_16.png" width="320" height="240">
 
     include <BOSL2/std.scad>
+    $fs=0.5;$fa=1;
     semicircle(10, rounding=-5*PI);
 
 <br clear="all" /><br/>
 
-**Example 18:** A one-sided chamfer uses the full flat-side length (original shape shown in gray)
+**Example 17:** A one-sided chamfer uses the full flat-side length (original shape shown in gray)
 
-<img align="left" alt="semicircle() Example 18" src="images/shapes2d/semicircle_18.png" width="320" height="240">
+<img align="left" alt="semicircle() Example 17" src="images/shapes2d/semicircle_17.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     %semicircle(10);

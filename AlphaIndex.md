@@ -7,8 +7,6 @@ An index of Functions, Modules, and Constants by name.
 ## 0
 
 - [`$slop`](constants.scad#constant-slop) Const – The slop amount to make printed items fit closely. `0.0` by default.
-- [`_hemicyl_end_corner()`](shapes3d.scad#function-_hemicyl_end_corner) Func
-- [`_hemicyl_end_profile()`](shapes3d.scad#function-_hemicyl_end_profile) Func
 
 ## A
 
