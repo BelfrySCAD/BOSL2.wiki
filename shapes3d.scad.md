@@ -2582,6 +2582,7 @@ Anchor Name | Position
 <img align="left" alt="hemicyl() Example 15" src="images/shapes3d/hemicyl_15.png" width="320" height="240">
 
     include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
     hemicyl(8, 12, end_rounding=[0,8]);
 
 <br clear="all" /><br/>
@@ -2591,6 +2592,7 @@ Anchor Name | Position
 <img align="left" alt="hemicyl() Example 16" src="images/shapes3d/hemicyl_16.png" width="320" height="240">
 
     include <BOSL2/std.scad>
+    $fa = 3;$fs = 0.2;
     hemicyl(20, 12, end_rounding=[8,12]);
 
 <br clear="all" /><br/>
@@ -2605,7 +2607,7 @@ Anchor Name | Position
 
 <br clear="all" /><br/>
 
-**Example 18:** Increasing bluntness, from left to right: k=0, 0.5, 0.75 and 1.  The last has degenerate endpoint handles.
+**Example 18:** Small `k` gives a sharper roundover and large `k` a blunter one for the same size
 
 <img align="left" alt="hemicyl() Example 18" src="images/shapes3d/hemicyl_18.png" width="320" height="240">
 
@@ -2623,7 +2625,7 @@ Anchor Name | Position
 <img align="left" alt="hemicyl() Example 19" src="images/shapes3d/hemicyl_19.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    hemicyl(24, 12, rounding=-3, extra=0, anchor=LEFT);
+    hemicyl(24, 12, rounding=-3, extra=3, anchor=LEFT);
 
 <br clear="all" /><br/>
 
