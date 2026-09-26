@@ -322,7 +322,6 @@ Anchor Type | What it is
 <img align="left" alt="skin() Example 10" src="images/skin/skin_10.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    include <BOSL2/rounding.scad>
     $fn=32;
     base = round_corners(square([2,4],center=true), radius=0.5);
     skin([

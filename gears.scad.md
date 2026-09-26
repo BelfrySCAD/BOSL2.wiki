@@ -1737,7 +1737,6 @@ Anchor Name | Position
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    include <BOSL2/rounding.scad>
     angle = 60;
     t1=17; t2=29; mod=2; bot=4; wall=2; shaft=5;
     r1 = pitch_radius(mod=mod, teeth=t1);

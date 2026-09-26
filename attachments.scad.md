@@ -117,19 +117,18 @@ For example:
 - `[-1,0,1]` is the same as `TOP+LEFT`, and refers to the center of the top-left edge.
 - `[1,1,-1]` is the same as `BOTTOM+BACK+RIGHT`, and refers to the bottom-back-right corner.
 
-When the object is cubical or rectangular in shape the anchors must have zero or one values
-for their components and they refer to the face centers, edge centers, or corners of the object.
+When the object is cubical or rectangular in shape the anchor components must be 0, -1, or 1 and
+these values specify the face centers, edge centers, or corners of the object.
 The direction of a face anchor is perpendicular to the face, pointing outward.  The direction of an edge
-anchor is the average of the anchor directions of the two faces the edge is between.  The direction
-of a corner anchor is the average of the anchor directions of the three faces the corner is
-on.
+anchor is the average of the anchor directions of the two faces on either side of the edge.  The direction
+of a corner anchor is the average of the anchor directions of the three faces meeting at the corner.
 
-When the object is cylindrical, conical, or spherical in nature, the anchors are located
-around the surface of the cylinder, cone, or sphere, relative to the center.
-You can generally use an arbitrary vector to get an anchor positioned anywhere on the curved
-surface of such an object, and the anchor direction is the surface normal at the anchor location.
-However, for anchor component pointing toward the flat face should be either -1, 1, or 0, and
-anchors that point diagonally toward one of the flat faces select a point on the edge.
+When the object is cylindrical or conical and aligned with the z axis the z component of an anchor must be
+0, 1 or -1.  For selecting the flat faces the x and y components must be zero, but otherwise, the x and y components
+can be arbitrary and will select any angle on either the circular edges (if anchor.z is nonzero) or on the center
+of the curved face (if anchor.z is zero).  When the object is spherical the anchors are arbitrary and can select any location on the sphere.
+Anchors on curved surfaces are oriented normal to the surface.  Anchors on edges are oriented to divide the
+edge angle.
 
 For objects in two dimensions, the natural expectation is for TOP and BOTTOM to refer to the Y direction
 of the shape.  To support this, if you give an anchor in 2D that has anchor.y=0 then the Z component
@@ -425,7 +424,7 @@ The determination of "hull" or "intersect" anchors may depend on the location of
 Some of the modules allow you to change the centerpoint using a `cp=` argument.  If you need to change the centerpoint for
 a module that does not provide this option, you can use the generic [`region()`](regions.scad#module-region) module, which lets you specify a centerpoint.
 The default center point is the centroid, specified by "centroid".  You can also choose "mean", which gives the mean of all
-the data points, or "bbox", which gives the centerpoint of the bounding box for the data.  Your last option for centerpoint is to
+the data points, or "box", which gives the centerpoint of the bounding box for the data.  Your last option for centerpoint is to
 choose an arbitrary point that meets your needs.
 
 **Figure 1.8.8:** The centerpoint for "intersect" anchors is located at the red dot
@@ -838,10 +837,10 @@ When an object is attached to the top or bottom, its BACK direction remains poin
 When an object is attached to one of the other anchors its FRONT is pointed DOWN and its
 BACK pointed UP.  You can change this using the `spin=` argument to attach().  This spin
 rotates around the attachment vector and is not the same as the spin argument to the child, which
-will usually rotate around some other direction that may be hard to predict.  Any spin
-parameter you give to the child is ignored so that the attachment condition of parallel anchors is preserved.
-For 2D objects you cannot give spin because it is not possible to spin around the attachment vector;
-spinning the object around the Z axis would change the child orientation so that the anchors are no longer parallel.
+will usually rotate around some other axis that may be hard to predict.
+For 2D objects you cannot give the `spin=` argument to attach() because this breaks the anchor
+alignment that attach() creates.  (You can,  however, still give `spin=` to the child, which will
+misalign the anchors produe by the attachment.)
 
 As with [`align()`](#module-align) you can use the `align=` parameter to align the child to an edge or corner of the
 face where that child is attached.  For example, `attach(TOP,BOT,align=RIGHT)` stands the child
@@ -1048,7 +1047,7 @@ For a step-by-step explanation of attachments, see the [Attachments Tutorial](Tu
       attach(RIGHT+FRONT, TOP, inside=true, align=TOP,shiftout=.01) cuboid([5,1,2]);
     }
 
-**Example 12:** Attaching a 3d edge mask.  Simple 2d masks can be done using [`edge_profile()`](masks.scad#module-edge\_profile) but this mask varies along its length.
+**Example 12:** Attaching a 3d edge mask.  Simple 2d masks can be done using [`edge_profile()`](masks.scad#module-edge\_profile) but this mask varies along its length. In order to correctly position the anchors on the mask we can use `offset=` when creating it with attachable().
 
 <img align="left" alt="attach() Example 12" src="images/attachments/attach_12.png" width="320" height="240">
 
@@ -1067,7 +1066,7 @@ For a step-by-step explanation of attachments, see the [Attachments Tutorial](Tu
                                    arc(corner=path2d([BACK,CTR,RIGHT]), n=n, r=r)),
                             z/steps*length-length/2)
                 ];
-      attachable([rmax,rmax,length]){
+      attachable(size=[rmax,rmax,length], offset=[rmax/2,rmax/2,0]){
           skin(layers,slices=0);
           children();
       }
@@ -1191,7 +1190,7 @@ For a step-by-step explanation of tagged attachments, see the [Attachments Tutor
 
 **Usage:** 
 
-- PARENT() tag(tag) CHILDREN;
+- PARENT() tag_this(tag) CHILDREN;
 
 **Description:** 
 
@@ -2233,7 +2232,7 @@ For a step-by-step explanation of tagged attachments, see the [Attachments Tutor
 
 **Side Effects:** 
 
-- Sets `$tag` and `$save_tag`
+- Sets `$hide_this`, which is cleared for descendants by attachable().
 
 **Example 1:** Use an invisible parent to position children.  Unlike with [`hide()`](#module-hide) we do not need to explicitly use any tags.
 
@@ -2475,6 +2474,7 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 `size`               | If given as a 3D vector, contains the XY size of the bottom of the cuboidal/prismoidal volume, and the Z height.  If given as a 2D vector, contains the front X width of the rectangular/trapezoidal shape, and the Y length.
 `size2`              | If given as a 2D vector, contains the XY size of the top of the prismoidal volume.  If given as a number, contains the back width of the trapezoidal shape.
 `shift`              | If given as a 2D vector, shifts the top of the prismoidal or conical shape by the given amount.  If given as a number, shifts the back of the trapezoidal shape right by that amount.  Default: No shift.
+`scale`              | Scalar or 2-vector scaling the top of an extruded path or region relative to the bottom. Default: `[1,1]`
 `r`                  | Radius of the cylindrical/conical volume.  Can be a scalar, or a list of sizes per axis.
 `d`                  | Diameter of the cylindrical/conical volume.  Can be a scalar, or a list of sizes per axis.
 `r1`                 | Radius of the bottom of the conical volume.  Can be a scalar, or a list of sizes per axis.
@@ -2486,13 +2486,14 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 `path`               | The path to generate a polygon from.
 `region`             | The region to generate a shape from.
 `extent`             | If true, calculate anchors by extents, rather than intersection, for VNFs and paths.  Default: true.
-`cp`                 | If given, specifies the centerpoint of the volume.  For VNF and region attachment, changes the reference for determining the other anchors.  For other geometry types, this only changes the CENTER anchor.  If you need to change the other anchors combine this with `offset`.  Default: `[0,0,0]`
-`offset`             | If given, offsets the perimeter of the volume around the centerpoint.  This leaves the CENTER anchor unchanged but changes the other anchors.  If you need to also change the CENTER anchor then combine this with `cp`.
+`cp`                 | If given, specifies the centerpoint of the volume for an object whose anchor center is not at its true center.  All of the directional anchors shift by this vector.  Default: `[0,0,0]`
+`offset`             | If given, offsets the non-centered anchor components, while leaving centered components (including CENTER itself) unchanged. Ignored for region, extrusion, and VNF geometries.
 `anchors`            | If given as a list of anchor points, allows named anchor points.
 `two_d`              | If true, the attachable shape is 2D.  If false, 3D.  Default: false (3D)
 `axis`               | The vector pointing along the axis of a geometry.  Default: UP
-`override`           | Function that takes an anchor and for 3d returns a triple `[position, direction, spin]` or for 2d returns a pair `[position,direction]` to use for that anchor to override the normal one.  You can also supply a lookup table that is a list of `[anchor, [position, direction, spin]]` entries.  If the direction/position/spin that is returned is undef then the default is used.  This option applies only to the "trapezoid", "prismoid", "conoid", and "vnf_*"  geometry types.
-`geom`               | If given, uses the pre-defined (via [`attach_geom()`](#function-attach_geom) geometry.
+`override`           | Function that takes an anchor and for 3d returns a triple `[position, direction, spin]` or for 2d returns a pair `[position,direction]` to use for that anchor to override the normal one.  You can also supply a lookup table that is a list of `[anchor, [position, direction, spin]]` entries.  If the direction/position/spin that is returned is undef then the default is used.  This option applies only to the "trapezoid", "prismoid", "conoid", "ellipse", and "vnf_*"  geometry types.
+`geom`               | If given, uses the pre-defined geometry produced by [`attach_geom()`](#function-attach_geom).
+`parts`              | List of named attachable parts created with [`define_part()`](#function-define_part). Select a part with [`attach_part()`](#module-attach_part). Default: `[]`
 `expose_tags`        | If true then delay the decision to display or not display this object to the children, which it possible for tags to respond to operations like [`diff()`](#module-diff) used outside the attachble object. This works correctly only if everything in the attachable is also attachable.  Default: false
 `keep_color`         | If true then delay application of color to the children, which means that externally applied color is overridden by color specified within the attachable. This works properly only if everything in the attachable is also attacahble.  Default: false
 
@@ -2545,7 +2546,7 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 
     include <BOSL2/std.scad>
     attachable(anchor, spin, orient, r=r, l=h, axis=BACK) {
-        cyl(r=r, l=h);
+        cyl(r=r, l=h, orient=BACK);
         children();
     }
 
@@ -2555,7 +2556,7 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 
     include <BOSL2/std.scad>
     attachable(anchor, spin, orient, r=r, l=h, axis=RIGHT) {
-        cyl(r=r, l=h);
+        cyl(r=r, l=h, orient=RIGHT);
         children();
     }
 
@@ -2575,7 +2576,7 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 
     include <BOSL2/std.scad>
     attachable(anchor, spin, orient, r1=r1, r2=r2, l=h, axis=BACK) {
-        cyl(r1=r1, r2=r2, l=h);
+        cyl(r1=r1, r2=r2, l=h, orient=BACK);
         children();
     }
 
@@ -2585,7 +2586,7 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 
     include <BOSL2/std.scad>
     attachable(anchor, spin, orient, r1=r1, r2=r2, l=h, axis=RIGHT) {
-        cyl(r1=r1, r2=r2, l=h);
+        cyl(r1=r1, r2=r2, l=h, orient=RIGHT);
         children();
     }
 
@@ -2605,7 +2606,7 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 
     include <BOSL2/std.scad>
     attachable(anchor, spin, orient, path=path, l=length, scale=scale) {
-        linear_extrude(height=length, center=true)
+        linear_extrude(height=length, center=true, scale=scale)
             polygon(path);
         children();
     }
@@ -2616,7 +2617,7 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 
     include <BOSL2/std.scad>
     attachable(anchor, spin, orient, path=path, l=length, extent=false, scale=scale) {
-        linear_extrude(height=length, center=true)
+        linear_extrude(height=length, center=true, scale=scale)
             polygon(path);
         children();
     }
@@ -2702,8 +2703,9 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 **Example 19:** Using Pre-defined Geometry
 
     include <BOSL2/std.scad>
-    geom = atype=="perim"? attach_geom(two_d=true, path=path, extent=false) :
-        atype=="extents"? attach_geom(two_d=true, path=path, extent=true) :
+    r = max([for(pt=path) norm(pt)]);
+    geom = atype=="perim"? attach_geom(two_d=true, region=[path], extent=false) :
+        atype=="extents"? attach_geom(two_d=true, region=[path], extent=true) :
         atype=="circle"? attach_geom(two_d=true, r=r) :
         assert(false, "Bad atype");
     attachable(anchor, spin, orient, geom=geom) {
@@ -2944,8 +2946,8 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 
 **Usage:** VNF Geometry
 
-- mat = reorient(anchor, spin, [orient], vnf, [extent], ...);
-- vnf = reorient(anchor, spin, [orient], vnf, [extent], p=, ...);
+- mat = reorient(anchor, spin, [orient], vnf=, [extent=], ...);
+- vnf = reorient(anchor, spin, [orient], vnf=, [extent=], p=, ...);
 
 **Description:** 
 
@@ -2959,16 +2961,10 @@ If `p` contains a VNF, a new VNF is returned with the vertices transformed by th
 If `p` contains a path, a new path is returned with the vertices transformed by the matrix.
 If `p` contains a point, a new point is returned, transformed by the matrix.
 
-If `$attach_to` is not defined, then the following transformations are performed in order:
-* Translates so the `anchor` point is at the origin (0,0,0).
-* Rotates around the Z axis by `spin` degrees counter-clockwise.
-* Rotates so the top of the part points toward the vector `orient`.
-
-If `$attach_to` is defined, as a consequence of `attach(from,to)`, then
-the following transformations are performed in order:
-* Translates this part so its anchor position matches the parent's anchor position.
-* Rotates this part so its anchor direction vector exactly opposes the parent's anchor direction vector.
-* Rotates this part so its anchor spin matches the parent's anchor spin.
+The following transformations are performed in order:
+* Translate so the `anchor` point is at the origin (0,0,0).
+* Rotate around the Z axis by `spin` degrees counter-clockwise.
+* In 3D, totate so the top of the part points toward the vector `orient`.
 
 For a step-by-step explanation of attachments, see the [Attachments Tutorial](Tutorial-Attachment-Basic-Positioning).
 
@@ -2995,12 +2991,15 @@ For a step-by-step explanation of attachments, see the [Attachments Tutorial](Tu
 `vnf`                | The [VNF](vnf.scad) of the volume.
 `path`               | The path to generate a polygon from.
 `region`             | The region to generate a shape from.
-`extent`             | If true, calculate anchors by extents, rather than intersection.  Default: false.
+`extent`             | If true, calculate anchors by extents, rather than intersection.  Default: true.
+`cp`                 | If given, specifies the centerpoint of the volume for an object whose anchor center is not at its true center.  All of the directional anchors shift by this vector.  Default: `[0,0,0]`
 `cp`                 | If given, specifies the centerpoint of the volume.  Default: `[0,0,0]`
-`offset`             | If given, offsets the perimeter of the volume around the centerpoint.
+`offset`             | If given, offsets the non-centered anchor components, while leaving centered components (including CENTER itself) unchanged. Ignored for region, extrusion, and VNF geometries.
 `anchors`            | If given as a list of anchor points, allows named anchor points.
 `two_d`              | If true, the attachable shape is 2D.  If false, 3D.  Default: false (3D)
 `axis`               | The vector pointing along the axis of a geometry.  Default: UP
+`override`           | Function or lookup table overriding computed anchor positions, directions, and spins. See [`attachable()`](#module-attachable) for supported geometry types and return formats.
+`geom`               | If given, uses pre-defined geometry produced by [`attach_geom()`](#function-attach_geom) instead of the individual geometry arguments.
 `p`                  | The VNF, path, or point to transform.
 
 ---
@@ -3157,8 +3156,8 @@ This probably doesn't ever need to be called by the end user.
 `vnf`                | The [VNF](vnf.scad) of the volume.
 `region`             | The region to generate a shape from.
 `extent`             | If true, calculate anchors by extents, rather than intersection.  Default: true.
-`cp`                 | If given, specifies the centerpoint of the volume.  Default: `[0,0,0]`
-`offset`             | If given, offsets the perimeter of the volume around the centerpoint.
+`cp`                 | If given, specifies the centerpoint of the volume for an object whose anchor center is not at its true center.  All of the directional anchors shift by this vector.  Default: `[0,0,0]`
+`offset`             | If given, offsets the non-centered anchor components, while leaving centered components (including CENTER itself) unchanged. Ignored for region, extrusion, and VNF geometries.
 `anchors`            | If given as a list of anchor points, allows named anchor points.
 `two_d`              | If true, the attachable shape is 2D.  If false, 3D.  Default: false (3D)
 `axis`               | The vector pointing along the axis of a geometry.  Default: UP
@@ -3335,7 +3334,8 @@ and then selected using [`attach_part()`](#module-attach_part).  You can create 
 A simple part has a single geometry and associated transformation matrix and `inside` flag.
 A compound part is a part with multiple components that can be indexed numerically.  To create
 a compound part either `geom` should be a list of geometries or `T` a list of transformations,
-or they should both be lists of compatible length.
+or they should both be lists of compatible length. A single geometry or transformation,
+including a one-element list, is repeated to match the other list.
 
 **Arguments:** 
 
@@ -3474,7 +3474,7 @@ Show an anchor orientation arrow.  By default, tagged with the name "anchor-arro
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOT`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -3860,7 +3860,7 @@ Computes the coordinates of the specified point or anchor point in the given des
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`anchor`             | Anchor point (only one) that you want to extract.  Default: CENTER
+`anchor`             | Anchor point (only one) that you want to extract.
 
 **Example 1:** In this example we translate away from the parent object and then compute points on that object.  Note that with OpenSCAD 2021.01 you must use union() or alternatively place the pt1 and pt2 assignments in a let() statement.  This is not necessary in development versions.
 
@@ -3901,7 +3901,7 @@ Computes the coordinates of the specified point or anchor point in the given des
 
 **Usage:** 
 
-- dir = desc_anchor(desc,[dir], [anchor]);
+- dir = desc_dir(desc,[dir], [anchor]);
 
 **Description:** 
 

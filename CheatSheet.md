@@ -123,7 +123,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>PARENT() [tag](attachments.scad#module-tag)([tag](attachments.scad#module-tag)) CHILDREN;</code>  
 
-><code>PARENT() tag(tag) CHILDREN;</code>  
+><code>PARENT() [tag\_this](attachments.scad#module-tag_this)(tag) CHILDREN;</code>  
 
 ><code>PARENT() [force\_tag](attachments.scad#module-force_tag)([tag]) CHILDREN;</code>  
 
@@ -190,8 +190,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], path=, l=|h=, [extent=], p=, ...);</code>  
 ><code>mat = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], region=, l=|h=, [extent=], ...);</code>  
 ><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], region=, l=|h=, [extent=], p=, ...);</code>  
-><code>mat = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], vnf, [extent], ...);</code>  
-><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], vnf, [extent], p=, ...);</code>  
+><code>mat = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], vnf=, [extent=], ...);</code>  
+><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], vnf=, [extent=], p=, ...);</code>  
 
 ><code>a = [named\_anchor](attachments.scad#function-named_anchor)(name, pos, [orient], [spin]);</code>  
 ><code>a = [named\_anchor](attachments.scad#function-named_anchor)(name, [pos], rot=, [flip=]);</code>  
@@ -240,7 +240,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>point = [desc\_point](attachments.scad#function-desc_point)(desc,[p],[anchor]);</code>  
 
-><code>dir = desc\_anchor(desc,[dir], [anchor]);</code>  
+><code>dir = [desc\_dir](attachments.scad#function-desc_dir)(desc,[dir], [anchor]);</code>  
 
 ><code>dist = [desc\_dist](attachments.scad#function-desc_dist)(desc1,anchor1,desc2,anchor2);</code>  
 ><code>dest = [desc\_dist](attachments.scad#function-desc_dist)(desc1=, desc2=, [anchor1=], [anchor2=]);</code>  

@@ -339,7 +339,6 @@ Anchor Name | Position
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    include <BOSL2/rounding.scad>
     major_r = 50;
     groove_profile = [
         [-10,0], each arc(points=[[-7,0],[0,-3],[7,0]]), [10,0]
@@ -363,8 +362,6 @@ Anchor Name | Position
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    include <BOSL2/rounding.scad>
-    
     vprofile =
         smooth_path([[25,0], [35,8], [45,20], [40,40], [25,50], [30,65], [32,70], [37,80]],
                     relsize=1, method="corners");
@@ -387,8 +384,6 @@ Anchor Name | Position
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    include <BOSL2/rounding.scad>
-    
     vprofile = resample_path(
         smooth_path([[25,0], [35,8], [45,20], [40,40], [25,50], [30,65], [32,70], [37,80]],
                     relsize=1, method="corners"),
@@ -440,8 +435,6 @@ Anchor Name | Position
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    include <BOSL2/rounding.scad>
-    
     xprofile = smooth_path([[0,0,0], [25,0,0], [49,0,-10], [51,0,10], [75,0,0], [100,0,0]],
                     relsize=1, method="corners", splinesteps=4);
     yprofile = smooth_path([[0,0,0], [0,25,0], [0,49,-10], [0,51,10], [0,75,0], [0,100,0]],
@@ -464,8 +457,6 @@ Anchor Name | Position
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    include <BOSL2/rounding.scad>
-    
     xprof = smooth_path([[0,0,0], [25,0,0], [49,0,-10], [51,0,10], [75,0,0], [100,0,0]],
                     relsize=1, method="corners", splinesteps=4);
     yprof = smooth_path([[0,0,0], [0,25,0], [0,49,-10], [0,51,10], [0,75,0], [0,100,0]],
