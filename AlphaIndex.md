@@ -426,11 +426,11 @@ An index of Functions, Modules, and Constants by name.
 
 ## I
 
-- [`IDENT`](constants.scad#constant-ident) Const – A constant containing the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+- [`IDENT`](constants.scad#constant-ident) Const – A constant, the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`ident()`](linalg.scad#function-ident) Func – Return identity matrix.
 - [`idx()`](lists.scad#function-idx) Func – Returns a range useful for iterating over a list.
 - [`in_list()`](lists.scad#function-in_list) Func – Returns true if a value is in a list.
-- [`INCH`](constants.scad#constant-inch) Const – A constant containing the  number of millimeters in an inch. `25.4`
+- [`INCH`](constants.scad#constant-inch) Const – A constant, the  number of millimeters in an inch. `25.4`
 - [`INF`](math.scad#constant-inf) Const – The floating point value for Infinite.
 - [`intersect()`](attachments.scad#module-intersect) Mod – Perform an intersection operation on children using tags rather than hierarchy to control what happens.
 - [`intersection()`](regions.scad#functionmodule-intersection) Func/Mod – Performs a Boolean intersection operation. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
@@ -495,6 +495,7 @@ An index of Functions, Modules, and Constants by name.
 - [`last()`](lists.scad#function-last) Func – Returns the last item of a list.
 - [`law_of_cosines()`](trigonometry.scad#function-law_of_cosines) Func – Applies the Law of Cosines for an arbitrary triangle.
 - [`law_of_sines()`](trigonometry.scad#function-law_of_sines) Func – Applies the Law of Sines for an arbitrary triangle.
+- [`lch()`](color.scad#functionmodule-lch) Func/Mod – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`lcm()`](math.scad#function-lcm) Func – Returns the Least Common Multiple of two or more integers.
 - [`LEFT`](constants.scad#constant-left) Const – The left-wards (X-) direction vector constant `[-1,0,0]`.
 - [`left()`](transforms.scad#functionmodule-left) Func/Mod – Translates children leftward (X-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
@@ -557,6 +558,7 @@ An index of Functions, Modules, and Constants by name.
 - [`mason_neck()`](bottlecaps.scad#module-mason_neck) Mod – Creates a threaded glass mason jar neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`matrix_inverse()`](linalg.scad#function-matrix_inverse) Func – General matrix inverse.
 - [`matrix_trace()`](linalg.scad#function-matrix_trace) Func – Compute the trace of a square matrix.
+- [`max_chroma()`](color.scad#function-max_chroma) Func – Compute maximum chroma value for lightness and hue values in lch()
 - [`max_index()`](comparisons.scad#function-max_index) Func – Returns the index of the maximum value in the given list.
 - [`max_length()`](lists.scad#function-max_length) Func – Given a list of sublists, returns the length of the longest sublist.
 - [`mean()`](math.scad#function-mean) Func – Returns the mean value of a list of values.

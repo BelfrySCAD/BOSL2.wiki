@@ -25,6 +25,8 @@ To use, add the following lines to the beginning of your file:
 3. [Section: Colorspace Conversion](#section-colorspace-conversion)
     - [`hsl()`](#functionmodule-hsl) – Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`hsv()`](#functionmodule-hsv) – Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`lch()`](#functionmodule-lch) – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`max_chroma()`](#function-max_chroma) – Compute maximum chroma value for lightness and hue values in lch()
 
 
 ## Section: Coloring Objects
@@ -128,7 +130,7 @@ which attachable objects make use of to set the color.
 
 **Synopsis:** Iterates through a list, displaying children in different colors. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
-**Topics:** [List Handling](Topics#list-handling), [Debugging](Topics#debugging)
+**Topics:** [Colors](Topics#colors), [List Handling](Topics#list-handling), [Debugging](Topics#debugging)
 
 **See Also:** [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv)
 
@@ -138,16 +140,21 @@ which attachable objects make use of to set the color.
 
 **Description:** 
 
-Iterates the list, displaying children in different colors for each list item.  The color
+Iterates over the list, invoking the children with different colors for each list item.  The color
 is set using the color() module, so this module is not compatible with [`recolor()`](#module-recolor) or
-[`color_this()`](#module-color_this).  This is useful for debugging regions or lists of paths.
+[`color_this()`](#module-color_this).  You use the `$item` variable to control the display of different children.
+By default the colors are chosen as mathematically uniform hue steps in HSV using a different hue
+for every item in the list.  The `stride` specifies how big of a step to take between two adjacent
+items.  If `stride=1` then the step gives the next adjacent color, which may be very similar.  By
+default a stride that is coprime with the list length is chosen to maximize the used and distinguishability
+of nearby the available colors.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `list`               | The list of items to iterate through.
-`stride`             | Consecutive colors stride around the color wheel divided into this many parts.
+`stride`             | How big of a step to take through the available hue list between two adjacent items.  Default: see description
 `maxhues`            | max number of hues to use (to prevent lots of indistinguishable hues)
 `shuffle`            | if true then shuffle the hues in a random order.  Default: false
 `seed`               | seed to use for shuffle
@@ -165,7 +172,7 @@ is set using the color() module, so this module is not compatible with [`recolor
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    rainbow(["Foo","Bar","Baz"]) fwd($idx*10) text(text=$item,size=8,halign="center",valign="center");
+    rainbow(["Foo","Bar","Baz","Big","Bam"]) fwd($idx*10) text(text=$item,size=8,halign="center",valign="center");
 
 **Example 2:** 
 
@@ -174,6 +181,37 @@ is set using the color() module, so this module is not compatible with [`recolor
     include <BOSL2/std.scad>
     rgn = [circle(d=45,$fn=3), circle(d=75,$fn=4), circle(d=50)];
     rainbow(rgn) stroke($item, closed=true);
+
+<br clear="all" /><br/>
+
+**Example 3:** 
+
+<img align="left" alt="rainbow() Example 3" src="images/color/rainbow_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    rainbow(lerpn(0,360,30,endpoint=false))
+      zrot($item)
+        stroke([[0,0],[50,0]]);
+
+<br clear="all" /><br/>
+
+**Example 4:** Setting maxhues to a small value
+
+<img align="left" alt="rainbow() Example 4" src="images/color/rainbow_4.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    rainbow(lerpn(0,360,30,endpoint=false),maxhues=3)
+       zrot($item)stroke([[0,0],[50,0]]);
+
+<br clear="all" /><br/>
+
+**Example 5:** Changing stride to 1
+
+<img align="left" alt="rainbow() Example 5" src="images/color/rainbow_5.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    rainbow(lerpn(0,360,30,endpoint=false),stride=1)
+      zrot($item)stroke([[0,0],[50,0]]);
 
 <br clear="all" /><br/>
 
@@ -193,7 +231,7 @@ is set using the color() module, so this module is not compatible with [`recolor
 
 **Description:** 
 
-Displays the given children in ghostly transparent gray, while the places where the
+Displays the given children in ghostly transparent gray, while the places where
 they overlap are highlighted with the given color.
 
 **Arguments:** 
@@ -386,7 +424,7 @@ This works only with attachables and you cannot give the `%` operator anywhere i
 **Description:** 
 
 When called as a function, returns the `[R,G,B]` color for the given hue `h`, saturation `s`, and
-lightness `l` from the HSL colorspace.  If you supply the `a` value then you'll get a length 4
+lightness `l` from the [HSL colorspace](https://en.wikipedia.org/wiki/HSL_and_HSV).  If you supply the `a` value then you'll get a length 4
 list `[R,G,B,A]`.  When called as a module, sets the color using the color() module to the given
 hue `h`, saturation `s`, and lightness `l` from the HSL colorspace.
 
@@ -440,7 +478,8 @@ hue `h`, saturation `s`, and lightness `l` from the HSL colorspace.
 **Description:** 
 
 When called as a function, returns the `[R,G,B]` color for the given hue `h`, saturation `s`, and
-value `v` from the HSV colorspace.  If you supply the `a` value then you'll get a length 4 list
+value `v` from the [HSV colorspace](https://en.wikipedia.org/wiki/HSL_and_HSV).
+If you supply the `a` value then you'll get a length 4 list
 `[R,G,B,A]`.  When called as a module, sets the color using the color() module to the given hue
 `h`, saturation `s`, and value `v` from the HSV colorspace.
 
@@ -475,6 +514,94 @@ value `v` from the HSV colorspace.  If you supply the `a` value then you'll get 
     color(rgb) cube(60, center=true);
 
 <br clear="all" /><br/>
+
+---
+
+### Function/Module: lch()
+
+**Synopsis:** Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+
+**Topics:** [Colors](Topics#colors), [Colorspace](Topics#colorspace)
+
+**See Also:** [max\_chroma()](#function-max_chroma), [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv), [recolor()](#module-recolor), [color\_this()](#module-color_this)
+
+**Usage:** 
+
+- lch(l, c, h, [a], [sat=]) CHILDREN;
+- rgb = lch(l, c, h, [a], [sat=])
+
+**Description:** 
+
+When called as a function, returns the `[R,G,B]` color for the given lightness `l`, chroma `c`,
+and hue `h` from the CIE LCh colorspace.  If you supply the `a` value then you'll get a length 4
+list `[R,G,B,A]`.  When called as a module, sets the color using the color() module to the given
+lightness `l`, chroma `c`, and hue `h` from the CIE LCh colorspace.  Unlike HSL/HSV, equal steps in
+`l` and `h` correspond much more closely to equal steps in perceived lightness and hue, which makes
+LCh a better basis for generating sets of colors that need to look evenly distinguishable.
+The tradeoff is that `c` has no fixed maximum: the highest chroma displayable in
+sRGB depends on both `l` and `h`, so a chroma that looks vivid for one hue may be out of gamut for
+another.  If you give an out of bounds value for chroma then you'll get an error with the
+unrealizable RGB value shown.  If you'd rather work in a 0-1 dial similar to HSL/HSV's `s`,
+you can specify `sat=` and the chroma will be calculated as that fraction of the available
+maximum chroma at the given `l` and `h`.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`l`                  | lightness, 0 (black) to 1 (white)
+`c`                  | chroma in absolute CIE Lab units.  0 = gray.  The max value (0-150 depending on hue and lightness) is the most vivid or saturated color
+`h`                  | The hue, given as a value between 0 and 360.  0=red, 60=yellow, 120=green, 180=cyan, 240=blue, 300=magenta.
+`a`                  | Specifies the alpha channel as a value between 0 and 1.  0 = fully transparent, 1=opaque.  Default: 1
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`sat`                | Value between 0 and 1 specifying chroma as a fraction of the maximum chroma available at this lightness and hue.
+
+**Side Effects:** 
+
+- When called as a module, sets the color of all children.
+
+**Example 1:** 
+
+<img align="left" alt="lch() Example 1" src="images/color/lch.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    lch(l=0.6,c=45,h=120) sphere(d=60);
+
+<br clear="all" /><br/>
+
+**Example 2:** 
+
+<img align="left" alt="lch() Example 2" src="images/color/lch_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    rgb = lch(l=0.7,sat=0.9,h=270);
+    color(rgb) cube(60, center=true);
+
+<br clear="all" /><br/>
+
+---
+
+### Function: max\_chroma()
+
+**Synopsis:** Compute maximum chroma value for lightness and hue values in lch()
+
+**Topics:** [Colors](Topics#colors), [Colorspace](Topics#colorspace)
+
+**See Also:** [lch()](#functionmodule-lch)
+
+**Usage:** 
+
+- max_c = max_chroma(l,h)
+
+**Description:** 
+
+Returns the maximum chroma (absolute CIE Lab units) achievable in sRGB
+at the given hue and lightness, before the color goes outside gamut.
+Useful for building custom palettes, or for gamut-boundary visualization.
+Note: this runs a root-find internally so if you need it for many (h,l)
+pairs it may be worth storing values.
 
 ---
 

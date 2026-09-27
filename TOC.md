@@ -134,8 +134,8 @@ Constants provided by the library
 - [General Constants](constants.scad#section-general-constants)  
     - [`$slop`](constants.scad#constant-slop) Const – The slop amount to make printed items fit closely. `0.0` by default.
     - [`get_slop()`](constants.scad#function-get_slop) Func – Returns the $slop value.
-    - [`INCH`](constants.scad#constant-inch) Const – A constant containing the  number of millimeters in an inch. `25.4`
-    - [`IDENT`](constants.scad#constant-ident) Const – A constant containing the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+    - [`INCH`](constants.scad#constant-inch) Const – A constant, the  number of millimeters in an inch. `25.4`
+    - [`IDENT`](constants.scad#constant-ident) Const – A constant, the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
     
 - [Directional Vectors](constants.scad#section-directional-vectors)  
     - [`LEFT`](constants.scad#constant-left) Const – The left-wards (X-) direction vector constant `[-1,0,0]`.
@@ -467,6 +467,8 @@ HSV and HSL conversion, color multiple objects, change color of objects
 - [Colorspace Conversion](color.scad#section-colorspace-conversion)  
     - [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`lch()`](color.scad#functionmodule-lch) Func/Mod – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`max_chroma()`](color.scad#function-max_chroma) Func – Compute maximum chroma value for lightness and hue values in lch()
     
 
 ## 10. [partitions.scad](partitions.scad)

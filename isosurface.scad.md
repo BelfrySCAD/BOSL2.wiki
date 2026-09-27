@@ -1,52 +1,54 @@
 # LibFile: isosurface.scad
 
-[Metaballs](https://en.wikipedia.org/wiki/Metaballs) (also known as "blobby objects"),
-are bounded and closed organic surfaces that smoothly blend together.
-Metaballs are a specific kind of [isosurface](https://en.wikipedia.org/wiki/Isosurface).
+[Metaballs](https://en.wikipedia.org/wiki/Metaballs) (also known as "blobby objects"), are
+bounded and closed organic surfaces that smoothly blend together. Metaballs are a specific kind
+of [isosurface](https://en.wikipedia.org/wiki/Isosurface).
 
 An isosurface, or implicit surface, is a three-dimensional surface representing all points of a
-constant value (e.g. pressure, temperature, electric potential, density) in a
-3D volume. It's the 3D version of a 2D contour; in fact, any 2D cross-section of an
-isosurface **is** a 2D contour.
+constant value (e.g. pressure, temperature, electric potential, density) in a 3D volume. It's
+the 3D version of a 2D contour; in fact, any 2D cross-section of an isosurface **is** a 2D
+contour.
 
-For computer-aided design, isosurfaces of abstract functions can generate complex curved surfaces
-and organic shapes. For example, spherical metaballs can be formulated using a set of point
-centers that define the metaball locations. For each metaball, a function is defined to compute
-the contribution of the metaball to any point in a 3D volume. The
-combined contributions from all the metaballs results in a function that varies in a complicated
-way throughout the volume. When two metaballs are far apart, they appear simply as spheres, but when
-they are close together they enlarge, reach toward each other, and meld together in a smooth
-fashion. The resulting metaball model appears as smoothly blended blobby shapes. The
+For computer-aided design, isosurfaces of abstract functions can generate complex curved
+surfaces and organic shapes. For example, spherical metaballs can be formulated using a set of
+point centers that define the metaball locations. For each metaball, a function is defined to
+compute the contribution of the metaball to any point in a 3D volume. The combined
+contributions from all the metaballs results in a function that varies in a complicated way
+throughout the volume. When two metaballs are far apart, they appear simply as spheres, but
+when they are close together they enlarge, reach toward each other, and meld together in a
+smooth fashion. The resulting metaball model appears as smoothly blended blobby shapes. The
 implementation below provides metaballs of a variety of types including spheres, cuboids, and
 cylinders (cones), with optional parameters to adjust the influence of one metaball on others,
 and the cutoff distance where the metaball's influence stops.
 
-In general, an isosurface can be defined using any function of three variables $x, y, z$.
-The isosurface of a function $f(x,y,z)$ is the set of points where $f(x,y,z)=c$ for some constant
-value $c$. Such a function is also known as an "implicit surface" because the function *implies* a
-surface of constant value within a volume of space. The constant $c$ is referred to as the "isovalue".
-Changing the isovalue changes the position of the isosurface, depending on how the function is
-defined. Because metaballs are isosurfaces, they also have an isovalue. The isovalue is also known
-as the "threshold".
+In general, an isosurface can be defined using any function of three variables $x, y, z$. The
+isosurface of a function $f(x,y,z)$ is the set of points where $f(x,y,z)=c$ for some constant
+value $c$. Such a function is also known as an "implicit surface" because the function
+*implies* a surface of constant value within a volume of space. The constant $c$ is referred to
+as the "isovalue". Changing the isovalue changes the position of the isosurface, depending on
+how the function is defined. Because metaballs are isosurfaces, they also have an isovalue. The
+isovalue is also known as the "threshold".
 
-Some isosurface functions are unbounded, extending infinitely in all directions. A familiar example may
-be a [gryoid](https://en.wikipedia.org/wiki/Gyroid), which is often used as a volume infill pattern in
-[fused filament fabrication](https://en.wikipedia.org/wiki/Fused_filament_fabrication). The gyroid
-isosurface is unbounded and periodic in all three dimensions.
+Some isosurface functions are unbounded, extending infinitely in all directions. A familiar
+example may be a [gryoid](https://en.wikipedia.org/wiki/Gyroid), which is often used as a
+volume infill pattern in
+[fused filament fabrication](https://en.wikipedia.org/wiki/Fused_filament_fabrication). The
+gyroid isosurface is unbounded and periodic in all three dimensions.
 
 This file provides modules and functions to create a [VNF](vnf.scad) using metaballs, or from
 general isosurfaces. This file also provides modules and functions to create 2d metaballs and
 contours, where the output is a list of [paths](paths.scad), which can be open or closed paths.
 
-For isosurfaces and 3D metaballs, the point list in the generated VNF structure contains many duplicated
-points. This is normally not a problem for rendering the shape, but machine roundoff differences may
-result in Manifold issuing warnings when doing the final render, causing rendering to abort if you have
-enabled the "stop on first warning" setting. You can prevent this by passing the VNF through [`vnf_quantize()`](vnf.scad#function-vnf_quantize)
-using a quantization of 1e-7, or you can pass the VNF structure into [`vnf_merge_points()`](vnf.scad#function-vnf_merge_points), which also
-removes the duplicates. Additionally, flat surfaces (often resulting from clipping by the bounding
-box) are triangulated at the voxel size resolution, and these can be unified into a single face by
-passing the vnf structure to [`vnf_unify_faces()`](vnf.scad#function-vnf_unify_faces). These steps can be computationally expensive
-and are not normally necessary.
+For isosurfaces and 3D metaballs, the point list in the generated VNF structure contains many
+duplicated points. This is normally not a problem for rendering the shape, but machine roundoff
+differences may result in Manifold issuing warnings when doing the final render, causing
+rendering to abort if you have enabled the "stop on first warning" setting. You can prevent
+this by passing the VNF through [`vnf_quantize()`](vnf.scad#function-vnf_quantize) using a quantization of 1e-7, or you can
+pass the VNF structure into [`vnf_merge_points()`](vnf.scad#function-vnf_merge_points), which also removes the duplicates.
+Additionally, flat surfaces (often resulting from clipping by the bounding box) are
+triangulated at the voxel size resolution, and these can be unified into a single face by
+passing the vnf structure to [`vnf_unify_faces()`](vnf.scad#function-vnf_unify_faces). These steps can be computationally
+expensive and are not normally necessary.
 
 To use, add the following lines to the beginning of your file:
 
@@ -68,160 +70,169 @@ To use, add the following lines to the beginning of your file:
 
 ![Metaball animation](https://raw.githubusercontent.com/BelfrySCAD/BOSL2/master/images/metaball_demo.gif)
 
-[Metaballs](https://en.wikipedia.org/wiki/Metaballs), also known as "blobby objects",
-can produce smoothly varying blobs and organic forms. You create metaballs by placing metaball
+[Metaballs](https://en.wikipedia.org/wiki/Metaballs), also known as "blobby objects", can
+produce smoothly varying blobs and organic forms. You create metaballs by placing metaball
 objects at different locations. These objects have a basic size and shape when placed in
 isolation, but if another metaball object is nearby, the two objects interact, growing larger
 and melding together. The closer the objects are, the more they blend and meld.
 
-The `metaballs()` module and function produce scenes of 3D metaballs. The `metaballs2d()` module and
-function produces scenes of 2D metaballs. The metaball specification method, tranformations, bounding box,
-and other parameters are used the say way in 3D and 2D, but in 2D, pixels replace voxels. This
-introductory section describes features common to both 3D and 2D cases.
+The `metaballs()` module and function produce scenes of 3D metaballs. The `metaballs2d()`
+module and function produces scenes of 2D metaballs. The metaball specification method,
+tranformations, bounding box, and other parameters are used the say way in 3D and 2D, but in
+2D, pixels replace voxels. This introductory section describes features common to both 3D and
+2D cases.
 
 <a name="metaball-parameters"></a>
 ***Parameters common to 3D and 2D metaballs***
 
-**Parameter `spec`:** The simplest metaball specification is a 1D list of alternating transformation matrices and
-metaball functions: `[trans0, func0, trans1, func1, ... ]`, passed as the `spec` parameter.
-Each transformation matrix you supply can be constructed using the usual transformation commands
-such as [`up()`](transforms.scad#functionmodule-up), [`right()`](transforms.scad#functionmodule-right), [`back()`](transforms.scad#functionmodule-back), [`move()`](transforms.scad#functionmodule-move), [`scale()`](transforms.scad#functionmodule-scale), [`rot()`](transforms.scad#functionmodule-rot) and so on. You can
-multiply the transformations together, similar to how the transformations can be applied
-to regular objects in OpenSCAD. For example, to transform an object in regular OpenSCAD you
-might write `up(5) zrot(45) scale(4)`. You would provide that transformation
-as the transformation matrix `up(5) * zrot(45) * scale(4)`. You can use
-scaling to produce an ellipsoid from a sphere, and you can even use [`skew()`](transforms.scad#functionmodule-skew) if desired.
-When no transformation is needed, give `IDENT` as the transformation.
+**Parameter `spec`:** The simplest metaball specification is a 1D list of alternating
+transformation matrices and metaball functions: `[trans0, func0, trans1, func1, ... ]`, passed
+as the `spec` parameter. Each transformation matrix you supply can be constructed using the
+usual transformation commands such as [`up()`](transforms.scad#functionmodule-up), [`right()`](transforms.scad#functionmodule-right), [`back()`](transforms.scad#functionmodule-back), [`move()`](transforms.scad#functionmodule-move),
+[`scale()`](transforms.scad#functionmodule-scale), [`rot()`](transforms.scad#functionmodule-rot) and so on. You can multiply the transformations together, similar to how
+the transformations can be applied to regular objects in OpenSCAD. For example, to transform an
+object in regular OpenSCAD you might write `up(5) zrot(45) scale(4)`. You would provide that
+transformation as the transformation matrix `up(5) * zrot(45) * scale(4)`. You can use scaling
+to produce an ellipsoid from a sphere, and you can even use [`skew()`](transforms.scad#functionmodule-skew) if desired. When no
+transformation is needed, give `IDENT` as the transformation.
 
-The `spec` parameter is flexible. It doesn't have to be just a list of alternating transformation
-matrices and metaball functions. It can also be a list of alternating transforms and *other specs*,
-as `[trans0, spec0, trans1, spec1, ...]`, in which `spec0`, `spec1`, etc. can be one of:
+The `spec` parameter is flexible. It doesn't have to be just a list of alternating
+transformation matrices and metaball functions. It can also be a list of alternating transforms
+and *other specs*, as `[trans0, spec0, trans1, spec1, ...]`, in which `spec0`, `spec1`, etc.
+can be one of:
 * A built-in metaball function name as described below, such as `mb_sphere(r=10)`.
 * A function literal accepting a vector representing a point in space relative to the metaball's center.
 * An array containing a function literal and a debug VNF, as `[custom_func, [sign, vnf]]`, where `sign` is the sign of the metaball and `vnf` is the VNF to show in the debug view when `debug=true` is set.
 * Another spec array, for nesting metaball specs together.
 
-Nested metaball specs allow for complicated assemblies in which you can arrange components in a logical
-way, or repeat a structure with different transformation matrices. That is,
-instead of specifying a transform and function, you specify a transform and then another metaball
+Nested metaball specs allow for complicated assemblies in which you can arrange components in a
+logical way, or repeat a structure with different transformation matrices. That is, instead of
+specifying a transform and function, you specify a transform and then another metaball
 specification. For example, you could set `finger=[t0,f0,t1,f1,t2,f2]` and then set
-`hand=[u0,finger,u1,finger,...]` and then invoke `metaballs()` with `spec=[s0, hand]`. In effect, any
-metaball specification array can be treated as a single metaball in another specification array.
-This is a powerful technique that lets you make groups of metaballs that you can use as individual
-metaballs in other groups, and can make your code compact and simpler to understand. Keep in mind that
-nested components aren't independent; they still interact with all other components. See Example 24.
+`hand=[u0,finger,u1,finger,...]` and then invoke `metaballs()` with `spec=[s0, hand]`. In
+effect, any metaball specification array can be treated as a single metaball in another
+specification array. This is a powerful technique that lets you make groups of metaballs that
+you can use as individual metaballs in other groups, and can make your code compact and simpler
+to understand. Keep in mind that nested components aren't independent; they still interact with
+all other components. See Example 24.
 
-**Parameters `bounding_box` and grid units:** The metaballs are evaluated over a bounding box. The `bounding_box` parameter can be specified by
-its minimum and maximum corners: `[[xmin,ymin,zmin],[xmax,ymax,zmax]]` in 3D, or
-`[[xmin,ymin],[xmax,ymax]]` in 2D. The bounding box can also be specified as a scalar size of a cube (in 3D)
-or square (in 2D) centered on the origin. The contributions from **all**  metaballs, even those outside
-the box, are evaluated over the bounding box.
+**Parameters `bounding_box` and grid units:** The metaballs are evaluated over a bounding box.
+The `bounding_box` parameter can be specified by its minimum and maximum corners:
+`[[xmin,ymin,zmin],[xmax,ymax,zmax]]` in 3D, or `[[xmin,ymin],[xmax,ymax]]` in 2D. The bounding
+box can also be specified as a scalar size of a cube (in 3D) or square (in 2D) centered on the
+origin. The contributions from **all**  metaballs, even those outside the box, are evaluated
+over the bounding box.
 
-This bounding box is divided into grid units, specified as `voxel_size` in 3D or `pixel_size` in 2D,
-which can be a scalar or a vector size.
-Alternately, you can set the grid count (`voxel_count` or `pixel_count`) to fit approximately the
-specified number of grid units into the bounding box.
+This bounding box is divided into grid units, specified as `voxel_size` in 3D or `pixel_size`
+in 2D, which can be a scalar or a vector size. Alternately, you can set the grid count
+(`voxel_count` or `pixel_count`) to fit approximately the specified number of grid units into
+the bounding box.
 
-Objects in the scene having any dimension smaller than the grid spacing may not
-be displayed, so if objects seem to be missing, try making the grid units smaller or the grid count
-larger. By default, if the voxel size or pixel size doesn't exactly divide your specified bounding box,
-then the bounding box is enlarged to contain whole grid units, and centered on your requested box.
-Alternatively, you may set `exact_bounds=true`, which causes the grid units to adjust to fit instead,
-resulting in non-square grid units. Either way, if the bounding box clips a metaball and `closed=true`
-(the default), the object is closed at the intersection. Setting `closed=false` causes the object to end
-at the bounding box. In 3D, this results in a non-manifold shape with holes, exposing the inside of the
-object. In 2D, this results in an open-ended contour path with higher values on the right with respect to
-the path direction.
+Objects in the scene having any dimension smaller than the grid spacing may not be displayed,
+so if objects seem to be missing, try making the grid units smaller or the grid count larger.
+By default, if the voxel size or pixel size doesn't exactly divide your specified bounding box,
+then the bounding box is enlarged to contain whole grid units, and centered on your requested
+box. Alternatively, you may set `exact_bounds=true`, which causes the grid units to adjust to
+fit instead, resulting in non-square grid units. Either way, if the bounding box clips a
+metaball and `closed=true` (the default), the object is closed at the intersection. Setting
+`closed=false` causes the object to end at the bounding box. In 3D, this results in a
+non-manifold shape with holes, exposing the inside of the object. In 2D, this results in an
+open-ended contour path with higher values on the right with respect to the path direction.
 
-For metaballs with flat surfaces or sides, avoid letting any side of the bounding box coincide with one
-of these flat surfaces or sides, otherwise unpredictable triangulation around the edge may result.
+For metaballs with flat surfaces or sides, avoid letting any side of the bounding box coincide
+with one of these flat surfaces or sides, otherwise unpredictable triangulation around the edge
+may result.
 
-**Parameter `isovalue`:** The `isovalue` parameter applies globally to **all** your metaballs and changes
-the appearance of your entire metaball object, possibly dramatically. It defaults to 1 and you don't usually
-need to change it. If you increase the isovalue, then all the objects in your model shrink, causing some melded
-objects to separate. If you decrease it, each metaball grows and melds more with others. As with `isosurface()`,
-a range may be specified for isovalue, which can result in hollow metaballs, although this isn't particularly
-useful except possibly in 2D.
+**Parameter `isovalue`:** The `isovalue` parameter applies globally to **all** your metaballs
+and changes the appearance of your entire metaball object, possibly dramatically. It defaults
+to 1 and you don't usually need to change it. If you increase the isovalue, then all the
+objects in your model shrink, causing some melded objects to separate. If you decrease it, each
+metaball grows and melds more with others. As with `isosurface()`, a range may be specified for
+isovalue, which can result in hollow metaballs, although this isn't particularly useful except
+possibly in 2D.
 
 ***Metaballs debug view***
 
 The module form of `metaballs()` and `metaballs2d()` can take a `debug` argument. When you set
-`debug=true`, the scene is rendered as a transparency (in 3D) or outline (in 2D) with the primitive
-metaball shapes shown inside, colored blue for positive, orange for negative, or gray for custom
-metaballs with no sign specified. These shapes are displayed at the sizes specified by the dimensional
-parameters in the corresponding metaball functions, regardless of isovalue. Setting `hide_debug=true` in
-individual metaball functions hides primitive shape from the debug view. Regardless the `debug` setting,
-child modules can access the metaball geometry via `$metaball_vnf` in 3D, or `$metaball_pathlist` in 2D.
+`debug=true`, the scene is rendered as a transparency (in 3D) or outline (in 2D) with the
+primitive metaball shapes shown inside, colored blue for positive, orange for negative, or gray
+for custom metaballs with no sign specified. These shapes are displayed at the sizes specified
+by the dimensional parameters in the corresponding metaball functions, regardless of isovalue.
+Setting `hide_debug=true` in individual metaball functions hides primitive shape from the debug
+view. Regardless the `debug` setting, child modules can access the metaball geometry via
+`$metaball_vnf` in 3D, or `$metaball_pathlist` in 2D.
 
-User-defined metaball functions are displayed by default as gray tetrahedrons (3D) or triangles (2D)
-with a corner radius of 5, unless you also designate a shape for your custom function, as described
-below in the documentation for [`metaballs()`](#functionmodule-metaballs) and [`metaballs2d()`](#functionmodule-metaballs2d).
+User-defined metaball functions are displayed by default as gray tetrahedrons (3D) or triangles
+(2D) with a corner radius of 5, unless you also designate a shape for your custom function, as
+described below in the documentation for [`metaballs()`](#functionmodule-metaballs) and [`metaballs2d()`](#functionmodule-metaballs2d).
 
 ***Metaballs run time***
 
-The size of the grid units (voxels or pixels) and size of the bounding box affects the run time, which can
-be long, especially in 3D.
-Smaller grid units produce a finer, smoother result at the expense of execution time. Larger grid units
-shorten execution time.
-The affect on run time is most evident for 3D metaballs, less so for 2D metaballs.
+The size of the grid units (voxels or pixels) and size of the bounding box affects the run
+time, which can be long, especially in 3D. Smaller grid units produce a finer, smoother result
+at the expense of execution time. Larger grid units shorten execution time. The effect on run
+time is most evident for 3D metaballs, less so for 2D metaballs.
 
-For example, in 3D, a voxel size of 1 with a bounding box volume of 200×200×200 may be slow because it
-requires the calculation and storage of eight million function values, and more processing and memory to
-generate the triangulated mesh.  On the other hand, a voxel size of 5 over a 100×100×100 bounding box
-requires only 8,000 function values and a modest computation time. A good rule is to keep the number
-of voxels below 10,000 for preview, and adjust the voxel size smaller for final rendering. If you don't
-specify `voxel_size` or `voxel_count`, then a default count of 10,000 voxels is used,
-which should be reasonable for initial preview.
+For example, in 3D, a voxel size of 1 with a bounding box volume of 200×200×200 may be slow
+because it requires the calculation and storage of eight million function values, and more
+processing and memory to generate the triangulated mesh.  On the other hand, a voxel size of 5
+over a 100×100×100 bounding box requires only 8,000 function values and a modest computation
+time. A good rule is to keep the number of voxels below 10,000 for preview, and adjust the
+voxel size smaller for final rendering. If you don't specify `voxel_size` or `voxel_count`,
+then a default count of 10,000 voxels is used, which should be reasonable for initial preview.
 
-In 2D, If you don't specify `pixel_size` or `pixel_count`, then a default count of 1024 pixels is used,
-which is reasonable for initial preview. You may find, however, that 2D metaballs are reasonably fast
-even at finer resolution.
+In 2D, If you don't specify `pixel_size` or `pixel_count`, then a default count of 1024 pixels
+is used, which is reasonable for initial preview. You may find, however, that 2D metaballs are
+reasonably fast even at finer resolution.
 
-Because a bounding box that is too large wastes time
-computing function values that are not needed, you can also set the parameter `show_stats=true` to get
-the actual bounds of the voxels intersected by the surface. With this information, you may be able to
-decrease run time, or keep the same run time but increase the resolution.
+Because a bounding box that is too large wastes time computing function values that are not
+needed, you can also set the parameter `show_stats=true` to get the actual bounds of the voxels
+intersected by the surface. With this information, you may be able to decrease run time, or
+keep the same run time but increase the resolution.
 
 ***Metaball functions and user defined functions***
 
-You can construct complicated metaball models using only the built-in metaball functions described in
-the documentation below for [`metaballs()`](#functionmodule-metaballs) and [`metaballs2d()`](#functionmodule-metaballs2d).
-However, you can create your own custom metaballs if desired.
+You can construct complicated metaball models using only the built-in metaball functions
+described in the documentation below for [`metaballs()`](#functionmodule-metaballs) and [`metaballs2d()`](#functionmodule-metaballs2d). However, you
+can create your own custom metaballs if desired.
 
-When multiple metaballs are in a model, their functions are summed and compared to the isovalue to
-determine the final shape of the metaball object.
-Each metaball is defined as a function of a vector that gives the value of the metaball function
-for that point in space. As is common in metaball implementations, we define the built-in metaballs
-using an inverse relationship where the metaball functions fall off as $1/d$, where $d$ is distance
-measured from the center or core of the metaball. The 3D spherical metaball and 2D circular metaball
-therefore have a simple basic definition as $f(v) = 1/\text{norm}(v)$. If we choose an isovalue $c$,
-then the set of points $v$ such that $f(v) >= c$ defines a bounded set; for example, a sphere with radius
-depending on the isovalue $c$. The default isovalue is $c=1$. Increasing the isovalue shrinks the object,
-and decreasing the isovalue grows the object.
+When multiple metaballs are in a model, their functions are summed and compared to the isovalue
+to determine the final shape of the metaball object. Each metaball is defined as a function of
+a vector that gives the value of the metaball function for that point in space. As is common in
+metaball implementations, we define the built-in metaballs using an inverse relationship where
+the metaball functions fall off as $1/d$, where $d$ is distance measured from the center or
+core of the metaball. The 3D spherical metaball and 2D circular metaball therefore have a
+simple basic definition as $f(v) = 1/\text{norm}(v)$. If we choose an isovalue $c$, then the
+set of points $v$ such that $f(v) >= c$ defines a bounded set; for example, a sphere with
+radius depending on the isovalue $c$. The default isovalue is $c=1$. Increasing the isovalue
+shrinks the object, and decreasing the isovalue grows the object.
 
 To adjust interaction strength, the influence parameter applies an exponent, so if `influence=a`
 then the decay becomes $1/d^{1/a}$. This means, for example, that if you set influence to
 0.5 you get a $1/d^2$ falloff. Changing this exponent changes how the balls interact.
 
-You can pass a custom function as a [function literal](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/User-Defined_Functions_and_Modules#Function_literals)
-that takes a vector as its first argument and returns a single numerical value.
-Generally, the function should return a scalar value that drops below the isovalue somewhere within your
-bounding box. If you want your custom metaball function to behave similar to to the built-in functions,
-the return value should fall off with distance as $1/d$. See `metaballs()` Examples 20, 21, and 22 for
-demonstrations of creating custom metaball functions. Example 22 also shows how to make a complete custom
-metaball function that handles the `influence` and `cutoff` parameters.
+You can pass a custom function as a
+[function literal](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/User-Defined_Functions_and_Modules#Function_literals)
+that takes a vector as its first argument and returns a single numerical value. Generally, the
+function should return a scalar value that drops below the isovalue somewhere within your
+bounding box. If you want your custom metaball function to behave similar to to the built-in
+functions, the return value should fall off with distance as $1/d$. See `metaballs()` Examples
+20, 21, and 22 for demonstrations of creating custom metaball functions. Example 22 also shows
+how to make a complete custom metaball function that handles the `influence` and `cutoff`
+parameters.
 
-By default, when `debug=true`, a custom 3D metaball function displays a gray tetrahedron with corner
-radius 5, and a custom 2D metaball function displays a gray triangle with corner radius 5.
-To specify a custom VNF for a custom function literal, enclose it in square brackets to make a  list with
-the function literal as the first element, and another list as the second element, for example:
+By default, when `debug=true`, a custom 3D metaball function displays a gray tetrahedron with
+corner radius 5, and a custom 2D metaball function displays a gray triangle with corner radius
+5. To specify a custom VNF for a custom function literal, enclose it in square brackets to make
+a  list with the function literal as the first element, and another list as the second element,
+for example:
 
 `[ function (point) custom_func(point, arg1,...), [sign, vnf] ]`
 
-where `sign` is the sign of the metaball and `vnf` is the VNF to show in the debug view when `debug=true`.
-For 2D metaballs, you would specify a polygon path instead of a VNF.
-The sign determines the color of the debug object: `1` is blue, `-1` is orange, and `0` is gray.
-See `metaballs()` Example 31 below for a demonstration of setting a VNF for a custom function.
+where `sign` is the sign of the metaball and `vnf` is the VNF to show in the debug view when
+`debug=true`. For 2D metaballs, you would specify a polygon path instead of a VNF. The sign
+determines the color of the debug object: `1` is blue, `-1` is orange, and `0` is gray. See
+`metaballs()` Example 31 below for a demonstration of setting a VNF for a custom function.
 
 ### Function/Module: metaballs()
 
@@ -233,82 +244,84 @@ See `metaballs()` Example 31 below for a demonstration of setting a VNF for a cu
 
 **Usage:** As a module
 
-- metaballs(spec, bounding_box, voxel_size, [isovalue=], [closed=], [exact_bounds=], [convexity=], [show_stats=], [show_box=], [debug=] ...) [ATTACHMENTS];
+- metaballs(spec, bounding_box, voxel_size, [voxel_count=], [isovalue=], [closed=], [exact_bounds=], [convexity=], [show_stats=], [show_box=], [debug=] ...) [ATTACHMENTS];
 
 **Usage:** As a function
 
-- vnf = metaballs(spec, bounding_box, voxel_size, [isovalue=], [closed=], [exact_bounds=], [convexity=], [show_stats=]);
+- vnf = metaballs(spec, bounding_box, voxel_size, [voxel_count=], [isovalue=], [closed=], [exact_bounds=], [convexity=], [show_stats=]);
 
 **Description:** 
 
 Computes a [VNF structure](vnf.scad) of a 3D metaball scene within a specified bounding box.
 
 See [metaball parameters](#metaball-parameters) for details on the primary parameters common to
-`metaballs()` and `metaballs2d()`. The `spec` parameter is described in more detail there. The `spec`
-parameter is a 1D list of alternating transforms and metaball functions; for example, the array
-`spec= [ left(9), mb_sphere(5), right(9), mb_sphere(5) ]` defines a scene with two spheres of radius
-5 shifted 9 units to the left and right of the origin. The `spec` parameter completely defines the
-metaballs in your scene, including their position, orientation, and scaling, as well as different shapes.
+`metaballs()` and `metaballs2d()`. The `spec` parameter is described in more detail there. The
+`spec` parameter is a 1D list of alternating transforms and metaball functions; for example,
+the array `spec= [ left(9), mb_sphere(5), right(9), mb_sphere(5) ]` defines a scene with two
+spheres of radius 5 shifted 9 units to the left and right of the origin. The `spec` parameter
+completely defines the metaballs in your scene, including their position, orientation, and
+scaling, as well as different shapes.
 
-You can create metaballs in a variety of standard shapes using the predefined functions
-listed below. If you wish, you can also create custom metaball shapes using your own functions
-(see Examples 20 and 21). For all of the built-in metaballs, three parameters are available to control
-the interaction of the metaballs with each other: `cutoff`, `influence`, and `negative`. These parameters
-apply to the individual metaball functions specified in your `spec` array; they are **not** parameters
-of `metaballs()`.
+You can create metaballs in a variety of standard shapes using the predefined functions listed
+below. If you wish, you can also create custom metaball shapes using your own functions (see
+Examples 20 and 21). For all of the built-in metaballs, three parameters are available to
+control the interaction of the metaballs with each other: `cutoff`, `influence`, and
+`negative`. These parameters apply to the individual metaball functions specified in your
+`spec` array; they are **not** parameters of `metaballs()`.
 
-The `cutoff` parameter specifies the distance beyond which the metaball has no interaction
-with other balls. When you apply `cutoff`, a smooth suppression factor begins
-decreasing the interaction strength at half the cutoff distance and reduces the interaction to
-zero at the cutoff. Note that the smooth decrease may cause the interaction to become negligible
-closer than the actual cutoff distance, depending on the voxel size and `influence` of the
-ball. Also, depending on the value of `influence`, a cutoff that ends in the middle of
-another ball can result in strange shapes, as shown in Example 17, with the metaball
-interacting on one side of the boundary and not interacting on the other side. If you scale
-a ball, the cutoff value is also scaled.
+The `cutoff` parameter specifies the distance beyond which the metaball has no interaction with
+other balls. When you apply `cutoff`, a smooth suppression factor begins decreasing the
+interaction strength at half the cutoff distance and reduces the interaction to zero at the
+cutoff. Note that the smooth decrease may cause the interaction to become negligible closer
+than the actual cutoff distance, depending on the voxel size and `influence` of the ball. Also,
+depending on the value of `influence`, a cutoff that ends in the middle of another ball can
+result in strange shapes, as shown in Example 17, with the metaball interacting on one side of
+the boundary and not interacting on the other side. If you scale a ball, the cutoff value is
+also scaled.
 
-The `influence` parameter adjusts the strength of the interaction that metaball objects have with
-each other. If you increase `influence` of one metaball from its default of 1, then that metaball
-interacts with others at a longer range, and surrounding balls grow bigger. The metaball with larger
-influence can also grow bigger because it couples more strongly with other nearby balls, but it
-can also remain nearly unchanged while influencing others when `isovalue` is greater than 1.
-Decreasing influence has the reverse effect. Small changes in influence can have a large
-effect; for example, setting `influence=2` dramatically increases the interactions at longer
-distances, and you may want to set the `cutoff` argument to limit the range influence.
-At the other exteme, small influence values can produce ridge-like artifacts or texture on the
-model. Example 14 demonstrates this effect. To avoid these artifacts, keep `influence` above about
-0.5 and consider using `cutoff` instead of using small influence.
+The `influence` parameter adjusts the strength of the interaction that metaball objects have
+with each other. If you increase `influence` of one metaball from its default of 1, then that
+metaball interacts with others at a longer range, and surrounding balls grow bigger. The
+metaball with larger influence can also grow bigger because it couples more strongly with other
+nearby balls, but it can also remain nearly unchanged while influencing others when `isovalue`
+is greater than 1. Decreasing influence has the reverse effect. Small changes in influence can
+have a large effect; for example, setting `influence=2` dramatically increases the interactions
+at longer distances, and you may want to set the `cutoff` argument to limit the range
+influence. At the other exteme, small influence values can produce ridge-like artifacts or
+texture on the model. Example 14 demonstrates this effect. To avoid these artifacts, keep
+`influence` above about 0.5 and consider using `cutoff` instead of using small influence.
 
 The `negative` parameter, if set to `true`, creates a negative metaball, which can result in
-hollows, dents, or reductions in size of other metaballs.
-Negative metaballs are never directly visible; only their effects are visible. The `influence`
-argument may also behave in ways you don't expect with a negative metaball. See Examples 16 and 17.
+hollows, dents, or reductions in size of other metaballs. Negative metaballs are never directly
+visible; only their effects are visible. The `influence` argument may also behave in ways you
+don't expect with a negative metaball. See Examples 16 and 17.
 
 ***Built-in metaball functions***
 
-Several metaballs are defined for you to use in your models.
-All of the built-in metaballs take positional and named parameters that specify the size of the
-metaball (such as height or radius). The size arguments are the same as those for the regular objects
-of the same type (e.g. a sphere accepts both `r` for radius and the named parameter `d=` for
-diameter). The size parameters always specify the size of the metaball **in isolation** with
-`isovalue=1`. The metaballs can grow much bigger than their specified sizes when they interact
-with each other. Changing `isovalue` also changes the sizes of metaballs. They grow bigger than their
-specified sizes, even in isolation, if `isovalue < 1` and smaller than their specified sizes if
-`isovalue > 1`.
+Several metaballs are defined for you to use in your models. All of the built-in metaballs take
+positional and named parameters that specify the size of the metaball (such as height or
+radius). The size arguments are the same as those for the regular objects of the same type
+(e.g. a sphere accepts both `r` for radius and the named parameter `d=` for diameter). The size
+parameters always specify the size of the metaball **in isolation** with `isovalue=1`. The
+metaballs can grow much bigger than their specified sizes when they interact with each other.
+Changing `isovalue` also changes the sizes of metaballs. They grow bigger than their specified
+sizes, even in isolation, if `isovalue < 1` and smaller than their specified sizes if `isovalue
+> 1`.
 
-The built-in metaball functions are listed below. As usual, arguments without a trailing `=` can be used positionally; arguments with a trailing `=` must be used as named arguments.
+The built-in metaball functions are listed below. As usual, arguments without a trailing `=`
+can be used positionally; arguments with a trailing `=` must be used as named arguments.
 
 * `mb_sphere(r|d=)` &mdash; spherical metaball, with radius `r` or diameter `d`.  You can create an ellipsoid using `scale()` as the last transformation entry of the metaball `spec` array.
 * `mb_cuboid(size, [squareness=])` &mdash; cuboid metaball with rounded edges and corners. The corner sharpness is controlled by the `squareness` parameter ranging from 0 (spherical) to 1 (cubical), and defaults to 0.5. The `size` parameter specifies the dimensions of the cuboid that circumscribes the rounded shape, which is tangent to the center of each cube face. The `size` parameter may be a scalar or a vector, as in [`cuboid()`](shapes3d.scad#module-cuboid). Except when `squareness=1`, the faces are always a little bit curved.
-* `mb_cyl(h|l|height|length, [r|d=], [r1=|d1=], [r2=|d2=], [rounding=])` &mdash; vertical cylinder or cone metaball with the same dimensional arguments as [`cyl()`](shapes3d.scad#functionmodule-cyl). At least one of the radius or diameter arguments is required. The `rounding` argument defaults to 0 (sharp edge) if not specified. Only one rounding value is allowed: the rounding is the same at both ends. For a fully rounded cylindrical shape, consider using `mb_disk()` or `mb_capsule()`, which are less flexible but have faster execution times.
-* `mb_disk(h|l|height|length, r|d=)` &mdash; flat disk with rounded edge, using the same dimensional arguments as [`cyl()`](shapes3d.scad#functionmodule-cyl). The diameter specifies the total diameter of the shape including the rounded sides, and must be greater than its height.
-* `mb_capsule(h|l|height|length, [r|d=]` &mdash; vertical cylinder with rounded caps, using the same dimensional arguments as [`cyl()`](shapes3d.scad#functionmodule-cyl). The object is a convex hull of two spheres. The height or length specifies the distance between the ends of the hemispherical caps.
+* `mb_cyl(h|l|height|length, [r|d=], [r1=|d1=], [r2=|d2=], [rounding=])` &mdash; vertical cylinder or cone metaball with similar dimensional arguments as [`cyl()`](shapes3d.scad#functionmodule-cyl). At least one of the radius or diameter arguments is required. The `rounding` argument defaults to 0 (sharp edge) if not specified. Only one rounding value is allowed: the rounding is the same at both ends. For a fully rounded cylindrical shape, consider using `mb_disk()` or `mb_capsule()`, which are less flexible but have faster execution times.
+* `mb_disk(h|l|height|length, r|d=)` &mdash; flat disk with rounded edge, using similar dimensional arguments as [`cyl()`](shapes3d.scad#functionmodule-cyl). The diameter specifies the total diameter of the shape including the rounded sides, and must be greater than its height.
+* `mb_capsule(h|l|height|length, [r|d=]` &mdash; vertical cylinder with rounded caps, using similar dimensional arguments as [`cyl()`](shapes3d.scad#functionmodule-cyl). The object is a convex hull of two spheres. The height or length specifies the distance between the ends of the hemispherical caps.
 * `mb_connector(p1, p2, [r|d=])` &mdash; a connecting rod of radius `r` or diameter `d` with hemispherical caps (like `mb_capsule()`), but specified to connect point `p1` to point `p2` (which must be different 3D coordinates). As with `mb_capsule()`, the object is a convex hull of two spheres. The points `p1` and `p2` are at the centers of the two round caps. The connectors themselves are still influenced by other metaballs, but it may be undesirable to have them influence others, or each other. If two connectors are connected, the joint may appear swollen unless `influence` or `cutoff` is reduced. Reducing `cutoff` is preferable if feasible, because reducing `influence` can produce interpolation artifacts.
 * `mb_torus([r_maj|d_maj=], [r_min|d_min=], [or=|od=], [ir=|id=])` &mdash; torus metaball oriented perpendicular to the z axis. You can specify the torus dimensions using the same arguments as [`torus()`](shapes3d.scad#functionmodule-torus); that is, major radius (or diameter) with `r_maj` or `d_maj`, and minor radius and diameter using `r_min` or `d_min`. Alternatively you can give the inner radius or diameter with `ir` or `id` and the outer radius or diameter with `or` or `od`. You must provide a combination of inputs that completely specifies the torus. If `cutoff` is applied, it is measured from the circle represented by `r_min=0`.
 * `mb_octahedron(size, [squareness=])` &mdash; octahedron metaball with rounded edges and corners. The corner sharpness is controlled by the `squareness` parameter ranging from 0 (spherical) to 1 (sharp), and defaults to 0.5. The `size` parameter specifies the tip-to-tip distance of the octahedron that circumscribes the rounded shape, which is tangent to the center of each octahedron face. The `size` parameter may be a scalar or a vector, as in [`octahedron()`](shapes3d.scad#functionmodule-octahedron). At `squareness=0`, the shape reduces to a sphere curcumscribed by the octahedron. Except when `squareness=1`, the faces are always curved.
 
-In addition to the dimensional arguments described above, all of the built-in functions accept the
-following named arguments:
+In addition to the dimensional arguments described above, all of the built-in functions accept
+the following named arguments:
 * `cutoff` &mdash; positive value giving the distance beyond which the metaball does not interact with other balls.  Cutoff is measured from the object's center. Default: INF
 * `influence` &mdash; a positive number specifying the strength of interaction this ball has with other balls.  Default: 1
 * `negative` &mdash; when true, creates a negative metaball. Default: false
@@ -316,15 +329,15 @@ following named arguments:
 
 ***Duplicated vertices***
 
-The point list in the generated VNF structure contains many duplicated points. This is normally not a
-problem for rendering the shape, but machine roundoff differences may result in Manifold issuing
-warnings when doing the final render, causing rendering to abort if you have enabled the "stop on
-first warning" setting. You can prevent this by passing the VNF through [`vnf_quantize()`](vnf.scad#function-vnf_quantize) using a
-quantization of 1e-7, or you can pass the VNF structure into [`vnf_merge_points()`](vnf.scad#function-vnf_merge_points), which also
-removes the duplicates. Additionally, flat surfaces (often resulting from clipping by the bounding
-box) are triangulated at the voxel size resolution, and these can be unified into a single face by
-passing the vnf structure to [`vnf_unify_faces()`](vnf.scad#function-vnf_unify_faces). These steps can be computationally expensive
-and are not normally necessary.
+The point list in the generated VNF structure contains many duplicated points. This is normally
+not a problem for rendering the shape, but machine roundoff differences may result in Manifold
+issuing warnings when doing the final render, causing rendering to abort if you have enabled
+the "stop on first warning" setting. You can prevent this by passing the VNF through
+[`vnf_quantize()`](vnf.scad#function-vnf_quantize) using a quantization of 1e-7, or you can pass the VNF structure into
+[`vnf_merge_points()`](vnf.scad#function-vnf_merge_points), which also removes the duplicates. Additionally, flat surfaces (often
+resulting from clipping by the bounding box) are triangulated at the voxel size resolution, and
+these can be unified into a single face by passing the vnf structure to [`vnf_unify_faces()`](vnf.scad#function-vnf_unify_faces).
+These steps can be computationally expensive and are not normally necessary.
 
 **Arguments:** 
 
@@ -336,7 +349,7 @@ and are not normally necessary.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`voxel_count`        | Approximate number of voxels in the bounding box. If `exact_bounds=true` then the voxels may not be cubes. Use with `show_stats=true` to see the corresponding voxel size. Default: 10000 (if `voxel_size` not set)
+`voxel_count`        | Approximate number of voxels in the bounding box. If `exact_bounds=true` then the voxels may not be cubes. Use with `show_stats=true` to see the corresponding voxel size. Default: 22^3 (10648) if `voxel_size` not set
 `isovalue`           | A scalar value specifying the isosurface value (threshold value) of the metaballs. At the default value of 1.0, the internal metaball functions are designd so the size arguments correspond to the size parameter (such as radius) of the metaball, when rendered in isolation with no other metaballs. You can also specify an isovalue range such as `[1,1.1]`, which creates hollow metaballs, where the hollow is evident when clipped by the bounding box. A scalar isovalue is equivalent to the range `[isovalue,INF]`. Default: 1.0
 `closed`             | When true, close the surface if it intersects the bounding box by adding a closing face. When false, do not add a closing face, possibly producing non-manfold metaballs with holes where the bounding box intersects them.  Default: true
 `exact_bounds`       | When true, shrinks voxels as needed to fit whole voxels inside the requested bounding box. When false, enlarges `bounding_box` as needed to fit whole voxels of `voxel_size`, and centers the new bounding box over the requested box. Default: false
@@ -1122,74 +1135,76 @@ Anchor Name | Position
 
 **Usage:** As a module
 
-- metaballs2d(spec, bounding_box, pixel_size, [isovalue=], [use_centers=], [smoothing=], [exact_bounds=], [show_stats=], [show_box=], [debug=] ...) [ATTACHMENTS];
+- metaballs2d(spec, bounding_box, pixel_size, [pixel_count=], [isovalue=], [use_centers=], [smoothing=], [exact_bounds=], [show_stats=], [show_box=], [debug=] ...) [ATTACHMENTS];
 
 **Usage:** As a function
 
-- region = metaballs2d(spec, bounding_box, pixel_size, [isovalue=], [closed=], [use_centers=], [smoothing=], [exact_bounds=], [show_stats=]);
+- region = metaballs2d(spec, bounding_box, pixel_size, [pixel_count=], [isovalue=], [closed=], [use_centers=], [smoothing=], [exact_bounds=], [show_stats=]);
 
 **Description:** 
 
 ![Metaball animation](https://raw.githubusercontent.com/BelfrySCAD/BOSL2/master/images/metaball_demo2d.gif)
 
-2D metaball shapes can be useful to create interesting polygons for extrusion. When invoked as a
-module, a 2D metaball scene is displayed. When called as a function, a [region](regions.scad) or list of
-[paths](paths.scad) is returned.
+2D metaball shapes can be useful to create interesting polygons for extrusion. When invoked as
+a module, a 2D metaball scene is displayed. When called as a function, a [region](regions.scad)
+or list of [paths](paths.scad) is returned.
 
 For a full explanation of metaballs, see [introduction](#section-metaballs) above. The
 specification method, tranformations, bounding box, and other parameters are the same as in 3D,
 but in 2D, pixels replace voxels.
 
 See [metaball parameters](#metaball-parameters) for details on the primary parameters common to
-`metaballs()` and `metaballs2d()`. The `spec` parameter is described in more detail there. The `spec`
-parameter is a 1D list of alternating transforms and metaball functions; for example, the array
-`spec= [ left(9), mb_circle(5), right(9), mb_circle(5) ]` defines a scene with two circles of radius
-5 shifted 9 units to the left and right of the origin. The `spec` parameter completely defines the
-metaballs in your scene, including their position, orientation, and scaling, as well as different shapes.
+`metaballs()` and `metaballs2d()`. The `spec` parameter is described in more detail there. The
+`spec` parameter is a 1D list of alternating transforms and metaball functions; for example,
+the array `spec= [ left(9), mb_circle(5), right(9), mb_circle(5) ]` defines a scene with two
+circles of radius 5 shifted 9 units to the left and right of the origin. The `spec` parameter
+completely defines the metaballs in your scene, including their position, orientation, and
+scaling, as well as different shapes.
 
 You can create 2D metaballs in a variety of standard shapes using the predefined functions
 listed below. If you wish, you can also create custom metaball shapes using your own functions.
-For all of the built-in 2D metaballs, three parameters are available to
-control the interaction of the metaballs with each other: `cutoff`, `influence`, and `negative`.
+For all of the built-in 2D metaballs, three parameters are available to control the interaction
+of the metaballs with each other: `cutoff`, `influence`, and `negative`.
 
-The `cutoff` parameter specifies the distance beyond which the metaball has no interaction
-with other balls. When you apply `cutoff`, a smooth suppression factor begins
-decreasing the interaction strength at half the cutoff distance and reduces the interaction to
-zero at the cutoff. Depending on the value of `influence`, a cutoff that ends in the middle of
-another ball can result in strange shapes, as shown in Example 9, with the metaball
-interacting on one side of the boundary and not interacting on the other side. If you scale
-a ball, the cutoff value is also scaled.
+The `cutoff` parameter specifies the distance beyond which the metaball has no interaction with
+other balls. When you apply `cutoff`, a smooth suppression factor begins decreasing the
+interaction strength at half the cutoff distance and reduces the interaction to zero at the
+cutoff. Depending on the value of `influence`, a cutoff that ends in the middle of another ball
+can result in strange shapes, as shown in Example 9, with the metaball interacting on one side
+of the boundary and not interacting on the other side. If you scale a ball, the cutoff value is
+also scaled.
 
-The `influence` parameter adjusts the strength of the interaction that metaball objects have with
-each other. If you increase `influence` of one metaball from its default of 1, then that metaball
-interacts with others at a longer range, and surrounding balls grow bigger. The metaball with larger
-influence can also grow bigger because it couples more strongly with other nearby balls, but it
-can also remain nearly unchanged while influencing others when `isovalue` is greater than 1.
-Decreasing influence has the reverse effect. Small changes in influence can have a large
-effect; for example, setting `influence=2` dramatically increases the interactions at longer
-distances, and you may want to set the `cutoff` argument to limit the range influence.
-At the other exteme, small influence values can produce ridge-like artifacts or texture on the
-model. Example 8 demonstrates this effect. To avoid these artifacts, keep `influence` above about
-0.5 and consider using `cutoff` instead of using small influence.
+The `influence` parameter adjusts the strength of the interaction that metaball objects have
+with each other. If you increase `influence` of one metaball from its default of 1, then that
+metaball interacts with others at a longer range, and surrounding balls grow bigger. The
+metaball with larger influence can also grow bigger because it couples more strongly with other
+nearby balls, but it can also remain nearly unchanged while influencing others when `isovalue`
+is greater than 1. Decreasing influence has the reverse effect. Small changes in influence can
+have a large effect; for example, setting `influence=2` dramatically increases the interactions
+at longer distances, and you may want to set the `cutoff` argument to limit the range
+influence. At the other exteme, small influence values can produce ridge-like artifacts or
+texture on the model. Example 8 demonstrates this effect. To avoid these artifacts, keep
+`influence` above about 0.5 and consider using `cutoff` instead of using small influence.
 
 The `negative` parameter, if set to `true`, creates a negative metaball, which can result in
-hollows, dents, or reductions in size of other metaballs.
-Negative metaballs are never directly visible; only their effects are visible. The `influence`
-argument may also behave in ways you don't expect with a negative metaball. See Examples 16 and 17.
+hollows, dents, or reductions in size of other metaballs. Negative metaballs are never directly
+visible; only their effects are visible. The `influence` argument may also behave in ways you
+don't expect with a negative metaball. See Examples 16 and 17.
 
 ***Built-in 2D metaball functions***
 
-Several metaballs are defined for you to use in your models.
-All of the built-in metaballs take positional and named parameters that specify the size of the
-metaball (such as height or radius). The size arguments are the same as those for the regular objects
-of the same type (e.g. a circle accepts both `r` for radius and the named parameter `d=` for
-diameter). The size parameters always specify the size of the metaball **in isolation** with
-`isovalue=1`. The metaballs can grow much bigger than their specified sizes when they interact
-with each other. Changing `isovalue` also changes the sizes of metaballs. They grow bigger than their
-specified sizes, even in isolation, if `isovalue < 1` and smaller than their specified sizes if
+Several metaballs are defined for you to use in your models. All of the built-in metaballs take
+positional and named parameters that specify the size of the metaball (such as height or
+radius). The size arguments are the same as those for the regular objects of the same type
+(e.g. a circle accepts both `r` for radius and the named parameter `d=` for diameter). The size
+parameters always specify the size of the metaball **in isolation** with `isovalue=1`. The
+metaballs can grow much bigger than their specified sizes when they interact with each other.
+Changing `isovalue` also changes the sizes of metaballs. They grow bigger than their specified
+sizes, even in isolation, if `isovalue < 1` and smaller than their specified sizes if
 `isovalue > 1`.
 
-The built-in 2D metaball functions are listed below. As usual, arguments without a trailing `=` can be used positionally; arguments with a trailing `=` must be used as named arguments.
+The built-in 2D metaball functions are listed below. As usual, arguments without a trailing `=`
+can be used positionally; arguments with a trailing `=` must be used as named arguments.
 
 * `mb_circle(r|d=)` &mdash; circular metaball, with radius `r` or diameter `d`.  You can create an ellipse using `scale()` as the last transformation entry of the metaball `spec` array.
 * `mb_rect(size, [squareness=])` &mdash; a square/circle hybrid known as a squircle, appearing as a square with rounded edges and corners. The corner sharpness is controlled by the `squareness` parameter ranging from 0 (circular) to 1 (square), and defaults to 0.5. The `size` parameter specifies the dimensions of the squircle that circumscribes the rounded shape, which is tangent to the center of each square side. The `size` parameter may be a scalar or a vector, as in [`squircle()`](shapes2d.scad#functionmodule-squircle). Except when `squareness=1`, the sides are always a little bit curved.
@@ -1207,18 +1222,19 @@ following named arguments:
 
 ***Closed and unclosed paths***
 
-The functional form of `metaballs2d()` supports a `closed` parameter. When `closed=true` (the default)
-and a polygon is clipped by the bounding box, the bounding box edges are included in the polygon. The
-resulting path list is a valid region with no duplicated vertices in any path. The module form of
-`metaballs2d()` always closes the polygons.
+The functional form of `metaballs2d()` supports a `closed` parameter. When `closed=true` (the
+default) and a polygon is clipped by the bounding box, the bounding box edges are included in
+the polygon. The resulting path list is a valid region with no duplicated vertices in any path.
+The module form of `metaballs2d()` always closes the polygons.
 
-When `closed=false`, paths that intersect the edge of the bounding box end at the bounding box. This
-means that the list of paths may include a mixture of closed and open paths. Regardless of whether
-any of the output paths are open, all closed paths have identical first and last points so that  closed and
-open paths can be distinguished. You can use [`are_ends_equal()`](comparisons.scad#function-are_ends_equal) to determine if a path is closed. A path
-list that includes open paths is not a region, because regions are lists of closed polygons. Duplicating the
-ends of closed paths can cause problems for functions such as [`offset()`](regions.scad#function-offset), which would complain about
-repeated points. You can pass a closed path to [`list_unwrap()`](comparisons.scad#function-list_unwrap) to remove the extra endpoint.
+When `closed=false`, paths that intersect the edge of the bounding box end at the bounding box.
+This means that the list of paths may include a mixture of closed and open paths. Regardless of
+whether any of the output paths are open, all closed paths have identical first and last points
+so that  closed and open paths can be distinguished. You can use [`are_ends_equal()`](comparisons.scad#function-are_ends_equal) to
+determine if a path is closed. A path list that includes open paths is not a region, because
+regions are lists of closed polygons. Duplicating the ends of closed paths can cause problems
+for functions such as [`offset()`](regions.scad#function-offset), which would complain about repeated points. You can pass a
+closed path to [`list_unwrap()`](comparisons.scad#function-list_unwrap) to remove the extra endpoint.
 
 **Arguments:** 
 
@@ -1471,76 +1487,83 @@ Anchor Type | What it is
 The isosurface of a function $f(x,y,z)$ is the set of points where $f(x,y,z)=c$ for some
 constant isovalue $c$.
 
-The contour of a function $f(x,y)$ is the set of points where $f(x,y)=c$ for some constant isovalue $c$.
-Considered in the context of an elevation map, the function returns an elevation associated with any $(x,y)$
-point, and the isovalue $c$ is a specific elevation at which to compute the contour paths.
-Any 2D cross-section of an isosurface is a contour.
+The contour of a function $f(x,y)$ is the set of points where $f(x,y)=c$ for some constant
+isovalue $c$. Considered in the context of an elevation map, the function returns an elevation
+associated with any $(x,y)$ point, and the isovalue $c$ is a specific elevation at which to
+compute the contour paths. Any 2D cross-section of an isosurface is a contour.
 
 <a name="isosurface-contour-parameters"></a>
 ***Parameters common to `isosurface()` and `contour()`***
 
-**Parameter `f` (function):** The [function literal](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/User-Defined_Functions_and_Modules#Function_literals)
-must take 3 parameters (x, y and z) for isosurface or two parameters (x and y) for contour, and must return a single numerical value.
-You can also define an isosurface or contour using an array of values instead of a function, in which
-case the isosurface or contour is the set of points equal to the isovalue as interpolated from the array.
-The array indices are in the order `[x][y][z]` in 3D, and `[x][y]` in 2D.
+**Parameter `f` (function):** The
+[function literal](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/User-Defined_Functions_and_Modules#Function_literals)
+must take 3 parameters (x, y and z) for isosurface or two parameters (x and y) for contour, and
+must return a single numerical value. You can also define an isosurface or contour using an
+array of values instead of a function, in which case the isosurface or contour is the set of
+points equal to the isovalue as interpolated from the array. The array indices are in the order
+`[x][y][z]` in 3D, and `[x][y]` in 2D.
 
-**Parameter `isovalue:`** The isovalue must be specified as a range `[c_min,c_max]`.
-The range can be finite or unbounded at one end, with either `c_min=-INF` or `c_max=INF`.
-For isosurface, the returned object is the set of points `[x,y,z]` that satisfy `c_min <= f(x,y,z) <= c_max`,
-or in 2D, the points `[x,y]` satisfying `c_min <= f(x,y) <= c_max`.  Strictly speaking, this means the
-isosurface and contour modules don't return a single contour or isovalue by the shape **bounded** by isosurfaces
-or contours.  If the function has values larger than `c_min` and values smaller than `c_max`, then the result
-is a shell object (3D) or ring object (2D) with two
-bounding surfaces/curves corresponding to the isovalues of `c_min` and `c_max`. If the function is smaller
-than `c_max` everywhere (which is true when `c_max = INF`), then no isosurface exists for `c_max`, so the object
-has only one bounding surface: the one defined by `c_min`. This can result in a bounded object&mdash;a sphere
-or circle&mdash;or an unbounded object such as all the points outside of a sphere out
-to infinity. A similar situation arises if the function is larger than `c_min` everywhere (which is true when
-`c_min = -INF`). Setting isovalue to `[-INF,c_max]` or `[c_min,INF]` always produces an object with a
-single bounding isosurface or contour, which itself can be unbounded. To obtain a bounded object, think about
+**Parameter `isovalue:`** The isovalue must be specified as a range `[c_min,c_max]`. The range
+can be finite or unbounded at one end, with either `c_min=-INF` or `c_max=INF`. For isosurface,
+the returned object is the set of points `[x,y,z]` that satisfy `c_min <= f(x,y,z) <= c_max`,
+or in 2D, the points `[x,y]` satisfying `c_min <= f(x,y) <= c_max`.  Strictly speaking, this
+means the isosurface and contour modules don't return a single contour or isovalue by the shape
+**bounded** by isosurfaces or contours.  If the function has values larger than `c_min` and
+values smaller than `c_max`, then the result is a shell object (3D) or ring object (2D) with
+two bounding surfaces/curves corresponding to the isovalues of `c_min` and `c_max`. If the
+function is smaller than `c_max` everywhere (which is true when `c_max = INF`), then no
+isosurface exists for `c_max`, so the object has only one bounding surface: the one defined by
+`c_min`. This can result in a bounded object&mdash;a sphere or circle&mdash;or an unbounded
+object such as all the points outside of a sphere out to infinity. A similar situation arises
+if the function is larger than `c_min` everywhere (which is true when `c_min = -INF`). Setting
+isovalue to `[-INF,c_max]` or `[c_min,INF]` always produces an object with a single bounding
+isosurface or contour, which itself can be unbounded. To obtain a bounded object, think about
 whether the function values inside your object are smaller or larger than your iso value. If
 the values inside are smaller, you produce a bounded object using `[-INF,c_max]`. If the values
-inside are larger, you get a bounded object using `[c_min,INF]`.  When your object is unbounded, it will
-be truncated at the bounded box, which can result in an object that looks like a simple cube.
+inside are larger, you get a bounded object using `[c_min,INF]`.  When your object is
+unbounded, it will be truncated at the bounded box, which can result in an object that looks
+like a simple cube.
 
-**Parameters `bounding_box` and grid units:** The isosurface or contour is evaluated over a bounding box. The
-`bounding_box` parameter can be specified by its minimum and maximum corners:
-`[[xmin,ymin,zmin],[xmax,ymax,zmax]]` in 3D, or `[[xmin,ymin],[xmax,ymax]]` in 2D. The bounding box can
-also be specified as a scalar of a cube (in 3D) or square (in 2D) centered on the origin.
+**Parameters `bounding_box` and grid units:** The isosurface or contour is evaluated over a
+bounding box. The `bounding_box` parameter can be specified by its minimum and maximum corners:
+`[[xmin,ymin,zmin],[xmax,ymax,zmax]]` in 3D, or `[[xmin,ymin],[xmax,ymax]]` in 2D. The bounding
+box can also be specified as a scalar of a cube (in 3D) or square (in 2D) centered on the
+origin.
 
-This bounding box is divided into grid units, specified as `voxel_size` in 3D or `pixel_size` in 2D,
-which can be a scalar or a vector size.
-Alternately, you can set the grid count (`voxel_count` or `pixel_count`) to fit approximately the
-specified number of grid units into the bounding box.
+This bounding box is divided into grid units, specified as `voxel_size` in 3D or `pixel_size`
+in 2D, which can be a scalar or a vector size. Alternately, you can set the grid count
+(`voxel_count` or `pixel_count`) to fit approximately the specified number of grid units into
+the bounding box.
 
-Features in the scene having any dimension smaller than the grid spacing may not
-be displayed, so if something seems to be missing, try making the grid units smaller or the grid count
-larger. By default, if the voxel size or pixel size doesn't exactly divide your specified bounding box,
-then the bounding box is enlarged to contain whole grid units, and centered on your requested box.
-Alternatively, you may set `exact_bounds=true` to cause the grid units to adjust in size to fit instead,
-resulting in non-square grid units.
+Features in the scene having any dimension smaller than the grid spacing may not be displayed,
+so if something seems to be missing, try making the grid units smaller or the grid count
+larger. By default, if the voxel size or pixel size doesn't exactly divide your specified
+bounding box, then the bounding box is enlarged to contain whole grid units, and centered on
+your requested box. Alternatively, you may set `exact_bounds=true` to cause the grid units to
+adjust in size to fit instead, resulting in non-square grid units.
 
-The isosurface or contour object is clipped by the bounding box.  The contour module always closes the shapes
-at the boundary to produce displayable polygons.  The isosurface module and the function forms
-accept a `closed` parameter.  Setting `closed=false` causes the closing segments or surfaces along the bounding
-box to be excluded from the model.  In 3D, this results in a non-manifold shape with holes, exposing the inside of the
-object. In 2D, this results in an open-ended contour path with higher values on the right with respect to
-the path direction.
+The isosurface or contour object is clipped by the bounding box.  The contour module always
+closes the shapes at the boundary to produce displayable polygons.  The isosurface module and
+the function forms accept a `closed` parameter.  Setting `closed=false` causes the closing
+segments or surfaces along the bounding box to be excluded from the model.  In 3D, this results
+in a non-manifold shape with holes, exposing the inside of the object. In 2D, this results in
+an open-ended contour path with higher values on the right with respect to the path direction.
 
 ***Isosurface and contour run time***
 
-The size of the voxels or pixels, and size of the bounding box affects the run time, which can be long.
-This is usually more noticeable in 3D than 2D. In 3D, a voxel size of 1 with a bounding box volume of
-200×200×200 may be slow because it requires the calculation and storage of eight million function values,
-and more processing and memory to generate the triangulated mesh. On the other hand, a voxel size of 5
-over a 100×100×100 bounding box requires only 8,000 function values and a modest computation time. A
-good rule is to keep the number of voxels below 10,000 for preview, and adjust the voxel size smaller
-for final rendering. If you don't specify voxel_size or voxel_count then metaballs uses a default
-voxel_count of 10000, which should be reasonable for initial preview. Because a bounding box that is too
-large wastes time computing function values that are not needed, you can also set the parameter
+The size of the voxels or pixels, and size of the bounding box affects the run time, which can
+be long. This is usually more noticeable in 3D than 2D. In 3D, a voxel size of 1 with a
+bounding box volume of 200×200×200 may be slow because it requires the calculation and storage
+of eight million function values, and more processing and memory to generate the triangulated
+mesh. On the other hand, a voxel size of 5 over a 100×100×100 bounding box requires only 8,000
+function values and a modest computation time. A good rule is to keep the number of voxels
+below 10,000 for preview, and adjust the voxel size smaller for final rendering. If you don't
+specify voxel_size or voxel_count then metaballs uses a default voxel_count of 22^3 (10,648),
+which should be reasonable for initial preview. Because a bounding box that is too large wastes
+time computing function values that are not needed, you can also set the parameter
 `show_stats=true` to get the actual bounds of the voxels intersected by the surface. With this
-information, you may be able to decrease run time, or keep the same run time but increase the resolution.
+information, you may be able to decrease run time, or keep the same run time but increase the
+resolution.
 
 ### Function/Module: isosurface()
 
@@ -1560,27 +1583,28 @@ information, you may be able to decrease run time, or keep the same run time but
 
 Computes a [VNF structure](vnf.scad) of an object bounded by an isosurface or a range between two isosurfaces, within a specified bounding box.
 
-See [Isosurface contour parameters](#isosurface-contour-parameters) for details about
-how the primary parameters work for isosurfaces.
+See [Isosurface contour parameters](#isosurface-contour-parameters) for details about how the
+primary parameters work for isosurfaces.
 
-**Why does my object appear as a cube?** If your object is unbounded, then when it intersects with
-the bounding box and `closed=true`, the result may appear to be a solid cube, because the clipping
-faces are all you can see and the bounding surface is hidden inside. Setting `closed=false` removes
-the bounding box faces and exposes the inside structure (with inverted faces). If you want the bounded
-object, you can correct this problem by changing your isovalue range. If you were using a finite range
-`[c1,c2]`, try changing it to `[c2,INF]` or `[-INF,c1]`. If you were using an unbounded range like
-`[c,INF]`, try switching the range to `[-INF,c]`.
+**Why does my object appear as a cube?** If your object is unbounded, then when it intersects
+with the bounding box and `closed=true`, the result may appear to be a solid cube, because the
+clipping faces are all you can see and the bounding surface is hidden inside. Setting
+`closed=false` removes the bounding box faces and exposes the inside structure (with inverted
+faces). If you want the bounded object, you can correct this problem by changing your isovalue
+range. If you were using a finite range `[c1,c2]`, try changing it to `[c2,INF]` or
+`[-INF,c1]`. If you were using an unbounded range like `[c,INF]`, try switching the range to
+`[-INF,c]`.
 
 **Manifold warnings:**
-The point list in the generated VNF structure contains many duplicated points. This is normally not a
-problem for rendering the shape, but machine roundoff differences may result in Manifold issuing
-warnings when doing the final render, causing rendering to abort if you have enabled the "stop on
-first warning" setting. You can prevent this by passing the VNF through [`vnf_quantize()`](vnf.scad#function-vnf_quantize) using a
-quantization of 1e-7, or you can pass the VNF structure into [`vnf_merge_points()`](vnf.scad#function-vnf_merge_points), which also
-removes the duplicates. Additionally, flat surfaces (often resulting from clipping by the bounding
-box) are triangulated at the voxel size resolution, and these can be unified into a single face by
-passing the vnf structure to [`vnf_unify_faces()`](vnf.scad#function-vnf_unify_faces). These steps can be computationally expensive
-and are not normally necessary.
+The point list in the generated VNF structure contains many duplicated points. This is normally
+not a problem for rendering the shape, but machine roundoff differences may result in Manifold
+issuing warnings when doing the final render, causing rendering to abort if you have enabled
+the "stop on first warning" setting. You can prevent this by passing the VNF through
+[`vnf_quantize()`](vnf.scad#function-vnf_quantize) using a quantization of 1e-7, or you can pass the VNF structure into
+[`vnf_merge_points()`](vnf.scad#function-vnf_merge_points), which also removes the duplicates. Additionally, flat surfaces (often
+resulting from clipping by the bounding box) are triangulated at the voxel size resolution, and
+these can be unified into a single face by passing the vnf structure to [`vnf_unify_faces()`](vnf.scad#function-vnf_unify_faces).
+These steps can be computationally expensive and are not normally necessary.
 
 **Arguments:** 
 
@@ -1593,11 +1617,11 @@ and are not normally necessary.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`voxel_count`        | Approximate number of voxels in the bounding box. If `exact_bounds=true` then the voxels may not be cubes. Use with `show_stats=true` to see the corresponding voxel size. Default: 10000 (if `voxel_size` not set)
+`voxel_count`        | Approximate number of voxels in the bounding box. If `exact_bounds=true` then the voxels may not be cubes. Use with `show_stats=true` to see the corresponding voxel size. Default: 22^3 (10648) if `voxel_size` not set
 `closed`             | When true, close the surface if it intersects the bounding box by adding a closing face. When false, do not add a closing face and instead produce a non-manfold VNF that has holes.  Default: true
 `reverse`            | When true, reverses the orientation of the VNF faces. Default: false
 `exact_bounds`       | When true, shrinks voxels as needed to fit whole voxels inside the requested bounding box. When false, enlarges `bounding_box` as needed to fit whole voxels of `voxel_size`, and centers the new bounding box over the requested box. Default: false
-`show_stats`         | If true, display statistics in the console window about the isosurface: number of voxels that the surface passes through, number of triangles, bounding box of the voxels, and voxel-rounded bounding box of the surface, which may help you reduce your bounding box to improve speed. Enabling this parameter has a slight speed penalty. Default: false
+`show_stats`         | If true, display statistics in the console window about the isosurface: number of voxels that the surface passes through, number of triangles, VNF bounds, and voxel-rounded bounding box of the surface, which may help you reduce your bounding box to improve speed. Enabling this parameter has a slight speed penalty. Default: false
 `show_box`           | (Module only) display the requested bounding box as transparent. This box may appear slightly different than specified if the actual bounding box had to be expanded to accommodate whole voxels. Default: false
 `convexity`          | (Module only) Maximum number of times a line could intersect a wall of the shape. Affects preview only. Default: 6
 `cp`                 | (Module only) Center point for determining intersection anchors or centering the shape. Determines the base of the anchor vector. Can be "centroid", "mean", "box" or a 3D point.  Default: "centroid"
@@ -1908,45 +1932,17 @@ Anchor Name | Position
 
 **Usage:** As a function
 
-- region = contour(f, isovalue, bounding_box, pixel_size, [pixel_count=], [pc_centers=], [smoothing=], [closed=], [show_stats=]);
+- region = contour(f, isovalue, bounding_box, pixel_size, [pixel_count=], [use_centers=], [smoothing=], [closed=], [show_stats=]);
 
 **Description:** 
 
 Computes a [region](regions.scad) that contains one or more 2D contour [paths](paths.scad)
 within a bounding box at a single isovalue.
 
-See [Isosurface contour parameters](#isosurface-contour-parameters) for details about
-how the primary parameters work for contours.
+See [Isosurface contour parameters](#isosurface-contour-parameters) for details about how the
+primary parameters work for contours.
 
-To provide a function, you supply a [function literal](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/User-Defined_Functions_and_Modules#Function_literals)
-taking two parameters as input to define the grid coordinate location (e.g. `x,y`) and
-returning a single numerical value.
-You can also define an contour using a 2D array of values (i.e. a height map) instead of a
-function, in which case the contour is the set of points equal to the isovalue as interpolated
-from the array. The array indices are in the order `[x][y]` with `y` changing fastest.
-
-The contour is evaluated over a bounding box defined by its minimum and maximum corners,
-`[[xmin,ymin],[xmax,ymax]]`. This bounding box is divided into pixels of the specified
-`pixel_size`. Smaller pixels produce a finer, smoother result at the expense of execution time.
-If the pixel size doesn't exactly divide your specified bounding box, then the bounding box is
-enlarged to contain whole pixels, and centered on your requested box. If the bounding box clips
-the contour and `closed=true` (the default), additional edges are added along the edges of the
-bounds. Setting `closed=false` causes a clipped path to end at the bounding box.
-
-***Closed and unclosed paths***
-
-The module form of `contour()` always closes the polygons at the bounding box edges to produce
-valid polygons.  The functional form of `contour()` supports a `closed` parameter. When `closed=true` (the default)
-and a polygon is clipped by the bounding box, the bounding box edges are included in the polygon. The
-resulting path list is a valid region with no duplicated vertices in any path.
-
-When `closed=false`, paths that intersect the edge of the bounding box end at the bounding box. This
-means that the list of paths may include a mixture of closed and open paths. Regardless of whether
-any of the output paths are open, all closed paths have identical first and last points so that  closed and
-open paths can be distinguished. You can use [`are_ends_equal()`](comparisons.scad#function-are_ends_equal) to determine if a path is closed. A path
-list that includes open paths is not a region, because regions are lists of closed polygons. Duplicating the
-ends of closed paths can cause problems for functions such as [`offset()`](regions.scad#function-offset), which will complain about
-repeated points or produce incorrect results.  You can use [`list_unwrap()`](comparisons.scad#function-list_unwrap) to remove the extra endpoint.
+To provide a function, you supply a
 
 **Arguments:** 
 

@@ -12,8 +12,8 @@ To use, add the following lines to the beginning of your file:
 1. [Section: General Constants](#section-general-constants)
     - [`$slop`](#constant-slop) – The slop amount to make printed items fit closely. `0.0` by default.
     - [`get_slop()`](#function-get_slop) – Returns the $slop value.
-    - [`INCH`](#constant-inch) – A constant containing the  number of millimeters in an inch. `25.4`
-    - [`IDENT`](#constant-ident) – A constant containing the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+    - [`INCH`](#constant-inch) – A constant, the  number of millimeters in an inch. `25.4`
+    - [`IDENT`](#constant-ident) – A constant, the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 
 2. [Section: Directional Vectors](#section-directional-vectors)
     - [`LEFT`](#constant-left) – The left-wards (X-) direction vector constant `[-1,0,0]`.
@@ -86,7 +86,7 @@ definitions of the variable.  If you write code that uses `$slop` be sure to ref
 3. Take the plug and orient it so that the arrow points down, facing you.
 4. Starting with the hole with the largest number in front of it, insert the small end of the plug into the hole.
 5. If you can insert and remove the small end of the plug from the hole without much force, then try again with the hole with the next smaller number.
-6. Repeat step 5 until you have found the hole with the smallest number that the plug fits into without much force.
+6. Repeat the previous step until you have found the hole with the smallest number that the plug fits into without much force.
 7. The correct hole should hold the plug when the long block is turned upside-down.
 8. The number in front of that hole will indicate the `$slop` value that is ideal for your printer.
 9. Remember to set that slop value in your scripts after you include the BOSL2 library:  ie: `$slop = 0.15;`
@@ -190,20 +190,20 @@ definitions of the variable.  If you write code that uses `$slop` be sure to ref
 
 **Description:** 
 
-Returns the current $slop value, or the default value if the user did not set $slop.
+Returns the current $slop value or 0 if `$slop` is not set.
 Always access the `$slop` variable using this function.
 
 ---
 
 ### Constant: INCH
 
-**Synopsis:** A constant containing the  number of millimeters in an inch. `25.4`
+**Synopsis:** A constant, the  number of millimeters in an inch. `25.4`
 
 **Topics:** [Constants](Topics#constants)
 
 **Description:** 
 
-The number of millimeters in an inch.
+The exact number of millimeters in an inch.
 
 **Example 1:** 
 
@@ -227,7 +227,7 @@ The number of millimeters in an inch.
 
 ### Constant: IDENT
 
-**Synopsis:** A constant containing the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+**Synopsis:** A constant, the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 
 **Topics:** [Constants](Topics#constants), [Affine](Topics#affine), [Matrices](Topics#matrices), [Transforms](Topics#transforms)
 
@@ -430,9 +430,10 @@ Zero vector.  Centered.  [0,0,0]
 **Description:** 
 
 A shorthand for the named anchors "edge0", "top_edge0", "bot_edge0", etc.
-Use `EDGE(i)` to get "edge<i>".  Use `EDGE(TOP,i)` to get "top_edge<i>" and
-use `EDGE(BOT,i)` to get "bot_edge(i)".  You can also use
-`EDGE(CTR,i)` to get "edge<i>" and you can replace TOP or BOT with simply 1 or -1.
+Use `EDGE(i)` to get "edge<i>", or use `EDGE(direction,i)` where `direction` may
+be `TOP`, `BOT`, or `CENTER`, or the corresponding values `, 1, -1, or 0.  In this case
+the returned anchor will select the edge in the given direction:
+top_edge<i>", "bot_edge<i>" or "edge<i>".
 
 ---
 
@@ -491,7 +492,7 @@ Treat a line as a segment.  [true, true]
 
 **Description:** 
 
-Treat a line as a ray, based at the first point.  [true, false]
+Treat a line as a ray, based at the first point extending through the second point.  [true, false]
 
 **Example 1:** Usage with line\_intersection:
 

@@ -810,6 +810,10 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>[hsv](color.scad#functionmodule-hsv)(h,[s],[v],[a]) CHILDREN;</code>  &nbsp; &nbsp; <code>rgb = [hsv](color.scad#functionmodule-hsv)(h,[s],[v],[a]);</code>  
 
+><code>[lch](color.scad#functionmodule-lch)(l, c, h, [a], [sat=]) CHILDREN;</code>  &nbsp; &nbsp; <code>rgb = [lch](color.scad#functionmodule-lch)(l, c, h, [a], [sat=])</code>  
+
+><code>max\_c = [max\_chroma](color.scad#function-max_chroma)(l,h)</code>  
+
 
 ## LibFile: partitions.scad
 
@@ -1324,11 +1328,11 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Metaballs
 
-><code>[metaballs](isosurface.scad#functionmodule-metaballs)(spec, bounding\_box, voxel\_size, [isovalue=], [closed=], [exact\_bounds=], [convexity=], [show\_stats=], [show\_box=], [debug=] ...) [ATTACHMENTS];</code>  
-><code>vnf = [metaballs](isosurface.scad#functionmodule-metaballs)(spec, bounding\_box, voxel\_size, [isovalue=], [closed=], [exact\_bounds=], [convexity=], [show\_stats=]);</code>  
+><code>[metaballs](isosurface.scad#functionmodule-metaballs)(spec, bounding\_box, voxel\_size, [voxel\_count=], [isovalue=], [closed=], [exact\_bounds=], [convexity=], [show\_stats=], [show\_box=], [debug=] ...) [ATTACHMENTS];</code>  
+><code>vnf = [metaballs](isosurface.scad#functionmodule-metaballs)(spec, bounding\_box, voxel\_size, [voxel\_count=], [isovalue=], [closed=], [exact\_bounds=], [convexity=], [show\_stats=]);</code>  
 
-><code>[metaballs2d](isosurface.scad#functionmodule-metaballs2d)(spec, bounding\_box, pixel\_size, [isovalue=], [use\_centers=], [smoothing=], [exact\_bounds=], [show\_stats=], [show\_box=], [debug=] ...) [ATTACHMENTS];</code>  
-><code>region = [metaballs2d](isosurface.scad#functionmodule-metaballs2d)(spec, bounding\_box, pixel\_size, [isovalue=], [closed=], [use\_centers=], [smoothing=], [exact\_bounds=], [show\_stats=]);</code>  
+><code>[metaballs2d](isosurface.scad#functionmodule-metaballs2d)(spec, bounding\_box, pixel\_size, [pixel\_count=], [isovalue=], [use\_centers=], [smoothing=], [exact\_bounds=], [show\_stats=], [show\_box=], [debug=] ...) [ATTACHMENTS];</code>  
+><code>region = [metaballs2d](isosurface.scad#functionmodule-metaballs2d)(spec, bounding\_box, pixel\_size, [pixel\_count=], [isovalue=], [closed=], [use\_centers=], [smoothing=], [exact\_bounds=], [show\_stats=]);</code>  
 
 
 ### Section: Isosurfaces (3D) and contours (2D)
@@ -1337,7 +1341,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>vnf = [isosurface](isosurface.scad#functionmodule-isosurface)(f, isovalue, bounding\_box, voxel\_size, [voxel\_count=], [reverse=], [closed=], [exact\_bounds=], [show\_stats=]);</code>  
 
 ><code>[contour](isosurface.scad#functionmodule-contour)(f, isovalue, bounding\_box, pixel\_size, [pixel\_count=], [use\_centers=], [smoothing=], [exact\_bounds=], [show\_stats=], [show\_box=], ...) [ATTACHMENTS];</code>  
-><code>region = [contour](isosurface.scad#functionmodule-contour)(f, isovalue, bounding\_box, pixel\_size, [pixel\_count=], [pc\_centers=], [smoothing=], [closed=], [show\_stats=]);</code>  
+><code>region = [contour](isosurface.scad#functionmodule-contour)(f, isovalue, bounding\_box, pixel\_size, [pixel\_count=], [use\_centers=], [smoothing=], [closed=], [show\_stats=]);</code>  
 
 
 ## LibFile: math.scad

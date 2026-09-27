@@ -54,7 +54,7 @@ An index of topics, with related functions, modules, and constants.
 - [`down()`](transforms.scad#functionmodule-down) Func/Mod – Translates children downward (Z-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`frame_map()`](transforms.scad#functionmodule-frame_map) Func/Mod – Rotates and possibly skews children from one frame of reference to another. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`fwd()`](transforms.scad#functionmodule-fwd) Func/Mod – Translates children forward (Y-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
-- [`IDENT`](constants.scad#constant-ident) Const – A constant containing the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+- [`IDENT`](constants.scad#constant-ident) Const – A constant, the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`ident()`](linalg.scad#function-ident) Func – Return identity matrix.
 - [`is_rotation()`](linalg.scad#function-is_rotation) Func – Check if a transformation matrix represents a rotation.
 - [`left()`](transforms.scad#functionmodule-left) Func/Mod – Translates children leftward (X-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
@@ -373,11 +373,16 @@ An index of topics, with related functions, modules, and constants.
 
 - [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`lch()`](color.scad#functionmodule-lch) Func/Mod – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`max_chroma()`](color.scad#function-max_chroma) Func – Compute maximum chroma value for lightness and hue values in lch()
+- [`rainbow()`](color.scad#module-rainbow) Mod – Iterates through a list, displaying children in different colors. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 ### Colorspace
 
 - [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`lch()`](color.scad#functionmodule-lch) Func/Mod – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`max_chroma()`](color.scad#function-max_chroma) Func – Compute maximum chroma value for lightness and hue values in lch()
 
 ### Comparators
 
@@ -444,8 +449,8 @@ An index of topics, with related functions, modules, and constants.
 - [`FRONT`](constants.scad#constant-front) Const – The front-wards (Y-) direction vector constant `[0,-1,0]`.
 - [`FRONT`](constants.scad#constant-front) Const – The front-wards (Y-) direction vector constant `[0,-1,0]`.
 - [`FRONT`](constants.scad#constant-front) Const – The front-wards (Y-) direction vector constant `[0,-1,0]`.
-- [`IDENT`](constants.scad#constant-ident) Const – A constant containing the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
-- [`INCH`](constants.scad#constant-inch) Const – A constant containing the  number of millimeters in an inch. `25.4`
+- [`IDENT`](constants.scad#constant-ident) Const – A constant, the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+- [`INCH`](constants.scad#constant-inch) Const – A constant, the  number of millimeters in an inch. `25.4`
 - [`INF`](math.scad#constant-inf) Const – The floating point value for Infinite.
 - [`LEFT`](constants.scad#constant-left) Const – The left-wards (X-) direction vector constant `[-1,0,0]`.
 - [`LINE`](constants.scad#constant-line) Const – A constant for specifying an unbounded line in various geometry.scad functions.  `[false,false]`
@@ -1317,7 +1322,7 @@ An index of topics, with related functions, modules, and constants.
 - [`full_flatten()`](lists.scad#function-full_flatten) Func – Recursively flattens nested sublists into a single list of non-list values.
 - [`fwd()`](transforms.scad#functionmodule-fwd) Func/Mod – Translates children forward (Y-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`hstack()`](linalg.scad#function-hstack) Func – Make a new matrix by stacking matrices horizontally.
-- [`IDENT`](constants.scad#constant-ident) Const – A constant containing the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+- [`IDENT`](constants.scad#constant-ident) Const – A constant, the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`ident()`](linalg.scad#function-ident) Func – Return identity matrix.
 - [`is_matrix()`](linalg.scad#function-is_matrix) Func – Check if input is a numeric matrix or tensor, optionally of specified size
 - [`is_matrix_symmetric()`](linalg.scad#function-is_matrix_symmetric) Func – Checks if matrix is symmetric
@@ -2258,7 +2263,7 @@ An index of topics, with related functions, modules, and constants.
 - [`down()`](transforms.scad#functionmodule-down) Func/Mod – Translates children downward (Z-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`frame_map()`](transforms.scad#functionmodule-frame_map) Func/Mod – Rotates and possibly skews children from one frame of reference to another. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`fwd()`](transforms.scad#functionmodule-fwd) Func/Mod – Translates children forward (Y-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
-- [`IDENT`](constants.scad#constant-ident) Const – A constant containing the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+- [`IDENT`](constants.scad#constant-ident) Const – A constant, the 3D identity transformation matrix. <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`ident()`](linalg.scad#function-ident) Func – Return identity matrix.
 - [`is_rotation()`](linalg.scad#function-is_rotation) Func – Check if a transformation matrix represents a rotation.
 - [`left()`](transforms.scad#functionmodule-left) Func/Mod – Translates children leftward (X-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
