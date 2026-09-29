@@ -1,8 +1,14 @@
 # LibFile: color.scad
 
-HSV and HSL conversion, rainbow() module for coloring multiple objects.
-The recolor() and color_this() modules allow you to change the color
-of previously colored attachable objects.
+In OpenSCAD the `color()` module sets the color immutably for its geometry subtree:
+nested `color()` calls cannot override it. In BOSL2, [`recolor()`](#module-recolor) provides mutable
+coloring for attachable objects, so that descendants can change their colors.
+Use `mutable=false` when an immutable color is needed, including for geometry
+that is not attachable. The [`color_this()`](#module-color_this) module changes color at just one
+level, with descendants reverting to the previous color and alpha.
+
+The [`rainbow()`](#module-rainbow) module assigns different colors to items in a list, for example
+for debugging. This file also provides HSL, HSV, and D65 CIE LCh conversions.
 
 To use, add the following lines to the beginning of your file:
 
@@ -12,21 +18,20 @@ To use, add the following lines to the beginning of your file:
 
 1. [Section: Coloring Objects](#section-coloring-objects)
     - [`recolor()`](#module-recolor) – Sets the color for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`color_this()`](#module-color_this) – Sets the color for children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`color_this()`](#module-color_this) – Sets the color for attachable children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`rainbow()`](#module-rainbow) – Iterates through a list, displaying children in different colors. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`color_overlaps()`](#module-color_overlaps) – Shows ghostly children, with overlaps highlighted in color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 2. [Section: Setting Object Modifiers](#section-setting-object-modifiers)
-    - [`highlight()`](#module-highlight) – Sets # modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`highlight()`](#module-highlight) – Sets # modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`highlight_this()`](#module-highlight_this) – Apply # modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`ghost()`](#module-ghost) – Sets % modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`ghost()`](#module-ghost) – Sets % modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`ghost_this()`](#module-ghost_this) – Apply % modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 3. [Section: Colorspace Conversion](#section-colorspace-conversion)
-    - [`hsl()`](#functionmodule-hsl) – Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`hsv()`](#functionmodule-hsv) – Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`lch()`](#functionmodule-lch) – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`max_chroma()`](#function-max_chroma) – Compute maximum chroma value for lightness and hue values in lch()
+    - [`hsl()`](#functionmodule-hsl) – Converts HSL to RGB or colors children with an HSL color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`hsv()`](#functionmodule-hsv) – Converts HSV to RGB or colors children with an HSV color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`lch()`](#functionmodule-lch) – Converts D65 CIE LCh to sRGB or colors children with an LCh color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 
 ## Section: Coloring Objects
@@ -36,31 +41,49 @@ To use, add the following lines to the beginning of your file:
 
 **Synopsis:** Sets the color for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
-**Topics:** [Attachments](Topics#attachments)
+**Topics:** [Attachments](Topics#attachments), [Colors](Topics#colors)
 
-**See Also:** [color\_this()](#module-color_this), [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv)
+**See Also:** [color\_this()](#module-color_this), [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv), [lch()](#functionmodule-lch)
 
 **Usage:** 
 
-- recolor([c]) CHILDREN;
+- recolor([c], [a], [mutable=]) CHILDREN;
 
 **Description:** 
 
-Sets the color for attachable children and their descendants, down until another [`recolor()`](#module-recolor)
-or [`color_this()`](#module-color_this).  This only works with attachables and you cannot have any color() modules
-above it in any parents, only other [`recolor()`](#module-recolor) or [`color_this()`](#module-color_this) modules.  This works by
-setting the special `$color` variable, which attachable objects make use of to set the color.
+This is the BOSL2 replacement for `color()`.  Unlike `color()` it enables children
+to change their color even when a parent has set a color.
+With `mutable=true` (the default) it sets the color for attachable children and their descendants
+until another [`recolor()`](#module-recolor) or [`color_this()`](#module-color_this) changes it. This sets the special
+`$color` variable, which attachable objects use to apply the color.
+
+With `mutable=false` it behaves like the native module and applies an immutable color to all of the children and descendants.
+No operation performed by a child can override that color.
+
+A separate `a` specifies alpha and overrides alpha given in an RGBA vector.
+Each call replaces the alpha rather than multiplying alpha values.
+Omitting `c`, or giving `c="default"` sets the color to the default for your color scheme.
+
+The color can be an RGB vector with values between 0 and 1, or an RGBA vector that includes an alpha component.
+You can also give the name (as a string) for a standard
+web [color name](https://raw.githubusercontent.com/BelfrySCAD/BOSL2/master/scripts/openscad_colors.html), and
+in development snapshots after July 2026 you
+can use [xkcd colors](https://xkcd.com/color/rgb/) with the format `"xkcd:<name>"`.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`c`                  | Color name or RGBA vector.  Default: The default color in your color scheme.
+`c`                  | Color name, RGB vector, or RGBA vector. Default: the default color in your color scheme.
+`a`                  | Alpha from 0 (transparent) to 1 (opaque), overriding embedded alpha when supplied. Default: preserve embedded alpha, otherwise opaque. Ignored for the default color.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mutable`            | If true, use mutable attachable coloring. If false, apply immutable coloring to the complete child geometry. Default: true
 
 **Side Effects:** 
 
-- Changes the value of `$color`.
-- Sets the color of child attachments.
+- Sets `$color` to the color/alpha pair used by attachable objects.
 
 **Example 1:** 
 
@@ -81,33 +104,36 @@ setting the special `$color` variable, which attachable objects make use of to s
 
 ### Module: color\_this()
 
-**Synopsis:** Sets the color for children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+**Synopsis:** Sets the color for attachable children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
-**Topics:** [Attachments](Topics#attachments)
+**Topics:** [Attachments](Topics#attachments), [Colors](Topics#colors)
 
-**See Also:** [recolor()](#module-recolor), [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv)
+**See Also:** [recolor()](#module-recolor), [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv), [lch()](#functionmodule-lch)
 
 **Usage:** 
 
-- color_this([c]) CHILDREN;
+- color_this([c], [a]) CHILDREN;
 
 **Description:** 
 
-Sets the color for children at one level, reverting to the previous color for further descendants.
-This works only with attachables and you cannot have any color() modules above it in any parents,
-only recolor() or other color_this() modules.  This works using the `$color` and `$save_color` variables,
-which attachable objects make use of to set the color.
+Sets the color for attachable children at one level, reverting to the previous
+color and alpha for their descendants. This uses `$color` and
+`$save_color`, which attachable objects interpret. An enclosing native `color()`
+or immutable [`recolor()`](#module-recolor) cannot be overridden.
+
+As with [`recolor()`](#module-recolor), a separate `a` overrides alpha embedded in `c`.
+Omitting the color or giving `c="default"` selects the default color for your OpenSCAD color scheme.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`c`                  | Color name or RGBA vector.  Default: the default color in your color scheme
+`c`                  | Color name, RGB vector, or RGBA vector. Default: the default color in your color scheme.
+`a`                  | Alpha from 0 (transparent) to 1 (opaque), overriding any alpha specified in the `c` vector
 
 **Side Effects:** 
 
-- Changes the value of `$color` and `$save_color`.
-- Sets the color of child attachments.
+- Sets `$color` and saves the previous color/alpha pair in `$save_color`.
 
 **Example 1:** 
 
@@ -132,38 +158,49 @@ which attachable objects make use of to set the color.
 
 **Topics:** [Colors](Topics#colors), [List Handling](Topics#list-handling), [Debugging](Topics#debugging)
 
-**See Also:** [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv)
+**See Also:** [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv), [recolor()](#module-recolor), [color\_this()](#module-color_this)
 
 **Usage:** 
 
-- rainbow(list,[stride],[maxhues],[shuffle],[seed]) CHILDREN;
+- rainbow(list, [stride], [maxhues], [shuffle=], [seed=], [mutable=]) CHILDREN;
 
 **Description:** 
 
-Iterates over the list, invoking the children with different colors for each list item.  The color
-is set using the color() module, so this module is not compatible with [`recolor()`](#module-recolor) or
-[`color_this()`](#module-color_this).  You use the `$item` variable to control the display of different children.
-By default the colors are chosen as mathematically uniform hue steps in HSV using a different hue
-for every item in the list.  The `stride` specifies how big of a step to take between two adjacent
-items.  If `stride=1` then the step gives the next adjacent color, which may be very similar.  By
-default a stride that is coprime with the list length is chosen to maximize the used and distinguishability
-of nearby the available colors.
+Iterates over a list or string, invoking the children once per item. Use `$item`
+for the current item and `$idx` for its index. An empty input generates no children.
+Assigns color to each child using [`recolor()`](#module-recolor) with `mutable=true` by default.
+
+Colors use uniformly spaced HSV hues at full saturation and value. The `maxhues` parameter
+specifies the number hues to use and defaults to the number of items in `list`;
+colors repeat when there are more items than hues.
+The integer `stride` controls the step through those hues. A stride of 1 selects
+adjacent hues; a negative stride reverses traversal, and 0 repeats one hue.
+The default stride is a number near `maxhues` divided by the golden ratio and also
+coprime with `maxhues`.  This is meant to separate nearby colors while visiting
+every hue.  If you give a stride that has common factors with `maxhue` then
+some hues will be skipped.
+
+Set `shuffle=true` to shuffle the resulting color assignments.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`list`               | The list of items to iterate through.
-`stride`             | How big of a step to take through the available hue list between two adjacent items.  Default: see description
-`maxhues`            | max number of hues to use (to prevent lots of indistinguishable hues)
-`shuffle`            | if true then shuffle the hues in a random order.  Default: false
-`seed`               | seed to use for shuffle
+`list`               | List of items, or a string to iterate character by character.
+`stride`             | Integer step through the available hues. Default: see description.
+`maxhues`            | Positive integer number of available hues. Default: the input length, or 1 for empty input.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`shuffle`            | If true, shuffle the color assignments. Default: false
+`seed`               | Optional finite numeric random seed passed to [`shuffle()`](lists.scad#function-shuffle).
+`mutable`            | If true, use mutable attachable coloring. If false, color complete child geometry immutably. Default: true
 
 **Side Effects:** 
 
-- Sets the color to progressive values along the ROYGBIV spectrum for each item.
-- Sets `$idx` to the index of the current item in `list` that we want to show.
-- Sets `$item` to the current item in `list` that we want to show.
+- Sets the color of each item using {{hsv()}} and {{recolor()}}.
+- Sets `$idx` to the index of the current item.
+- Sets `$item` to the current item.
 
 **Example 1:** 
 
@@ -232,7 +269,7 @@ of nearby the available colors.
 **Description:** 
 
 Displays the given children in ghostly transparent gray, while the places where
-they overlap are highlighted with the given color.
+they overlap are highlighted with the given color. Uses immutable coloring.
 
 **Arguments:** 
 
@@ -274,7 +311,7 @@ they overlap are highlighted with the given color.
 
 ### Module: highlight()
 
-**Synopsis:** Sets # modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+**Synopsis:** Sets # modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 **Topics:** [Attachments](Topics#attachments), [Modifiers](Topics#modifiers), [Debugging](Topics#debugging)
 
@@ -295,7 +332,7 @@ Do not mix this with user supplied `#` modifiers anywhere in the geometry tree.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`highlight`          | If true set the descendents to use `#`; if false, disable `#` for descendents.  Default: true
+`highlight`          | If true set the descendants to use `#`; if false, disable `#` for descendants.  Default: true
 
 **Example 1:** 
 
@@ -323,7 +360,7 @@ Do not mix this with user supplied `#` modifiers anywhere in the geometry tree.
 
 **Description:** 
 
-Applies the `#` modifier to the children at a single level, reverting to the previous highlight state for further descendents.
+Applies the `#` modifier to the children at a single level, reverting to the previous highlight state for further descendants.
 This works only with attachables and you cannot give the `#` operator anywhere in the geometry tree.
 
 **Example 1:** 
@@ -341,7 +378,7 @@ This works only with attachables and you cannot give the `#` operator anywhere i
 
 ### Module: ghost()
 
-**Synopsis:** Sets % modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+**Synopsis:** Sets % modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 **Topics:** [Attachments](Topics#attachments), [Modifiers](Topics#modifiers), [Debugging](Topics#debugging)
 
@@ -362,7 +399,7 @@ Do not mix this with user supplied `%` modifiers anywhere in the geometry tree.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`ghost`              | If true set the descendents to use `%`; if false, disable `%` for descendents.  Default: true
+`ghost`              | If true set the descendants to use `%`; if false, disable `%` for descendants.  Default: true
 
 **Example 1:** 
 
@@ -390,7 +427,7 @@ Do not mix this with user supplied `%` modifiers anywhere in the geometry tree.
 
 **Description:** 
 
-Applies the `%` modifier to the children at a single level, reverting to the previous ghost state for further descendents.
+Applies the `%` modifier to the children at a single level, reverting to the previous ghost state for further descendants.
 This works only with attachables and you cannot give the `%` operator anywhere in the geometry tree.
 
 **Example 1:** 
@@ -410,36 +447,45 @@ This works only with attachables and you cannot give the `%` operator anywhere i
 
 ### Function/Module: hsl()
 
-**Synopsis:** Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+**Synopsis:** Converts HSL to RGB or colors children with an HSL color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 **Topics:** [Colors](Topics#colors), [Colorspace](Topics#colorspace)
 
-**See Also:** [hsv()](#functionmodule-hsv), [recolor()](#module-recolor), [color\_this()](#module-color_this)
+**See Also:** [hsv()](#functionmodule-hsv), [lch()](#functionmodule-lch), [recolor()](#module-recolor), [color\_this()](#module-color_this)
 
-**Usage:** 
+**Usage:** As a function
 
-- hsl(h,[s],[l],[a]) CHILDREN;
-- rgb = hsl(h,[s],[l],[a]);
+- rgb = hsl(h, [s], [l], [a]);
+
+**Usage:** As a module
+
+- hsl(h, [s], [l], [a], [mutable=]) CHILDREN;
+
+**Description:** 
+
 
 **Description:** 
 
 When called as a function, returns the `[R,G,B]` color for the given hue `h`, saturation `s`, and
 lightness `l` from the [HSL colorspace](https://en.wikipedia.org/wiki/HSL_and_HSV).  If you supply the `a` value then you'll get a length 4
-list `[R,G,B,A]`.  When called as a module, sets the color using the color() module to the given
-hue `h`, saturation `s`, and lightness `l` from the HSL colorspace.
+list `[R,G,B,A]`.  When called as a module, sets the color using [`recolor()`](#module-recolor) with `mutable=true` by default.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  | The hue, given as a value between 0 and 360.  0=red, 60=yellow, 120=green, 180=cyan, 240=blue, 300=magenta.
-`s`                  | The saturation, given as a value between 0 and 1.  0 = grayscale, 1 = vivid colors.  Default: 1
-`l`                  | The lightness, between 0 and 1.  0 = black, 0.5 = bright colors, 1 = white.  Default: 0.5
-`a`                  | Specifies the alpha channel as a value between 0 and 1.  0 = fully transparent, 1=opaque.  Default: 1
+`h`                  | Hue angle in degrees, wrapped mod 360. 0=red, 60=yellow, 120=green, 180=cyan, 240=blue, 300=magenta.
+`s`                  | Saturation from 0 (grayscale) to 1 (vivid colors). Default: 1
+`l`                  | Lightness from 0 (black) to 1 (white); 0.5 gives bright colors. Default: 0.5
+`a`                  | Alpha from 0 (transparent) to 1 (opaque). Default: 1 (opaque)
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mutable`            | Module only. Specifies whether color applies to children mutably or immutably.  Default: true
 
 **Side Effects:** 
 
-- When called as a module, sets the color of all children.
+- The module sets `$color` through {{recolor()}}.
 
 **Example 1:** 
 
@@ -456,7 +502,7 @@ hue `h`, saturation `s`, and lightness `l` from the HSL colorspace.
 
     include <BOSL2/std.scad>
     rgb = hsl(h=270,s=0.75,l=0.6);
-    color(rgb) cube(60, center=true);
+    recolor(rgb) cuboid(60);
 
 <br clear="all" /><br/>
 
@@ -464,16 +510,19 @@ hue `h`, saturation `s`, and lightness `l` from the HSL colorspace.
 
 ### Function/Module: hsv()
 
-**Synopsis:** Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+**Synopsis:** Converts HSV to RGB or colors children with an HSV color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 **Topics:** [Colors](Topics#colors), [Colorspace](Topics#colorspace)
 
-**See Also:** [hsl()](#functionmodule-hsl), [recolor()](#module-recolor), [color\_this()](#module-color_this)
+**See Also:** [hsl()](#functionmodule-hsl), [lch()](#functionmodule-lch), [recolor()](#module-recolor), [color\_this()](#module-color_this)
 
-**Usage:** 
+**Usage:** As a function
 
-- hsv(h,[s],[v],[a]) CHILDREN;
-- rgb = hsv(h,[s],[v],[a]);
+- rgb = hsv(h, [s], [v], [a]);
+
+**Usage:** As a module
+
+- hsv(h, [s], [v], [a], [mutable=]) CHILDREN;
 
 **Description:** 
 
@@ -482,19 +531,24 @@ value `v` from the [HSV colorspace](https://en.wikipedia.org/wiki/HSL_and_HSV).
 If you supply the `a` value then you'll get a length 4 list
 `[R,G,B,A]`.  When called as a module, sets the color using the color() module to the given hue
 `h`, saturation `s`, and value `v` from the HSV colorspace.
+When called as a module, sets the color using [`recolor()`](#module-recolor) with `mutable=true` by default.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  | The hue, given as a value between 0 and 360.  0=red, 60=yellow, 120=green, 180=cyan, 240=blue, 300=magenta.
-`s`                  | The saturation, given as a value between 0 and 1.  0 = grayscale, 1 = vivid colors.  Default: 1
-`v`                  | The value, between 0 and 1.  0 = darkest black, 1 = bright.  Default: 1
-`a`                  | Specifies the alpha channel as a value between 0 and 1.  0 = fully transparent, 1=opaque.  Default: 1
+`h`                  | Hue angle in degrees, wrapped mod 360. 0=red, 60=yellow, 120=green, 180=cyan, 240=blue, 300=magenta.
+`s`                  | Saturation from 0 (grayscale) to 1 (vivid colors). Default: 1
+`v`                  | Value from 0 (black) to 1 (full brightness). Default: 1
+`a`                  | Alpha from 0 (transparent) to 1 (opaque). Default: 1 (opaque)
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mutable`            | Module only. Specifies whether color applies to children mutably or immutably.  Default: true
 
 **Side Effects:** 
 
-- When called as a module, sets the color of all children.
+- The module sets `$color` through {{recolor()}}.
 
 **Example 1:** 
 
@@ -511,7 +565,7 @@ If you supply the `a` value then you'll get a length 4 list
 
     include <BOSL2/std.scad>
     rgb = hsv(h=270,s=0.75,v=0.9);
-    color(rgb) cube(60, center=true);
+    recolor(rgb) cube(60, center=true);
 
 <br clear="all" /><br/>
 
@@ -519,55 +573,75 @@ If you supply the `a` value then you'll get a length 4 list
 
 ### Function/Module: lch()
 
-**Synopsis:** Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+**Synopsis:** Converts D65 CIE LCh to sRGB or colors children with an LCh color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 **Topics:** [Colors](Topics#colors), [Colorspace](Topics#colorspace)
 
-**See Also:** [max\_chroma()](#function-max_chroma), [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv), [recolor()](#module-recolor), [color\_this()](#module-color_this)
+**See Also:** [hsl()](#functionmodule-hsl), [hsv()](#functionmodule-hsv), [recolor()](#module-recolor), [color\_this()](#module-color_this)
 
-**Usage:** 
+**Usage:** As a function
 
-- lch(l, c, h, [a], [sat=]) CHILDREN;
-- rgb = lch(l, c, h, [a], [sat=])
+- rgb = lch(l, c, h, [a], [clip=]);
+
+**Usage:** As a module
+
+- lch(l, c, h, [a], [clip=], [mutable=]) CHILDREN;
 
 **Description:** 
 
-When called as a function, returns the `[R,G,B]` color for the given lightness `l`, chroma `c`,
-and hue `h` from the CIE LCh colorspace.  If you supply the `a` value then you'll get a length 4
-list `[R,G,B,A]`.  When called as a module, sets the color using the color() module to the given
-lightness `l`, chroma `c`, and hue `h` from the CIE LCh colorspace.  Unlike HSL/HSV, equal steps in
-`l` and `h` correspond much more closely to equal steps in perceived lightness and hue, which makes
-LCh a better basis for generating sets of colors that need to look evenly distinguishable.
-The tradeoff is that `c` has no fixed maximum: the highest chroma displayable in
-sRGB depends on both `l` and `h`, so a chroma that looks vivid for one hue may be out of gamut for
-another.  If you give an out of bounds value for chroma then you'll get an error with the
-unrealizable RGB value shown.  If you'd rather work in a 0-1 dial similar to HSL/HSV's `s`,
-you can specify `sat=` and the chroma will be calculated as that fraction of the available
-maximum chroma at the given `l` and `h`.
+As a function, converts D65-referenced CIE LCh coordinates to sRGB `[R,G,B]`.
+If you give `a` it returns `[R,G,B,A]`. Lightness `l` uses the range 0-100,
+corresponding to CIE Lab lightness 0-100. Chroma `c` uses absolute CIE Lab
+units. Hue is an angle in the Lab a*-b* plane, not the HSL/HSV hue wheel.
+
+As a rough guide to hue, the fully saturated sRGB primaries are approximately
+| Color   | approx. h |
+|---------|-----------|
+| red     | 40°       |
+| yellow  | 103°      |
+| green   | 136°      |
+| cyan    | 196°      |
+| blue    | 306°      |
+| magenta | 328°      |
+
+Unlike HSL/HSV, these are not exact or fixed: which hue angle looks like a given
+named color shifts with `l` and `c`.  Unlike the [`hsl()`](#functionmodule-hsl) and [`hsv()`](#functionmodule-hsv) functions,
+this function follows the CIE Lab convention with values ranging from 0 to 100, not 0 to 1.
+
+For a given lightness and hue only some chroma values result in colors
+that can be represented in sRGB.  There is no simple way to identify which
+chroma values are valid, and it is not even a simple range of continuous
+values.  Your requested color is tested after conversion.  By default, if it
+is out of gamut you will get an error showing its RGB components.  If you set
+`clip=true` then the converted RGB values will be clipped into the valid range.
+Clipping can change the requested lightness and hue.
+
+When called as a module, sets the color using [`recolor()`](#module-recolor) with `mutable=true` by default.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | lightness, 0 (black) to 1 (white)
-`c`                  | chroma in absolute CIE Lab units.  0 = gray.  The max value (0-150 depending on hue and lightness) is the most vivid or saturated color
-`h`                  | The hue, given as a value between 0 and 360.  0=red, 60=yellow, 120=green, 180=cyan, 240=blue, 300=magenta.
-`a`                  | Specifies the alpha channel as a value between 0 and 1.  0 = fully transparent, 1=opaque.  Default: 1
+`l`                  | Lightness, CIE Lab L* from 0 (black) to 100 (white)
+`c`                  | Chroma in CIE Lab units. 0 is gray. There is no fixed upper limit; representability is tested in sRGB.
+`h`                  | Hue angle in degrees, wrapped modulo 360. 0 is the +a* axis, 90 is +b*, 180 is -a*, and 270 is -b*.
+`a`                  | Optional alpha from 0 (transparent) to 1 (opaque). Omitted by default from the function result; the module is opaque when omitted.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`sat`                | Value between 0 and 1 specifying chroma as a fraction of the maximum chroma available at this lightness and hue.
+`clip`               | If true, clamp out-of-gamut RGB components to [0,1]. Otherwise, assert an error for out-of-gamut colors beyond the roundoff tolerance. Default: false
+`mutable`            | Module only. If true, use mutable attachable coloring; if false, color complete child geometry immutably. Default: true
 
 **Side Effects:** 
 
-- When called as a module, sets the color of all children.
+- The module sets `$color` through {{recolor()}}.
 
 **Example 1:** 
 
 <img align="left" alt="lch() Example 1" src="images/color/lch.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    lch(l=0.6,c=45,h=120) sphere(d=60);
+    lch(l=60,c=45,h=120) sphere(d=60);
 
 <br clear="all" /><br/>
 
@@ -576,32 +650,28 @@ maximum chroma at the given `l` and `h`.
 <img align="left" alt="lch() Example 2" src="images/color/lch_2.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    rgb = lch(l=0.7,sat=0.9,h=270);
-    color(rgb) cube(60, center=true);
+    rgb = lch(l=70,c=30,h=270);
+    recolor(rgb) cube(60, center=true);
 
 <br clear="all" /><br/>
 
----
+**Example 3:** Clip an out-of-gamut color to displayable RGB.
 
-### Function: max\_chroma()
+<img align="left" alt="lch() Example 3" src="images/color/lch_3.png" width="320" height="240">
 
-**Synopsis:** Compute maximum chroma value for lightness and hue values in lch()
+    include <BOSL2/std.scad>
+    lch(l=50,c=150,h=0,clip=true) sphere(d=60);
 
-**Topics:** [Colors](Topics#colors), [Colorspace](Topics#colorspace)
+<br clear="all" /><br/>
 
-**See Also:** [lch()](#functionmodule-lch)
+**Example 4:** Apply alpha to the converted color.
 
-**Usage:** 
+<img align="left" alt="lch() Example 4" src="images/color/lch_4.png" width="320" height="240">
 
-- max_c = max_chroma(l,h)
+    include <BOSL2/std.scad>
+    lch(l=60,c=45,h=20,a=0.4) cuboid(40);
 
-**Description:** 
-
-Returns the maximum chroma (absolute CIE Lab units) achievable in sRGB
-at the given hue and lightness, before the color goes outside gamut.
-Useful for building custom palettes, or for gamut-boundary visualization.
-Note: this runs a root-find internally so if you need it for many (h,l)
-pairs it may be worth storing values.
+<br clear="all" /><br/>
 
 ---
 

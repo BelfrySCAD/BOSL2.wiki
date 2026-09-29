@@ -168,7 +168,7 @@ An index of topics, with related functions, modules, and constants.
 - [`attach_geom()`](attachments.scad#function-attach_geom) Func – Returns the internal geometry description of an attachable object.
 - [`attachable()`](attachments.scad#module-attachable) Mod – Manages the anchoring, spin, orientation, and attachments for an object.
 - [`change_anchors()`](attachments.scad#module-change_anchors) Mod – Changes the named anchors inherited from the parent
-- [`color_this()`](color.scad#module-color_this) Mod – Sets the color for children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`color_this()`](color.scad#module-color_this) Mod – Sets the color for attachable children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`conv_hull()`](attachments.scad#module-conv_hull) Mod – Performs a hull operation on the children using tags to determine what happens.
 - [`corner_mask()`](masks.scad#module-corner_mask) Mod – Attaches a 3d mask shape to the given corners of the parent. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`corner_profile()`](masks.scad#module-corner_profile) Mod – Rotationally extrudes a 2d edge profile into corner mask on the given corners of the parent. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -186,11 +186,11 @@ An index of topics, with related functions, modules, and constants.
 - [`force_tag()`](attachments.scad#module-force_tag) Mod – Assigns a tag to a non-attachable object.
 - [`frame_ref()`](attachments.scad#module-frame_ref) Mod – Shows axis orientation arrows. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`generic_airplane()`](attachments.scad#module-generic_airplane) Mod – Shows a generic airplane shape, useful for viewing orientations. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`ghost_this()`](color.scad#module-ghost_this) Mod – Apply % modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`hide()`](attachments.scad#module-hide) Mod – Hides attachable children with the given tags.
 - [`hide_this()`](attachments.scad#module-hide_this) Mod – Hides attachable children at the current level
-- [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`highlight_this()`](color.scad#module-highlight_this) Mod – Apply # modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`intersect()`](attachments.scad#module-intersect) Mod – Perform an intersection operation on children using tags rather than hierarchy to control what happens.
 - [`named_anchor()`](attachments.scad#function-named_anchor) Func – Creates an anchor data structure.
@@ -371,18 +371,18 @@ An index of topics, with related functions, modules, and constants.
 
 ### Colors
 
-- [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`lch()`](color.scad#functionmodule-lch) Func/Mod – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`max_chroma()`](color.scad#function-max_chroma) Func – Compute maximum chroma value for lightness and hue values in lch()
+- [`color_this()`](color.scad#module-color_this) Mod – Sets the color for attachable children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Converts HSL to RGB or colors children with an HSL color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Converts HSV to RGB or colors children with an HSV color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`lch()`](color.scad#functionmodule-lch) Func/Mod – Converts D65 CIE LCh to sRGB or colors children with an LCh color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`rainbow()`](color.scad#module-rainbow) Mod – Iterates through a list, displaying children in different colors. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`recolor()`](color.scad#module-recolor) Mod – Sets the color for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 ### Colorspace
 
-- [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`lch()`](color.scad#functionmodule-lch) Func/Mod – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`max_chroma()`](color.scad#function-max_chroma) Func – Compute maximum chroma value for lightness and hue values in lch()
+- [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Converts HSL to RGB or colors children with an HSL color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Converts HSV to RGB or colors children with an HSV color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`lch()`](color.scad#functionmodule-lch) Func/Mod – Converts D65 CIE LCh to sRGB or colors children with an LCh color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 ### Comparators
 
@@ -415,8 +415,10 @@ An index of topics, with related functions, modules, and constants.
 - [`are_ends_equal()`](comparisons.scad#function-are_ends_equal) Func – Returns true if the first and last items in a list are approximately equal.
 - [`compare_lists()`](comparisons.scad#function-compare_lists) Func – Compares two lists of values, possibly of different type.
 - [`compare_vals()`](comparisons.scad#function-compare_vals) Func – Compares two values, possibly of different type.
-- [`is_decreasing()`](comparisons.scad#function-is_decreasing) Func – Returns true if exery item in a list is less than the previous item.
+- [`is_decreasing()`](comparisons.scad#function-is_decreasing) Func – Returns true if every item in a list is less than the previous item.
 - [`is_increasing()`](comparisons.scad#function-is_increasing) Func – Returns true if every item in a list is greater than the previous item.
+- [`unique_approx()`](comparisons.scad#function-unique_approx) Func – Returns a subset whose retained items are pairwise separated by a tolerance.
+- [`unique_approx_indexed()`](comparisons.scad#function-unique_approx_indexed) Func – Returns indices of a subset whose retained items are separated by more than a tolerance.
 
 ### Complex Numbers
 
@@ -568,9 +570,9 @@ An index of topics, with related functions, modules, and constants.
 - [`expose_anchors()`](attachments.scad#module-expose_anchors) Mod – Used to show a transparent object with solid color anchor arrows.
 - [`frame_ref()`](attachments.scad#module-frame_ref) Mod – Shows axis orientation arrows. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`generic_airplane()`](attachments.scad#module-generic_airplane) Mod – Shows a generic airplane shape, useful for viewing orientations. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`ghost_this()`](color.scad#module-ghost_this) Mod – Apply % modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`highlight_this()`](color.scad#module-highlight_this) Mod – Apply # modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`rainbow()`](color.scad#module-rainbow) Mod – Iterates through a list, displaying children in different colors. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`shape_compare()`](utility.scad#module-shape_compare) Mod – Compares two child shapes. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -1054,7 +1056,7 @@ An index of topics, with related functions, modules, and constants.
 - [`group_sort()`](comparisons.scad#function-group_sort) Func – Returns a sorted list of groups of values.
 - [`idx()`](lists.scad#function-idx) Func – Returns a range useful for iterating over a list.
 - [`in_list()`](lists.scad#function-in_list) Func – Returns true if a value is in a list.
-- [`is_decreasing()`](comparisons.scad#function-is_decreasing) Func – Returns true if exery item in a list is less than the previous item.
+- [`is_decreasing()`](comparisons.scad#function-is_decreasing) Func – Returns true if every item in a list is less than the previous item.
 - [`is_homogeneous()`](lists.scad#function-is_homogeneous) Func – Returns true if all members of a list are of the same type.
 - [`is_homogeneous()`](lists.scad#function-is_homogeneous) Func – Returns true if all members of a list are of the same type.
 - [`is_increasing()`](comparisons.scad#function-is_increasing) Func – Returns true if every item in a list is greater than the previous item.
@@ -1103,6 +1105,8 @@ An index of topics, with related functions, modules, and constants.
 - [`split_region_at_region_crossings()`](regions.scad#function-split_region_at_region_crossings) Func – Splits [regions](Glossary#region) where [polygons](Glossary#polygon) touch and at intersections.
 - [`triplet()`](lists.scad#function-triplet) Func – Returns a list of overlapping consecutive triplets in a list.
 - [`unique()`](comparisons.scad#function-unique) Func – Returns a sorted list with all duplicates removed.
+- [`unique_approx()`](comparisons.scad#function-unique_approx) Func – Returns a subset whose retained items are pairwise separated by a tolerance.
+- [`unique_approx_indexed()`](comparisons.scad#function-unique_approx_indexed) Func – Returns indices of a subset whose retained items are separated by more than a tolerance.
 - [`unique_count()`](comparisons.scad#function-unique_count) Func – Returns a sorted list of unique items with counts.
 
 ### Lists
@@ -1399,9 +1403,9 @@ An index of topics, with related functions, modules, and constants.
 
 ### Modifiers
 
-- [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`ghost_this()`](color.scad#module-ghost_this) Mod – Apply % modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`highlight_this()`](color.scad#module-highlight_this) Mod – Apply # modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 
 ### Modular Hose

@@ -157,7 +157,7 @@ An index of Functions, Modules, and Constants by name.
 - [`clockwise_polygon()`](geometry.scad#function-clockwise_polygon) Func – Return clockwise version of a polygon.
 - [`closest_point()`](vectors.scad#function-closest_point) Func – Finds the closest point in a list of points.
 - [`color_overlaps()`](color.scad#module-color_overlaps) Mod – Shows ghostly children, with overlaps highlighted in color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`color_this()`](color.scad#module-color_this) Mod – Sets the color for children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`color_this()`](color.scad#module-color_this) Mod – Sets the color for attachable children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`column()`](linalg.scad#function-column) Func – Extract a column from a matrix.
 - [`combinations()`](lists.scad#function-combinations) Func – Returns a list of all combinations of the list entries.
 - [`compare_lists()`](comparisons.scad#function-compare_lists) Func – Compares two lists of values, possibly of different type.
@@ -384,7 +384,7 @@ An index of Functions, Modules, and Constants by name.
 - [`get_profile_shift()`](gears.scad#function-get_profile_shift) Func – Returns total profile shift needed to achieve a desired spacing between two gears
 - [`get_radius()`](utility.scad#function-get_radius) Func – Given various radii and diameters, returns the most specific radius.
 - [`get_slop()`](constants.scad#function-get_slop) Func – Returns the $slop value.
-- [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`ghost_this()`](color.scad#module-ghost_this) Mod – Apply % modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`glued_circles()`](shapes2d.scad#functionmodule-glued_circles) Func/Mod – Creates a shape of two circles joined by a curved waist. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`grid_copies()`](distributors.scad#functionmodule-grid_copies) Func/Mod – Places copies of children in an [X,Y] grid. <sup title="Can return a list of transformation matrices.">[<abbr>MatList</abbr>]</sup> <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
@@ -405,12 +405,12 @@ An index of Functions, Modules, and Constants by name.
 - [`hexagon()`](shapes2d.scad#functionmodule-hexagon) Func/Mod – Creates a regular hexagon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`hide()`](attachments.scad#module-hide) Mod – Hides attachable children with the given tags.
 - [`hide_this()`](attachments.scad#module-hide_this) Mod – Hides attachable children at the current level
-- [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`highlight_this()`](color.scad#module-highlight_this) Mod – Apply # modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`hirth()`](joiners.scad#module-hirth) Mod – Creates a Hirth face spline that locks together two cylinders. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Converts HSL to RGB or colors children with an HSL color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`hstack()`](linalg.scad#function-hstack) Func – Make a new matrix by stacking matrices horizontally.
-- [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Converts HSV to RGB or colors children with an HSV color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`hull()`](geometry.scad#function-hull) Func – Convex hull of a list of 2d or 3d points. <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
 - [`hull2d_path()`](geometry.scad#function-hull2d_path) Func – Convex hull of a list of 2d points.
 - [`hull3d_faces()`](geometry.scad#function-hull3d_faces) Func – Convex hull of a list of 3d points.
@@ -440,7 +440,7 @@ An index of Functions, Modules, and Constants by name.
 - [`is_collinear()`](geometry.scad#function-is_collinear) Func – Determine if points are collinear.
 - [`is_consistent()`](utility.scad#function-is_consistent) Func – Returns true if the argument is a list with consistent structure and finite numerical data.
 - [`is_coplanar()`](geometry.scad#function-is_coplanar) Func – Check if 3d points are coplanar and not collinear.
-- [`is_decreasing()`](comparisons.scad#function-is_decreasing) Func – Returns true if exery item in a list is less than the previous item.
+- [`is_decreasing()`](comparisons.scad#function-is_decreasing) Func – Returns true if every item in a list is less than the previous item.
 - [`is_def()`](utility.scad#function-is_def) Func – Returns true if `x` is not `undef`.
 - [`is_description()`](attachments.scad#function-is_description) Func – Check if its argument is a description
 - [`is_digit()`](strings.scad#function-is_digit) Func – Returns true if all characters in the string are decimal digits.
@@ -495,7 +495,7 @@ An index of Functions, Modules, and Constants by name.
 - [`last()`](lists.scad#function-last) Func – Returns the last item of a list.
 - [`law_of_cosines()`](trigonometry.scad#function-law_of_cosines) Func – Applies the Law of Cosines for an arbitrary triangle.
 - [`law_of_sines()`](trigonometry.scad#function-law_of_sines) Func – Applies the Law of Sines for an arbitrary triangle.
-- [`lch()`](color.scad#functionmodule-lch) Func/Mod – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`lch()`](color.scad#functionmodule-lch) Func/Mod – Converts D65 CIE LCh to sRGB or colors children with an LCh color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`lcm()`](math.scad#function-lcm) Func – Returns the Least Common Multiple of two or more integers.
 - [`LEFT`](constants.scad#constant-left) Const – The left-wards (X-) direction vector constant `[-1,0,0]`.
 - [`left()`](transforms.scad#functionmodule-left) Func/Mod – Translates children leftward (X-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
@@ -558,7 +558,6 @@ An index of Functions, Modules, and Constants by name.
 - [`mason_neck()`](bottlecaps.scad#module-mason_neck) Mod – Creates a threaded glass mason jar neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`matrix_inverse()`](linalg.scad#function-matrix_inverse) Func – General matrix inverse.
 - [`matrix_trace()`](linalg.scad#function-matrix_trace) Func – Compute the trace of a square matrix.
-- [`max_chroma()`](color.scad#function-max_chroma) Func – Compute maximum chroma value for lightness and hue values in lch()
 - [`max_index()`](comparisons.scad#function-max_index) Func – Returns the index of the maximum value in the given list.
 - [`max_length()`](lists.scad#function-max_length) Func – Given a list of sublists, returns the length of the longest sublist.
 - [`mean()`](math.scad#function-mean) Func – Returns the mean value of a list of values.
@@ -938,8 +937,8 @@ An index of Functions, Modules, and Constants by name.
 - [`u_sub()`](utility.scad#function-u_sub) Func – Returns the difference of 2 numbers if both are defined, otherwise returns undef.
 - [`union()`](regions.scad#functionmodule-union) Func/Mod – Performs a Boolean union operation. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`unique()`](comparisons.scad#function-unique) Func – Returns a sorted list with all duplicates removed.
-- [`unique_approx()`](comparisons.scad#function-unique_approx) Func
-- [`unique_approx_indexed()`](comparisons.scad#function-unique_approx_indexed) Func
+- [`unique_approx()`](comparisons.scad#function-unique_approx) Func – Returns a subset whose retained items are pairwise separated by a tolerance.
+- [`unique_approx_indexed()`](comparisons.scad#function-unique_approx_indexed) Func – Returns indices of a subset whose retained items are separated by more than a tolerance.
 - [`unique_count()`](comparisons.scad#function-unique_count) Func – Returns a sorted list of unique items with counts.
 - [`unit()`](vectors.scad#function-unit) Func – Returns the unit length of a given vector.
 - [`TOP`](constants.scad#constant-top) Const – The top-wards (Z+) direction vector constant `[0,0,1]`.

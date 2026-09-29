@@ -173,14 +173,19 @@ Returns a 4D vector/point from a 2D or 3D vector.
 
 **Description:** 
 
-Returns a list of 4D vectors/points from a list of 2D or 3D vectors/points.
+Returns a list of 4D vectors/points from a list of vectors/points of some other length.
+When the vectors are being extended, the `fill` parameter gives the value(s) to fill the missing coordinates with.
+If fill is a scalar the same value will be used everywhere, so a 2D vector `[3,4]` with `fill=7`
+becomes `[3,4,7,7]`.  If fill is a vector each vector in `points` is extended by the given
+vector.  So a 2D vector `[3,4]` with `fill=[7,8]` becomes `[3,4,7,8]`.  The length of `fill` must
+match the number of missing dimensions.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `points`             | A list of 2D or 3D points/vectors.
-`fill`               | Scalar value to fill missing values in vectors with.  Default: 0
+`fill`               | Value(s) to fill missing coordinates with: a scalar fills every missing coordinate with the same value; a vector supplies one fill value per missing coordinate (its length must match the number of missing dimensions).  Default: 0
 
 ---
 
@@ -219,9 +224,9 @@ Theta is the angle counter-clockwise of X+ on the XY plane.
 
     include <BOSL2/std.scad>
     xy = polar_to_xy(20,45);    // Returns: ~[14.1421365, 14.1421365]
-    xy = polar_to_xy(40,30);    // Returns: ~[34.6410162, 15]
-    xy = polar_to_xy([40,30]);  // Returns: ~[34.6410162, 15]
-    xy = polar_to_xy([[40,30],[20,120]]);  // Returns: ~[[34.6410162, 15], [-10, 17.3205]]
+    xy = polar_to_xy(40,30);    // Returns: ~[34.6410162, 20]
+    xy = polar_to_xy([40,30]);  // Returns: ~[34.6410162, 20]
+    xy = polar_to_xy([[40,30],[20,120]]);  // Returns: ~[[34.6410162, 20], [-10, 17.3205]]
 
 <br clear="all" /><br/>
 

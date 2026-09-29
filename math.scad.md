@@ -934,7 +934,7 @@ This operation is also known as "clamping" in other computer languages.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`m`                  | Value(s) to constrain. Can be a numerical value, a 1D vector, a 2D rectangular matrix, or a list of different-length vectors.
+`v`                  | Value(s) to constrain. Can be a numerical value, a 1D vector, a 2D rectangular matrix, or a list of different-length vectors.
 `minval`             | Minimum value to return. Set to `-INF` to unrestrict the minimum.
 `maxval`             | Maximum value to return. Set to `INF` to unrestrict the maximum.
 

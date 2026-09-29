@@ -3537,8 +3537,9 @@ Show an anchor orientation arrow.
 
 **Description:** 
 
-Used in combination with show_anchors() to display an object in transparent gray with its anchors in solid color.
-Children appear transparent and any anchor arrows drawn appear in solid color.
+Used in combination with show_anchors() to display an object transparently, in gray by default, with its anchors in solid color.
+Children appear transparent and any anchor arrows drawn appear in solid color.  If you use [`recolor()`](color.scad#module-recolor) before calling `expose_anchors()`
+then the children will be given the specified color.
 
 **Arguments:** 
 
@@ -3551,7 +3552,19 @@ Children appear transparent and any anchor arrows drawn appear in solid color.
 <img align="left" alt="expose\_anchors() Example 1" src="images/attachments/expose_anchors.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    expose_anchors() cube(50, center=true) show_anchors();
+    expose_anchors()
+      cube(50, center=true) show_anchors();
+
+<br clear="all" /><br/>
+
+**Example 2:** Changing the color of children, while anchor arrows stay their normal color.
+
+<img align="left" alt="expose\_anchors() Example 2" src="images/attachments/expose_anchors_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    recolor("green")
+      expose_anchors()
+        cube(50, center=true) show_anchors();
 
 <br clear="all" /><br/>
 

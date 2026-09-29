@@ -784,11 +784,11 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Coloring Objects
 
-><code>[recolor](color.scad#module-recolor)([c]) CHILDREN;</code>  
+><code>[recolor](color.scad#module-recolor)([c], [a], [mutable=]) CHILDREN;</code>  
 
-><code>[color\_this](color.scad#module-color_this)([c]) CHILDREN;</code>  
+><code>[color\_this](color.scad#module-color_this)([c], [a]) CHILDREN;</code>  
 
-><code>[rainbow](color.scad#module-rainbow)(list,[stride],[maxhues],[shuffle],[seed]) CHILDREN;</code>  
+><code>[rainbow](color.scad#module-rainbow)(list, [stride], [maxhues], [shuffle=], [seed=], [mutable=]) CHILDREN;</code>  
 
 ><code>[color\_overlaps](color.scad#module-color_overlaps)([color]) CHILDREN;</code>  
 
@@ -806,13 +806,14 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Colorspace Conversion
 
-><code>[hsl](color.scad#functionmodule-hsl)(h,[s],[l],[a]) CHILDREN;</code>  &nbsp; &nbsp; <code>rgb = [hsl](color.scad#functionmodule-hsl)(h,[s],[l],[a]);</code>  
+><code>rgb = [hsl](color.scad#functionmodule-hsl)(h, [s], [l], [a]);</code>  
+><code>[hsl](color.scad#functionmodule-hsl)(h, [s], [l], [a], [mutable=]) CHILDREN;</code>  
 
-><code>[hsv](color.scad#functionmodule-hsv)(h,[s],[v],[a]) CHILDREN;</code>  &nbsp; &nbsp; <code>rgb = [hsv](color.scad#functionmodule-hsv)(h,[s],[v],[a]);</code>  
+><code>rgb = [hsv](color.scad#functionmodule-hsv)(h, [s], [v], [a]);</code>  
+><code>[hsv](color.scad#functionmodule-hsv)(h, [s], [v], [a], [mutable=]) CHILDREN;</code>  
 
-><code>[lch](color.scad#functionmodule-lch)(l, c, h, [a], [sat=]) CHILDREN;</code>  &nbsp; &nbsp; <code>rgb = [lch](color.scad#functionmodule-lch)(l, c, h, [a], [sat=])</code>  
-
-><code>max\_c = [max\_chroma](color.scad#function-max_chroma)(l,h)</code>  
+><code>rgb = [lch](color.scad#functionmodule-lch)(l, c, h, [a], [clip=]);</code>  
+><code>[lch](color.scad#functionmodule-lch)(l, c, h, [a], [clip=], [mutable=]) CHILDREN;</code>  
 
 
 ## LibFile: partitions.scad
@@ -1962,7 +1963,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>list = [deduplicate](comparisons.scad#function-deduplicate)(list, [closed], [eps]);</code>  
 
-><code>new\_idxs = [deduplicate\_indexed](comparisons.scad#function-deduplicate_indexed)(list, indices, [closed], [eps]);</code>  
+><code>new\_idxs = [deduplicate\_indexed](comparisons.scad#function-deduplicate_indexed)(list, [indices], [closed], [eps]);</code>  
 
 ><code>[list\_wrap](comparisons.scad#function-list_wrap)(path, [eps]);</code>  
 
@@ -1974,7 +1975,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>ulist = [unique\_approx](comparisons.scad#function-unique_approx)(data, [eps]);</code>  
 
-><code>ulist = unique\_approx(data, [eps]);</code>  
+><code>indices = [unique\_approx\_indexed](comparisons.scad#function-unique_approx_indexed)(data, [eps]);</code>  
 
 
 ### Section: Sorting
@@ -1989,7 +1990,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>small = [list\_smallest](comparisons.scad#function-list_smallest)(list, k)</code>  
 
-><code>big = list\_biggest(list, k)</code>  
+><code>big = [list\_largest](comparisons.scad#function-list_largest)(list, k)</code>  
 
 
 ## LibFile: lists.scad

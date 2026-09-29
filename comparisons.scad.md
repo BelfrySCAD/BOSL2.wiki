@@ -19,7 +19,7 @@ To use, add the following lines to the beginning of your file:
     - [`all_equal()`](#function-all_equal) – Returns true if all items in a list are approximately equal to each other.
     - [`are_ends_equal()`](#function-are_ends_equal) – Returns true if the first and last items in a list are approximately equal.
     - [`is_increasing()`](#function-is_increasing) – Returns true if every item in a list is greater than the previous item.
-    - [`is_decreasing()`](#function-is_decreasing) – Returns true if exery item in a list is less than the previous item.
+    - [`is_decreasing()`](#function-is_decreasing) – Returns true if every item in a list is less than the previous item.
     - [`compare_vals()`](#function-compare_vals) – Compares two values, possibly of different type.
     - [`compare_lists()`](#function-compare_lists) – Compares two lists of values, possibly of different type.
 
@@ -35,8 +35,8 @@ To use, add the following lines to the beginning of your file:
     - [`list_unwrap()`](#function-list_unwrap) – Removes the last item of a list if its first and last values are equal.
     - [`unique()`](#function-unique) – Returns a sorted list with all duplicates removed.
     - [`unique_count()`](#function-unique_count) – Returns a sorted list of unique items with counts.
-    - [`unique_approx()`](#function-unique_approx)
-    - [`unique_approx_indexed()`](#function-unique_approx_indexed)
+    - [`unique_approx()`](#function-unique_approx) – Returns a subset whose retained items are pairwise separated by a tolerance.
+    - [`unique_approx_indexed()`](#function-unique_approx_indexed) – Returns indices of a subset whose retained items are separated by more than a tolerance.
 
 4. [Section: Sorting](#section-sorting)
     - [`sort()`](#function-sort) – Returns a sorted list.
@@ -104,7 +104,7 @@ Results are undefined if `a` and `b` are of different types, or if vectors or ma
 **Description:** 
 
 Returns true if its argument is approximately zero, to within `eps`.
-If passed a list returns true if all its entries are approximately equal to zero.
+If passed a nonempty list, returns true if all its entries are approximately zero.
 Otherwise, returns false.
 
 **Arguments:** 
@@ -121,6 +121,9 @@ Otherwise, returns false.
     b = all_zero(1e-3);  // Returns: false.
     c = all_zero([0,0,0]);  // Returns: true.
     d = all_zero([0,0,1e-3]);  // Returns: false.
+    e = all_zero(1,eps=1);       // Returns: true.
+    f = all_zero([1],eps=1);     // Returns: true.
+    g = all_zero(0,eps=0);       // Returns: true.
 
 <br clear="all" /><br/>
 
@@ -140,8 +143,8 @@ Otherwise, returns false.
 
 **Description:** 
 
-Returns true if its argument is finite and different from zero by `eps`.
-If passed a list returns true if all the entries of the list are finite numbers that are different from zero by `eps`.
+Returns true if the absolute value of its argument is greater than `eps`.
+If passed a nonempty list, returns true if all its entries have absolute value greater than `eps`.
 Otherwise, returns false.
 
 **Arguments:** 
@@ -159,6 +162,9 @@ Otherwise, returns false.
     c = all_nonzero([0,0,0]);  // Returns: false.
     d = all_nonzero([0,0,1e-3]);  // Returns: false.
     e = all_nonzero([1e-3,1e-3,1e-3]);  // Returns: true.
+    f = all_nonzero(1,eps=1);             // Returns: false.
+    g = all_nonzero([1],eps=1);           // Returns: false.
+    h = all_nonzero([0],eps=0);           // Returns: false.
 
 <br clear="all" /><br/>
 
@@ -418,7 +424,7 @@ evaluated character by character.
 
 ### Function: is\_decreasing()
 
-**Synopsis:** Returns true if exery item in a list is less than the previous item.
+**Synopsis:** Returns true if every item in a list is less than the previous item.
 
 **Topics:** [Comparisons](Topics#comparisons), [List Handling](Topics#list-handling)
 
@@ -612,7 +618,7 @@ If `all=true` then returns all the items that agree within `eps` and returns the
 -------------------- | ------------
 `start`              | The index to start searching from.  Default: 0
 `all`                | If true, returns a list of all matching item indices.  Default: false
-`eps`                | The maximum allowed floating point rounding error for numeric comparisons.  Default: 1e-9 (1e-9)
+`eps`                | The maximum allowed floating point rounding error for numeric comparisons.  Default: 1e-9
 
 **Example 1:** 
 
@@ -642,10 +648,11 @@ If `all=true` then returns all the items that agree within `eps` and returns the
 
 Removes consecutive duplicate items in a list.
 When `eps` is zero, the comparison between consecutive items is exact.
-Otherwise, when all list items and subitems are numbers, the comparison is within the tolerance `eps`.
-Unlike `unique()` only consecutive duplicates are removed and the list is *not* sorted.
-If `closed` is set to true then the first and last entries in `list` are treated as adjacent,
-so all trailing items that match `list[0]` are dropped.
+Otherwise, comparisons use [`approx()`](#function-approx), including recursive comparison of numeric lists.
+Unlike [`unique()`](#function-unique) only consecutive duplicates are removed and the list is *not* sorted.
+If `closed` is true, the last and first entries are also compared as adjacent items.
+If these comparisons would remove every item of nonempty input, one item is retained.
+Empty input is returned unchanged.
 
 **Arguments:** 
 
@@ -661,8 +668,10 @@ so all trailing items that match `list[0]` are dropped.
     a = deduplicate([8,3,4,4,4,8,2,3,3,8,8]);  // Returns: [8,3,4,8,2,3,8]
     b = deduplicate(closed=true, [8,3,4,4,4,8,2,3,3,8,8]);  // Returns: [8,3,4,8,2,3]
     c = deduplicate("Hello");  // Returns: "Helo"
-    d = deduplicate([[3,4],[7,2],[7,1.99],[1,4]],eps=0.1);  // Returns: [[3,4],[7,2],[1,4]]
+    d = deduplicate([[3,4],[7,2],[7,1.99],[1,4]],eps=0.1);  // Returns: [[3,4],[7,1.99],[1,4]]
     e = deduplicate([[7,undef],[7,undef],[1,4],[1,4+1e-12]],eps=0);    // Returns: [[7,undef],[1,4],[1,4+1e-12]]
+    f = deduplicate([7,7],closed=true);  // Returns: [7]
+    g = deduplicate("aaa",closed=true); // Returns: "a"
 
 <br clear="all" /><br/>
 
@@ -678,31 +687,41 @@ so all trailing items that match `list[0]` are dropped.
 
 **Usage:** 
 
-- new_idxs = deduplicate_indexed(list, indices, [closed], [eps]);
+- new_idxs = deduplicate_indexed(list, [indices], [closed], [eps]);
 
 **Description:** 
 
 Given a list, and a list of indices, removes consecutive indices corresponding to list values that are equal
 or approximately equal.  If you omit the `indices` parameter then it defaults to the list `[0,...,len(list)-1]` so
 the return value is the indices of the deduplication of the entire input list.  This is useful if you need to
-remove the duplicates from list A and then remove the corresponding points from list B.  When duplicates appear
-the returned index corresponds to the **last** duplicate.
+remove the duplicates from list A and then remove the corresponding points from list B.  The `list` input
+may itself have duplicates, so multiple distinct index values can correspond to the same list value.
+When this happens, the index returned for a run of identical items will be the last index listed in the index list.
+Comparisons match [`deduplicate()`](#function-deduplicate): exact equality when `eps` is zero, otherwise [`approx()`](#function-approx),
+including recursive comparison of numeric lists.
+If `closed` is true, the last and first selected entries are compared as adjacent items.
+If no indices would survive from a nonempty selection, the last supplied index is retained.
+An empty selection returns `[]`, including when the data is empty and `indices` is omitted.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `list`               | The list that the indices index into.
-`indices`            | The list of indices to deduplicate.  Default: `count(list)`
-`closed`             | If true, drops trailing indices if their list value matches the list value corresponding to the first index. Default: false
-`eps`                | The maximum difference to allow between numbers or vectors.
+`indices`            | The list of indices to deduplicate.  Default: `count(len(list))`
+`closed`             | If true, treats the last and first selected entries as adjacent, retaining one index if all would be removed. Default: false
+`eps`                | Tolerance for recursive approximate comparisons; zero selects exact equality. Default: 1e-9
 
 **Example 1:** 
 
     include <BOSL2/std.scad>
-    a = deduplicate_indexed([8,6,4,6,3], [1,4,3,1,2,2,0,1]);  // Returns: [1,4,3,2,0,1]
-    b = deduplicate_indexed([8,6,4,6,3], [1,4,3,1,2,2,0,1], closed=true);  // Returns: [1,4,3,2,0]
-    c = deduplicate_indexed([[7,undef],[7,undef],[1,4],[1,4],[1,4+1e-12]],eps=0);    // Returns: [0,2,4]
+    a = deduplicate_indexed([8,6,4,6,3], [1,4,3,1,2,2,0,1]);  // Returns: [1,4,1,2,0,1]
+    b = deduplicate_indexed([8,6,4,6,3], [1,4,3,1,2,2,0,1], closed=true);  // Returns: [1,4,1,2,0]
+    c = deduplicate_indexed([[7,undef],[7,undef],[1,4],[1,4],[1,4+1e-12]],eps=0);    // Returns: [1,3,4]
+    d = deduplicate_indexed([7,7],closed=true);          // Returns: [1]
+    e = deduplicate_indexed([7,7,7],[2,0],closed=true);  // Returns: [0]
+    f = deduplicate_indexed([]);                       // Returns: []
+    g = deduplicate_indexed([1,2],[]);                 // Returns: []
 
 <br clear="all" /><br/>
 
@@ -742,7 +761,7 @@ Otherwise returns the list with the first point duplicated at the end of the lis
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `list`               | list to unwrap
-`eps`                | epsilon for comparison.  Default: 1e-9 (1e-9)
+`eps`                | epsilon for comparison.  Default: 1e-9
 
 ---
 
@@ -822,7 +841,8 @@ The sorting order of non homogeneous lists is the function `sort` order.
 **Description:** 
 
 Returns `[sorted,counts]` where `sorted` is a sorted list of the unique items in `list` and `counts` is a list such
-that `count[i]` gives the number of times that `sorted[i]` appears in `list`.
+that `counts[i]` gives the number of times that `sorted[i]` appears in `list`.
+An empty list or empty string returns `[[],[]]`.
 
 **Arguments:** 
 
@@ -833,7 +853,8 @@ that `count[i]` gives the number of times that `sorted[i]` appears in `list`.
 **Example 1:** 
 
     include <BOSL2/std.scad>
-    sorted = unique([5,2,8,3,1,3,8,3,5]);  // Returns: [ [1,2,3,5,8], [1,1,3,2,2] ]
+    sorted = unique_count([5,2,8,3,1,3,8,3,5]);  // Returns: [ [1,2,3,5,8], [1,1,3,2,2] ]
+    empty = unique_count("");                    // Returns: [[],[]]
 
 <br clear="all" /><br/>
 
@@ -841,25 +862,75 @@ that `count[i]` gives the number of times that `sorted[i]` appears in `list`.
 
 ### Function: unique\_approx()
 
+**Synopsis:** Returns a subset whose retained items are pairwise separated by a tolerance.
+
+**Topics:** [List Handling](Topics#list-handling), [Comparisons](Topics#comparisons)
+
+**See Also:** [unique\_approx\_indexed()](#function-unique_approx_indexed), [unique()](#function-unique), [deduplicate()](#function-deduplicate)
+
 **Usage:** 
 
 - ulist = unique_approx(data, [eps]);
 
 **Description:** 
 
-Returns a subset of items that differ by more thatn eps.
+Returns a subset whose retained items are pairwise farther apart than `eps`.
+For a vector of numbers, distance is the absolute difference and the result is sorted.
+For a list of points, distance is Euclidean and retained points remain in input order.
+This does not guarantee a minimal set of qualifying items:
+an item can be discarded because it is close to another item that is also discarded.
+This is a separated subset, not a clustering operation or a guarantee of representative coverage.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`data`               | A vector of numbers or a list of points of the same dimension.
+`eps`                | Nonnegative minimum separation between retained items. Default: 1e-9
+
+**Example 1:** 
+
+    include <BOSL2/std.scad>
+    unique_approx([0,0.9,1.8],eps=1);          // Returns: [0]
+    unique_approx([[0,0],[0.9,0],[1.8,0]],eps=1); // Returns: [[0,0]]
+
+<br clear="all" /><br/>
 
 ---
 
 ### Function: unique\_approx\_indexed()
 
+**Synopsis:** Returns indices of a subset whose retained items are separated by more than a tolerance.
+
+**Topics:** [List Handling](Topics#list-handling), [Comparisons](Topics#comparisons)
+
+**See Also:** [unique\_approx()](#function-unique_approx), [unique()](#function-unique), [deduplicate\_indexed()](#function-deduplicate_indexed)
+
 **Usage:** 
 
-- ulist = unique_approx(data, [eps]);
+- indices = unique_approx_indexed(data, [eps]);
 
 **Description:** 
 
-Returns the indices of a subset of items that differ by more thatn eps.
+Returns indices of a subset whose retained items are pairwise farther apart than `eps`.
+For a vector of numbers, distance is the absolute difference and indices are in value-sorted order.
+For a list of points, distance is Euclidean and returned indices are in input order.
+As with [`unique_approx()`](#function-unique_approx), a discarded item need not be within `eps` of any retained item:
+it can be discarded because it is close to another item that is also discarded.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`data`               | A vector of numbers or a list of points of the same dimension.
+`eps`                | Nonnegative minimum separation between retained items. Default: 1e-9
+
+**Example 1:** 
+
+    include <BOSL2/std.scad>
+    unique_approx_indexed([0,0.9,1.8],eps=1); // Returns: [0]
+
+<br clear="all" /><br/>
 
 ---
 
@@ -883,8 +954,8 @@ Returns the indices of a subset of items that differ by more thatn eps.
 Sorts the given list in lexicographic order. The sort is stable, meaning equivalent items do not change order.
 If the input is a homogeneous simple list or a homogeneous
 list of vectors (see function is_homogeneous), the sorting method uses the native comparison operator and is faster.
-When sorting non homogeneous list the elements are compared with `compare_vals`, with types ordered according to
-`undef < boolean < number < string < list`.  Comparison of lists is recursive.
+When sorting non-homogeneous list the elements are compared with `compare_vals`, with types ordered according to
+`undef < boolean < nan < number < string < list < range`.  Comparison of lists is recursive.
 When comparing vectors, homogeneous or not, the parameter `idx` may be used to select the components to compare.
 Note that homogeneous lists of vectors may contain mixed types provided that for any two list elements
 list[i] and list[j] satisfies  type(list[i][k])==type(list[j][k]) for all k.
@@ -930,7 +1001,7 @@ comparison is possible.
 
 Given a list, sort it as function `sort()`, and returns
 a list of indexes into the original list in that sorted order.
-The sort is stable, so equivalent items so not change order.
+The sort is stable, so equivalent items do not change order.
 If you iterate the returned list in order, and use the list items
 to index into the original list, then you are accessing the original
 values in sorted order.
@@ -983,7 +1054,7 @@ values in sorted order.
 **Description:** 
 
 Given a list of numbers, sorts the list into a sequence of lists, where each list contains any repeated values.
-If there are no repeated values, the output is a list of singleton lists.
+If there are no repeated values, the output is a list of singleton lists. Empty input returns `[]`.
 If you apply [`flatten()`](lists.scad#function-flatten) to the output, the result is a simple sorted list.
 
 When the input is a list of lists, the sorting is done based on index `idx` of the entries in `list`.
@@ -1040,7 +1111,7 @@ above would return `[[], [], ["A","C"], ["B"]]`
 **Example 1:** 
 
     include <BOSL2/std.scad>
-    groups = group_data([1,2,0], ["A","B","C"]);  // Returns [["B"],["C"],["A"]]
+    groups = group_data([1,2,0], ["A","B","C"]);  // Returns [["C"],["A"],["B"]]
 
 <br clear="all" /><br/>
 
@@ -1090,7 +1161,7 @@ You get "undefined operation" errors if you provide invalid input.
 
 **Usage:** 
 
-- big = list_biggest(list, k)
+- big = list_largest(list, k)
 
 **Description:** 
 

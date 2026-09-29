@@ -21,7 +21,7 @@ Create and draw 2D and 3D paths: arc, helix, turtle graphics
 - [distributors.scad](#8-distributorsscad) ([docs](distributors.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Copy or distribute objects onto a line, grid, or path.  Mirror shortcuts.
 - [color.scad](#9-colorscad) ([docs](color.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-HSV and HSL conversion, color multiple objects, change color of objects
+HSL, HSV, and LCh conversion; mutable colors and object modifiers.
 - [partitions.scad](#10-partitionsscad) ([docs](partitions.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Cut objects with a plane or partition them into interlocking pieces.
 - [miscellaneous.scad](#11-miscellaneousscad) ([docs](miscellaneous.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
@@ -450,25 +450,24 @@ Copy or distribute objects onto a line, grid, or path.  Mirror shortcuts.
 
 ## 9. [color.scad](color.scad)
 
-HSV and HSL conversion, color multiple objects, change color of objects  
+HSL, HSV, and LCh conversion; mutable colors and object modifiers.  
 *Included in std.scad*  
 - [Coloring Objects](color.scad#section-coloring-objects)  
     - [`recolor()`](color.scad#module-recolor) Mod – Sets the color for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`color_this()`](color.scad#module-color_this) Mod – Sets the color for children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`color_this()`](color.scad#module-color_this) Mod – Sets the color for attachable children at the current level only. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`rainbow()`](color.scad#module-rainbow) Mod – Iterates through a list, displaying children in different colors. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`color_overlaps()`](color.scad#module-color_overlaps) Mod – Shows ghostly children, with overlaps highlighted in color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     
 - [Setting Object Modifiers](color.scad#section-setting-object-modifiers)  
-    - [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`highlight()`](color.scad#module-highlight) Mod – Sets # modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`highlight_this()`](color.scad#module-highlight_this) Mod – Apply # modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendents. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     - [`ghost_this()`](color.scad#module-ghost_this) Mod – Apply % modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     
 - [Colorspace Conversion](color.scad#section-colorspace-conversion)  
-    - [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Sets the color of children to a specified hue, saturation, lightness and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Sets the color of children to a hue, saturation, value and optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`lch()`](color.scad#functionmodule-lch) Func/Mod – Sets the color of children to a lightness, chroma and hue with optional alpha channel value. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-    - [`max_chroma()`](color.scad#function-max_chroma) Func – Compute maximum chroma value for lightness and hue values in lch()
+    - [`hsl()`](color.scad#functionmodule-hsl) Func/Mod – Converts HSL to RGB or colors children with an HSL color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`hsv()`](color.scad#functionmodule-hsv) Func/Mod – Converts HSV to RGB or colors children with an HSV color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+    - [`lch()`](color.scad#functionmodule-lch) Func/Mod – Converts D65 CIE LCh to sRGB or colors children with an LCh color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     
 
 ## 10. [partitions.scad](partitions.scad)
@@ -1116,7 +1115,7 @@ Comparisons and sorting.
     - [`all_equal()`](comparisons.scad#function-all_equal) Func – Returns true if all items in a list are approximately equal to each other.
     - [`are_ends_equal()`](comparisons.scad#function-are_ends_equal) Func – Returns true if the first and last items in a list are approximately equal.
     - [`is_increasing()`](comparisons.scad#function-is_increasing) Func – Returns true if every item in a list is greater than the previous item.
-    - [`is_decreasing()`](comparisons.scad#function-is_decreasing) Func – Returns true if exery item in a list is less than the previous item.
+    - [`is_decreasing()`](comparisons.scad#function-is_decreasing) Func – Returns true if every item in a list is less than the previous item.
     - [`compare_vals()`](comparisons.scad#function-compare_vals) Func – Compares two values, possibly of different type.
     - [`compare_lists()`](comparisons.scad#function-compare_lists) Func – Compares two lists of values, possibly of different type.
     
@@ -1132,8 +1131,8 @@ Comparisons and sorting.
     - [`list_unwrap()`](comparisons.scad#function-list_unwrap) Func – Removes the last item of a list if its first and last values are equal.
     - [`unique()`](comparisons.scad#function-unique) Func – Returns a sorted list with all duplicates removed.
     - [`unique_count()`](comparisons.scad#function-unique_count) Func – Returns a sorted list of unique items with counts.
-    - [`unique_approx()`](comparisons.scad#function-unique_approx) Func
-    - [`unique_approx_indexed()`](comparisons.scad#function-unique_approx_indexed) Func
+    - [`unique_approx()`](comparisons.scad#function-unique_approx) Func – Returns a subset whose retained items are pairwise separated by a tolerance.
+    - [`unique_approx_indexed()`](comparisons.scad#function-unique_approx_indexed) Func – Returns indices of a subset whose retained items are separated by more than a tolerance.
     
 - [Sorting](comparisons.scad#section-sorting)  
     - [`sort()`](comparisons.scad#function-sort) Func – Returns a sorted list.

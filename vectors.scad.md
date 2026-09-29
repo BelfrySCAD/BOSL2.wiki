@@ -808,7 +808,8 @@ Returns a list of two items: a list of the minimums and a list of the maximums. 
 
 Given a list of 2D or 3D points, or a VNF structure, rescale and position one or more of the coordinates
 to fit within specified ranges. At least one range (`x`, `y`, or `z`) must be specified. A normal use case
-for this function is to rescale a VNF texture to fit within `0 <= z <= 1`.
+for this function is to rescale a VNF texture to fit within `0 <= z <= 1`.  The data along directions
+that you do not specify is not changed from the input.
 
 While a range is typically `[min_value,max_value]`, the minimum and maximum values can be reversed,
 resulting in new coordinates being a rescaled mirror image of the original coordinates.
@@ -822,7 +823,7 @@ resulting in new coordinates being a rescaled mirror image of the original coord
 `y`                  | `[min,max]` of rescaled y coordinates. Default: undef
 `z`                  | `[min,max]` of rescaled z coordinates. Default: undef
 
-**Example 1:** A 2D bezier path (red) rescaled (blue) to fit in a square box centered on the origin.
+**Example 1:** A 2D bezier path (red) rescaled (blue) to fit in a square.
 
 <img align="left" alt="fit\_to\_box() Example 1" src="images/vectors/fit_to_box.png" width="320" height="240">
 
@@ -840,7 +841,7 @@ resulting in new coordinates being a rescaled mirror image of the original coord
 
 <br clear="all" /><br/>
 
-**Example 2:** A prismoid (left) is rescaled to fit new x and z bounds. The z bounds minimum and maximum values are reversed, resulting in the new object on the right having inverted z coordinates.
+**Example 2:** A prismoid (left) is rescaled to fit new x and z bounds. The z bounds minimum and maximum values are reversed, resulting in the new object on the right having inverted z coordinates.  The y bounds are not given, so they do not change.
 
 <img align="left" alt="fit\_to\_box() Example 2" src="images/vectors/fit_to_box_2.png" width="320" height="240">
 
@@ -851,6 +852,7 @@ resulting in new coordinates being a rescaled mirror image of the original coord
     vnf_boxed = fit_to_box(vnf, x=[30,55], z=[5,-15]);
     vnf_polyhedron(vnf);
     vnf_polyhedron(vnf_boxed);
+    % cuboid(p1=[30,-15,-15],p2=[55,15,5]);
 
 ---
 
