@@ -206,24 +206,29 @@ Set `shuffle=true` to shuffle the resulting color assignments.
 
 <img align="left" alt="rainbow() Example 1" src="images/color/rainbow.png" width="320" height="240">
 
-<br clear="all" />
-
     include <BOSL2/std.scad>
-    rainbow(["Foo","Bar","Baz","Big","Bam"]) fwd($idx*10) text(text=$item,size=8,halign="center",valign="center");
+    rainbow(["Foo","Bar","Baz","Big","Bam"])
+      fwd($idx*10)
+        text(text=$item,size=8,halign="center",
+             valign="center");
+
+<br clear="all" /><br/>
 
 **Example 2:** 
 
-<img align="left" alt="rainbow() Example 2" src="images/color/rainbow_2.png" width="320" height="240">
+<img align="left" alt="rainbow() Example 2" src="images/color/rainbow_2.png" width="480" height="360">
 
     include <BOSL2/std.scad>
-    rgn = [circle(d=45,$fn=3), circle(d=75,$fn=4), circle(d=50)];
+    rgn = [circle(d=45,$fn=3),
+           circle(d=75,$fn=4),
+           circle(d=50)];
     rainbow(rgn) stroke($item, closed=true);
 
 <br clear="all" /><br/>
 
 **Example 3:** 
 
-<img align="left" alt="rainbow() Example 3" src="images/color/rainbow_3.png" width="320" height="240">
+<img align="left" alt="rainbow() Example 3" src="images/color/rainbow_3.png" width="480" height="360">
 
     include <BOSL2/std.scad>
     rainbow(lerpn(0,360,30,endpoint=false))
@@ -234,23 +239,23 @@ Set `shuffle=true` to shuffle the resulting color assignments.
 
 **Example 4:** Setting maxhues to a small value
 
-<img align="left" alt="rainbow() Example 4" src="images/color/rainbow_4.png" width="320" height="240">
+<img align="left" alt="rainbow() Example 4" src="images/color/rainbow_4.png" width="480" height="360">
+
+<br clear="all" />
 
     include <BOSL2/std.scad>
     rainbow(lerpn(0,360,30,endpoint=false),maxhues=3)
        zrot($item)stroke([[0,0],[50,0]]);
 
-<br clear="all" /><br/>
-
 **Example 5:** Changing stride to 1
 
-<img align="left" alt="rainbow() Example 5" src="images/color/rainbow_5.png" width="320" height="240">
+<img align="left" alt="rainbow() Example 5" src="images/color/rainbow_5.png" width="480" height="360">
+
+<br clear="all" />
 
     include <BOSL2/std.scad>
     rainbow(lerpn(0,360,30,endpoint=false),stride=1)
       zrot($item)stroke([[0,0],[50,0]]);
-
-<br clear="all" /><br/>
 
 ---
 
