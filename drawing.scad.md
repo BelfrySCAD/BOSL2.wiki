@@ -19,8 +19,8 @@ To use, add the following lines to the beginning of your file:
 
 2. [Section: Computing paths](#section-computing-paths)
     - [`arc()`](#functionmodule-arc) – Draws a 2D pie-slice or returns 2D or 3D path forming an arc. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-    - [`catenary()`](#function-catenary) – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-    - [`helix()`](#function-helix) – Creates a 2d spiral or 3d helical path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`catenary()`](#functionmodule-catenary) – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`helix()`](#function-helix) – Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`turtle()`](#function-turtle) – Uses [turtle graphics](https://en.wikipedia.org/wiki/Turtle\_graphics) to generate a 2D path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 
 3. [Section: Debugging polygons](#section-debugging-polygons)
@@ -40,8 +40,8 @@ To use, add the following lines to the beginning of your file:
 
 **Usage:** 
 
-- stroke(path, [width], [closed], [endcaps], [endcap_width], [endcap_length], [endcap_extent], [trim]);
-- stroke(path, [width], [closed], [endcap1], [endcap2], [endcap_width1], [endcap_width2], [endcap_length1], [endcap_length2], [endcap_extent1], [endcap_extent2], [trim1], [trim2]);
+- stroke(path, [width], [closed], [endcaps=], [endcap_width=], [endcap_length=], [endcap_extent=], [trim=]);
+- stroke(path, [width], [closed], [endcap1=], [endcap2=], [endcap_width1=], [endcap_width2=], [endcap_length1=], [endcap_length2=], [endcap_extent1=], [endcap_extent2=], [trim1=], [trim2=]);
 
 **Description:** 
 
@@ -52,7 +52,9 @@ given with a region or list of paths, then each path is drawn without the closin
 When drawing a closed path or region, there are no endcaps, so you cannot give the endcap parameters.
 To facilitate debugging, stroke() accepts "paths" that have a single point.  These are drawn with
 the style of endcap1, but have their own scale parameter, `singleton_scale`, which defaults to 2
-so that singleton dots with endcap "round" are clearly visible.
+so that singleton dots with endcap "round" are clearly visible. An explicit "butt" singleton uses
+the "square" profile: a square in 2D, a cylinder when revolved in 3D, or an extruded marker
+when endcap_angle is specified. Setting the endcap to false suppresses the singleton marker.
 
 In 2d the stroke module works by creating a sequence of rectangles (or trapezoids if line width varies) and
 filling in the gaps with rounded wedges.  This is fast and produces a good result.  In 3d the modules
@@ -71,10 +73,13 @@ a better choice, both running faster and producing superior output, when working
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `path`               | The path to draw along.
-`width`              | The width of the line to draw.  If given as a list of widths, (one for each path point), draws the line with varying thickness to each point.
-`closed`             | If true, draw an additional line from the end of the path to the start.
-`joints`             | Specifies the joint shape for each joint of the line.  If a 2D polygon is given, use that to draw custom joints.
-`endcaps`            | Specifies the endcap type for both ends of the line.  If a 2D polygon is given, use that to draw custom endcaps.
+`width`              | The width of the line to draw. If given as a list of widths (one for each path point), draws the line with varying thickness. Default: 1
+`closed`             | If true, draw an additional line from the end of the path to the start. Default: true for regions, false for paths
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`joints`             | Specifies the joint shape for each joint of the line. If a 2D polygon is given, use that to draw custom joints. Default: "round"
+`endcaps`            | Specifies the endcap type for both ends of the line. If a 2D polygon is given, use that to draw custom endcaps. Default: "round"
 `endcap1`            | Specifies the endcap type for the start of the line.  If a 2D polygon is given, use that to draw a custom endcap.
 `endcap2`            | Specifies the endcap type for the end of the line.  If a 2D polygon is given, use that to draw a custom endcap.
 `dots`               | Specifies both the endcap and joint types with one argument.  If given `true`, sets both to "dot".  If a 2D polygon is given, uses that to draw custom dots.
@@ -98,9 +103,9 @@ a better choice, both running faster and producing superior output, when working
 `endcap_angle1`      | Extra rotation given to a starting endcap, in degrees.  If not given, the endcap is fully spun (for 3D lines).
 `endcap_angle2`      | Extra rotation given to a ending endcap, in degrees.  If not given, the endcap is fully spun (for 3D lines).
 `dots_angle`         | Extra rotation given to both joints and endcaps, in degrees.  If not given, the endcap is fully spun (for 3D lines).
-`trim`               | Trim the the start and end line segments by this much, to keep them from interfering with custom endcaps.
-`trim1`              | Trim the the starting line segment by this much, to keep it from interfering with a custom endcap.
-`trim2`              | Trim the the ending line segment by this much, to keep it from interfering with a custom endcap.
+`trim`               | Trim both ends, in multiples of appropriate line width, to avoid interference with custom endcaps.
+`trim1`              | Trim the start, in multiples of starting line width, to avoid interference with a custom endcap.
+`trim2`              | Trim the end, in multiples of ending line width, to avoid interference with a custom endcap.
 `color`              | If given, sets the color of the line segments, joints and endcap.
 `endcap_color`       | If given, sets the color of both endcaps.  Overrides `color=` and `dots_color=`.
 `endcap_color1`      | If give, sets the color of the starting endcap.  Overrides `color=`, `dots_color=`,  and `endcap_color=`.
@@ -108,7 +113,7 @@ a better choice, both running faster and producing superior output, when working
 `joint_color`        | If given, sets the color of the joints.  Overrides `color=` and `dots_color=`.
 `dots_color`         | If given, sets the color of the endcaps and joints.  Overrides `color=`.
 `singleton_scale`    | Change the scale of the endcap shape drawn for singleton paths.  Default: 2.
-`convexity`          | Max number of times a line could intersect a wall of an endcap.
+`convexity`          | Max number of times a line could intersect a wall of an endcap. Default: 10
 
 **Example 1:** Drawing a Path
 
@@ -364,13 +369,13 @@ a function the dash pattern applies as you specify it.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `path`               | The path or region to subdivide into dashes.
-`dashpat`            | A list of alternating dash lengths and space lengths for the dash pattern.  This will be scaled by the width of the line.
+`dashpat`            | Alternating dash and space lengths. The module scales these by width; the function uses them directly. Default: [3,3]
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `width`              | The width of the dashed line to draw.  Module only.  Default: 1
 `closed`             | If true, treat path as a closed polygon.  Default: false
-`fit`                | If true, shrink or stretch the dash pattern so that the path ends ofter a logical dash.  Default: true
+`fit`                | If true, shrink or stretch the dash pattern so that the path ends after a complete dash.  Default: true
 `roundcaps`          | (Module only) If true, draws dashes with rounded caps.  This often looks better.  Default: true
 `mindash`            | (Function only) Specifies the minimal dash length to return at the end of a path when fit is false.  Default: 0.5
 
@@ -656,7 +661,7 @@ The module form with `wedge=false` must have 3 points on the arc to produce non-
 
 ---
 
-### Function: catenary()
+### Function/Module: catenary()
 
 **Synopsis:** Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 
@@ -666,14 +671,19 @@ The module form with `wedge=false` must have 3 points on the arc to produce non-
 
 **Usage:** 
 
-- path = catenary(width, droop=|angle=, n=);
+- path = catenary(width, droop=|angle=, [n=]);
+
+**Usage:** As a module
+
+- catenary(width, droop=|angle=, [n=], [anchor=], [spin=]) [ATTACHMENTS];
 
 **Description:** 
 
-Returns a 2D Catenary path, which is the path a chain held at both ends will take.
+Returns a 2D catenary path, which is the path a chain held at both ends will take.
+The module draws the filled region bounded by this path and its closing segment.
 The path will have the endpoints at `[±width/2, 0]`, and the middle of the path will droop
-towards Y- if the given droop= or angle= is positive.  It will droop towards Y+ if the
-droop= or angle= is negative.  You *must* specify one of droop= or angle=.
+towards Y- if the given `droop=` or `angle=` is positive.  It will arch up towards Y+ if
+`droop=` or `angle=` is negative.  You *must* specify one of `droop=` or `angle=`.
 
 **Arguments:** 
 
@@ -712,7 +722,7 @@ droop= or angle= is negative.  You *must* specify one of droop= or angle=.
 <img align="left" alt="catenary() Example 3" src="images/drawing/catenary_3.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    stroke(catenary(100, angle=30));
+    stroke(catenary(100, angle=-30));
 
 <br clear="all" /><br/>
 
@@ -748,7 +758,7 @@ droop= or angle= is negative.  You *must* specify one of droop= or angle=.
 
 ### Function: helix()
 
-**Synopsis:** Creates a 2d spiral or 3d helical path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+**Synopsis:** Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 
 **Topics:** [Path Generators](Topics#path-generators), [Paths](Topics#paths), [Drawing Tools](Topics#drawing-tools)
 
@@ -760,11 +770,11 @@ droop= or angle= is negative.  You *must* specify one of droop= or angle=.
 
 **Description:** 
 
-Returns a 3D helical path on a cone, including the degerate case of flat spirals.
+Returns a 3D helical path on a cone, including the degenerate case of flat spirals.
 You can specify start and end radii.  You can give the length, the helix angle, or the number of turns: two
 of these three parameters define the helix.  For a flat helix you must give length 0 and a turn count.
 Helix will be right handed if turns is positive and left handed if it is negative.
-The angle is calculateld based on the radius at the base of the helix.
+The angle is calculated based on the radius at the base of the helix.
 
 **Arguments:** 
 
@@ -775,7 +785,7 @@ The angle is calculateld based on the radius at the base of the helix.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `turns`              | Number of turns in helix, positive for right handed
-`angle`              | helix angle
+`angle`              | Helix angle at the starting radius. With length supplied, its sign relative to length determines handedness; the path still ends at the supplied length.
 `r`                  | Radius of helix
 `r1`                 | Radius of bottom of helix
 `r2`                 | Radius of top of helix
@@ -806,7 +816,7 @@ The angle is calculateld based on the radius at the base of the helix.
 <img align="left" alt="helix() Example 3" src="images/drawing/helix_3.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    stroke(helix(h=0,r1=50,r2=25,l=0, turns=4));
+    stroke(helix(h=0,r1=50,r2=25, turns=4));
 
 <br clear="all" /><br/>
 
@@ -833,7 +843,7 @@ origin, pointed along the positive x axis with a movement distance of 1.  By def
 the computed turtle path.  If you set `full_state` to true then it instead returns the full turtle state.
 You can invoke `turtle` again with this full state to continue the turtle path where you left off.
 
-The turtle state is a list with three entries: the path constructed so far, the current step as a 2-vector, the current default angle,
+The turtle state is a list with four entries: the path constructed so far, the current step as a 2-vector, the current default angle,
 and the current arcsteps setting.
 
 Commands     | Arguments          | What it does
@@ -846,7 +856,7 @@ Commands     | Arguments          | What it does
 "untily"     | ytarget            | Move turtle in turtle direction until y==ytarget.  Produces an error if ytarget is not reachable.
 "jump"       | point              | Move the turtle to the specified point
 "xjump"      | x                  | Move the turtle's x position to the specified value
-"yjump       | y                  | Move the turtle's y position to the specified value
+"yjump"      | y                  | Move the turtle's y position to the specified value
 "turn"       | [angle]            | Turn turtle direction by specified angle, or the turtle's default turn angle.  The default angle starts at 90.
 "left"       | [angle]            | Same as "turn"
 "right"      | [angle]            | Same as "turn", -angle
@@ -1053,7 +1063,7 @@ Commands     | Arguments          | What it does
 
 **Usage:** 
 
-- debug_polygon(points, paths, [vertices=], [edges=], [convexity=], [size=]);
+- debug_polygon(points, [paths], [vertices=], [edges=], [convexity=], [size=]);
 
 **Description:** 
 
@@ -1072,8 +1082,8 @@ You can suppress the display of vertex or edge labeling using the `vertices` and
 -------------------- | ------------
 `vertices`           | if true display vertex labels and start/end markers.  Default: true
 `edges`              | if true display edge labels.  Default: true
-`convexity`          | The max number of walls a ray can pass through the given polygon paths.
-`size`               | The base size of the line and labels.
+`convexity`          | The max number of walls a ray can pass through the given polygon paths. Default: 2
+`size`               | The base size of the line and labels. Default: 1
 
 **Example 1:** 
 

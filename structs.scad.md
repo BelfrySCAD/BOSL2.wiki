@@ -47,8 +47,8 @@ that is also an error.  Note that key order will change when you change a key's 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `struct`             | input structure.
-`key`                | key to set or list of key,value pairs to set
-`value`              | value to set the key to (when giving a single key and value)
+`key`                | Key to set, or a flat alternating list `[key1,value1,key2,value2,...]`.
+`value`              | Value to store when giving a single key and value.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -112,7 +112,7 @@ If you list the same item multiple times for removal it will be removed without 
 
 **Usage:** 
 
-- val = struct_val(struct, key, default);
+- val = struct_val(struct, key, [default]);
 
 **Description:** 
 

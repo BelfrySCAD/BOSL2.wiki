@@ -81,7 +81,7 @@ used "arcright" on the outside you might expect arcleft when reversed on the ins
 be "arcright" again.  (Note that "reverse" is the only command that appears by itself with no argument.)
 
 By default you get a simple path (like the 2d turtle) which ignores growing/shrinking or twisting in the
-transformation.  If you select transform=true then you will get a list of transformations returned.  Some of
+transformation.  If you select transforms=true then you will get a list of transformations returned.  Some of
 of the commands are likely to produce transformation lists that are invalid for sweep.  The "jump" commands
 can move in directions not perpendicular to the current direction of movement, which may produce bad results.
 The turning commands like "left" or "up" can rotate the frame so that a sweep operation is invalid.
@@ -104,19 +104,20 @@ Commands   |T | Arguments          | What it does
 "move"     |x | [dist]             | Move turtle scale*dist units in the turtle direction.  Default dist=1.
 "xmove"    |  | [dist]             | Move turtle scale*dist units in the x direction. Default dist=1.  Does not change turtle direction.
 "ymove"    |  | [dist]             | Move turtle scale*dist units in the y direction. Default dist=1.  Does not change turtle direction.
-"zmove"    |  | [dist]             | Move turtle scale*dist units in the y direction. Default dist=1.  Does not change turtle direction.
+"zmove"    |  | [dist]             | Move turtle scale*dist units in the z direction. Default dist=1.  Does not change turtle direction.
 "xyzmove"  |  | vector             | Move turtle by the specified vector.  Does not change turtle direction.
 "untilx"   |x | xtarget            | Move turtle in turtle direction until x==xtarget.  Produces an error if xtarget is not reachable.
 "untily"   |x | ytarget            | Move turtle in turtle direction until y==ytarget.  Produces an error if ytarget is not reachable.
 "untilz"   |x | ztarget            | Move turtle in turtle direction until z==ztarget.  Produces an error if ztarget is not reachable.
 "jump"     |  | point              | Move the turtle to the specified point
 "xjump"    |  | x                  | Move the turtle's x position to the specified value
-"yjump     |  | y                  | Move the turtle's y position to the specified value
-"zjump     |  | z                  | Move the turtle's z position to the specified value
+"yjump"    |  | y                  | Move the turtle's y position to the specified value
+"zjump"    |  | z                  | Move the turtle's z position to the specified value
 "left"     |  | [angle]            | Turn turtle left by specified angle or default angle
 "right"    |  | [angle]            | Turn turtle to the right by specified angle or default angle
 "up"       |  | [angle]            | Turn turtle up by specified angle or default angle
 "down"     |  | [angle]            | Turn turtle down by specified angle or default angle
+"roll"     |  | [angle]            | Roll the turtle about its forward axis by the specified angle or default angle (initially 90)
 "xrot"     |x | [angle]            | Turn turtle around x-axis by specified angle or default angle
 "yrot"     |x | [angle]            | Turn turtle around y-axis by specified angle or default angle
 "zrot"     |x | [angle]            | Turn turtle around z-axis by specified angle or default angle
@@ -156,7 +157,7 @@ Subcommands  | Arguments          | What it does
 "lrollto"    | vector             | Roll left until the UP direction of the turtle is aligned as much as possible with the given vector direction
 "rrollto"    | vector             | Roll right until the UP direction of the turtle is aligned as much as possible with the given vector direction
 "steps"      | count              | Divide arc or segment into this many steps.  Default is 1 for segments without roll or twist, arcsteps otherwise
-"reverse"    |                    | For "move" only: If given then reverses the turtle after the move
+"reverse"    |                    | For "move" only: Reverse the turtle before moving, so this move and subsequent moves go backward relative to the previous heading
 "right"      | angle              | For "arc" only: Turn to the right by specified angle
 "left"       | angle              | For "arc" only: Turn to the left by specified angle
 "up"         | angle              | For "arc" only: Turn up by specified angle
@@ -171,8 +172,12 @@ The "twist", "shrink" and "grow" subcommands will only have an effect if you ret
 change the path the turtle traces.  The "roll" subcommand, on the other hand, changes the turtle frame orientation, so it can alter the path.
 The "xrot", "yrot" and "zrot" subcommands can make turns larger than 180 degrees, and even larger than 360 degrees.  If you use "up",
 "down", "left" or "right" alone then you can give any angle, but if you combine "up"/"down" with "left"/"right" then the specified
-angles must be smaller than 180 degrees.  (This is because the algorithm decodes the rotation into an angle smaller than 180, so
+angles must be smaller than 180 degrees in absolute value.  (This is because the algorithm decodes the rotation into an angle smaller than 180, so
 the results are very strange if larger angles are permitted.)
+
+With a positive radius and movement scale, negative arc angles reverse the turn direction,
+not the initial direction of travel. Absolute-axis arcs retain the ascent or descent of
+the current heading for either rotation direction. Simple and compound forms use the same convention.
 
 **Arguments:** 
 
@@ -180,7 +185,7 @@ the results are very strange if larger angles are permitted.)
 -------------------- | ------------
 `commands`           | List of turtle3d commands
 `state`              | Starting turtle direction, starting turtle transformation (e.g. move(pt)), or full turtle state (from a previous call).  Default: RIGHT
-`transforms`         | If true teturn list of transformations instead of points.  Default: false
+`transforms`         | If true return list of transformations instead of points.  Default: false
 `full_state`         | If true return full turtle state for continuing the path in subsequent turtle calls.  Default: false
 `repeat`             | Number of times to repeat the command list.  Default: 1
 

@@ -37,17 +37,17 @@ Creates a slider to match a V-groove rail.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | Length (long axis) of slider.
-`w`                  | Width of slider.
-`h`                  | Height of slider.
+`l`                  | Length (long axis) of slider.  Default: 30
+`w`                  | Width of slider.  Default: 10
+`h`                  | Height of slider.  Default: 10
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`base`               | Height of slider base.
-`wall`               | Width of wall behind each side of the slider.
-`ang`                | Overhang angle for slider, to facilitate supportless printig.
+`base`               | Height of slider base.  Default: 10
+`wall`               | Width of wall behind each side of the slider.  Default: 5
+`ang`                | Overhang angle measured down from vertical, matching the rail.  Default: 30
 `chamfer`            | Size of chamfer. Default: 2.
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 `$slop`              | The printer-specific slop value to make parts fit just right.
@@ -94,11 +94,11 @@ Creates a V-groove rail.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | Length (long axis) of slider.
-`w`                  | Width of slider.
-`h`                  | Height of slider.
-`chamfer`            | Size of chamfer at end of rail.
-`ang`                | Overhang angle for slider, to facilitate supportless printing.
+`l`                  | Length (long axis) of the rail.  Default: 30
+`w`                  | Width of the rail.  Default: 10
+`h`                  | Height of the rail.  Default: 10
+`chamfer`            | Size of chamfer at end of rail.  Default: 1
+`ang`                | Overhang angle measured down from vertical.  Default: 30
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------

@@ -46,9 +46,9 @@ the need for support material in 3D printing.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  | height of strut wall.
-`l`                  | length of strut wall.
-`thick`              | thickness of strut wall.
+`h`                  | height of strut wall.  Default: 50
+`l`                  | length of strut wall.  Default: 100
+`thick`              | thickness of strut wall.  Default: 4
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -124,13 +124,13 @@ the need for support material in 3D printing.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`size`               | The `[X,Y]` size of the outer rectangle.
+`size`               | The `[X,Y]` size of the outer rectangle.  Default: [50,100]
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`maxang`             | maximum overhang angle of cross-braces.
-`strut`              | the width of the cross-braces.
-`max_bridge`         | maximum bridging distance between cross-braces.
+`maxang`             | maximum overhang angle of cross-braces.  Default: 30
+`strut`              | the width of the cross-braces.  Default: 5
+`max_bridge`         | maximum bridging distance between cross-braces.  Default: 20
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 
@@ -186,7 +186,7 @@ the need for support material in 3D printing.
 
 **Usage:** 
 
-- sparse_cuboid(size, [dir], [maxang=], [struct=]
+- sparse_cuboid(size, [dir], [maxang=], [strut=], [max_bridge=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -201,7 +201,7 @@ to the Y axis, and the angle is measured relative to the X direction.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `size`               | The size of sparse wall, a number or length 3 vector.
-`dir`                | direction of holes through the cuboid, must be a vector parallel to the X, Y or Z axes, or one of "X", "Y" or "Z".  Default: "Y"
+`dir`                | direction of holes through the cuboid, must be a vector parallel to the X, Y or Z axes, or one of "X", "Y" or "Z".  Default: RIGHT (the X axis)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -270,7 +270,7 @@ to the Y axis, and the angle is measured relative to the X direction.
 
 **Usage:** 
 
-- hex_panel(shape, wall, spacing, [frame=], [bevel=], [bevel_frame=], [shift=], [h=|height=|l=|length=], [anchor=], [orient=], [spin=])
+- hex_panel(shape, strut, spacing, [frame=], [bevel=], [bevel_frame=], [shift=], [h=|height=|l=|length=], [anchor=], [orient=], [spin=])
 
 **Description:** 
 
@@ -296,7 +296,7 @@ control the starting position of the honeycomb pattern within the panel.
 The other option is to provide a 2D path as the shape argument. The path must not intersect
 itself.  You must give the height argument in this case and you cannot give the bevel argument.
 The panel is made from a linear extrusion of the specified shape.  In this case, anchoring
-is done as usual for linear sweeps.  The shape appears by default on its base and you can
+is done as usual for linear sweeps.  The shape appears centered in Z by default and you can
 choose "hull" or "intersect" anchor types.
 
 **Arguments:** 
@@ -312,7 +312,7 @@ choose "hull" or "intersect" anchor types.
 `frame`              | width of the frame around the honeycomb.  Default: same as strut
 `bevel`              | list of edges to bevel on rectangular case when shape is a size vector; allowed options are RIGHT, LEFT, BACK, or FRONT, or those directions with BOTTOM added.  Default: []
 `bevel_frame`        | width of the frame applied at bevels.  Default: same as frame
-`shift`              | 2D vector [x,y] to shift the hex grid pattern.  Useful for aligning hex patterns across adjacent panels.  Default: [0,0]
+`shift`              | 2D phase shift of the repeating hex grid.  Useful for aligning patterns across adjacent panels.  Default: [0,0]
 `h`                  / `height`             / `l`                  / `length`             | thickness of the panel when shape is a path
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER` for rectangular panels, `"zcenter"` for extrusions.
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
@@ -580,14 +580,14 @@ providing support strength.  Designed with 3D printing in mind.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  | height of strut wall.
-`l`                  | length of strut wall.
-`thick`              | thickness of strut wall.
+`h`                  | height of strut wall.  Default: 50
+`l`                  | length of strut wall.  Default: 100
+`thick`              | thickness of strut wall.  Default: 5
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`strut`              | the width of the frame.
-`wall`               | thickness of corrugations.
+`strut`              | the width of the frame.  Default: 5
+`wall`               | thickness of corrugations.  Default: 2
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
@@ -647,15 +647,15 @@ with angled supports to prevent critical overhangs.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  | Height of wall.
-`l`                  | Length of wall (y dimension).  If given as a vector of two numbers, specifies bottom and top lengths, respectively.
-`thick`              | Thickness of wall (x dimension).
+`h`                  | Height of wall.  Default: 50
+`l`                  | Length of wall (y dimension).  If given as a vector of two numbers, specifies bottom and top lengths, respectively.  Default: 100
+`thick`              | Thickness of wall (x dimension).  Default: 5
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`ang`                | Maximum overhang angle of diagonal brace.
-`braces`             | If true, adds diagonal crossbraces for strength.
-`strut`              | The width of the borders and diagonal braces.  Default: `thick/2`
+`ang`                | Maximum overhang angle of diagonal brace.  Default: 30
+`braces`             | If true, adds diagonal crossbraces for strength.  Default: false
+`strut`              | The width of the borders and diagonal braces.  Default: min(h,l1,l2,thick)/2
 `wall`               | The thickness of the thinned portion of the wall.  Default: `thick/2`
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
@@ -716,17 +716,17 @@ the center, with angled supports to prevent critical overhangs.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  | height of wall.
-`l`                  | length of wall.
-`thick`              | thickness of wall.
+`h`                  | height of wall.  Default: 50
+`l`                  | length of wall.  Default: 100
+`thick`              | thickness of wall.  Default: 5
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`ang`                | maximum overhang angle of diagonal brace.
-`strut`              | the width of the diagonal brace.
-`wall`               | the thickness of the thinned portion of the wall.
-`diagonly`           | boolean, which denotes only the diagonal side (hypotenuse) should be thick.
-`center`             | If true, centers shape.  If false, overrides `anchor` with `UP+BACK`.
+`ang`                | maximum overhang angle of diagonal brace.  Default: 30
+`strut`              | the width of the diagonal brace.  Default: 5
+`wall`               | the thickness of the thinned portion of the wall.  Default: 3
+`diagonly`           | boolean, which denotes only the diagonal side (hypotenuse) should be thick.  Default: false
+`center`             | If true, centers shape.  If false, overrides `anchor` with `BOT+FRONT`.
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
@@ -786,14 +786,14 @@ overhangs.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`w`                  | Width (thickness) of the strut.
-`l`                  | Length of the strut.
-`wall`               | height of rectangular portion of the strut.
+`w`                  | Width (thickness) of the strut.  Default: 10
+`l`                  | Length of the strut.  Default: 100
+`wall`               | height of rectangular portion of the strut.  Default: 5
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`ang`                | angle that the trianglar side will converge at.
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`ang`                | angle that the trianglar side will converge at.  Default: 30
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 

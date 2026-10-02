@@ -219,7 +219,7 @@ An index of topics, with related functions, modules, and constants.
 ### Bearings
 
 - [`ball_bearing()`](ball_bearings.scad#module-ball_bearing) Mod – Creates a standardized ball bearing assembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`ball_bearing_info()`](ball_bearings.scad#function-ball_bearing_info) Func – Returns size info for a standardized ball bearing assembly.
+- [`ball_bearing_info()`](ball_bearings.scad#function-ball_bearing_info) Func – Returns dimensional and feature information for a standardized ball bearing assembly.
 - [`linear_bearing()`](linear_bearings.scad#module-linear_bearing) Mod – Creates a generic linear bearing cartridge. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`linear_bearing_housing()`](linear_bearings.scad#module-linear_bearing_housing) Mod – Creates a generic linear bearing mount clamp. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`lmXuu_bearing()`](linear_bearings.scad#module-lmxuu_bearing) Mod – Creates a standardized LM*UU linear bearing cartridge. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -304,14 +304,14 @@ An index of topics, with related functions, modules, and constants.
 ### Bounding Boxes
 
 - [`bounding_box()`](miscellaneous.scad#module-bounding_box) Mod – Creates the smallest bounding box that contains all the children. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinantes of a list of points to span a range.
+- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinates of a list of points to span a range.
 - [`pointlist_bounds()`](vectors.scad#function-pointlist_bounds) Func – Returns the min and max bounding coordinates for the given list of points.
 - [`vnf_bounds()`](vnf.scad#function-vnf_bounds) Func – Returns the min and max bounding coordinates for the VNF.
 
 ### Bounds
 
 - [`bounding_box()`](miscellaneous.scad#module-bounding_box) Mod – Creates the smallest bounding box that contains all the children. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinantes of a list of points to span a range.
+- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinates of a list of points to span a range.
 - [`fit_to_range()`](math.scad#function-fit_to_range) Func – Scale the values in an array to span a range.
 - [`pointlist_bounds()`](vectors.scad#function-pointlist_bounds) Func – Returns the min and max bounding coordinates for the given list of points.
 - [`vnf_bounds()`](vnf.scad#function-vnf_bounds) Func – Returns the min and max bounding coordinates for the VNF.
@@ -638,7 +638,7 @@ An index of topics, with related functions, modules, and constants.
 ### Drawing Tools
 
 - [`dashed_stroke()`](drawing.scad#functionmodule-dashed_stroke) Func/Mod – Draws a dashed line along a path or region boundary. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a list of Paths.">[<abbr>PathList</abbr>]</sup>
-- [`helix()`](drawing.scad#function-helix) Func – Creates a 2d spiral or 3d helical path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`stroke()`](drawing.scad#module-stroke) Mod – Draws a line along a path or region boundary. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
 ### Error Checking
@@ -860,7 +860,7 @@ An index of topics, with related functions, modules, and constants.
 - [`closest_point()`](vectors.scad#function-closest_point) Func – Finds the closest point in a list of points.
 - [`convex_collision()`](geometry.scad#function-convex_collision) Func – Check whether the convex hulls of two point lists intersect.
 - [`convex_distance()`](geometry.scad#function-convex_distance) Func – Compute distance between convex hull of two point lists.
-- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinantes of a list of points to span a range.
+- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinates of a list of points to span a range.
 - [`furthest_point()`](vectors.scad#function-furthest_point) Func – Finds the furthest point in a list of points.
 - [`hull()`](geometry.scad#function-hull) Func – Convex hull of a list of 2d or 3d points. <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
 - [`hull2d_path()`](geometry.scad#function-hull2d_path) Func – Convex hull of a list of 2d points.
@@ -1472,7 +1472,7 @@ An index of topics, with related functions, modules, and constants.
 - [`apply_folding_hinges_and_snaps()`](hinges.scad#module-apply_folding_hinges_and_snaps) Mod – Adds snap shapes and removes living hinges from a child shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`auto_profile_shift()`](gears.scad#function-auto_profile_shift) Func – Returns the recommended profile shift for a gear.
 - [`ball_bearing()`](ball_bearings.scad#module-ball_bearing) Mod – Creates a standardized ball bearing assembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`ball_bearing_info()`](ball_bearings.scad#function-ball_bearing_info) Func – Returns size info for a standardized ball bearing assembly.
+- [`ball_bearing_info()`](ball_bearings.scad#function-ball_bearing_info) Func – Returns dimensional and feature information for a standardized ball bearing assembly.
 - [`bevel_gear()`](gears.scad#functionmodule-bevel_gear) Func/Mod – Creates a straight, zerol, or spiral bevel gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`bevel_pitch_angle()`](gears.scad#function-bevel_pitch_angle) Func – Returns the pitch cone angle for a bevel gear.
 - [`circular_pitch()`](gears.scad#function-circular_pitch) Func – Returns tooth density expressed as "circular pitch".
@@ -1540,7 +1540,7 @@ An index of topics, with related functions, modules, and constants.
 - [`egg()`](shapes2d.scad#functionmodule-egg) Func/Mod – Creates an egg-shaped 2d object. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse or a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`glued_circles()`](shapes2d.scad#functionmodule-glued_circles) Func/Mod – Creates a shape of two circles joined by a curved waist. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-- [`helix()`](drawing.scad#function-helix) Func – Creates a 2d spiral or 3d helical path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`hexagon()`](shapes2d.scad#functionmodule-hexagon) Func/Mod – Creates a regular hexagon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`keyhole()`](shapes2d.scad#functionmodule-keyhole) Func/Mod – Creates a 2D keyhole shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`mask2d_chamfer()`](masks.scad#functionmodule-mask2d_chamfer) Func/Mod – Produces a 2D chamfer mask shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -1594,12 +1594,12 @@ An index of topics, with related functions, modules, and constants.
 - [`associate_vertices()`](skin.scad#function-associate_vertices) Func – Create vertex association to control how [`skin()`](#functionmodule-skin) links vertices. <sup title="Can return a list of Paths.">[<abbr>PathList</abbr>]</sup>
 - [`bezier_sweep()`](beziers.scad#functionmodule-bezier_sweep) Func/Mod – Sweep a 2d polygon path along a bezier with exact tangents <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bezpath_sweep()`](beziers.scad#functionmodule-bezpath_sweep) Func/Mod – Sweep a 2d polygon path along a bezier path with exact tangents <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`catenary()`](drawing.scad#function-catenary) Func – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`catenary()`](drawing.scad#functionmodule-catenary) Func/Mod – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`cylindrical_to_xyz()`](coords.scad#function-cylindrical_to_xyz) Func – Convert cylindrical coordinates to cartesian coordinates. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`dashed_stroke()`](drawing.scad#functionmodule-dashed_stroke) Func/Mod – Draws a dashed line along a path or region boundary. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a list of Paths.">[<abbr>PathList</abbr>]</sup>
 - [`force_path()`](paths.scad#function-force_path) Func – Checks that path is a region with one component. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`force_region()`](regions.scad#function-force_region) Func – Given a polygon returns a region. <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-- [`helix()`](drawing.scad#function-helix) Func – Creates a 2d spiral or 3d helical path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`is_1region()`](paths.scad#function-is_1region) Func – Returns true if [path](Glossary#path) is a [region](Glossary#region) with one component.
 - [`is_path()`](paths.scad#function-is_path) Func – Returns True if 'list' is a [path](Glossary#path).
 - [`is_path_simple()`](paths.scad#function-is_path_simple) Func – Returns true if a [path](Glossary#path) has no self intersections.
@@ -2486,7 +2486,7 @@ An index of topics, with related functions, modules, and constants.
 
 ### VNF Manipulation
 
-- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinantes of a list of points to span a range.
+- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinates of a list of points to span a range.
 - [`is_vnf()`](vnf.scad#function-is_vnf) Func – Returns true given a VNF-like structure.
 - [`is_vnf_list()`](vnf.scad#function-is_vnf_list) Func – Returns true given a list of VNF-like structures.
 - [`projection()`](vnf.scad#function-projection) Func – Returns projection or intersection of vnf with XY plane <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>

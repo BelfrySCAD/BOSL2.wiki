@@ -198,7 +198,7 @@ Set `shuffle=true` to shuffle the resulting color assignments.
 
 **Side Effects:** 
 
-- Sets the color of each item using {{hsv()}} and {{recolor()}}.
+- Sets the color of each item using recolor().
 - Sets `$idx` to the index of the current item.
 - Sets `$item` to the current item.
 
@@ -492,7 +492,7 @@ list `[R,G,B,A]`.  When called as a module, sets the color using [`recolor()`](#
 
 **Side Effects:** 
 
-- The module sets `$color` through {{recolor()}}.
+- The module sets `$color` through recolor().
 
 **Example 1:** 
 
@@ -641,7 +641,7 @@ When called as a module, sets the color using [`recolor()`](#module-recolor) wit
 
 **Side Effects:** 
 
-- The module sets `$color` through {{recolor()}}.
+- The module sets `$color` through recolor().
 
 **Example 1:** 
 

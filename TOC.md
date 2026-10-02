@@ -402,8 +402,8 @@ Create and draw 2D and 3D paths: arc, helix, turtle graphics
     
 - [Computing paths](drawing.scad#section-computing-paths)  
     - [`arc()`](drawing.scad#functionmodule-arc) Func/Mod – Draws a 2D pie-slice or returns 2D or 3D path forming an arc. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-    - [`catenary()`](drawing.scad#function-catenary) Func – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-    - [`helix()`](drawing.scad#function-helix) Func – Creates a 2d spiral or 3d helical path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`catenary()`](drawing.scad#functionmodule-catenary) Func/Mod – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`turtle()`](drawing.scad#function-turtle) Func – Uses [turtle graphics](https://en.wikipedia.org/wiki/Turtle\_graphics) to generate a 2D path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     
 - [Debugging polygons](drawing.scad#section-debugging-polygons)  
@@ -946,7 +946,7 @@ Vector arithmetic, angle, and searching.
     
 - [Bounds](vectors.scad#section-bounds)  
     - [`pointlist_bounds()`](vectors.scad#function-pointlist_bounds) Func – Returns the min and max bounding coordinates for the given list of points.
-    - [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinantes of a list of points to span a range.
+    - [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinates of a list of points to span a range.
     
 
 ## 24. [coords.scad](coords.scad)
@@ -1563,7 +1563,7 @@ Models for standard ball bearing cartridges.
     - [`ball_bearing()`](ball_bearings.scad#module-ball_bearing) Mod – Creates a standardized ball bearing assembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 - [Ball Bearing Info](ball_bearings.scad#section-ball-bearing-info)  
-    - [`ball_bearing_info()`](ball_bearings.scad#function-ball_bearing_info) Func – Returns size info for a standardized ball bearing assembly.
+    - [`ball_bearing_info()`](ball_bearings.scad#function-ball_bearing_info) Func – Returns dimensional and feature information for a standardized ball bearing assembly.
     
 
 ## 39. [cubetruss.scad](cubetruss.scad)

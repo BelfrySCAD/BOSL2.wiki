@@ -22,20 +22,26 @@ To use, add the following lines to the beginning of your file:
 
 **Usage:** 
 
-- manfrotto_rc2_plate([chamfer],[anchor],[orient],[spin]) [ATTACHMENTS];
+- manfrotto_rc2_plate([chamfer], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
 Creates a Manfrotto RC2 quick release mount plate to mount to a tripod.  The chamfer argument
 lets you control whether the model edges are chamfered.  By default all edges are chamfered,
 but you can set it to "bot" to chamfer only the bottom, so that connections to a model larger
-than the plate doin't have a V-groove at the junction.  The plate is 10.5 mm thick.
+than the plate don't have a V-groove at the junction.  The plate is 10.5 mm thick.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `chamfer`            | "none" for no chamfer, "all" for full chamfering, and "bot" or "bottom" for bottom chamfering.  Default: "all".
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`anchor`             | Translate so anchor point is at origin (0,0,0). See [anchor](attachments.scad#subsection-anchor). Default: CENTER
+`spin`               | Rotate this many degrees around the Z axis. See [spin](attachments.scad#subsection-spin). Default: 0
+`orient`             | Vector to rotate top towards. See [orient](attachments.scad#subsection-orient). Default: UP
 
 **Example 1:** 
 

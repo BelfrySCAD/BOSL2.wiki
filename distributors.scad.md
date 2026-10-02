@@ -221,7 +221,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`spacing`            | Given a scalar, specifies a uniform spacing between copies. Given a list of scalars, each one gives a specific position along the line. (Default: 1.0)
+`spacing`            | Given a scalar, specifies a uniform spacing between copies. Given a list of scalars, each one gives a specific position along the line.
 `n`                  | Number of copies to place. (Default: 2)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -330,7 +330,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`spacing`            | Given a scalar, specifies a uniform spacing between copies. Given a list of scalars, each one gives a specific position along the line. (Default: 1.0)
+`spacing`            | Given a scalar, specifies a uniform spacing between copies. Given a list of scalars, each one gives a specific position along the line.
 `n`                  | Number of copies to place on the line. (Default: 2)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -439,7 +439,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`spacing`            | Given a scalar, specifies a uniform spacing between copies. Given a list of scalars, each one gives a specific position along the line. (Default: 1.0)
+`spacing`            | Given a scalar, specifies a uniform spacing between copies. Given a list of scalars, each one gives a specific position along the line.
 `n`                  | Number of copies to place. (Default: 2)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -776,24 +776,24 @@ Line endpoints, Spacing distance | `line_copies(p1=[10,10], p2=[60,-10], spacing
 
 **Usage:** 
 
-- grid_copies(spacing, size=, [stagger=], [scale=], [inside=], [axes=]) CHILDREN;
-- grid_copies(n=, size=, [stagger=], [scale=], [inside=], [axes=]) CHILDREN;
-- grid_copies(spacing, [n], [stagger=], [scale=], [inside=], [axes=]) CHILDREN;
-- grid_copies(n=, inside=, [stagger], [scale], [axes=]) CHILDREN;
+- grid_copies(spacing, size=, [stagger=], [inside=], [axes=]) CHILDREN;
+- grid_copies(n=, size=, [stagger=], [inside=], [axes=]) CHILDREN;
+- grid_copies(spacing, [n], [stagger=], [inside=], [axes=]) CHILDREN;
+- grid_copies(n=, inside=, [stagger=], [axes=]) CHILDREN;
 
 **Usage:** As a function to translate points, VNF, or Bezier patches
 
-- copies = grid_copies(spacing, size=, [stagger=], [scale=], [inside=], [axes=], p=);
-- copies = grid_copies(n=, size=, [stagger=], [scale=], [inside=], [axes=], p=);
-- copies = grid_copies(spacing, [n], [stagger=], [scale=], [inside=], [axes=], p=);
-- copies = grid_copies(n=, inside=, [stagger], [scale], [axes=], p=);
+- copies = grid_copies(spacing, size=, [stagger=], [inside=], [axes=], p=);
+- copies = grid_copies(n=, size=, [stagger=], [inside=], [axes=], p=);
+- copies = grid_copies(spacing, [n], [stagger=], [inside=], [axes=], p=);
+- copies = grid_copies(n=, inside=, [stagger=], [axes=], p=);
 
 **Usage:** Get Translation Matrices
 
-- mats = grid_copies(spacing, size=, [stagger=], [scale=], [inside=], [axes=]);
-- mats = grid_copies(n=, size=, [stagger=], [scale=], [inside=], [axes=]);
-- mats = grid_copies(spacing, [n], [stagger=], [scale=], [inside=], [axes=]);
-- mats = grid_copies(n=, inside=, [stagger], [scale], [axes=]);
+- mats = grid_copies(spacing, size=, [stagger=], [inside=], [axes=]);
+- mats = grid_copies(n=, size=, [stagger=], [inside=], [axes=]);
+- mats = grid_copies(spacing, [n], [stagger=], [inside=], [axes=]);
+- mats = grid_copies(n=, inside=, [stagger=], [axes=]);
 
 **Description:** 
 
@@ -804,7 +804,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 The `stagger` parameter causes each row to be offset from the one below.
 By default the layout is in the xy plane where a row runs in the x direction.  You can choose
 any pair of axes for the layout using the `axes` parameter, which is a two letter parameter
-where the first letter gives the direction o a row.  The default is "xy".  The order matters because
+where the first letter gives the direction of a row.  The default is "xy".  The order matters because
 whichever axis is first will correspond to the first entry in `size`, and if you set `stagger=true` that
 operates on rows, so interchanging the axes will produce a different result.  Staggering works by
 skipping items, so you will get about half as many child objects as when `stagger=false`.
@@ -814,7 +814,7 @@ skipping items, so you will get about half as many child objects as when `stagge
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `spacing`            | Distance between copies in [X,Y] or scalar distance.
-`n`                  | How many columns and rows of copies to make.  Can be given as `[COLS,ROWS]`, or just as a scalar that specifies both.  If staggered, count both staggered and unstaggered columns and rows.  Default: 2 (3 if staggered)
+`n`                  | How many columns and rows of copies to make.  Can be given as `[COLS,ROWS]`, or just as a scalar that specifies both.  If staggered, count both staggered and unstaggered columns and rows.  Each count must be at least 2. Default: 2 (3 if staggered), unless derived from size and spacing
 `size`               | The [X,Y] size to spread the copies over.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -974,7 +974,7 @@ When called as a module:
 - If given a count `n`, makes that many copies, rotated evenly around the axis.
 - If given an offset `delta`, translates each child by that amount before rotating them into place.  This makes rings.
 - If given a centerpoint `cp`, centers the ring around that centerpoint.
-- If `subrot` is true, each child will be rotated in place to keep the same size towards the center when making rings.
+- If `subrot` is true, each child will be rotated in place to keep the same side towards the center when making rings.
 - The first (unrotated) copy will be placed at the relative starting angle `sa`.
 
 When called as a function, *without* a `p=` argument, returns a list of transformation matrices, one for each copy.
@@ -986,7 +986,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 -------------------- | ------------
 `rots`               | A list of [X,Y,Z] rotation angles in degrees.  If `v` is given, this will be a list of scalar angles in degrees to rotate around `v`.
 `v`                  | If given, this is the vector of the axis to rotate around.
-`cp`                 | Centerpoint to rotate around.  Default: `[0,0,0]`
+`cp`                 | Centerpoint to rotate around. Default: [0,0,0]
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -1099,7 +1099,7 @@ When called as a module:
 - If given a count `n`, makes that many copies, rotated evenly around the X axis.
 - If given a radius `r` (or diameter `d`), distributes children around a ring of that size around the X axis.
 - If given a centerpoint `cp`, centers the rotation around that centerpoint.
-- If `subrot` is true, each child will be rotated in place to keep the same size towards the center when making rings.
+- If `subrot` is true, each child will be rotated in place to keep the same side towards the center when making rings.
 - The first (unrotated) copy will be placed at the relative starting angle `sa`.
 
 When called as a function, *without* a `p=` argument, returns a list of transformation matrices, one for each copy.
@@ -1110,16 +1110,15 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `rots`               | Optional array of rotation angles, in degrees, to make copies at.
-`cp`                 | Centerpoint to rotate around.
+`cp`                 | Centerpoint to rotate around. Default: [0,0,0]
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `n`                  | Optional number of evenly distributed copies to be rotated around the ring.
-`sa`                 | Starting angle, in degrees.  For use with `n`.  Angle is in degrees counter-clockwise from Y+, when facing the origin from X+.  First unrotated copy is placed at that angle.
+`sa`                 | Starting angle, in degrees. For use with n. Counter-clockwise from Y+, when facing the origin from X+. Default: 0
 `r`                  | If given, makes a ring of child copies around the X axis, at the given radius.  Default: 0
 `d`                  | If given, makes a ring of child copies around the X axis, at the given diameter.
 `subrot`             | If false, don't sub-rotate children as they are copied around the ring.  Instead maintain their native orientation.  The false setting is only allowed when `d` or `r` is given.  Default: `true`
-`subrot`             | If false, don't sub-rotate children as they are copied around the ring.
 `p`                  | Either a point, pointlist, VNF or Bezier patch to be translated when used as a function.
 
 **Side Effects:** 
@@ -1215,7 +1214,7 @@ When called as a module:
 - If given a count `n`, makes that many copies, rotated evenly around the Y axis.
 - If given a radius `r` (or diameter `d`), distributes children around a ring of that size around the Y axis.
 - If given a centerpoint `cp`, centers the rotation around that centerpoint.
-- If `subrot` is true, each child will be rotated in place to keep the same size towards the center when making rings.
+- If `subrot` is true, each child will be rotated in place to keep the same side towards the center when making rings.
 - The first (unrotated) copy will be placed at the relative starting angle `sa`.
 
 When called as a function, *without* a `p=` argument, returns a list of transformation matrices, one for each copy.
@@ -1226,12 +1225,12 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `rots`               | Optional array of rotation angles, in degrees, to make copies at.
-`cp`                 | Centerpoint to rotate around.
+`cp`                 | Centerpoint to rotate around. Default: [0,0,0]
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `n`                  | Optional number of evenly distributed copies to be rotated around the ring.
-`sa`                 | Starting angle, in degrees.  For use with `n`.  Angle is in degrees counter-clockwise from X-, when facing the origin from Y+.
+`sa`                 | Starting angle, in degrees. For use with n. Counter-clockwise from X-, when facing the origin from Y+. Default: 0
 `r`                  | If given, makes a ring of child copies around the Y axis, at the given radius.  Default: 0
 `d`                  | If given, makes a ring of child copies around the Y axis, at the given diameter.
 `subrot`             | If false, don't sub-rotate children as they are copied around the ring.  Instead maintain their native orientation.  The false setting is only allowed when `d` or `r` is given.  Default: `true`
@@ -1330,7 +1329,7 @@ When called as a module:
 - If given a count `n`, makes that many copies, rotated evenly around the Z axis.
 - If given a radius `r` (or diameter `d`), distributes children around a ring of that size around the Z axis.
 - If given a centerpoint `cp`, centers the rotation around that centerpoint.
-- If `subrot` is true, each child will be rotated in place to keep the same size towards the center when making rings.
+- If `subrot` is true, each child will be rotated in place to keep the same side towards the center when making rings.
 - The first (unrotated) copy will be placed at the relative starting angle `sa`.
 
 When called as a function, *without* a `p=` argument, returns a list of transformation matrices, one for each copy.
@@ -1341,7 +1340,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `rots`               | Optional array of rotation angles, in degrees, to make copies at.
-`cp`                 | Centerpoint to rotate around.  Default: [0,0,0]
+`cp`                 | Centerpoint to rotate around. Default: [0,0,0]
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -1448,7 +1447,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`n`                  | number of copies to distribute around the circle. (Default: 6)
+`n`                  | Number of copies to distribute around the arc. With n=1, place the copy at sa. Default: 6
 `r`                  | radius of circle (Default: 1)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -1532,35 +1531,38 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 
 **Usage:** 
 
-- sphere_copies(n, r|d=, [cone_ang=], [scale=], [perp=]) CHILDREN;
+- sphere_copies(n, r|d=, [cone_ang=|fraction=], [scale=], [perp=]) CHILDREN;
 
 **Usage:** As a function to translate points, VNF, or Bezier patches
 
-- copies = sphere_copies(n, r|d=, [cone_ang=], [scale=], [perp=], p=);
+- copies = sphere_copies(n, r|d=, [cone_ang=|fraction=], [scale=], [perp=], p=);
 
 **Usage:** Get Translation Matrices
 
-- mats = sphere_copies(n, r|d=, [cone_ang=], [scale=], [perp=]);
+- mats = sphere_copies(n, r|d=, [cone_ang=|fraction=], [scale=], [perp=]);
 
 **Description:** 
 
 When called as a module, spreads children semi-evenly over the surface of a sphere or ellipsoid.
 When called as a function, *without* a `p=` argument, returns a list of transformation matrices, one for each copy.
 When called as a function, *with* a `p=` argument, returns a list of transformed copies of `p=`.
+Versions of BOSL2 prior to Oct 1, 2026 had a bug where cone_angle produced the wrong distribution.
+To obtain the old behavior use the `fraction=` parameter with your old cone angle divided by 180.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`n`                  | How many copies to evenly spread over the surface.
-`r`                  | Radius of the sphere to distribute over
+`n`                  | How many copies to evenly spread over the surface. Default: 100
+`r`                  | Radius of the sphere to distribute over. Default: 50
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `d`                  | Diameter of the sphere to distribute over
-`cone_ang`           | Angle of the cone, in degrees, to limit how much of the sphere gets covered.  For full sphere coverage, use 180.  Measured pre-scaling.  Default: 180
-`scale`              | The [X,Y,Z] scaling factors to reshape the sphere being covered.
-`perp`               | If true, rotate children to be perpendicular to the sphere surface.  Default: true
+`cone_ang`           | Angle of the cone, in degrees, to limit how much of the sphere gets covered.  For full sphere coverage, use 180.  Measured from the positive-Z pole before scaling. Cannot combine with fraction. Default: 180
+`fraction`           | Fraction of the sphere's surface area to cover, starting at the positive-Z pole; greater than 0 and at most 1. Use fraction=A/180 to reproduce positions from the former cone_ang=A behavior. Cannot combine with cone_ang. Default: 1
+`scale`              | The [X,Y,Z] scaling factors to reshape the sphere being covered. Default: [1,1,1]
+`perp`               | If true, rotate children to be perpendicular to the sphere or ellipsoid surface. Nonzero scale components are required.  Default: true
 `p`                  | Either a point, pointlist, VNF or Bezier patch to be translated when used as a function.
 
 **Side Effects:** 
@@ -1648,7 +1650,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`dist`               | Specify a list of distances to determine placement of children.
+`dist`               | Specify a distance or list of distances to determine placement of children.
 `closed`             | If true treat path as a closed curve.  Default: false
 `p`                  | Either a point, pointlist, VNF or Bezier patch to be translated when used as a function.
 
@@ -2058,15 +2060,15 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 
 **Usage:** 
 
-- mirror_copy(v, [cp], [offset]) CHILDREN;
+- mirror_copy(v, [offset=], [cp=]) CHILDREN;
 
 **Usage:** As a function to translate points, VNF, or Bezier patches
 
-- copies = mirror_copy(v, [cp], [offset], p=);
+- copies = mirror_copy(v, [offset=], [cp=], p=);
 
 **Usage:** Get Translation Matrices
 
-- mats = mirror_copy(v, [cp], [offset]);
+- mats = mirror_copy(v, [offset=], [cp=]);
 
 **Description:** 
 
@@ -2078,9 +2080,9 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`v`                  | The normal vector of the plane to mirror across.
-`offset`             | distance to offset away from the plane.
-`cp`                 | A point that lies on the mirroring plane.
+`v`                  | The normal vector of the plane to mirror across, or a plane [A,B,C,D] specifying A*x+B*y+C*z=D. Default: UP
+`offset`             | Distance to offset along the plane normal before copying. Default: 0
+`cp`                 | A point on the mirroring plane, or its signed distance from the origin along the unit normal. Ignored when v is a plane. Default: [0,0,0]
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------

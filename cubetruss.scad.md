@@ -48,11 +48,11 @@ Creates a cubetruss truss, assembled out of one or more cubical segments.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`extents`            | The number of cubes in length to make the truss.  If given as a [X,Y,Z] vector, specifies the number of cubes in each dimension.
-`clips`              | List of vectors pointing towards the sides to add clips to.
+`extents`            | Scalar length in cubes of the truss, or for a vector, 2- or 3-vector of cube counts.  An omitted Z count is 1.  Default: 6
+`clips`              | A side direction or list of side directions to add clips to.  Default: []
 `bracing`            | If true, adds internal cross-braces.  Default: `$cubetruss_bracing` (usually true)
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
-`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
+`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 `clipthick`          | The thickness of the clips.  Default: `$cubetruss_clip_thickness` (usually 1.6)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -143,11 +143,11 @@ Creates a corner cubetruss with extents jutting out in one or more directions.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  | The number of cubes high to make the base and horizontal extents.
-`extents`            | The number of cubes to extend beyond the corner.  If given as a vector of cube counts, gives the number of cubes to extend right, back, left, front, and up in order.  If the vector is shorter than length 5 the extra cube counts are taken to be zero.
+`h`                  | The number of cubes high to make the base and horizontal extents.  Default: 1
+`extents`            | Cube counts extending right, back, left, front, and up from the corner.  A vector may omit trailing zero counts.  A scalar extends right, back, and up equally.  Default: [1,1,0,0,1]
 `bracing`            | If true, adds internal cross-braces.  Default: `$cubetruss_bracing` (usually true)
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
-`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
+`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 `clipthick`          | The thickness of the clips.  Default: `$cubetruss_clip_thickness` (usually 1.6)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -229,7 +229,7 @@ Creates a single cubetruss support.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
-`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
+`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 `extents`            | If given as an integer, specifies the number of vertical segments for the support.  If given as a list of 3 integers, specifies the number of segments in the X, Y, and Z directions.  Default: 1.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -325,7 +325,7 @@ Creates a foot that can be clipped onto the bottom of a truss for support.
 -------------------- | ------------
 `w`                  | The number of cube segments to span between the clips.  Default: 1
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
-`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
+`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 `clipthick`          | The thickness of the clips.  Default: `$cubetruss_clip_thickness` (usually 1.6)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -380,7 +380,7 @@ Creates a part to join two cubetruss trusses end-to-end.
 `w`                  | The number of cube segments to span between the clips.  Default: 1
 `vert`               | If true, add vertical risers to clip to the ends of the cubetruss trusses.  Default: true
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
-`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
+`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 `clipthick`          | The thickness of the clips.  Default: `$cubetruss_clip_thickness` (usually 1.6)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -444,7 +444,7 @@ Creates a small clip that can snap around one or two adjacent struts.
 -------------------- | ------------
 `dual`               | If true, create a clip to clip around two adjacent struts.  If false, just fit around one strut.  Default: true
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
-`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
+`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 `clipthick`          | The thickness of the clips.  Default: `$cubetruss_clip_thickness` (usually 1.6)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -500,7 +500,7 @@ Creates a single cubetruss cube segment.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
-`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
+`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 `bracing`            | If true, adds internal cross-braces.  Default: `$cubetruss_bracing` (usually true)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -571,9 +571,9 @@ Creates a pair of clips to add onto the end of a truss.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`extents`            | How many cubes to separate the clips by.
+`extents`            | How many cubes to separate the clips by.  Default: 1
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
-`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
+`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 `clipthick`          | The thickness of the clip.  Default: `$cubetruss_clip_thickness` (usually 1.6)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -635,10 +635,10 @@ Function to calculate the length of a cubetruss truss.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`cubes`              | The number of cubes along the truss's length.
-`gaps`               | The number of extra strut widths to add in, corresponding to each time a truss butts up against another.
+`cubes`              | The number of cubes along the truss's length.  Default: 0
+`gaps`               | The number of extra strut widths to add in, corresponding to each time a truss butts up against another.  Default: 0
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
-`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 3)
+`strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 
 ---
 

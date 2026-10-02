@@ -617,8 +617,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Line Drawing
 
-><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcaps], [endcap\_width], [endcap\_length], [endcap\_extent], [trim]);</code>  
-><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcap1], [endcap2], [endcap\_width1], [endcap\_width2], [endcap\_length1], [endcap\_length2], [endcap\_extent1], [endcap\_extent2], [trim1], [trim2]);</code>  
+><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcaps=], [endcap\_width=], [endcap\_length=], [endcap\_extent=], [trim=]);</code>  
+><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcap1=], [endcap2=], [endcap\_width1=], [endcap\_width2=], [endcap\_length1=], [endcap\_length2=], [endcap\_extent1=], [endcap\_extent2=], [trim1=], [trim2=]);</code>  
 
 ><code>[dashed\_stroke](drawing.scad#functionmodule-dashed_stroke)(path, dashpat, [width=], [closed=]);</code>  
 ><code>dashes = [dashed\_stroke](drawing.scad#functionmodule-dashed_stroke)(path, dashpat, [closed=]);</code>  
@@ -632,7 +632,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>path=[arc](drawing.scad#functionmodule-arc)(n, points=[P0,P1,P2]);</code>  &nbsp; &nbsp; <code>path=[arc](drawing.scad#functionmodule-arc)(n, corner=[P0,P1,P2], r=);</code>  
 ><code>path=[arc](drawing.scad#functionmodule-arc)(wedge=true,[rounding=],...)</code>  &nbsp; &nbsp; <code>[arc](drawing.scad#functionmodule-arc)(...) [ATTACHMENTS];</code>  
 
-><code>path = [catenary](drawing.scad#function-catenary)(width, droop=|angle=, n=);</code>  
+><code>path = [catenary](drawing.scad#functionmodule-catenary)(width, droop=|angle=, [n=]);</code>  
+><code>[catenary](drawing.scad#functionmodule-catenary)(width, droop=|angle=, [n=], [anchor=], [spin=]) [ATTACHMENTS];</code>  
 
 ><code>path = [helix](drawing.scad#function-helix)(l|h, [turns=], [angle=], r=|r1=|r2=, d=|d1=|d2=);</code>  
 
@@ -641,7 +642,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Debugging polygons
 
-><code>[debug\_polygon](drawing.scad#module-debug_polygon)(points, paths, [vertices=], [edges=], [convexity=], [size=]);</code>  
+><code>[debug\_polygon](drawing.scad#module-debug_polygon)(points, [paths], [vertices=], [edges=], [convexity=], [size=]);</code>  
 
 
 ## LibFile: distributors.scad
@@ -683,18 +684,18 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>mats = [line\_copies](distributors.scad#functionmodule-line_copies)([n=], [l=], [p1=]);</code>  &nbsp; &nbsp; <code>mats = [line\_copies](distributors.scad#functionmodule-line_copies)([n=], [p1=], [p2=]);</code>  
 ><code>mats = [line\_copies](distributors.scad#functionmodule-line_copies)([spacing], [p1=], [p2=]);</code>  
 
-><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [scale=], [inside=], [axes=]) CHILDREN;</code>  
-><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [scale=], [inside=], [axes=]) CHILDREN;</code>  
-><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [scale=], [inside=], [axes=]) CHILDREN;</code>  
-><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [stagger], [scale], [axes=]) CHILDREN;</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [scale=], [inside=], [axes=], p=);</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [scale=], [inside=], [axes=], p=);</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [scale=], [inside=], [axes=], p=);</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [stagger], [scale], [axes=], p=);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [scale=], [inside=], [axes=]);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [scale=], [inside=], [axes=]);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [scale=], [inside=], [axes=]);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [stagger], [scale], [axes=]);</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [axes=]) CHILDREN;</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [axes=]) CHILDREN;</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [axes=]) CHILDREN;</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [stagger=], [axes=]) CHILDREN;</code>  
+><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [axes=], p=);</code>  
+><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [axes=], p=);</code>  
+><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [axes=], p=);</code>  
+><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [stagger=], [axes=], p=);</code>  
+><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [axes=]);</code>  
+><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [axes=]);</code>  
+><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [axes=]);</code>  
+><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [stagger=], [axes=]);</code>  
 
 
 ### Section: Rotating copies of all children
@@ -737,9 +738,9 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>mats = [arc\_copies](distributors.scad#functionmodule-arc_copies)(n, r|d=, [sa=], [ea=], [rot=]);</code>  
 ><code>mats = [arc\_copies](distributors.scad#functionmodule-arc_copies)(n, rx=|dx=, ry=|dy=, [sa=], [ea=], [rot=]);</code>  
 
-><code>[sphere\_copies](distributors.scad#functionmodule-sphere_copies)(n, r|d=, [cone\_ang=], [scale=], [perp=]) CHILDREN;</code>  
-><code>copies = [sphere\_copies](distributors.scad#functionmodule-sphere_copies)(n, r|d=, [cone\_ang=], [scale=], [perp=], p=);</code>  
-><code>mats = [sphere\_copies](distributors.scad#functionmodule-sphere_copies)(n, r|d=, [cone\_ang=], [scale=], [perp=]);</code>  
+><code>[sphere\_copies](distributors.scad#functionmodule-sphere_copies)(n, r|d=, [cone\_ang=|fraction=], [scale=], [perp=]) CHILDREN;</code>  
+><code>copies = [sphere\_copies](distributors.scad#functionmodule-sphere_copies)(n, r|d=, [cone\_ang=|fraction=], [scale=], [perp=], p=);</code>  
+><code>mats = [sphere\_copies](distributors.scad#functionmodule-sphere_copies)(n, r|d=, [cone\_ang=|fraction=], [scale=], [perp=]);</code>  
 
 
 ### Section: Placing copies of all children on a path
@@ -763,9 +764,9 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[zflip\_copy](distributors.scad#functionmodule-zflip_copy)([offset], [z]) CHILDREN;</code>  &nbsp; &nbsp; <code>copies = [zflip\_copy](distributors.scad#functionmodule-zflip_copy)([offset], [z], p=);</code>  
 ><code>mats = [zflip\_copy](distributors.scad#functionmodule-zflip_copy)([offset], [z]);</code>  
 
-><code>[mirror\_copy](distributors.scad#functionmodule-mirror_copy)(v, [cp], [offset]) CHILDREN;</code>  
-><code>copies = [mirror\_copy](distributors.scad#functionmodule-mirror_copy)(v, [cp], [offset], p=);</code>  
-><code>mats = [mirror\_copy](distributors.scad#functionmodule-mirror_copy)(v, [cp], [offset]);</code>  
+><code>[mirror\_copy](distributors.scad#functionmodule-mirror_copy)(v, [offset=], [cp=]) CHILDREN;</code>  
+><code>copies = [mirror\_copy](distributors.scad#functionmodule-mirror_copy)(v, [offset=], [cp=], p=);</code>  
+><code>mats = [mirror\_copy](distributors.scad#functionmodule-mirror_copy)(v, [offset=], [cp=]);</code>  
 
 
 ### Section: Distributing children individually along a line
@@ -2294,7 +2295,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>struct2 = [struct\_remove](structs.scad#function-struct_remove)(struct, key);</code>  
 
-><code>val = [struct\_val](structs.scad#function-struct_val)(struct, key, default);</code>  
+><code>val = [struct\_val](structs.scad#function-struct_val)(struct, key, [default]);</code>  
 
 ><code>keys = [struct\_keys](structs.scad#function-struct_keys)(struct);</code>  
 
@@ -2631,7 +2632,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Hex drive
 
-><code>[hex\_drive\_mask](screw_drive.scad#module-hex_drive_mask)(size, length, [anchor], [spin], [orient], [$slop]) [ATTACHMENTS];</code>  
+><code>[hex\_drive\_mask](screw_drive.scad#module-hex_drive_mask)(size, length, [anchor=], [spin=], [orient=], [$slop=]) [ATTACHMENTS];</code>  
 
 
 ### Section: Torx Drive
@@ -2701,12 +2702,15 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Ball Bearing Models
 
-><code>[ball\_bearing](ball_bearings.scad#module-ball_bearing)(trade\_size, [id=], [od=], [width=], [shield=], [flange=], [fd=], [fw=], [rounding=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+><code>[ball\_bearing](ball_bearings.scad#module-ball_bearing)(trade\_size, [rounding=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+><code>[ball\_bearing](ball_bearings.scad#module-ball_bearing)(info, [rounding=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+><code>[ball\_bearing](ball_bearings.scad#module-ball_bearing)(id=, od=, width=, [shield=], [flange=], [fd=], [fw=], [rounding=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
 
 ### Section: Ball Bearing Info
 
 ><code>info = [ball\_bearing\_info](ball_bearings.scad#function-ball_bearing_info)(trade\_size);</code>  
+><code>info = [ball\_bearing\_info](ball_bearings.scad#function-ball_bearing_info)(trade\_size, struct=true);</code>  
 
 
 ## LibFile: cubetruss.scad
@@ -2851,7 +2855,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Hinges
 
-><code>[knuckle\_hinge](hinges.scad#module-knuckle_hinge)(length, offset, segs, [inner], [arm\_height=], [arm\_angle=], [fill=], [clear\_top=], [gap=], [round\_top=], [round\_bot=], [knuckle\_diam=], [pin\_diam=], [pin\_fn=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+><code>[knuckle\_hinge](hinges.scad#module-knuckle_hinge)(length, segs, offset, [inner], [arm\_height=], [arm\_angle=], [fill=], [clear\_top=], [gap=], [round\_top=], [round\_bot=], [knuckle\_diam=], [pin\_diam=], [pin\_fn=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
 ><code>[living\_hinge\_mask](hinges.scad#module-living_hinge_mask)(l, thick, [layerheight=], [foldangle=], [hingegap=], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
@@ -2893,13 +2897,13 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Tension Clips
 
-><code>[snap\_pin](joiners.scad#module-snap_pin)(size, [pointed=], [anchor=], [spin=], [orient]=) [ATTACHMENTS];</code>  
+><code>[snap\_pin](joiners.scad#module-snap_pin)(size, [pointed=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 ><code>[snap\_pin](joiners.scad#module-snap_pin)(r=|radius=|d=|diameter=, l=|length=, nub\_depth=, snap=, thickness=, [clearance=], [preload=], [pointed=]) [ATTACHMENTS];</code>  
 
 ><code>[snap\_pin\_socket](joiners.scad#module-snap_pin_socket)(size, [fixed=], [fins=], [pointed=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 ><code>[snap\_pin\_socket](joiners.scad#module-snap_pin_socket)(r=|radius=|d=|diameter=, l=|length=, nub\_depth=, snap=, [fixed=], [pointed=], [fins=]) [ATTACHMENTS];</code>  
 
-><code>[rabbit\_clip](joiners.scad#module-rabbit_clip)(type, length, width, snap, thickness, depth, [compression=], [clearance=], [lock=], [lock\_clearance=], [splineteps=], [anchor=], [orient=], [spin=]) [ATTACHMENTS];</code>  
+><code>[rabbit\_clip](joiners.scad#module-rabbit_clip)(type, length, width, snap, thickness, depth, [compression=], [clearance=], [lock=], [lock\_clearance=], [splinesteps=], [anchor=], [orient=], [spin=]) [ATTACHMENTS];</code>  
 
 
 ### Section: Splines
@@ -2979,7 +2983,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: 
 
-><code>[manfrotto\_rc2\_plate](tripod_mounts.scad#module-manfrotto_rc2_plate)([chamfer],[anchor],[orient],[spin]) [ATTACHMENTS];</code>  
+><code>[manfrotto\_rc2\_plate](tripod_mounts.scad#module-manfrotto_rc2_plate)([chamfer], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
 
 ## LibFile: walls.scad
@@ -2990,9 +2994,9 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>[sparse\_wall2d](walls.scad#module-sparse_wall2d)(size, [maxang=], [strut=], [max\_bridge=]) [ATTACHMENTS];</code>  
 
-><code>[sparse\_cuboid](walls.scad#module-sparse_cuboid)(size, [dir], [maxang=], [struct=]</code>  
+><code>[sparse\_cuboid](walls.scad#module-sparse_cuboid)(size, [dir], [maxang=], [strut=], [max\_bridge=]) [ATTACHMENTS];</code>  
 
-><code>[hex\_panel](walls.scad#module-hex_panel)(shape, wall, spacing, [frame=], [bevel=], [bevel\_frame=], [shift=], [h=|height=|l=|length=], [anchor=], [orient=], [spin=])</code>  
+><code>[hex\_panel](walls.scad#module-hex_panel)(shape, strut, spacing, [frame=], [bevel=], [bevel\_frame=], [shift=], [h=|height=|l=|length=], [anchor=], [orient=], [spin=])</code>  
 
 ><code>[corrugated\_wall](walls.scad#module-corrugated_wall)(h, l, thick, [strut=], [wall=]) [ATTACHMENTS];</code>  
 
@@ -3014,6 +3018,6 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: 
 
-><code>[ring\_hook](hooks.scad#module-ring_hook)(base\_size, hole\_z, or, od=, [ir=], [hole=], [rounding=], [fillet=], [hole\_rounding=], [anchor=], [spin=], [orient=])</code>  
+><code>[ring\_hook](hooks.scad#module-ring_hook)(base\_size, hole\_z, [or], [od=], [ir=|id=], [wall=], [hole=], [rounding=], [fillet=], [hole\_rounding=], [anchor=], [spin=], [orient=])</code>  
 
 

@@ -23,12 +23,13 @@ To use, add the following lines to the beginning of your file:
 
 **Usage:** 
 
-- ring_hook(base_size, hole_z, or, od=, [ir=], [hole=], [rounding=], [fillet=], [hole_rounding=], [anchor=], [spin=], [orient=])
+- ring_hook(base_size, hole_z, [or], [od=], [ir=|id=], [wall=], [hole=], [rounding=], [fillet=], [hole_rounding=], [anchor=], [spin=], [orient=])
 
 **Description:** 
 
 Form a part that attaches a loop hook with a cylindrical hole a specified distance away from its mount point.
 You specify a rectangle defining the base a hole diameter or radius, and `hole_z`, a distance from the base to the hole.
+Specify exactly two of outer radius/diameter, inner radius/diameter, and wall thickness, unless supplying a custom hole path.
 You can set the hole diameter to zero to create a solid paddle with no hole.
 
 In order to calculate a tangent where the base joins the cylinder,
@@ -45,19 +46,19 @@ you can separately specify a facet count for the curved portion using `outside_s
 -------------------- | ------------
 `base_size`          | 2-vector specifying x and y sizes of the base
 `hole_z`             | distance in the z direction from the base to the center of the hole
-`or`                 | radius of the cylindrical portion of the part (or zero to create no hole)
+`or`                 | Radius of the cylindrical portion of the part.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `od`                 | diameter of the cylindrical portion of the part
-`ir`                 / `id`                 | optional radius/diameter of the center hole
+`ir`                 / `id`                 | Radius/diameter of the center hole.  Set to zero for no hole.
 `wall`               | set thickness of the wall around the central hole
 `hole`               | Set to "circle" for a circle hole, "D" for a D-shaped (semicircular) hole or a path to create a custom hole.  Default: "circle"
 `rounding`           | rounding of the vertical-ish edges of the prismoid and the exposed edges of the cylinder.  Default: 0
 `fillet`             | base fillet.  If negative produces a rounded edge instead of a fillet.  Default: 0
 `hole_rounding`      | rounding of the optional hole.  Default: 0
 `outside_segments`   | number of segments to use for the outer curved part of the hook instead of using `$fn`, `$fa` and `$fs`.
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: CENTER
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: BOTTOM
 `spin`               | Rotate this many degrees around the Z axis.  See [spin](attachments.scad#subsection-spin).  Default: 0
 `orient`             | Vector to rotate top towards.  See [orient](attachments.scad#subsection-orient).  Default: UP
 
@@ -246,7 +247,7 @@ Attachable Part | What it is
 
 <br clear="all" /><br/>
 
-**Example 16:** Use the "inner" part to create a bar across the hole:
+**Example 16:** Use the "inside" part to create a bar across the hole:
 
 <img align="left" alt="ring\_hook() Example 16" src="images/hooks/ring_hook_16.png" width="320" height="240">
 
@@ -254,7 +255,7 @@ Attachable Part | What it is
     include <BOSL2/hooks.scad>
     diff()
     ring_hook([50, 20],30, 25, ir=10, hole_rounding=3, rounding=4)
-      attach_part("inner")
+      attach_part("inside")
       prism_connector( circle(3, $fn=16),
          parent(), LEFT,
          parent(), RIGHT, fillet=1);

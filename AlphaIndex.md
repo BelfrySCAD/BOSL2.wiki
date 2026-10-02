@@ -73,7 +73,7 @@ An index of Functions, Modules, and Constants by name.
 - [`back_half()`](partitions.scad#functionmodule-back_half) Func/Mod – Masks the front half of an object along the X-Z plane, leaving the back half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`back_substitute()`](linalg.scad#function-back_substitute) Func – Solve an upper triangular system, Rx=b.
 - [`ball_bearing()`](ball_bearings.scad#module-ball_bearing) Mod – Creates a standardized ball bearing assembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`ball_bearing_info()`](ball_bearings.scad#function-ball_bearing_info) Func – Returns size info for a standardized ball bearing assembly.
+- [`ball_bearing_info()`](ball_bearings.scad#function-ball_bearing_info) Func – Returns dimensional and feature information for a standardized ball bearing assembly.
 - [`ball_screw_rod()`](threading.scad#module-ball_screw_rod) Mod – Creates a ball screw rod. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bent_cutout_mask()`](rounding.scad#module-bent_cutout_mask) Mod – Create a mask for making a round-edged cutout in a cylindrical shell. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bevel_gear()`](gears.scad#functionmodule-bevel_gear) Func/Mod – Creates a straight, zerol, or spiral bevel gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
@@ -135,7 +135,7 @@ An index of Functions, Modules, and Constants by name.
 - [`c_mul()`](math.scad#function-c_mul) Func – Multiplies two complex numbers.
 - [`c_norm()`](math.scad#function-c_norm) Func – Returns the norm of a complex number or vector.
 - [`c_real()`](math.scad#function-c_real) Func – Returns the real part of a complex number, vector or matrix..
-- [`catenary()`](drawing.scad#function-catenary) Func – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`catenary()`](drawing.scad#functionmodule-catenary) Func/Mod – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`ccw_polygon()`](geometry.scad#function-ccw_polygon) Func – Return counter-clockwise version of a polygon.
 - [`CENTER`](constants.scad#constant-center) Const – The center vector constant `[0,0,0]`.
 - [`CENTER`](constants.scad#constant-center) Const – The center vector constant `[0,0,0]`.
@@ -340,7 +340,7 @@ An index of Functions, Modules, and Constants by name.
 - [`find_approx()`](comparisons.scad#function-find_approx) Func – Finds the indexes of the item(s) in the given list that are approximately the given value.
 - [`find_first()`](fnliterals.scad#function-find_first) Func – Returns the index of the first item in a list, after `start`, that a given function returns true for.
 - [`first_defined()`](utility.scad#function-first_defined) Func – Returns the first value in the argument list that is not 'undef'.
-- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinantes of a list of points to span a range.
+- [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinates of a list of points to span a range.
 - [`fit_to_range()`](math.scad#function-fit_to_range) Func – Scale the values in an array to span a range.
 - [`flatten()`](lists.scad#function-flatten) Func – Flattens a list of sublists into a single list.
 - [`for_n()`](fnliterals.scad#function-for_n) Func – Iteratively calls a work function `n` times, returning the final result.
@@ -398,7 +398,7 @@ An index of Functions, Modules, and Constants by name.
 - [`half_joiner_clear()`](joiners.scad#functionmodule-half_joiner_clear) Func/Mod – Creates a mask to clear space for a [`half_joiner()`](#functionmodule-half\_joiner). <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`half_of()`](partitions.scad#functionmodule-half_of) Func/Mod – Masks half of an object at a cut plane. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`hashmap()`](fnliterals.scad#function-hashmap) Func – Creates a hashmap manipulation function.
-- [`helix()`](drawing.scad#function-helix) Func – Creates a 2d spiral or 3d helical path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`hemicyl()`](shapes3d.scad#module-hemicyl) Mod – Creates a half cylinder, with optional rounding or chamfers on the flat face.
 - [`hex_drive_mask()`](screw_drive.scad#module-hex_drive_mask) Mod – Creates a mask for a hex drive recess. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`hex_panel()`](walls.scad#module-hex_panel) Mod – Create a hexagon braced panel of any shape <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>

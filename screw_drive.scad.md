@@ -52,11 +52,12 @@ be lowered to different depths to create different sizes of recess.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`size`               | The size of the bit as an integer or string.  "#0", "#1", "#2", "#3", or "#4"
+`size`               | The size of the bit as an integer or string.  "#0", "#1", "#2", "#3", or "#4".  Default: "#2"
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`$fn`                | Facet count for the drive mask.  Default: 36
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -142,13 +143,27 @@ or undef if that depth is not valid.
 
 **Usage:** 
 
-- hex_drive_mask(size, length, [anchor], [spin], [orient], [$slop]) [ATTACHMENTS];
+- hex_drive_mask(size, length, [anchor=], [spin=], [orient=], [$slop=]) [ATTACHMENTS];
 
 **Description:** 
 
 Creates a mask for hex drive.  Note that the hex recess specs requires
 a slightly oversized recess.  You can use $slop to increase the size by
 `2 * $slop` if necessary.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`size`               | Nominal hex drive size across flats.
+`length`             / `l`                  / `h`                  / `height`             | Mask length.  Specify exactly one.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`$slop`              | Add twice this amount to the recess width, in addition to the built-in allowance.
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: base center
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
+`orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
 ---
 
@@ -176,12 +191,12 @@ Creates a torx bit tip.  The anchors are located on the circumscribing cylinder.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `size`               | Torx size.
-`l`                  | Length of bit.
+`l`                  | Length of bit.  Default: 5
 `center`             | If true, centers mask vertically.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -218,6 +233,11 @@ Creates a torx bit 2D profile.  The anchors are located on the circumscribing ci
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `size`               | Torx size.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 
 **Example 1:** 
 
@@ -336,7 +356,7 @@ We determined the angle by doing print tests on a Prusa MK3S with $slop set to 0
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `size`               | The size of the square drive, as an integer from 0 to 4.
-`extra`              | Extra length of drive mask to create.
+`extra`              | Extra length of drive mask to create.  Default: 1
 `ang`                | taper angle of each face.  Default: 2.5
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does

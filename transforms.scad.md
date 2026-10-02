@@ -141,7 +141,7 @@ The functional form of `move()` can also be invoked as `translate()`.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`v`                  | An [X,Y,Z] vector to translate by.  For function form with `p` a point list or VNF, can be "centroid", "mean" or "box".
+`v`                  | A 2D or 3D translation vector.  For function form with `p` a point list or VNF, can be "centroid", "mean" or "box".  Default: [0,0,0]
 `p`                  | (function only) A point, list of points or VNF to be translated.
 
 **Example 1:** 
@@ -209,7 +209,7 @@ The functional form of `move()` can also be invoked as `translate()`.
     include <BOSL2/std.scad>
     pt1 = move([0,20,30], [15,23,42]);       // Returns: [15, 43, 72]
     pt2 = move([0,3,1], [[1,2,3],[4,5,6]]);  // Returns: [[1,5,4], [4,8,7]]
-    mat2d = move([2,3]);    // Returns: [[1,0,2],[0,1,3],[0,0,1]]
+    mat = move([2,3]);      // Returns: [[1,0,0,2],[0,1,0,3],[0,0,1,0],[0,0,0,1]]
     mat3d = move([2,3,4]);  // Returns: [[1,0,0,2],[0,1,0,3],[0,0,1,4],[0,0,0,1]]
 
 <br clear="all" /><br/>
@@ -247,7 +247,7 @@ Moves geometry or data to the left (in the X- direction) by the specified amount
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`x`                  | Scalar amount to move left.
+`x`                  | Scalar amount to move left.  Default: 0
 `p`                  | (function only) A point, list of points or VNF to be translated.
 
 **Example 1:** 
@@ -308,7 +308,7 @@ You can also call this as `xmove()`.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`x`                  | Scalar amount to move right.
+`x`                  | Scalar amount to move right.  Default: 0
 `p`                  | (function only) A point, list of points or VNF to be translated.
 
 **Example 1:** 
@@ -365,7 +365,7 @@ Moves geometry or data forward (in the Y- direction) by the specified amount.  (
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`y`                  | Scalar amount to move forward.
+`y`                  | Scalar amount to move forward.  Default: 0
 `p`                  | (function only) A point, list of points or VNF to be translated.
 
 **Example 1:** 
@@ -415,8 +415,8 @@ Moves geometry or data forward (in the Y- direction) by the specified amount.  (
 
 **Description:** 
 
-Moves geometry or data forward (in the Y+ direction) by the specified amount.  (If `y` is negative motion is forward.)
-* If called as a module, moves all children forward.
+Moves geometry or data backward (in the Y+ direction) by the specified amount.  (If `y` is negative motion is forward.)
+* If called as a module, moves all children backward.
 * If called as a function with the `p` argument, returns the translated version of that `p` argument.  The `p` argument can be a point, list of points, [bezier patch](beziers.scad) or [VNF structure](vnf.scad).
 * If called as a function without the `p` argument, returns a 4x4 transformation matrix.
 
@@ -426,7 +426,7 @@ You can also call this as `ymove()`.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`y`                  | Scalar amount to move back.
+`y`                  | Scalar amount to move back.  Default: 0
 `p`                  | (function only) A point, list of points or VNF to be translated.
 
 **Example 1:** 
@@ -474,7 +474,7 @@ You can also call this as `ymove()`.
 
 **Description:** 
 
-Moves geometry or data dwon (in the Z- direction) by the specified amount.  (If `z` is negative motion is upward.)
+Moves geometry or data down (in the Z- direction) by the specified amount.  (If `z` is negative motion is upward.)
 * If called as a module, moves all children down.
 * If called as a function with the `p` argument, returns the translated version of that `p` argument.  The `p` argument can be a point, list of points, [bezier patch](beziers.scad) or [VNF structure](vnf.scad).
 * If called as a function without the `p` argument, returns a 4x4 transformation matrix.
@@ -483,7 +483,7 @@ Moves geometry or data dwon (in the Z- direction) by the specified amount.  (If 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`z`                  | Scalar amount to move down
+`z`                  | Scalar amount to move down.  Default: 0
 `p`                  | Either a point, or a list of points to be translated when used as a function.
 
 **Example 1:** 
@@ -543,7 +543,7 @@ You can also call this as `zmove()`.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`z`                  | Scalar amount to move up.
+`z`                  | Scalar amount to move up.  Default: 0
 `p`                  | Either a point, or a list of points to be translated when used as a function.
 
 **Example 1:** 
@@ -610,7 +610,7 @@ You can specify the rotation to perform in one of several ways:
 * `rot(30, [1,1,0])` or `rot(a=30, v=[1,1,0])` rotates 30 degrees around the axis vector `[1,1,0]` (in the right-hand direction).
 * `rot(from=[0,0,1], to=[1,0,0])` rotates the `from` vector to line up with the `to` vector, in this case the top to the right and hence equivalent to `rot(a=90,v=[0,1,0]`.  The axis of rotation is perpendicular to the two given vectors.
 * `rot(from=[0,1,1], to=[1,1,0], a=45)` rotates 45 degrees around the `from` vector ([0,1,1]) and then rotates the `from` vector to align with the `to` vector.  Equivalent to `rot(from=[0,1,1],to=[1,1,0]) rot(a=45,v=[0,1,1])`.  You can also regard `a` as as post-rotation around the `to` vector.  For this form, `a` must be a scalar.
-* If the `cp` centerpoint argument is given, then rotations are performed around that centerpoint.  So `rot(args...,cp=[1,2,3])` is equivalent to `move(-[1,2,3])rot(args...)move([1,2,3])`.
+* If the `cp` centerpoint argument is given, then rotations are performed around that centerpoint.  So `rot(args...,cp=[1,2,3])` is equivalent to `move([1,2,3])rot(args...)move(-[1,2,3])`.
 * If the `reverse` argument is true, then the rotations performed is exactly reversed.
 
 The behavior and return value varies depending on how `rot()` is called:
@@ -710,7 +710,7 @@ Rotates around the X+ axis by the given number of degrees.  If `cp` is given, ro
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`a`                  | Rotation angle in degrees.
+`a`                  | Rotation angle in degrees.  Default: 0
 `p`                  | (function only) A point, list of points, Bezier patch or VNF to be rotated.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -760,7 +760,7 @@ Rotates around the Y+ axis by the given number of degrees.  If `cp` is given, ro
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`a`                  | Rotation angle in degrees.
+`a`                  | Rotation angle in degrees.  Default: 0
 `p`                  | (function only) A point, list of points, Bezier patch or VNF to be rotated.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -810,7 +810,7 @@ Rotates around the Z+ axis by the given number of degrees.  If `cp` is given, ro
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`a`                  | Rotation angle in degrees.
+`a`                  | Rotation angle in degrees.  Default: 0
 `p`                  | (function only) A point, list of points, Bezier patch or VNF to be rotated.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -851,12 +851,12 @@ Rotates around the Z+ axis by the given number of degrees.  If `cp` is given, ro
 
 **Description:** 
 
-This is shorthand for `rot(from=UP,to=x)` and operates similarly.  It tilts things that point UP until they point in the direction of the given `to` vector.
+This is shorthand for `rot(from=UP,to=to)` and operates similarly.  It tilts things that point UP until they point in the direction of the given `to` vector.
 * If the `cp` centerpoint argument is given, then the tilt/rotation is performed around that centerpoint.  So `tilt(...,cp=[1,2,3])` is equivalent to `move([1,2,3]) tilt(...) move([-1,-2,-3])`.
 * If the `reverse` argument is true, then the tilt/rotation is reversed.
 
 The behavior and return value varies depending on how `tilt()` is called:
-* Ifc called as a module, tilts all children.
+* If called as a module, tilts all children.
 * If called as a function with the `p` argument, returns the tilted version of that `p` argument.  The `p` argument can be a point, list of points, [bezier patch](beziers.scad) or [VNF structure](vnf.scad).
 * If called as a function without a `p` argument, returns a 4x4 transformation matrix.
 
@@ -955,8 +955,8 @@ be a scalar and the scaling occurs along the direction of `dir`.  (The sign and 
     pt1 = scale(3, [3,1,4]);        // Returns: [9,3,12]
     pt2 = scale([2,3,4], [3,1,4]);  // Returns: [6,3,16]
     pt3 = scale([2,3,4], [[1,2,3],[4,5,6]]);  // Returns: [[2,6,12], [8,15,24]]
-    mat2d = scale([2,3]);    // Returns: [[2,0,0],[0,3,0],[0,0,1]]
-    mat3d = scale([2,3,4]);  // Returns: [[2,0,0,0],[0,3,0,0],[0,0,4,0],[0,0,0,1]]
+    mat2d = scale([2,3]);      // Returns: [[2,0,0,0],[0,3,0,0],[0,0,1,0],[0,0,0,1]]
+    mat3d = scale([2,3,4]);    // Returns: [[2,0,0,0],[0,3,0,0],[0,0,4,0],[0,0,0,1]]
 
 <br clear="all" /><br/>
 
@@ -1004,7 +1004,7 @@ Scales in the X direction by the scale factor `x`. If `cp` is given either as a 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`x`                  | Factor to scale by, along the X axis.
+`x`                  | Factor to scale by, along the X axis.  Default: 1
 `p`                  | (function only) A point, list of points, Bezier patch or VNF to be scaled.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -1065,7 +1065,7 @@ as the center for the scaling.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`y`                  | Factor to scale by, along the Y axis.
+`y`                  | Factor to scale by, along the Y axis.  Default: 1
 `p`                  | (function only) A point, list of points, Bezier patch or VNF to be scaled.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -1126,7 +1126,7 @@ as the center for the scaling.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`z`                  | Factor to scale by, along the Z axis.
+`z`                  | Factor to scale by, along the Z axis.  Default: 1
 `p`                  | (function only) A point, list of points, Bezier patch or VNF to be scaled.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -1474,14 +1474,14 @@ Mirrors/reflects across the origin [0,0,0], along the Z axis.  If `z` is given a
 
 Maps one coordinate frame to another.  You must specify two or
 three of `x`, `y`, and `z`.  The specified axes are mapped to the vectors you supplied, so if you
-specify x=[1,1] then the x axis is mapped to the line y=x.  If you
+specify x=[1,1,0] then the x axis is mapped to the line y=x.  If you
 give two inputs, the third vector is mapped to the appropriate normal to maintain a right hand
-coordinate system.  If the vectors you give are orthogonal the result is a rotation and the
+coordinate system.  For orthogonal right-handed axes the result is a rotation, and the
 `reverse` parameter supplies the inverse map, which enables you to map two arbitrary
 coordinate systems to each other by using the canonical coordinate system as an intermediary.
 You cannot use the `reverse` option with non-orthogonal inputs.  Note that only the direction
-of the specified vectors matters: the transformation does not apply scaling, though it can
-skew if your provide non-orthogonal axes.
+of the specified vectors matters: each destination axis has unit length.  Non-orthogonal
+axes can still change the lengths of other vectors and can skew the object.
 
 You can use `frame_map()` as a module, or as a function.  In the functional form, you
 need to provide the points to be transformed with the `p=` named argument (except in the
@@ -1737,16 +1737,18 @@ Each skew factor is a multiplier.  For example, if `sxy=2`, then it skews along 
 
 Applies the specified transformation matrix `transform` to a point, point list, bezier patch or VNF.
 When `points` contains 2D or 3D points the transform matrix may be a 4x4 affine matrix or a 3x4
-matrix&mdash;the 4x4 matrix with its final row removed.  When the data is 2D the matrix must not operate on the Z axis,
-except possibly by scaling it.  When points contains 2D data you can also supply the transform as
+matrix&mdash;the 4x4 matrix with its final row removed.
+For 2D data the matrix may not move or mix Z (no Z translation, and no shear or
+rotation that changes Z); a Z scale is ignored if the matrix also changes X or Y, but
+rejected if it's the only change.  When points contains 2D data you can also supply the transform as
 a 3x3 affine transformation matrix or the corresponding 2x3 matrix with the last row deleted.
 
 Any other combination of matrices produces an error, including acting with a 2D matrix (3x3) on 3D data.
 The output of apply is always the same dimension as the input&mdash;projections are not supported.
 
 Note that a matrix with a negative determinant such as any mirror reflection flips the orientation of faces.
-If the transform matrix is square then apply() checks the determinant and if it is negative, apply() reverses the face order so that
-the transformed VNF has faces with the same winding direction as the original VNF.  This adjustment applies
+For either a 4x4 or 3x4 transform, apply() checks the determinant of the effective linear transformation
+and reverses each face's vertex order when it is negative, preserving the VNF's winding convention.  This adjustment applies
 only to VNFs, not to beziers or point lists.
 
 **Arguments:** 

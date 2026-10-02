@@ -61,6 +61,7 @@ To use, add the following lines to the beginning of your file:
 Applies the Law of Cosines for an arbitrary triangle.  Given three side lengths, returns the
 reference angle in degrees for the corner opposite of the third side.  Given two side lengths, and the
 reference angle between them, returns the length of the third side.
+Impossible combinations of positive side lengths, or a positive included angle above 180 degrees, produce an error.
 
 **Figure 1.1.1:** 
 
@@ -97,10 +98,10 @@ reference angle between them, returns the length of the third side.
 
 **Description:** 
 
-Applies the Law of Sines for an arbitrary triangle.  Given two triangle side lengths and the
-reference angle between them, returns the reference angle of the corner opposite of the second side.  Given a side
-length, the opposing reference angle, and a second reference angle, returns the length of the side opposite of the
-second reference angle.
+Applies the Law of Sines for an arbitrary triangle.  Given side lengths `a` and `b` and the angle `A`
+opposite `a`, returns the principal angle `B` opposite `b`.  A supplementary solution `180-B` may also
+form a triangle when `A+(180-B)<180`.  Given `a`, its opposite angle `A`, and a second angle `B`,
+returns the side opposite `B`.  Impossible combinations of positive sides and angles produce an error.
 
 **Figure 1.2.1:** 
 
@@ -718,7 +719,7 @@ For a right triangle, given the reference reference angle and the length of the 
 **Example 1:** 
 
     include <BOSL2/std.scad>
-    hyp = opp_ang_to_hyp(30,4);  // Returns: 8
+    hyp = ang_opp_to_hyp(30,4);  // Returns: 8
 
 <br clear="all" /><br/>
 

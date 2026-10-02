@@ -54,7 +54,7 @@ Creates a model of a clamp to hold a generic linear bearing cartridge.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -90,9 +90,9 @@ Creates a rough model of a generic linear ball bearing cartridge.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  / `length`             | The length of the linear bearing cartridge.
-`od`                 | The outer diameter of the linear bearing cartridge.
-`id`                 | The inner diameter of the linear bearing cartridge.
+`l`                  / `length`             | The length of the linear bearing cartridge.  Default: 24
+`od`                 | The outer diameter of the linear bearing cartridge.  Default: 15
+`id`                 | The inner diameter of the linear bearing cartridge.  Default: 8
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -135,7 +135,7 @@ Creates a model of a clamp to hold a standard sized lmXuu linear bearing cartrid
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`size`               | Standard lmXuu inner size.
+`size`               | Standard lmXuu inner size.  Default: 8
 `tab`                | Clamp tab height.  Default: 7
 `tabwall`            | Clamp Tab thickness.  Default: 5
 `wall`               | Wall thickness of clamp housing.  Default: 3
@@ -144,7 +144,7 @@ Creates a model of a clamp to hold a standard sized lmXuu linear bearing cartrid
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -180,7 +180,7 @@ Creates a model of an lmXuu linear ball bearing cartridge.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`size`               | Standard lmXuu inner size.
+`size`               | Standard lmXuu inner size.  Default: 8
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------

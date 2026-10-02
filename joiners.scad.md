@@ -57,14 +57,14 @@ Creates a mask to clear an area so that a half_joiner can be placed there.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | Length of the joiner to clear space for.
-`w`                  | Width of the joiner to clear space for.
-`ang`                | Overhang angle of the joiner.
+`l`                  | Length of the joiner to clear space for.  Default: 20
+`w`                  | Width of the joiner to clear space for.  Default: 10
+`ang`                | Overhang angle of the joiner.  Default: 30
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`clearance`          | Extra width to clear.
-`overlap`            | Extra depth to clear.
+`clearance`          | Extra width to clear.  Default: 0
+`overlap`            | Extra depth to clear.  Default: 0.01
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
@@ -100,18 +100,19 @@ Creates a mask to clear an area so that a half_joiner can be placed there.
 **Description:** 
 
 Creates a half_joiner object that can be attached to a matching half_joiner2 object.
+The length runs along Y.  The mating interface is at Z=0, with nominal anchors based on a box of size `[w,l,2*base]`.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | Length of the half_joiner.
-`w`                  | Width of the half_joiner.
+`l`                  | Length of the half_joiner.  Default: 20
+`w`                  | Width of the half_joiner.  Default: 10
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`base`               | Length of the backing to the half_joiner.
-`ang`                | Overhang angle of the half_joiner.
+`base`               | Length of the backing to the half_joiner.  Default: 10
+`ang`                | Overhang angle of the half_joiner.  Default: 30
 `screwsize`          | If given, diameter of screwhole.
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
@@ -172,18 +173,19 @@ Creates a half_joiner object that can be attached to a matching half_joiner2 obj
 **Description:** 
 
 Creates a half_joiner2 object that can be attached to half_joiner object.
+The length runs along Y.  The mating interface is at Z=0, with nominal anchors based on a box of size `[w,l,2*base]`.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | Length of the half_joiner.
-`w`                  | Width of the half_joiner.
+`l`                  | Length of the half_joiner.  Default: 20
+`w`                  | Width of the half_joiner.  Default: 10
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`base`               | Length of the backing to the half_joiner.
-`ang`                | Overhang angle of the half_joiner.
+`base`               | Length of the backing to the half_joiner.  Default: 10
+`ang`                | Overhang angle of the half_joiner.  Default: 30
 `screwsize`          | Diameter of screwhole.
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
@@ -247,14 +249,14 @@ Creates a mask to clear an area so that a joiner can be placed there.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | Length of the joiner to clear space for.
-`w`                  | Width of the joiner to clear space for.
-`ang`                | Overhang angle of the joiner.
+`l`                  | Length of the joiner to clear space for.  Default: 40
+`w`                  | Width of the joiner to clear space for.  Default: 10
+`ang`                | Overhang angle of the joiner.  Default: 30
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`clearance`          | Extra width to clear.
-`overlap`            | Extra depth to clear.
+`clearance`          | Extra width to clear.  Default: 0
+`overlap`            | Extra depth to clear.  Default: 0.01
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
@@ -291,10 +293,10 @@ Creates a joiner object that can be attached to another joiner object.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | Length of the joiner.
-`w`                  | Width of the joiner.
-`base`               | Length of the backing to the joiner.
-`ang`                | Overhang angle of the joiner.
+`l`                  | Length of the joiner.  Default: 40
+`w`                  | Width of the joiner.  Default: 10
+`base`               | Length of the backing to the joiner.  Default: 10
+`ang`                | Overhang angle of the joiner.  Default: 30
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -395,9 +397,12 @@ the female part of the joint to allow a clearance gap of $slop on each of the th
 `chamfer`            | amount to chamfer the corners of the joint (Default: no chamfer)
 `r`                  / `radius`             | amount to round over the corners of the joint (Default: no rounding)
 `round`              | true to round both corners of the dovetail and give it a puzzle piece look.  Default: false.
-`$slop`              | Increase the width of socket by double this amount and depth by this amount to allow adjustment of the fit.
+`$slop`              | Clearance measured normal to the mating faces of the female joint.
 `extra`              | amount of extra length and base extension added to dovetails for unions and differences.  Default: 0.01
-`entry_slot_length`  | length of a mask of sufficient width and depth for a male dovetail to fit ahead of the female dovetail. Ignored when gender == "male".
+`entry_slot_length`  | length of a mask of sufficient width and depth for a male dovetail to fit ahead of the female dovetail. Ignored when gender == "male".  Default: 0
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
+`orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP` for male, `DOWN` for female
 
 **Example 1:** Ordinary straight dovetail, male version (sticking up) and female version (below the xy plane)
 
@@ -564,7 +569,7 @@ the female part of the joint to allow a clearance gap of $slop on each of the th
 
 **Usage:** 
 
-- snap_pin(size, [pointed=], [anchor=], [spin=], [orient]=) [ATTACHMENTS];
+- snap_pin(size, [pointed=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 - snap_pin(r=|radius=|d=|diameter=, l=|length=, nub_depth=, snap=, thickness=, [clearance=], [preload=], [pointed=]) [ATTACHMENTS];
 
 **Description:** 
@@ -576,8 +581,14 @@ be printed.  When oriented UP the shaft of the pin runs in the Z direction and t
 orientation (FRONT) and anchor (FRONT) places the pin in a printable configuration, flat side down on the xy plane.
 The tightness of fit is determined by `preload` and `clearance`.  To make pins tighter increase `preload` and/or decrease `clearance`.
 
-The "large" or "standard" size pin has a length of 10.8 and diameter of 7.  The "medium" pin has a length of 8 and diameter of 4.6.  The "small" pin
-has a length of 6 and diameter of 3.2.  The "tiny" pin has a length of 4 and a diameter of 2.5.
+The standard preset pin dimensions in mm are:
+
+Size | length | diameter | snap | nub_depth | thickness | preload
+---- | ------ | -------- | ---- | --------- | --------- | -------
+"tiny" | 4 | 2.5 | 0.25 | 0.9 | 0.8 | 0.10
+"small" | 6 | 3.2 | 0.40 | 1.2 | 1.0 | 0.16
+"medium" | 8 | 4.6 | 0.45 | 1.5 | 1.4 | 0.20
+"standard" / "large" | 10.8 | 7 | 0.50 | 1.8 | 1.8 | 0.20
 
 This pin is based on https://www.thingiverse.com/thing:213310 by Emmett Lalishe
 and a modified version at https://www.thingiverse.com/thing:3218332 by acwest
@@ -587,7 +598,7 @@ and distributed under the Creative Commons - Attribution - Share Alike License
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`size`               | text string to select from a list of predefined sizes, one of "standard", "medium", "small", or "tiny".
+`size`               | text string to select from a list of predefined sizes, one of "standard" (alias "large"), "medium", "small", or "tiny".
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -598,9 +609,11 @@ and distributed under the Creative Commons - Attribution - Share Alike License
 `nub_depth`          | the distance of the nub from the base of the pin
 `snap`               | how much snap the pin provides (the nub projection)
 `thickness`          | thickness of the pin walls
-`pointed`            | if true the pin is pointed, otherwise it has a rounded tip.  Default: true
 `clearance`          | how far to shrink the pin away from the socket walls.  Default: 0.2
 `preload`            | amount to move the nub towards the pin base, which can create tension from the misalignment with the socket.  Default: 0.2
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `FRONT`
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
+`orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `FRONT`
 
 **Example 1:** Pin in native orientation
 
@@ -647,14 +660,13 @@ especially when `pointed=false`).  The default orientation is DOWN with anchor B
 The socket extends 0.02 extra below its bottom anchor point so that differences will work correctly.  (You must have $overlap smaller than 0.02 in
 attach or the socket will be beneath the surface of the parent object.)
 
-The "large" or "standard" size pin has a length of 10.8 and diameter of 7.  The "medium" pin has a length of 8 and diameter of 4.6.  The "small" pin
-has a length of 6 and diameter of 3.2.  The "tiny" pin has a length of 4 and a diameter of 2.5.
+See the preset table in [`snap_pin()`](#module-snap_pin) for all size parameters.  Sockets use length, diameter, snap, and nub_depth.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`size`               | text string to select from a list of predefined sizes, one of "standard", "medium", "small", or "tiny".
+`size`               | text string to select from a list of predefined sizes, one of "standard" (alias "large"), "medium", "small", or "tiny".
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -665,8 +677,10 @@ has a length of 6 and diameter of 3.2.  The "tiny" pin has a length of 4 and a d
 `nub_depth`          | the distance of the nub from the base of the pin
 `snap`               | how much snap the pin provides (the nub projection)
 `fixed`              | if true the pin cannot rotate, if false it can.  Default: true
-`pointed`            | if true the socket has a pointed tip.  Default: true
 `fins`               | if true supporting fins are included.  Default: false
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
+`orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `DOWN`
 
 **Example 1:** The socket shape itself in native orientation.
 
@@ -715,7 +729,7 @@ has a length of 6 and diameter of 3.2.  The "tiny" pin has a length of 4 and a d
 
 **Usage:** 
 
-- rabbit_clip(type, length, width, snap, thickness, depth, [compression=], [clearance=], [lock=], [lock_clearance=], [splineteps=], [anchor=], [orient=], [spin=]) [ATTACHMENTS];
+- rabbit_clip(type, length, width, snap, thickness, depth, [compression=], [clearance=], [lock=], [lock_clearance=], [splinesteps=], [anchor=], [orient=], [spin=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -746,7 +760,8 @@ You you leave an access point in the socket wall this can allow a clip that lock
 on the ears of the clip.  You can also set lock to a direction like LEFT or RIGHT to create just one locking clip.
 When you make a double clip, setting `lock=LEFT` will create a locking flange on the left side of both clips, and
 setting `lock=TOP` will create locking flanges at the top end (which points along the Y axis by default because of the
-default BACK orientation).  You can also use corners like `BACK+LEFT` or give a list like `[BACK+LEFT,FWD+RIGHT]`
+default BACK orientation).  You can also use corners like `TOP+LEFT` or give a list like `[TOP+LEFT,BOTTOM+RIGHT]`.
+These directions refer to the native clip before applying `orient`.
 
 The first figure shows the dimensions of the rabbit clip.  The second figure shows the clip in red overlayed on
 its socket in yellow.  The left clip has a nonzero clearance, so its socket is bigger than the clip all around.
@@ -783,8 +798,8 @@ the lock to allow the clip to fit.  (Note that depending on your printer, this c
 `lock`               | set to true to make a locking clip that may be irreversible. LEFT or RIGHT may be specified for all types to add a locking latch to just that side. For "double" type, TOP or BOTTOM is valid as well as a single corner (e.g. TOP+LEFT) or an array of corners or sides (e.g. [TOP, BOTTOM+RIGHT]). Default: false
 `lock_clearance`     | give clearance for the lock.  Default: 0
 `splinesteps`        | number of samples in the curves of the clip.  Default: 8
-`anchor`             | anchor point for clip
-`orient`             | clip orientation.  Default: UP for pins, DOWN for sockets
+`anchor`             | Anchor point for clip.  Default: BACK for double clips, BOTTOM otherwise
+`orient`             | Clip orientation.  Default: UP for pins, DOWN for sockets, BACK for double clips
 `spin`               | spin the clip.  Default: 0
 
 **Example 1:** Here are several sizes that work printed in PLA on a Prusa MK3, with default clearance of 0.1 and a depth of 5

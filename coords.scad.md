@@ -322,12 +322,15 @@ on the specified plane are projected orthogonally onto the plane.  This coordina
 to perform 2D operations on a coplanar set of data.  After those operations are done you can return the data
 to 3D with `lift_plane()`.  You could also use this to force approximately coplanar data to be exactly coplanar.
 The parameter p can be a point, path, region, bezier patch or VNF.
+A VNF is returned as a VNF-like structure with 2D vertices.  This projected
+representation can be passed to [`lift_plane()`](#function-lift_plane), but is not a standard 3D VNF. An empty VNF is returned unchanged.
+Projection discards distance from the plane; lifting the result restores points on the plane, not their original depth.
 The plane can be specified as
 - A list of three points.  The planar coordinate system should have [0,0] at plane[0], with plane[1] lying on the Y+ axis.
 - A list of non-collinear, coplanar points that define a plane.
 - A plane definition `[A,B,C,D]` where `Ax+By+CZ=D`.  The closest point on that plane to the origin maps to the origin in the new coordinate system.
 
-If you omit the point specification then `project_plane()` returns a rotation matrix that maps the specified plane to the XY plane.
+If you omit the point specification then `project_plane()` returns a transformation matrix that maps the specified plane to the XY plane.
 Note that if you apply this transformation to data lying on the plane, it produces 3D points with the Z coordinate of zero.
 
 **Arguments:** 
@@ -358,7 +361,7 @@ Note that if you apply this transformation to data lying on the plane, it produc
     move_copies(data) sphere(r=1);
     color("red") move_copies(project_plane(data, data)) sphere(r=1);
 
-**Example 3:** The arrows show the projection from the red circle to its projection in yellow.  Since we didn't use [`path3d()`](#function-path3d) the projected curve is still a 3D curve with zero $z$ component.
+**Example 3:** The arrows show the projection from the red circle to its projection in yellow.  Since we didn't use [`path2d()`](#function-path2d) the projected curve is still a 3D curve with zero $z$ component.
 
 <img align="left" alt="project\_plane() Example 3" src="images/coords/project_plane_3.png" width="320" height="240">
 
@@ -396,21 +399,23 @@ Note that if you apply this transformation to data lying on the plane, it produc
 **Description:** 
 
 Converts the given 2D point on the plane to 3D coordinates of the specified plane.
-The parameter p can be a point, path, region, bezier patch or VNF.
+The parameter `p` can be a 2D point, path, region, bezier patch, or a projected VNF (a VNF with 2d vertices)
+returned by [`project_plane()`](#function-project_plane).
+Lifting a projection does not recover any distance from the plane that was discarded during projection.
 The plane can be specified as
 - A list of three points.  The planar coordinate system will have [0,0] at plane[0], with plane[1] lying on the Y+ axis.
 - A list of non-collinear, coplanar points that define a plane.
 - A plane definition `[A,B,C,D]` where `Ax+By+CZ=D`.  The closest point on that plane to the origin maps to the origin in the new coordinate system.
 
 If you do not supply `p` then you get a transformation matrix that operates in 3D, assuming that the Z coordinate of the points is zero.
-This matrix is a rotation, the inverse of the one produced by project_plane.
+This rotation matrix is the inverse of the one produced by [`project_plane()`](#function-project_plane).
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `plane`              | Plane specification or list of points to define a plane
-`p`                  | points, path, region, VNF, or bezier patch to transform.
+`p`                  | 2D point, path, region, projected VNF, or bezier patch to transform.
 
 ---
 
