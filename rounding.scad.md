@@ -101,9 +101,17 @@ the length of the roundover may be extremely long, and the actual rounded part o
 
 **See Also:** [smooth\_path()](#function-smooth_path), [path\_join()](#function-path_join), [offset\_stroke()](#functionmodule-offset_stroke)
 
-**Usage:** 
+**Usage:** Circular rounding (the default method)
 
-- rounded_path = round_corners(path, [method], [radius=], [cut=], [joint=], [closed=], [verbose=]);
+- rounded_path = round_corners(path, radius=|r=|cut=|joint=, [closed=], [verbose=]);
+
+**Usage:** Chamfering
+
+- rounded_path = round_corners(path, "chamfer", width=|cut=|joint=, [closed=], [verbose=]);
+
+**Usage:** Continuous-curvature rounding
+
+- rounded_path = round_corners(path, "smooth", cut=|joint=, [k=], [closed=], [verbose=]);
 
 **Description:** 
 
@@ -174,7 +182,7 @@ point count decreases by one.
 -------------------- | ------------
 `radius`             / `r`                  | rounding radius, only compatible with `method="circle"`. Can be a number or vector.
 `cut`                | rounding cut distance, compatible with all methods.  Can be a number or vector.
-`joint`              | rounding joint distance, compatible with `method="chamfer"` and `method="smooth"`.  Can be a number or vector.
+`joint`              | rounding joint distance, compatible with all methods.  Can be a number or vector.
 `width`              | width of the flat edge created by chamfering, compatible with `method="chamfer"`.  Can be a number or vector.
 `k`                  | continuous curvature smoothness parameter for `method="smooth"`.  Can be a number or vector.  Default: 0.5
 `closed`             | if true treat the path as a closed polygon, otherwise treat it as open.  Default: true.
@@ -1075,9 +1083,9 @@ keywords are
    - "k": curvature smoothness parameter for roundovers, default 0.75
 
 Function helpers for defining ends, prefixed by "os" for offset_stroke, are:
-   - os_flat(angle|absangle): specify a flat end either relative to the path or relative to the x-axis
+   - os_flat(angle|abs_angle): specify a flat end either relative to the path or relative to the x-axis
    - os_pointed(dist, [loc]): specify a pointed tip where the point is distance `loc` from the centerline (positive is the left direction as for offset), and `dist` is the distance from the path end to the point tip.  The default value for `loc` is zero (the center).  You must specify `dist` when using this option.
-   - os_round(cut, [angle|absangle], [k]).  Rounded ends with the specified cut distance, based on the specified angle or absolute angle.  The `k` parameter is the smoothness parameter for continuous curvature rounding.  See [Types of Roundover](rounding.scad#subsection-types-of-roundover) for more details on
+   - os_round(cut, [angle|abs_angle], [k]).  Rounded ends with the specified cut distance, based on the specified angle or absolute angle.  The `k` parameter is the smoothness parameter for continuous curvature rounding.  See [Types of Roundover](rounding.scad#subsection-types-of-roundover) for more details on
      continuous curvature rounding.
 
 Note that `offset_stroke()` attempts to apply roundovers and angles at the ends even when it means deleting segments of the stroke, unlike `round_corners()`, which works only on a segment adjacent to a corner.  If you specify an overly extreme angle, it fails to find an intersection with the stroke and display an error.  When you specify an angle, the end segment is rotated around the center of the stroke and the last segment of the stroke one one side is extended to the corner.
@@ -1403,7 +1411,8 @@ or `ends_hole` parameters.
 
 This module offers four anchor types.  The default is "hull" in which VNF anchors are placed on the VNF of the **unrounded** object.  You
 can also use "intersect" to get the intersection anchors to the unrounded object. If you prefer anchors that respect the rounding
-then use "surf_hull" or "intersect_hull".
+then use "surf_hull" or "surf_intersect".
+For regions, surface anchors and their centerpoint calculations use the filled outer shapes, without subtracting holes.
 
 **Arguments:** 
 
@@ -1753,7 +1762,7 @@ Anchor Name | Position
 
 **Usage:** Basic usage.  See below for full options
 
-- convex_offset_extrude(height, [bottom], [top], ...) 2D-CHILDREN;
+- convex_offset_extrude(height, [bottom], [top], [offset=], [steps=], [extra=], [convexity=], ...) 2D-CHILDREN;
 
 **Description:** 
 
@@ -1925,7 +1934,7 @@ patches is a list of the bezier control points for the corner patches.
 
 This module offers five anchor types.  The default is "hull" in which VNF anchors are placed on the VNF of the **unrounded** object.  You
 can also use "intersect" to get the intersection anchors to the unrounded object. If you prefer anchors that respect the rounding
-then use "surf_hull" or "intersect_hull".  Lastly, in the special case of a prism with four sides, you can use "prismoid" anchoring
+then use "surf_hull" or "surf_intersect".  Lastly, in the special case of a prism with four sides, you can use "prismoid" anchoring
 which attempts to assign standard prismoid anchors to the shape by assigning as RIGHT the face that is closest to the RIGHT direction,
 and defining the other anchors around the shape based on that choice.
 
@@ -2537,6 +2546,15 @@ segments leading to incorrect results.
 **Usage:** As function
 
 - vnf = join_prism( ... );
+
+**Usage:** Joining a cylinder or sphere
+
+- join_prism(polygon, "cyl", base_r=|base_d=, length=|height=|l=|h=, fillet=, [base_T=], ...) [ATTACHMENTS];
+- join_prism(polygon, "sphere", base_r=|base_d=, length=|height=|l=|h=, fillet=, [base_T=], ...) [ATTACHMENTS];
+
+**Usage:** Between two analytic surfaces
+
+- join_prism(polygon, "cyl", base_r=|base_d=, aux="sphere", aux_r=|aux_d=, fillet=, [base_T=], [aux_T=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -3642,7 +3660,7 @@ Anchor Name | Position
 
 **Usage:** 
 
-- prism_connector(profile, desc1, anchor1, desc2, anchor2, [fillet=], [fillet1=], [fillet2=], [spin_align=], [scale=], [shift1=], [shift2]=, [shift=], [n=], [n1=], [n2=], [k=], [k1=], [k2=], [uniform=], [uniform1=], [uniform2=], [overlap=], [overlap1=], [overlap2=], [smooth_normals=], [smooth_normals=], [smooth_normals1]=, [smooth_normals2=], [debug=], [debug_pos=]);
+- prism_connector(profile, desc1, anchor1, desc2, anchor2, [fillet=], [fillet1=], [fillet2=], [spin_align=], [scale=], [shift1=], [shift2=], [shift=], [n=], [n1=], [n2=], [k=], [k1=], [k2=], [uniform=], [uniform1=], [uniform2=], [overlap=], [overlap1=], [overlap2=], [smooth_normals=], [smooth_normals1=], [smooth_normals2=], [debug=], [debug_pos=]);
 
 **Description:** 
 
@@ -4337,9 +4355,9 @@ that is perpendicular to the end face of the prism.
 `edge_r`             | when attaching to an edge, assume it has a circular rounding with this radius
 `edge_joint`         | when attaching to an edge, assume it has a smooth bezier rounding with this joint length
 `edge_k`             | when attaching to an edge with a bezier rounding, use this k parameter value.  Default: 0.5 (matches rounded_prism)
-`n`                  | number of facets to use for fillets and roundings
-`n_base`             | number of facets to use for fillets at the base
-`n_end`              | number of facets to use for roundings at the end
+`n`                  | Number of facets for fillets and end roundings. Default: 15
+`n_base`             | Number of facets for the base fillet. Default: n
+`n_end`              | Number of facets for the end rounding. Default: n
 `k`                  | rounding curvature parameter for base and end.  Default: 0.7
 `k_base`             | rounding curvature parameter for base.  Default: 0.7
 `k_end`              | rounding curvature parameter for end.  Default: 0.7

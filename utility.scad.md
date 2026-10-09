@@ -22,7 +22,7 @@ To use, add the following lines to the beginning of your file:
     - [`valid_range()`](#function-valid_range) – Returns true if the argument is a valid range.
     - [`is_func()`](#function-is_func) – Returns true if the argument is a function literal.
     - [`is_consistent()`](#function-is_consistent) – Returns true if the argument is a list with consistent structure and finite numerical data.
-    - [`same_shape()`](#function-same_shape) – Returns true if the argument lists are numeric and of the same shape.
+    - [`same_shape()`](#function-same_shape) – Checks that the second argument is numeric and matches the first argument's structure.
     - [`is_bool_list()`](#function-is_bool_list) – Returns true if the argument list contains only booleans.
 
 2. [Section: Boolean list testing](#section-boolean-list-testing)
@@ -504,7 +504,7 @@ It returns `true` for the empty list regardless the value of the `pattern`.
     is_consistent([3,4,5], 0);            // Returns true
     is_consistent([3,4,undef], 0);        // Returns false
     is_consistent([[3,4],[4,5]], [1,1]);  // Returns true
-    is_consistent([[3,"a"],[4,true]], [1,undef]);  // Returns true
+    is_consistent([[3,"a"],[4,true]], [1,undef]);  // Returns false
     is_consistent([[3,4], 6, [4,5]], [1,1]);  // Returns false
     is_consistent([[1,[3,4]], [4,[5,6]]], [1,[2,3]]);    // Returns true
     is_consistent([[1,[3,INF]], [4,[5,6]]], [1,[2,3]]);  // Returns false
@@ -516,7 +516,7 @@ It returns `true` for the empty list regardless the value of the `pattern`.
 
 ### Function: same\_shape()
 
-**Synopsis:** Returns true if the argument lists are numeric and of the same shape.
+**Synopsis:** Checks that the second argument is numeric and matches the first argument's structure.
 
 **Topics:** [Type Checking](Topics#type-checking), [Testing](Topics#testing)
 
@@ -528,7 +528,8 @@ It returns `true` for the empty list regardless the value of the `pattern`.
 
 **Description:** 
 
-Tests whether the inputs `a` and `b` are both numeric and are the same shaped list.
+Uses `a` as a structural pattern and checks that `b` has the same structure and finite numeric contents.
+The contents of `a` are not validated; check them separately when both inputs must be numeric.
 
 **Example 1:** 
 
@@ -712,7 +713,7 @@ Items that evaluate as true include nonempty lists, nonempty strings, and nonzer
 
 **Usage:** 
 
-- val = default(val, dflt);
+- val = default(v, dflt);
 
 **Description:** 
 
@@ -1096,7 +1097,7 @@ out, complaining about conflicting radius/diameter values.
     r = get_radius(r1=undef, r2=8, d=6, dflt=1);    // Returns: 8
     r = get_radius(r1=undef, d=6, dflt=1);          // Returns: 3
     r = get_radius(d1=7, d=6, dflt=1);              // Returns: 3.5
-    r = get_radius(d1=7, d2=8, d=6, dflt=1);        // Returns: 3.5
+    // get_radius(d1=7, d2=8, d=6, dflt=1);  // Error: conflicting specific diameters.
     r = get_radius(d1=undef, d2=8, d=6, dflt=1);    // Returns: 4
     r = get_radius(r1=8, d=6, dflt=1);              // Returns: 8
 
@@ -1122,7 +1123,7 @@ This is expands a scalar or a list with length less than 3 to a length 3 vector 
 same way that OpenSCAD expands short vectors in some contexts, e.g. cube(10) or rotate([45,90]).
 If `v` is a scalar, and `dflt==undef`, returns `[v, v, v]`.
 If `v` is a scalar, and `dflt!=undef`, returns `[v, dflt, dflt]`.
-if `v` is a list of length 3 or more then returns `v`
+If `v` is a list of length 3 or more, returns its first three entries.
 If `v` is a list and dflt is defined, returns a length 3 list by padding with `dflt`
 If `v` is a list and dflt is undef, returns a length 3 list by padding with 0
 If `v` is `undef`, returns `undef`.
@@ -1360,7 +1361,7 @@ The viewport should have a 4:3 aspect ratio to ensure proper framing of the obje
 Tests if the value gotten is what was expected, plus or minus 1e-9.  If not, then
 the expected and received values are printed to the console and
 an assertion is thrown to stop execution.
-Returns false if both 'got' and 'expected' are 'nan'.
+Fails when both inputs are NaN.
 
 **Arguments:** 
 
@@ -1395,7 +1396,7 @@ Returns false if both 'got' and 'expected' are 'nan'.
 
 Tests if the value gotten is what was expected.  If not, then the expected and received values
 are printed to the console and an assertion is thrown to stop execution.
-Returns true if both 'got' and 'expected' are 'nan'.
+Fails when both inputs are NaN.
 
 **Arguments:** 
 
@@ -1477,12 +1478,12 @@ function flat_sum(l) = [
         looping(state);
 
         state = loop_while(state, i < len(l)),
-        total = total +
+        total = total + (
             loop_done(state) ? 0 :
             let( x = l[i] )
-            is_list(x) ? flat_sum(x) : x,
+            is_list(x) ? flat_sum(x) : x),
         i = i + 1
-    ) if (loop_done(state)) total;
+    ) if (loop_done(state)) total
 ].x;
 ```
 

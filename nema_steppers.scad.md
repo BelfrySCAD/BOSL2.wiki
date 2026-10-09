@@ -32,7 +32,7 @@ To use, add the following lines to the beginning of your file:
 
 **Usage:** 
 
-- nema_stepper_motor(size, h, shaft_len, [$slop=], ...) [ATTACHMENTS];
+- nema_stepper_motor(size, h, shaft_len, [details=], [$slop=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -129,7 +129,7 @@ Anchor Type | What it is
 
 **Usage:** 
 
-- nema_mount_mask(size, depth, l, [$slop], ...);
+- nema_mount_mask(size, depth, l, [$slop=], ...);
 
 **Description:** 
 

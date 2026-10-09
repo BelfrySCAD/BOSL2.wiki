@@ -33,6 +33,7 @@ To use, add the following lines to the beginning of your file:
     - [`binomial_coefficient()`](#function-binomial_coefficient) – Returns the `k`-th binomial coefficient of the integer `n`.
     - [`gcd()`](#function-gcd) – Returns the Greatest Common Divisor/Factor of two integers.
     - [`lcm()`](#function-lcm) – Returns the Least Common Multiple of two or more integers.
+    - [`rational_approx()`](#function-rational_approx) – Returns a bounded-denominator continued-fraction approximation.
 
 4. [Section: Hyperbolic Trigonometry](#section-hyperbolic-trigonometry)
     - [`sinh()`](#function-sinh) – Returns the hyperbolic sine of the given value.
@@ -287,7 +288,7 @@ If `endpoint` is false, then the last value is `a+(b-a)*(1-1/n)`.
 -------------------- | ------------
 `a`                  | First value or vector.
 `b`                  | Second value or vector.
-`n`                  | The number of values to return.
+`n`                  | Nonnegative integer number of values to return. Zero returns an empty list; one is allowed only with endpoint=false.
 `endpoint`           | If true, the last value equals `b`.  If false, the last value is one step less. Default: true
 
 **Example 1:** 
@@ -312,7 +313,7 @@ If `endpoint` is false, then the last value is `a+(b-a)*(1-1/n)`.
 
 **Usage:** 
 
-- x = bilerp(pts, x, y);
+- x = bilerp(points, x, y);
 
 **Description:** 
 
@@ -393,7 +394,7 @@ Returns exactly `n` values, interpolated along a great-circle arc on a unit sphe
 -------------------- | ------------
 `v1`                 | First 3D vector, needn't be unit size.
 `v2`                 | Second 3D vector, needn't be unit size.
-`n`                  | The number of values to return.
+`n`                  | Nonnegative integer number of values to return. Zero returns an empty list; one is allowed only with endpoint=false.
 `endpoint`           | If true, the last value is `v2`. If false, the last value is one step less. Default: true
 
 **Example 1:** Seven points interpolated along a great-circle arc.
@@ -640,6 +641,43 @@ Computes the Greatest Common Divisor/Factor of `a` and `b`.
 Computes the Least Common Multiple of the two arguments or a list of arguments.  Inputs should
 be non-zero integers.  The output is always a positive integer.  It is an error to pass zero
 as an argument.
+
+---
+
+### Function: rational\_approx()
+
+**Synopsis:** Returns a bounded-denominator continued-fraction approximation.
+
+**Topics:** [Math](Topics#math)
+
+**Usage:** 
+
+- pq = rational_approx(x, maxq);
+
+**Description:** 
+
+Returns a `[p,q]` such that `p / q` is approximately equal to `x`, with `1 <= q <= maxq`.
+Increasing `maxq` may simply return the same approximation unless you increase it by
+a sufficient amount that a better one is available.
+The result is not necessarily the closest fraction among all denominators up to `maxq`.
+If the input is zero, returns `[0,1]`.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`x`                  | Finite number to approximate.
+`maxq`               | Positive integer upper bound on the denominator.
+
+**Example 1:** 
+
+    include <BOSL2/std.scad>
+    pq1 = rational_approx(PI,10);        // Returns: [22,7]
+    pq2 = rational_approx(PI,10000);     // Returns: [355, 113]
+    pq3 = rational_approx(221/323,500);  // Returns: [13,19]
+    pq4 = rational_approx(0,50);         // Returns: [0,1]
+
+<br clear="all" /><br/>
 
 ---
 
@@ -900,8 +938,8 @@ that list is recursively quantized up.
     k = quantup(10.5,3);  // Returns: 12
     l = quantup(11,3);    // Returns: 12
     m = quantup(12,3);    // Returns: 12
-    n = quantdn(11,2.5);  // Returns: 12.5
-    o = quantdn(12,2.5);  // Returns: 12.5
+    n = quantup(11,2.5);  // Returns: 12.5
+    o = quantup(12,2.5);  // Returns: 12.5
     p = quantup([12,13,13.1,14,14.1,15,16],4);  // Returns: [12,16,16,16,16,16,16]
     q = quantup([9,10,10.4,10.5,11,12],3);      // Returns: [9,12,12,12,12,12]
     r = quantup([[9,10,10.4],[10.5,11,12]],3);  // Returns: [[9,12,12],[12,12,12]]
@@ -1063,8 +1101,10 @@ it returns `angle1+90`.  The returned angle is always in the interval [0,360).
 
 **Description:** 
 
-Given a vector or list of vectors, scale the values so that they span the full range from `minval` to
+Given a vector or list of vectors, scale and offset the values so they span the full range from `minval` to
 `maxval`. If `minval>maxval`, then the output is a rescaled mirror image of the input.
+A constant target interval maps all values to that constant. Constant input requires a constant
+target interval; attempting to expand constant input to a nonconstant interval raises an error.
 
 **Arguments:** 
 
@@ -1286,7 +1326,7 @@ If passed an array of vectors, returns a list of cumulative vectors sums.
 
 **Usage:** 
 
-- x = product(v);
+- x = product(list);
 
 **Description:** 
 
@@ -1298,7 +1338,7 @@ If passed a list of square matrices, returns the resulting product matrix.  Matr
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`v`                  | The list to get the product of.
+`list`               | The list to get the product of.
 
 **Example 1:** 
 
@@ -1450,7 +1490,7 @@ Return a list of random integers in the range of minval to maxval, inclusive.
 -------------------- | ------------
 `minval`             | Minimum integer value to return.
 `maxval`             | Maximum integer value to return.
-`N`                  | Number of random integers to return.
+`n`                  | Number of random integers to return.
 `seed`               | If given, sets the random number seed.
 
 **Example 1:** 
@@ -1485,8 +1525,8 @@ or a vector with dimension `dim`, in which case each dimension has its own scale
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`n`                  | number of points to generate. Default: 1
-`dim`                | dimension of the points. Default: 2
+`n`                  | Nonnegative integer number of points to generate.
+`dim`                | Positive integer dimension of the points.
 `scale`              | the scale of the point coordinates. Default: 1
 `seed`               | an optional seed for the random generation.
 
@@ -1506,13 +1546,14 @@ or a vector with dimension `dim`, in which case each dimension has its own scale
 
 **Description:** 
 
-Returns a random number or vector with a Gaussian/normal distribution.
+Returns a list of samples with a Gaussian/normal distribution. A scalar mean produces
+numeric samples; a vector mean produces vectors of the same dimension, including one-dimensional vectors.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`n`                  | the number of points to return.  Default: 1
+`n`                  | Nonnegative integer number of samples to return. Default: 1
 `mean`               | The average of the random value (a number or vector).  Default: 0
 `cov`                | covariance matrix of the random numbers, or variance in the 1D case. Default: 1
 `seed`               | If given, sets the random number seed.
@@ -2060,7 +2101,7 @@ computing the complex roots and returning those roots where
 the imaginary part is closed to zero.  By default it uses a computed
 error bound from the polynomial solver to decide whether imaginary
 parts are zero.  You can specify eps, in which case the test is
-z.y/(1+norm(z)) < eps.  Because
+abs(z.y)/(1+norm(z)) < eps.  Because
 of poor convergence and higher error for repeated roots, such roots may
 be missed by the algorithm because error can make their imaginary parts
 large enough to appear non-zero.
@@ -2070,8 +2111,8 @@ large enough to appear non-zero.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `p`                  | polynomial to solve as coefficient list, highest power term first
-`eps`                | used to determine whether imaginary parts of roots are zero
-`tol`                | tolerance for the complex polynomial root finder
+`eps`                | Relative imaginary-part tolerance. Default: use the root solver's error estimates
+`tol`                | Tolerance for the complex polynomial root finder. Default: 1e-14
 
 ---
 

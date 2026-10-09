@@ -355,7 +355,7 @@ Creates a joiner object that can be attached to another joiner object.
 
 **Usage:** 
 
-- dovetail(gender, w=|width, h=|height, slide|thickness=, [slope=|angle=], [taper=|back_width=], [chamfer=], [r=|radius=], [round=], [extra=], [entry_slot_length=], [$slop=])
+- dovetail(gender, w=|width=, h=|height=, slide=|thickness=, [slope=|angle=], [taper=|back_width=], [chamfer=], [r=|radius=], [round=], [extra=], [entry_slot_length=], [$slop=]);
 
 **Description:** 
 
@@ -897,7 +897,7 @@ the lock to allow the clip to fit.  (Note that depending on your printer, this c
 
 **Usage:** 
 
-- hirth(n, ir|id=, or|od=, tooth_angle, [cone_angle=], [chamfer=], [rounding=], [base=], [crop=], [anchor=], [spin=], [orient=]
+- hirth(n, ir|id=, or|od=, [tooth_angle=], [cone_angle=], [chamfer=], [rounding=], [base=], [crop=], [skew=], [rot=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 

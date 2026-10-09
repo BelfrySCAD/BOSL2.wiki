@@ -194,7 +194,7 @@ Extrudes 2D children along a 3D path.  This may be slow and can have problems wi
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`path`               | Array of points for the bezier path to extrude along.
+`path`               | Array of 3D points defining the polyline to extrude along.
 `convexity`          | Maximum number of walls a ray can pass through.
 `clipsize`           | Increase if artifacts are left.  Default: 100
 
@@ -234,9 +234,10 @@ the `size` parameter.  Note that the specified height isn't very important: it j
 the actual height of the children, which is why it defaults to 1000. If you set `size` to a scalar then
 that only changes the X value and the Y value remains at the default of 1000.
 
-When performing the wrap, the X=0 line of the children maps to the Y- axis and the facets are centered on the Y- axis.
-This is not consistent with how cylinder() creates its facets.  If `$fn` is a multiple of 4 then the facets will line
-up with a cylinder.  Otherwise you must rotate a cylinder by 90 deg in the case of `$fn` even or `90-360/$fn/2` if `$fn` is odd.
+When performing the wrap, the X=0 line of the children maps to the Y- axis. The strip grid is fixed by
+the facet count and does not shift when size changes. Odd facet counts center a facet on Y-; even counts place a seam there.
+The full-wrap facets align with a cylinder rotated 90 degrees around Z. When the facet count is
+a multiple of 4, that rotation does not change the facet alignment.
 
 **Arguments:** 
 
@@ -426,7 +427,7 @@ otherwise.
 
 **Usage:** 
 
-- minkowski_difference() { BASE; DIFF1; DIFF2; ... }
+- minkowski_difference([planar]) { BASE; DIFF1; DIFF2; ... }
 
 **Description:** 
 
@@ -497,10 +498,10 @@ This is so slow that no example images will be rendered.
 
 **Usage:** 
 
-- round3d(r) CHILDREN;
-- round3d(or) CHILDREN;
-- round3d(ir) CHILDREN;
-- round3d(or, ir) CHILDREN;
+- round3d(r, [size=]) CHILDREN;
+- round3d(or=, [size=]) CHILDREN;
+- round3d(ir=, [size=]) CHILDREN;
+- round3d(or=, ir=, [size=]) CHILDREN;
 
 **Description:** 
 

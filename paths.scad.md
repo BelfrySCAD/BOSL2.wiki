@@ -176,7 +176,7 @@ returns the input without any checks.  This function helps path functions accept
 
 **Usage:** 
 
-- newpath = path_merge_collinear(path, [eps]);
+- newpath = path_merge_collinear(path, [closed], [eps]);
 
 **Description:** 
 
@@ -201,7 +201,7 @@ endpoints may be removed.
 
 **Usage:** 
 
-- ind = path_merge_collinear(path, [eps]);
+- ind = path_merge_collinear_indexed(path, [indices], [closed], [eps]);
 
 **Description:** 
 
@@ -341,7 +341,7 @@ a certain [point](Glossary#point) count in the output.
 You can specify the point count using the `n` option, where
 you give the number of points you want in the output, or you can use
 the `refine` option, where you specify a resampling factor.  If `refine=3` then
-the number of points would increase by a factor of three, so a four point square would
+the number of points is multiplied by three, so a four point square would
 have 12 points after subdivision.  With point-count subdivision, the new points can be distributed
 proportional to length (`method="length"`), which is the default, or they can be divided up evenly among all the path segments
 (`method="segment"`).  If the extra points don't fit evenly on the path then the
@@ -365,7 +365,7 @@ a closed polygon the total number of points is sum(n).  With an open
 path there is an extra point at the end, so the number of points is sum(n)+1.
 
 If you use the `maxlen` option then you specify the maximum length segment allowed in the output.
-Each segment is subdivided into the largest number of segments meeting your requirement.  As above,
+Each segment is subdivided into the fewest segments meeting your requirement.  As above,
 the sampling is uniform on each segment, independent of the other segments.  With the `maxlen` option
 you cannot specify `method` or `exact`.
 
@@ -374,11 +374,11 @@ you cannot specify `method` or `exact`.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `path`               | path in any dimension or a 1-region
-`n`                  | scalar total number of points desired or with `method="segment"` can be a vector requesting `n[i]-1` new points added to segment i.
+`n`                  | Integer total point count, at least the input point count. With `method="segment"`, a vector of positive integers requests `n[i]-1` new points on segment i.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`refine`             | increase total number of points by this factor (specify only one of n, refine and maxlen)
+`refine`             | Multiply point count by this factor, at least 1 (specify only one of n, refine and maxlen).
 `maxlen`             | maximum length segment in the output (specify only one of n, refine and maxlen)
 `closed`             | set to false if the path is open.  Default: true
 `exact`              | if true return exactly the requested number of points, possibly sacrificing uniformity.  If false, return uniform point sample that may not match the number of points requested.  (Not allowed with maxlen.) Default: true
@@ -646,6 +646,7 @@ that new kept point. The best value of `maxerr` depends on the geometry of the p
 reduction you want. A smaller value of `maxerr` returns more detail in the output, and a larger value
 causes details to be lost. For paths such as coastlines, a `maxerr` value less than 1% of the maximum
 bounding box dimension is a good starting value.
+If a closed polygon would collapse to fewer than three noncollinear vertices, the original polygon is returned.
 
 For unclosed paths (where `closed=false`) the endpoints of the path are preserved. When `closed=true`,
 the path is treated as continuous and only dominant features that happen to be near the endpoints are
@@ -752,7 +753,7 @@ If closed is set to true then treat the path as a polygon.
 
 **Usage:** 
 
-- index_pt = path_closest_point(path, pt);
+- index_pt = path_closest_point(path, pt, [closed]);
 
 **Description:** 
 
@@ -941,7 +942,7 @@ Numerically estimate the torsion of a 3d [path](Glossary#path).
 **Description:** 
 
 Numerically estimate the normals to a surface defined by a 2D array of 3d [points](Glossary#point), which can
-also be regarded as an array of [paths](Glossary#path) (all of the same length).
+also be regarded as an array of [paths](Glossary#path) (all of the same length). Returned normals have unit length.
 
 **Arguments:** 
 
@@ -978,7 +979,7 @@ subpaths at those lengths, returning a list of paths.
 If the input path is closed then the final path includes the
 original starting [point](Glossary#point).  The list of cut distances must be
 in ascending order and should not include the endpoints: 0
-or `len(path)`.  If you repeat a distance, you get an
+or the total path length. If you repeat a distance, you get an
 empty list in that position in the output.  If you give an
 empty cutdist array, you get the input path as output
 (without the final vertex doubled in the case of a closed path).
@@ -1052,7 +1053,7 @@ index of len(path)+1 for the index.
     path_cut_points(square, [.5,1.5,2.5]);   // Returns [[[0.5, 0], 1], [[1, 0.5], 2], [[0.5, 1], 3]]
     path_cut_points(square, [0,1,2,3]);      // Returns [[[0, 0], 1], [[1, 0], 2], [[1, 1], 3], [[0, 1], 4]]
     path_cut_points(square, [0,0.8,1.6,2.4,3.2], closed=true);  // Returns [[[0, 0], 1], [[0.8, 0], 1], [[1, 0.6], 2], [[0.6, 1], 3], [[0, 0.8], 4]]
-    path_cut_points(square, [0,0.8,1.6,2.4,3.2]);               // Returns [[[0, 0], 1], [[0.8, 0], 1], [[1, 0.6], 2], [[0.6, 1], 3], undef]
+    // path_cut_points(square, [0,0.8,1.6,2.4,3.2]); // Error: the open path has length 3, less than 3.2.
 
 <br clear="all" /><br/>
 
@@ -1115,6 +1116,7 @@ Returns a list of the resulting subpaths.
 Given a possibly self-intersecting 2D [polygon](Glossary#polygon), constructs a representation of the original polygon as a list of
 non-intersecting simple polygons.  If nonzero is set to true then it uses the nonzero method for defining polygon membership.
 For simple cases, such as the pentagram, this produces the outer perimeter of a self-intersecting polygon.
+Features in the polygon should be larger than `eps`.
 
 **Arguments:** 
 

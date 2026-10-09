@@ -17,10 +17,10 @@ To use, add the following lines to the beginning of your file:
     - [`substr_match()`](#function-substr_match) – Returns true if the string `pattern` matches the string `str`.
     - [`starts_with()`](#function-starts_with) – Returns true if the string starts with a given substring.
     - [`ends_with()`](#function-ends_with) – Returns true if the string ends with a given substring.
-    - [`str_split()`](#function-str_split) – Splits a longer string wherever a given substring occurs.
+    - [`str_split()`](#function-str_split) – Splits a string at delimiter characters.
 
 3. [Section: String modification](#section-string-modification)
-    - [`str_join()`](#function-str_join) – Joints a list of strings into a single string.
+    - [`str_join()`](#function-str_join) – Joins a list of strings into a single string.
     - [`str_strip()`](#function-str_strip) – Strips given leading and trailing characters from a string.
     - [`str_pad()`](#function-str_pad) – Pads a string to a given length.
     - [`str_replace()`](#function-str_replace) – Replace all occurrences of the specified substring in a string with another string.
@@ -78,7 +78,7 @@ if `len` isn't given, the rest of the string.
 -------------------- | ------------
 `str`                | string to operate on
 `pos`                | starting index of substring, or vector of first and last position.  Default: 0
-`len`                | length of substring, or omit it to get the rest of the string.  If len is zero or less then the emptry string is returned.
+`len`                | length of substring, or omit it to get the rest of the string.  If len is zero or less then the empty string is returned.
 
 **Example 1:** 
 
@@ -136,25 +136,28 @@ If `len` is longer than the length of `str`, then the entirety of `str` is retur
 
 **Description:** 
 
-Searches input string `str` for the string `pattern` and returns the index or indices of the matches in `str`.
+Searches `str` for `pattern` and returns the index or indices of the matches. Strings and lists
+are accepted; list patterns are compared by element equality.
 By default `str_find()` returns the index of the first match in `str`.  If `last` is true then it returns the index of the last match.
-If the pattern is the empty string the first match is at zero and the last match is the last character of the `str`.
+For an empty pattern, the first match is at zero and the last is at `len(str)`.
 If `start` is set then the search begins at index start, working either forward and backward from that position.  If you set `start`
 and `last` is true then the search finds the pattern if it begins at index `start`. If no match exists, returns `undef`.
+
 If you set `all` to true then `str_find()` returns all of the matches as a list, or an empty list if there are no matches.
+You cannot set `start` in this case.  The empty string matches every index position.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`str`                | String to search.
-`pattern`            | string pattern to search for
+`str`                | String or list to search.
+`pattern`            | String or list pattern to search for
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `last`               | set to true to return the last match. Default: false
 `all`                | set to true to return all matches as a list.  Overrides last.  Default: false
-`start`              | index where the search starts
+`start`              | index where the search starts. Cannot be combined with `all=true`.
 
 **Example 1:** 
 
@@ -187,10 +190,14 @@ If you set `all` to true then `str_find()` returns all of the matches as a list,
 
 **See Also:** [suffix()](#function-suffix), [str\_find()](#function-str_find), [starts\_with()](#function-starts_with), [ends\_with()](#function-ends_with), [str\_split()](#function-str_split), [str\_join()](#function-str_join), [str\_strip()](#function-str_strip)
 
+**Usage:** 
+
+- bool = substr_match(str,start,pattern);
+
 **Description:** 
 
-Returns true if the string `pattern` matches the string `str` starting
-at `str[start]`.  If the string is too short for the pattern, or
+Returns true if `pattern` matches `str` starting at `str[start]`. Strings and lists are
+accepted; list patterns are compared by element equality. If the input is too short for the pattern, or
 `start` is out of bounds – either negative or beyond the end of the
 string – then substr_match returns false.
 
@@ -198,9 +205,9 @@ string – then substr_match returns false.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`str`                | String to search
+`str`                | String or list to search
 `start`              | Starting index for search in str
-`pattern`            | String pattern to search for
+`pattern`            | String or list pattern to search for
 
 **Example 1:** 
 
@@ -288,7 +295,7 @@ Otherwise returns false.  (If `str` is not a string or list then always returns 
 
 ### Function: str\_split()
 
-**Synopsis:** Splits a longer string wherever a given substring occurs.
+**Synopsis:** Splits a string at delimiter characters.
 
 **Topics:** [Strings](Topics#strings)
 
@@ -300,13 +307,17 @@ Otherwise returns false.  (If `str` is not a string or list then always returns 
 
 **Description:** 
 
-Breaks an input string into substrings using a separator or list of separators.  If keep_nulls is true
+Breaks an input string into substrings using single character deliminters.  If keep_nulls is true
 then two sequential separator characters produce an empty string in the output list.  If keep_nulls is false
 then no empty strings are included in the output list.
 
 If sep is a single string then each character in sep is treated as a delimiting character and the input string is
 split at every delimiting character.  Empty strings can occur whenever two delimiting characters are sequential.
-If sep is a list of strings then the input string is split sequentially using each string from the list in order.
+If sep is a list, each entry is a set of delimiter characters for each successive split.  The first
+occurrence of any character in any entry defines a splitting point.  Then the next string is used to provide delimiters
+for the next split and so on.  Delimiters are always single characters: a list of strings does **not** provide multi-character
+delimiting strings, so "<=" always means either "<" or "=" can be deliminters and never that the string "<=" is sought as a delimiter.
+Characters within each separator string should be distinct.
 If keep_nulls is true then the output length is equal to `len(sep)+1`, possibly with trailing null strings
 if the string runs out before the separator list.
 
@@ -315,7 +326,7 @@ if the string runs out before the separator list.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `str`                | String to split.
-`sep`                | a string or list of strings to use for the separator
+`sep`                | A set of delimiter characters, or a list of character sets used for successive splits.
 `keep_nulls`         | boolean value indicating whether to keep null strings in the output list.  Default: true
 
 **Example 1:** 
@@ -337,7 +348,7 @@ if the string runs out before the separator list.
 
 ### Function: str\_join()
 
-**Synopsis:** Joints a list of strings into a single string.
+**Synopsis:** Joins a list of strings into a single string.
 
 **Topics:** [Strings](Topics#strings)
 
@@ -424,7 +435,7 @@ or end to false then it strips only the trailing or leading characters.
 
 **Usage:** 
 
-- padded = str_pad(str, length, char, [left]);
+- padded = str_pad(str, length, [char], [left]);
 
 **Description:** 
 
@@ -475,13 +486,13 @@ with the string `replace`, which can be any string.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `str`                | string to process
-`search`             | single character string to search for
+`search`             | substring to search for
 `replace`            | string that replaces all copies of `search`
 
 **Example 1:** 
 
     include <BOSL2/std.scad>
-    s1 = str_replace_char("abcdefgabcdefg","bc","XYZ");     // Returns: "aXYZdefgaXYZdefg"
+    s1 = str_replace("abcdefgabcdefg","bc","XYZ");     // Returns: "aXYZdefgaXYZdefg"
 
 <br clear="all" /><br/>
 
@@ -532,7 +543,7 @@ with the string `replace`, which can be any string.
 
 **Usage:** 
 
-- newstr = str_collapse_char(str, char);
+- newstr = str_collapse_char(str, [char]);
 
 **Description:** 
 
@@ -683,7 +694,7 @@ upper case or lower case.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `str`                | String to convert.
-`base`               | Base for conversion, from 2-16.  Default: 10
+`base`               | Integer base for conversion, from 2-16.  Default: 10
 
 **Example 1:** 
 
@@ -811,7 +822,8 @@ The empty string evaluates to zero.  Any invalid string evaluates to NaN.
 
 **Description:** 
 
-Converts a string to a number.  The string can be either a fraction (two integers separated by a "/") or a floating point number.
+Converts a string to a number. The string can be a fraction (two integers separated by a "/" like "3/4"), a mixed fraction (an integer followed
+by a space and then a fraction like "4 2/3"), or a floating point number.
 Returns NaN if the conversion fails.
 
 **Arguments:** 
@@ -889,7 +901,7 @@ Given a floating point number, formats it into a string with the given number of
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `f`                  | The floating point number to format.
-`digits`             | The number of digits after the decimal to show.  Default: 6
+`digits`             | Nonnegative number of digits after the decimal to show. Zero omits the decimal point. Default: 6
 
 ---
 
@@ -909,7 +921,7 @@ Given a floating point number, formats it into a string with the given number of
 
 Formats the given floating point number `f` into a string with `sig` significant digits.
 Strips trailing `0`s after the decimal point.  Strips trailing decimal point.
-If possible, the number is represented in `sig` significant digits without a mantissa.
+If possible, the number is represented in `sig` significant digits without an exponent.
 If given a list of numbers, recursively prints each item in the list, returning a string like `[3,4,5]`
 
 **Arguments:** 
@@ -944,6 +956,8 @@ If given a list of numbers, recursively prints each item in the list, returning 
 **Description:** 
 
 Given a format string and a list of values, inserts the values into the placeholders in the format string and returns it.
+The first `}` after an opening `{` ends that placeholder. Other `}` characters are literal text;
+an opening `{` without a closing `}` is an error.
 Formatting placeholders have the following syntax:
 - A leading `{` character to show the start of the placeholder.
 - An integer index into the `vals` list to specify which value should be formatted at that place. If not given, the first placeholder uses index `0`, the second uses index `1`, etc.
@@ -960,8 +974,8 @@ Formatting styles, and their effects are as follows:
 - `i` or `d`: Formats numeric values as integers.
 - `f`: Formats numeric values with the precision number of digits after the decimal point.  NaN and Inf are shown as `nan` and `inf`.
 - `F`: Formats numeric values with the precision number of digits after the decimal point.  NaN and Inf are shown as `NAN` and `INF`.
-- `g`: Formats numeric values with the precision number of total significant digits.  NaN and Inf are shown as `nan` and `inf`.  Mantissas are demarked by `e`.
-- `G`: Formats numeric values with the precision number of total significant digits.  NaN and Inf are shown as `NAN` and `INF`.  Mantissas are demarked by `E`.
+- `g`: Formats numeric values with the precision number of total significant digits.  NaN and Inf are shown as `nan` and `inf`.  Exponents are marked by `e`.
+- `G`: Formats numeric values with the precision number of total significant digits.  NaN and Inf are shown as `NAN` and `INF`.  Exponents are marked by `E`.
 - `b`: If the value logically evaluates as true, it shows as `true`, otherwise `false`.
 - `B`: If the value logically evaluates as true, it shows as `TRUE`, otherwise `FALSE`.
 

@@ -17,11 +17,11 @@ To use, add the following lines to the beginning of your file:
     - [`bottom_half()`](#functionmodule-bottom_half) – Masks the top half of an object along the X-Y plane, leaving the bottom half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
     - [`top_half()`](#functionmodule-top_half) – Masks the bottom half of an object along the X-Y plane, leaving the top half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
-2. [Section: Partioning into Interlocking Pieces](#section-partioning-into-interlocking-pieces)
+2. [Section: Partitioning into Interlocking Pieces](#section-partitioning-into-interlocking-pieces)
     - [`partition_mask()`](#module-partition_mask) – Creates a mask to remove half an object with the remaining half suitable for reassembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`partition_cut_mask()`](#module-partition_cut_mask) – Creates a mask to cut an object into two subparts that can be reassembled. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`partition()`](#module-partition) – Cuts an object in two with matched joining edges, then separates the parts. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`partition_path()`](#module-partition_path) – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`partition_path()`](#function-partition_path) – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 
 
 ## Section: Planar Cutting
@@ -35,36 +35,46 @@ To use, add the following lines to the beginning of your file:
 
 **See Also:** [back\_half()](#functionmodule-back_half), [front\_half()](#functionmodule-front_half), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [top\_half()](#functionmodule-top_half), [bottom\_half()](#functionmodule-bottom_half), [intersection()](regions.scad#functionmodule-intersection)
 
-**Usage:** as module
+**Usage:** As a 3D module
 
-- half_of(v, [cp], [s], [planar]) CHILDREN;
+- half_of([v], [cp], [s], [cut_path=], [cut_angle=], [offset=], [show_frameref=], [convexity=]) CHILDREN;
 
-**Usage:** as function
+**Usage:** As a 2D module
 
-- result = half_of(p,v,[cp]);
+- half_of(planar=true, [v], [cp], [s], [cut_path=], [offset=], [convexity=]) CHILDREN;
+
+**Usage:** As a function with a 2D polygon or region
+
+- result = half_of(p, [v], [cp], [cut_path=], [offset=]);
+
+**Usage:** As a function with a VNF
+
+- result = half_of(p, [v], [cp], [offset=]);
 
 **Description:** 
 
-Slices an object at a cut plane, and masks away everything that is on one side.  The v parameter
+Slices an object at a cut plane or a a cut path, and masks away everything that is on one side.  The `v` parameter
 is either a plane specification or a normal vector.  The `s` parameter is needed for the module
 version to control the size of the masking cube.  If `s` is too large then the preview display
 will flip around and display the wrong half, but if it is too small it won't fully mask your
-model.  When called as a function, you must supply a vnf, path or region in p.  If planar is set
-to true for the module version the operation is performed in 2D and UP and DOWN are treated as
-equivalent to BACK and FWD respectively.
+model.
+
+The function accepts a VNF or a 2D polygon/region in `p`, returning a VNF or region,
+respectively; an empty input returns `[]`. You cannot use a cut path with a VNF, nor can you
+give a plane specification with 2D data. In planar module mode, UP and DOWN are treated as BACK and FWD respectively.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`p`                  | path, region or VNF to slice.  (Function version)
+`p`                  | 2D polygon, region or VNF to slice. Returns a region for 2D input and a VNF for VNF input. (Function version)
 `v`                  | Normal of plane to slice at.  Keeps everything on the side the normal points to.  Default: [0,0,1] (UP)
 `cp`                 | If given as a scalar, moves the cut plane along the normal by the given amount.  If given as a point, specifies a point on the cut plane.  Default: [0,0,0]
 `s`                  | Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 `planar`             | If true, perform a 2D operation.  When planar, a `v` of `UP` or `DOWN` becomes equivalent of `BACK` and `FWD` respectively.  (Module version).  Default: false.
-`cut_path`           | If given a path, uses it to form the partition cut face.  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
+`cut_path`           | A 2D path forming the cut face (not supported for VNFs).  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
 `cut_angle`          | The angle in degrees to rotate the cut mask around the plane normal vector, before partitioning.  Only makes sense when using with cut_path= and planar=false. Module only. Default: 0
-`offset`             | The amount to increase the size of the partitioning mask, using `offset()`.  Note: this might be imperfect in the functional form.  Default: 0
+`offset`             | Amount to expand the retained side. With a flat cut this moves the plane opposite its normal; with a cut path it uses a rounded 2D offset. Default: 0
 `show_frameref`      | If true, draws a frame reference arrow set in the center of the cut plane, to give you a clear idea on how the cut_path slice will be oriented.  Module only.  Default: false
 `convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
 
@@ -155,14 +165,21 @@ equivalent to BACK and FWD respectively.
 
 **See Also:** [back\_half()](#functionmodule-back_half), [front\_half()](#functionmodule-front_half), [right\_half()](#functionmodule-right_half), [top\_half()](#functionmodule-top_half), [bottom\_half()](#functionmodule-bottom_half), [half\_of()](#functionmodule-half_of), [intersection()](regions.scad#functionmodule-intersection)
 
-**Usage:** as module
+**Usage:** As a 3D module
 
-- left_half([s], [x]) CHILDREN;
-- left_half(planar=true, [s], [x]) CHILDREN;
+- left_half([s], [x], [cut_path=], [cut_angle=], [offset=], [show_frameref=], [convexity=]) CHILDREN;
 
-**Usage:** as function
+**Usage:** As a 2D module
 
-- result = left_half(p, [x]);
+- left_half(planar=true, [s], [x], [cut_path=], [offset=], [convexity=]) CHILDREN;
+
+**Usage:** As a function with a 2D polygon or region
+
+- result = left_half(p, [x], [cut_path=], [offset=]);
+
+**Usage:** As a function with a VNF
+
+- result = left_half(p, [x], [offset=]);
 
 **Description:** 
 
@@ -175,13 +192,13 @@ but if it is too small it won't fully mask your model.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`p`                  | VNF, region or path to slice (function version)
+`p`                  | VNF, 2D polygon or region to slice. Returns a region for 2D input. (Function version)
 `s`                  | Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 `x`                  | The X coordinate of the cut-plane.  Default: 0
 `planar`             | If true, perform a 2D operation.  (Module version)  Default: false.
-`cut_path`           | If given a path, uses it to form the partition cut face.  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
+`cut_path`           | A 2D path forming the cut face (not supported for VNFs).  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
 `cut_angle`          | The angle in degrees to rotate the cut mask around the plane normal vector, before partitioning.  Only makes sense when using with cut_path= and planar=false. Module only. Default: 0
-`offset`             | The amount to increase the size of the partitioning mask, using `offset()`.  Note: this might be imperfect in the functional form.  Default: 0
+`offset`             | Amount to expand the retained side. With a flat cut this moves the plane opposite its normal; with a cut path it uses a rounded 2D offset. Default: 0
 `show_frameref`      | If true, draws a frame reference arrow set in the center of the cut plane, to give you a clear idea on how the cut_path slice will be oriented.  Module only.  Default: false
 `convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
 
@@ -257,14 +274,21 @@ but if it is too small it won't fully mask your model.
 
 **See Also:** [back\_half()](#functionmodule-back_half), [front\_half()](#functionmodule-front_half), [left\_half()](#functionmodule-left_half), [top\_half()](#functionmodule-top_half), [bottom\_half()](#functionmodule-bottom_half), [half\_of()](#functionmodule-half_of), [intersection()](regions.scad#functionmodule-intersection)
 
-**Usage:** as module
+**Usage:** As a 3D module
 
-- right_half([s=], [x=]) CHILDREN;
-- right_half(planar=true, [s=], [x=]) CHILDREN;
+- right_half([s], [x], [cut_path=], [cut_angle=], [offset=], [show_frameref=], [convexity=]) CHILDREN;
 
-**Usage:** as function
+**Usage:** As a 2D module
 
-- result = right_half(p, [x=]);
+- right_half(planar=true, [s], [x], [cut_path=], [offset=], [convexity=]) CHILDREN;
+
+**Usage:** As a function with a 2D polygon or region
+
+- result = right_half(p, [x], [cut_path=], [offset=]);
+
+**Usage:** As a function with a VNF
+
+- result = right_half(p, [x], [offset=]);
 
 **Description:** 
 
@@ -277,13 +301,13 @@ but if it is too small it won't fully mask your model.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`p`                  | VNF, region or path to slice (function version)
+`p`                  | VNF, 2D polygon or region to slice. Returns a region for 2D input. (Function version)
 `s`                  | Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 `x`                  | The X coordinate of the cut-plane.  Default: 0
 `planar`             | If true, perform a 2D operation.  (Module version)  Default: false.
-`cut_path`           | If given a path, uses it to form the partition cut face.  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
+`cut_path`           | A 2D path forming the cut face (not supported for VNFs).  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
 `cut_angle`          | The angle in degrees to rotate the cut mask around the plane normal vector, before partitioning.  Only makes sense when using with cut_path= and planar=false. Module only. Default: 0
-`offset`             | The amount to increase the size of the partitioning mask, using `offset()`.  Note: this might be imperfect in the functional form.  Default: 0
+`offset`             | Amount to expand the retained side. With a flat cut this moves the plane opposite its normal; with a cut path it uses a rounded 2D offset. Default: 0
 `show_frameref`      | If true, draws a frame reference arrow set in the center of the cut plane, to give you a clear idea on how the cut_path slice will be oriented.  Module only.  Default: false
 `convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
 
@@ -359,14 +383,21 @@ but if it is too small it won't fully mask your model.
 
 **See Also:** [back\_half()](#functionmodule-back_half), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [top\_half()](#functionmodule-top_half), [bottom\_half()](#functionmodule-bottom_half), [half\_of()](#functionmodule-half_of), [intersection()](regions.scad#functionmodule-intersection)
 
-**Usage:** 
+**Usage:** As a 3D module
 
-- front_half([s], [y]) CHILDREN;
-- front_half(planar=true, [s], [y]) CHILDREN;
+- front_half([s], [y], [cut_path=], [cut_angle=], [offset=], [show_frameref=], [convexity=]) CHILDREN;
 
-**Usage:** as function
+**Usage:** As a 2D module
 
-- result = front_half(p, [y]);
+- front_half(planar=true, [s], [y], [cut_path=], [offset=], [convexity=]) CHILDREN;
+
+**Usage:** As a function with a 2D polygon or region
+
+- result = front_half(p, [y], [cut_path=], [offset=]);
+
+**Usage:** As a function with a VNF
+
+- result = front_half(p, [y], [offset=]);
 
 **Description:** 
 
@@ -379,13 +410,13 @@ but if it is too small it won't fully mask your model.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`p`                  | VNF, region or path to slice (function version)
+`p`                  | VNF, 2D polygon or region to slice. Returns a region for 2D input. (Function version)
 `s`                  | Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 `y`                  | The Y coordinate of the cut-plane.  Default: 0
 `planar`             | If true, perform a 2D operation.  (Module version)  Default: false.
-`cut_path`           | If given a path, uses it to form the partition cut face.  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
+`cut_path`           | A 2D path forming the cut face (not supported for VNFs).  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
 `cut_angle`          | The angle in degrees to rotate the cut mask around the plane normal vector, before partitioning.  Only makes sense when using with cut_path= and planar=false. Module only. Default: 0
-`offset`             | The amount to increase the size of the partitioning mask, using `offset()`.  Note: this might be imperfect in the functional form.  Default: 0
+`offset`             | Amount to expand the retained side. With a flat cut this moves the plane opposite its normal; with a cut path it uses a rounded 2D offset. Default: 0
 `show_frameref`      | If true, draws a frame reference arrow set in the center of the cut plane, to give you a clear idea on how the cut_path slice will be oriented.  Module only.  Default: false
 `convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
 
@@ -461,14 +492,21 @@ but if it is too small it won't fully mask your model.
 
 **See Also:** [front\_half()](#functionmodule-front_half), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [top\_half()](#functionmodule-top_half), [bottom\_half()](#functionmodule-bottom_half), [half\_of()](#functionmodule-half_of), [intersection()](regions.scad#functionmodule-intersection)
 
-**Usage:** 
+**Usage:** As a 3D module
 
-- back_half([s], [y]) CHILDREN;
-- back_half(planar=true, [s], [y]) CHILDREN;
+- back_half([s], [y], [cut_path=], [cut_angle=], [offset=], [show_frameref=], [convexity=]) CHILDREN;
 
-**Usage:** as function
+**Usage:** As a 2D module
 
-- result = back_half(p, [y]);
+- back_half(planar=true, [s], [y], [cut_path=], [offset=], [convexity=]) CHILDREN;
+
+**Usage:** As a function with a 2D polygon or region
+
+- result = back_half(p, [y], [cut_path=], [offset=]);
+
+**Usage:** As a function with a VNF
+
+- result = back_half(p, [y], [offset=]);
 
 **Description:** 
 
@@ -481,13 +519,13 @@ but if it is too small it won't fully mask your model.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`p`                  | VNF, region or path to slice (function version)
+`p`                  | VNF, 2D polygon or region to slice. Returns a region for 2D input. (Function version)
 `s`                  | Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 `y`                  | The Y coordinate of the cut-plane.  Default: 0
 `planar`             | If true, perform a 2D operation.  (Module version)  Default: false.
-`cut_path`           | If given a path, uses it to form the partition cut face.  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
+`cut_path`           | A 2D path forming the cut face (not supported for VNFs).  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
 `cut_angle`          | The angle in degrees to rotate the cut mask around the plane normal vector, before partitioning.  Only makes sense when using with cut_path= and planar=false. Module only. Default: 0
-`offset`             | The amount to increase the size of the partitioning mask, using `offset()`.  Note: this might be imperfect in the functional form.  Default: 0
+`offset`             | Amount to expand the retained side. With a flat cut this moves the plane opposite its normal; with a cut path it uses a rounded 2D offset. Default: 0
 `show_frameref`      | If true, draws a frame reference arrow set in the center of the cut plane, to give you a clear idea on how the cut_path slice will be oriented.  Module only.  Default: false
 `convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
 
@@ -563,13 +601,21 @@ but if it is too small it won't fully mask your model.
 
 **See Also:** [back\_half()](#functionmodule-back_half), [front\_half()](#functionmodule-front_half), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [top\_half()](#functionmodule-top_half), [half\_of()](#functionmodule-half_of), [intersection()](regions.scad#functionmodule-intersection)
 
-**Usage:** 
+**Usage:** As a 3D module
 
-- bottom_half([s], [z]) CHILDREN;
+- bottom_half([s], [z], [cut_path=], [cut_angle=], [offset=], [show_frameref=], [convexity=]) CHILDREN;
 
-**Usage:** as function
+**Usage:** As a 2D module
 
-- result = bottom_half(p, [z]);
+- bottom_half([s], [z], planar=true, [cut_path=], [offset=], [convexity=]) CHILDREN;
+
+**Usage:** As a function with a 2D polygon or region
+
+- result = bottom_half(p, [z], planar=true, [cut_path=], [offset=]);
+
+**Usage:** As a function with a VNF
+
+- result = bottom_half(p, [z], [offset=]);
 
 **Description:** 
 
@@ -582,13 +628,13 @@ but if it is too small it won't fully mask your model.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`p`                  | VNF, region or path to slice (function version)
+`p`                  | VNF, 2D polygon or region to slice. Returns a region for 2D input. (Function version)
 `s`                  | Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 `z`                  | The Z coordinate of the cut-plane.  Default: 0
-`planar`             | If true, perform a 2D operation.  When planar, becomes equivalent of `front_half()`.  (Module version).  Default: false.
-`cut_path`           | If given a path, uses it to form the partition cut face.  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
+`planar`             | If true, use the 2D interpretation of [`front_half()`](#functionmodule-front_half), with z specifying the Y cut coordinate. Applies to both module and function. Default: false.
+`cut_path`           | A 2D path forming the cut face (not supported for VNFs).  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
 `cut_angle`          | The angle in degrees to rotate the cut mask around the plane normal vector, before partitioning.  Only makes sense when using with cut_path= and planar=false. Module only. Default: 0
-`offset`             | The amount to increase the size of the partitioning mask, using `offset()`.  Note: this might be imperfect in the functional form.  Default: 0
+`offset`             | Amount to expand the retained side. With a flat cut this moves the plane opposite its normal; with a cut path it uses a rounded 2D offset. Default: 0
 `show_frameref`      | If true, draws a frame reference arrow set in the center of the cut plane, to give you a clear idea on how the cut_path slice will be oriented.  Module only.  Default: false
 `convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
 
@@ -664,13 +710,21 @@ but if it is too small it won't fully mask your model.
 
 **See Also:** [back\_half()](#functionmodule-back_half), [front\_half()](#functionmodule-front_half), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [bottom\_half()](#functionmodule-bottom_half), [half\_of()](#functionmodule-half_of), [intersection()](regions.scad#functionmodule-intersection)
 
-**Usage:** as module
+**Usage:** As a 3D module
 
-- top_half([s], [z]) CHILDREN;
+- top_half([s], [z], [cut_path=], [cut_angle=], [offset=], [show_frameref=], [convexity=]) CHILDREN;
 
-**Usage:** as function
+**Usage:** As a 2D module
 
-- result = top_half(p, [z]);
+- top_half(planar=true, [s], [z], [cut_path=], [offset=], [convexity=]) CHILDREN;
+
+**Usage:** As a function with a 2D polygon or region
+
+- result = top_half(p, [z], planar=true, [cut_path=], [offset=]);
+
+**Usage:** As a function with a VNF
+
+- result = top_half(p, [z], [offset=]);
 
 **Description:** 
 
@@ -683,13 +737,13 @@ but if it is too small it won't fully mask your model.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`p`                  | VNF, region or path to slice (function version)
+`p`                  | VNF, 2D polygon or region to slice. Returns a region for 2D input. (Function version)
 `s`                  | Mask size to use.  Use a number larger than twice your object's largest axis.  If you make this too large, OpenSCAD's preview rendering may display the wrong half.  (Module version)  Default: 100
 `z`                  | The Z coordinate of the cut-plane.  Default: 0
-`planar`             | If true, perform a 2D operation.  When planar, becomes equivalent of `back_half()`.  (Module version).  Default: false.
-`cut_path`           | If given a path, uses it to form the partition cut face.  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
+`planar`             | If true, use the 2D interpretation of [`back_half()`](#functionmodule-back_half), with z specifying the Y cut coordinate. Applies to both module and function. Default: false.
+`cut_path`           | A 2D path forming the cut face (not supported for VNFs).  Negative X values in the path will be interpreted as being to the left of the cut plane, when looking at it from the cut-away side, with Z+ up, (or back, if v is UP or DOWN).  Positive X values will be interpreted as being to the right side.  Path Y values equal to 0 are interpreted as being on the cut plane.  Positive Y values are interpreted as being in the direction of the cut plane normal (into the kept side).  Default: undef (cut using a flat plane)
 `cut_angle`          | The angle in degrees to rotate the cut mask around the plane normal vector, before partitioning.  Only makes sense when using with cut_path= and planar=false. Module only. Default: 0
-`offset`             | The amount to increase the size of the partitioning mask, using `offset()`.  Note: this might be imperfect in the functional form.  Default: 0
+`offset`             | Amount to expand the retained side. With a flat cut this moves the plane opposite its normal; with a cut path it uses a rounded 2D offset. Default: 0
 `show_frameref`      | If true, draws a frame reference arrow set in the center of the cut plane, to give you a clear idea on how the cut_path slice will be oriented.  Module only.  Default: false
 `convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
 
@@ -757,7 +811,7 @@ but if it is too small it won't fully mask your model.
 
 ---
 
-## Section: Partioning into Interlocking Pieces
+## Section: Partitioning into Interlocking Pieces
 
 
 ### Module: partition\_mask()
@@ -770,26 +824,32 @@ but if it is too small it won't fully mask your model.
 
 **Usage:** 
 
-- partition_mask(l, w, h, [cutsize], [cutpath], [gap], [inverse], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
+- partition_mask([l], [w], [h], [cutsize=], [cutpath=], [gap=], [cutpath_centered=], [inverse=], [$slop=], [anchor=], [spin=], [orient=], [convexity=]) [ATTACHMENTS];
 
 **Description:** 
 
 Creates a mask that you can use to difference or intersect with an object to remove half of it,
 leaving behind a side designed to allow assembly of the sub-parts.
+Anchors describe the nominal centered box [l,w,h], with CENTER at the cut datum, not the
+physical mask bounds. Pattern excursions, inverse, and slop do not change these anchors.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | The length of the cut axis.
-`w`                  | The width of the part to be masked, back from the cut plane.
-`h`                  | The height of the part to be masked.
-`cutsize`            | The width of the cut pattern to be used.
-`cutpath`            | The cutpath to use.  Standard named paths are "flat", "sawtooth", "sinewave", "comb", "finger", "dovetail", "hammerhead", and "jigsaw".  Alternatively, you can give a cutpath as a 2D path, where X is between 0 and 1, and Y is between -0.5 and 0.5.
+`l`                  | Nominal length of the cut axis. Default: 100
+`w`                  | Nominal object width; the mask extends this far back from the cut datum. Default: 100
+`h`                  | Height of the part to be masked. Default: 100
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`cutsize`            | [along-cut length, transverse size] of each pattern; scalar c means [2*c,c]. Default: 10
+`cutpath`            | The cutpath to use.  Standard named paths are "flat", "sawtooth", "sinewave", "comb", "finger", "dovetail", "hammerhead", and "jigsaw".  Alternatively, you can give a cutpath as a 2D path, where X is between 0 and 1, and Y is between -0.5 and 0.5. Default: "jigsaw"
 `gap`                | Empty gaps between cutpath iterations.  Default: 0
 `cutpath_centered`   | Ensures the cutpath is always centered.  Default: true
-`inverse`            | If true, create a cutpath that is meant to mate to a non-inverted cutpath.
+`inverse`            | If true, create the complementary mask. Default: false
 `convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
+`anchor`             | Translate so anchor point is at origin (0,0,0). See [anchor](attachments.scad#subsection-anchor). Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 `$slop`              | The amount to shrink the mask by, to correct for printer-specific fitting.
@@ -923,28 +983,34 @@ leaving behind a side designed to allow assembly of the sub-parts.
 
 **Usage:** 
 
-- partition_cut_mask(l, [cutsize], [cutpath], [gap], [inverse], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
+- partition_cut_mask([l], [h], [cutsize=], [cutpath=], [gap=], [cutpath_centered=], [$slop=], [anchor=], [spin=], [orient=], [convexity=]) [ATTACHMENTS];
 
 **Description:** 
 
 Creates a mask that you can use to difference with an object to cut it into two sub-parts that can be assembled.
 The `$slop` value is important to get the proper fit and should probably be smaller than 0.2.  The examples below
 use larger values to make the mask easier to see.
+Anchors describe the nominal pattern envelope [l,cutsize.y,h], centered at the cut datum,
+not the actual bounds of the thin stroke.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`l`                  | The length of the cut axis.
-`h`                  | The height of the part to be masked.
-`cutsize`            | The width of the cut pattern to be used.  Default: 10
+`l`                  | Length of the cut axis. Default: 100
+`h`                  | Height of the part to be masked. Default: 100
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`cutsize`            | 2-vector giving size of each pattern: [along-cut length, transverse width], or a scalar, where c means `[2*c,c]`. Default: 10
 `cutpath`            | The cutpath to use.  Standard named paths are "flat", "sawtooth", "sinewave", "comb", "finger", "dovetail", "hammerhead", and "jigsaw".  Alternatively, you can give a cutpath as a 2D path, where X is between 0 and 1, and Y is between -0.5 and 0.5.  Default: "jigsaw"
 `gap`                | Empty gaps between cutpath iterations.  Default: 0
 `cutpath_centered`   | Ensures the cutpath is always centered.  Default: true
+`anchor`             | Translate so anchor point is at origin (0,0,0). See [anchor](attachments.scad#subsection-anchor). Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 `convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
-`$slop`              | The width of the cut mask, to correct for printer-specific fitting.
+`$slop`              | Half the requested cut width. The actual cut width is max(0.1,2*$slop).
 
 **Example 1:** 
 
@@ -1066,7 +1132,7 @@ use larger values to make the mask easier to see.
 
 **Usage:** 
 
-- partition(size, [spread], [cutsize], [cutpath], [gap], [spin], [$slop=]) CHILDREN;
+- partition([size], [spread], [cutsize=], [cutpath=], [gap=], [cutpath_centered=], [spin=], [$slop=], [convexity=]) CHILDREN;
 
 **Description:** 
 
@@ -1077,12 +1143,12 @@ If you only need one side of the partition you can use `$idx` in the children.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`size`               | The [X,Y,Z] size of the object to partition.
+`size`               | Positive [X,Y,Z] object dimensions, or a scalar for equal dimensions. Default: 100
 `spread`             | The distance to spread the two parts by. Default: 10
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`cutsize`            | The width of the cut pattern to be used.  Default: 10
+`cutsize`            | [along-cut length, transverse size] of each pattern; scalar c means [2*c,c]. Default: 10
 `cutpath`            | The cutpath to use.  Standard named paths are "flat", "sawtooth", "sinewave", "comb", "finger", "dovetail", "hammerhead", and "jigsaw".  Alternatively, you can give a cutpath as a 2D path, where X is between 0 and 1, and Y is between -0.5 and 0.5.  Default: "jigsaw"
 `gap`                | Empty gaps between cutpath iterations.  Default: 0
 `cutpath_centered`   | Ensures the cutpath is always centered.  Default: true
@@ -1214,7 +1280,7 @@ If you only need one side of the partition you can use `$idx` in the children.
 
 ---
 
-### Module: partition\_path()
+### Function: partition\_path()
 
 **Synopsis:** Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 
@@ -1230,7 +1296,7 @@ If you only need one side of the partition you can use `$idx` in the children.
 
 Creates a partition path from a list of segment descriptors.  Each item in `pathdesc` can be:
 - A numeric scalar: a flat section of that length.
-- A 2D path: used directly as a segment (no scaling is applied).
+- A 2D path: retains its size and Y coordinates and is translated horizontally when assembled.
 - A string: the name of a standard section pattern, optionally followed by space-separated modifiers.
 
 Standard section pattern names are:
@@ -1249,10 +1315,10 @@ Standard section pattern names are:
 
 Section pattern names can be suffixed by one or more modifiers, separated by spaces.  Accepted modifier forms are:
 - `"<SHAPE> 3x"`: repeats the shape 3 times.
-- `"<SHAPE> 20x30"`: Resize the shape to be 20x30 in size.  By default a pattern will be 25 by 25 in size.
+- `"<SHAPE> 20x30"`: Fit the preceding result, including earlier modifiers, to a 20x30 bounding box by scaling. The Y=0 baseline is preserved. Flat sections remain flat. By default a section is 25 by 25.
 - `"<SHAPE> xflip"`: Mirrors the shape along the X axis.
 - `"<SHAPE> yflip"`: Mirrors the shape along the Y axis.
-- `"<SHAPE> addflip"`: Equivalent to a combination of "<SHAPE>" and "<SHAPE> xflip yflip".
+- `"<SHAPE> addflip"`: Concatenate "<SHAPE>" and "<SHAPE> xflip yflip", scaling each copy by 1/2 in both dimensions.
 - `"<SHAPE> wave"`: Same as "<SHAPE> addflip".
 - `"<SHAPE> skew:15"`: Skews the shape by 15 degrees.
 - `"<SHAPE> pinch:33"` or `"<SHAPE> pinch:33%"`: Pinches the top of the shape to 33% the width of the bottom.  Valid range is 0–200.  At 0 the top collapses to a point; at 100 the shape is unchanged; at 200 the top flares to double the width.
@@ -1260,17 +1326,21 @@ Section pattern names can be suffixed by one or more modifiers, separated by spa
 - `"flat 40"`: A flat section of explicit length 40 (equivalent to placing the scalar `40` in a `pathdesc` list).
 Modifiers are processed left to right in order.
 
+With `altpath`, X represents distance along the alternate path and Y is displaced along its
+local normal. Alternate-path corners are included in the sampling. Sharp bends or large
+pattern excursions can still distort or self-intersect; no miter or round joins are constructed.
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`pathdesc`           | A list of segment descriptors.  Each item is a numeric length (flat section), a 2D path (used as-is), or a string pattern name with optional space-separated modifiers (see Description).
+`pathdesc`           | A list of segment descriptors: a positive length, a 2D path, or a string pattern with optional modifiers (see Description). Custom paths are translated horizontally, not scaled.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`repeat`             | Number of times to repeat the full `pathdesc` sequence along the path.  Default: 1
+`repeat`             | Nonnegative integer number of repetitions of `pathdesc`. Zero or an empty `pathdesc` returns []. Default: 1
 `y`                  | If given, closes the generated path by connecting its ends at this Y coordinate, and orients the closed path based on the sign of `y`.
-`altpath`            | Optional alternate base path which the generated partition pattern will be aligned to.  Default: `[[-9999,0], [+9999,0]]`
+`altpath`            | Alternate 2D base path to align the pattern to. Default: undef (no redirection).
 `seglen`             | Default length for named string segments that do not specify their own size.  Default: 25
 `segwidth`           | Default width for named string segments that do not specify their own size.  Default: 25
 
@@ -1481,7 +1551,7 @@ Modifiers are processed left to right in order.
 
 <br clear="all" /><br/>
 
-**Example 24:** You can pass a 2D path directly as a segment; it is used as-is (no scaling).
+**Example 24:** A custom 2D segment retains its size and Y coordinates; assembly translates it horizontally.
 
 <img align="left" alt="partition\_path() Example 24" src="images/partitions/partition_path_24.png" width="320" height="240">
 

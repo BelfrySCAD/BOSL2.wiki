@@ -483,11 +483,11 @@ Cut objects with a plane or partition them into interlocking pieces.
     - [`bottom_half()`](partitions.scad#functionmodule-bottom_half) Func/Mod – Masks the top half of an object along the X-Y plane, leaving the bottom half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
     - [`top_half()`](partitions.scad#functionmodule-top_half) Func/Mod – Masks the bottom half of an object along the X-Y plane, leaving the top half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
     
-- [Partioning into Interlocking Pieces](partitions.scad#section-partioning-into-interlocking-pieces)  
+- [Partitioning into Interlocking Pieces](partitions.scad#section-partitioning-into-interlocking-pieces)  
     - [`partition_mask()`](partitions.scad#module-partition_mask) Mod – Creates a mask to remove half an object with the remaining half suitable for reassembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`partition_cut_mask()`](partitions.scad#module-partition_cut_mask) Mod – Creates a mask to cut an object into two subparts that can be reassembled. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`partition()`](partitions.scad#module-partition) Mod – Cuts an object in two with matched joining edges, then separates the parts. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`partition_path()`](partitions.scad#module-partition_path) Mod – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`partition_path()`](partitions.scad#function-partition_path) Func – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     
 
 ## 11. [miscellaneous.scad](miscellaneous.scad)
@@ -692,7 +692,7 @@ Bezier curves and surfaces.
     - [`bez_end()`](beziers.scad#function-bez_end) Func – Calculates ending bezier path control points.
     
 - [Bezier Surfaces](beziers.scad#section-bezier-surfaces)  
-    - [`is_bezier_patch()`](beziers.scad#function-is_bezier_patch) Func – Returns true if the given item is a bezier patch.
+    - [`is_bezier_patch()`](beziers.scad#function-is_bezier_patch) Func – Returns true if the given item appears to be a bezier patch.
     - [`bezier_patch_flat()`](beziers.scad#function-bezier_patch_flat) Func – Creates a flat bezier patch.
     - [`bezier_patch_reverse()`](beziers.scad#function-bezier_patch_reverse) Func – Reverses the orientation of a bezier patch.
     - [`bezier_patch_points()`](beziers.scad#function-bezier_patch_points) Func – Computes one or more specified points across a bezier surface patch.
@@ -798,6 +798,7 @@ Math on lists, special functions, quantization, random numbers, calculus, root f
     - [`binomial_coefficient()`](math.scad#function-binomial_coefficient) Func – Returns the `k`-th binomial coefficient of the integer `n`.
     - [`gcd()`](math.scad#function-gcd) Func – Returns the Greatest Common Divisor/Factor of two integers.
     - [`lcm()`](math.scad#function-lcm) Func – Returns the Least Common Multiple of two or more integers.
+    - [`rational_approx()`](math.scad#function-rational_approx) Func – Returns a bounded-denominator continued-fraction approximation.
     
 - [Hyperbolic Trigonometry](math.scad#section-hyperbolic-trigonometry)  
     - [`sinh()`](math.scad#function-sinh) Func – Returns the hyperbolic sine of the given value.
@@ -1217,7 +1218,7 @@ Type checking, dealing with undefs, processing function args
     - [`valid_range()`](utility.scad#function-valid_range) Func – Returns true if the argument is a valid range.
     - [`is_func()`](utility.scad#function-is_func) Func – Returns true if the argument is a function literal.
     - [`is_consistent()`](utility.scad#function-is_consistent) Func – Returns true if the argument is a list with consistent structure and finite numerical data.
-    - [`same_shape()`](utility.scad#function-same_shape) Func – Returns true if the argument lists are numeric and of the same shape.
+    - [`same_shape()`](utility.scad#function-same_shape) Func – Checks that the second argument is numeric and matches the first argument's structure.
     - [`is_bool_list()`](utility.scad#function-is_bool_list) Func – Returns true if the argument list contains only booleans.
     
 - [Boolean list testing](utility.scad#section-boolean-list-testing)  
@@ -1275,10 +1276,10 @@ String manipulation functions.
     - [`substr_match()`](strings.scad#function-substr_match) Func – Returns true if the string `pattern` matches the string `str`.
     - [`starts_with()`](strings.scad#function-starts_with) Func – Returns true if the string starts with a given substring.
     - [`ends_with()`](strings.scad#function-ends_with) Func – Returns true if the string ends with a given substring.
-    - [`str_split()`](strings.scad#function-str_split) Func – Splits a longer string wherever a given substring occurs.
+    - [`str_split()`](strings.scad#function-str_split) Func – Splits a string at delimiter characters.
     
 - [String modification](strings.scad#section-string-modification)  
-    - [`str_join()`](strings.scad#function-str_join) Func – Joints a list of strings into a single string.
+    - [`str_join()`](strings.scad#function-str_join) Func – Joins a list of strings into a single string.
     - [`str_strip()`](strings.scad#function-str_strip) Func – Strips given leading and trailing characters from a string.
     - [`str_pad()`](strings.scad#function-str_pad) Func – Pads a string to a given length.
     - [`str_replace()`](strings.scad#function-str_replace) Func – Replace all occurrences of the specified substring in a string with another string.

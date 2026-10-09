@@ -108,7 +108,7 @@ Note that blunt start threads are more efficient.
 Various options exist for controlling the ends of threads. You can specify bevels on threaded rods.
 In conventional threading, bevels are needed on the ends to remove sharp, thin edges, and
 the bevel is sized to the full outer diameter of the threaded rod.
-With blunt start threading, the bevel appears on the unthreaded part of the rod.
+With blunt start threading, the bevel appears on the unthreaded part of the rod to ease the corner.
 On a threaded rod, a bevel value of `true` or a positive bevel value cut off the corner.
 
 **Figure 1.5:** 
@@ -218,10 +218,10 @@ using the specification parameters.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `left_handed`        | if true, create left-handed threads.  Default = false
-`starts`             | The number of lead starts.  Default: 1
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end.
-`bevel2`             | Set bevel for top end.
+`starts`             | The number of lead starts, a positive integer. Default: 1
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See [`generic_threaded_rod()`](#module-generic_threaded_rod) for sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
 `internal`           | If true, make this a mask for making internal threads.
 `d1`                 | Bottom outside diameter of threads.
 `d2`                 | Top outside diameter of threads.
@@ -367,14 +367,14 @@ The inner diameter is measured from the bottom of the threads.
 -------------------- | ------------
 `shape`              | specifies shape of nut, either "hex" or "square".  Default: "hex"
 `left_handed`        | if true, create left-handed threads.  Default = false
-`starts`             | The number of lead starts.  Default: 1
-`bevel`              | if true, bevel the outside of the nut.  Default: true for hex nuts, false for square nuts
-`bevel1`             | if true, bevel the outside of the nut bottom.
-`bevel2`             | if true, bevel the outside of the nut top.
+`starts`             | The number of lead starts, a positive integer. Default: 1
+`bevel`              | Outside nut bevel: true for automatic size, a nonnegative number for radial inset in mm, or false for no bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true for hex nuts, false for square nuts
+`bevel1`             | Bottom outside bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top outside bevel; accepts the same values as bevel and overrides it.
 `bevang`             | set the angle for the outside nut bevel.  Default: 30
-`ibevel`             | if true, bevel the inside (the hole).   Default: true
-`ibevel1`            | if true bevel the inside, bottom end.
-`ibevel2`            | if true bevel the inside, top end.
+`ibevel`             | Inside bevel: true for automatic size, a number for size in mm, false for none, or "reverse" for an inverted automatic bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true
+`ibevel1`            | Bottom inside bevel; accepts the same values as ibevel and overrides it.
+`ibevel2`            | Top inside bevel; accepts the same values as ibevel and overrides it.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
@@ -497,10 +497,10 @@ You can also specify your own trapezoid parameters.  For ACME threads see acme_t
 `thread_depth`       | Depth of threads.  Default: pitch/2
 `flank_angle`        | Angle of thread faces to plane perpendicular to screw.
 `left_handed`        | If true, create left-handed threads.  Default: false
-`starts`             | The number of lead starts.  Default: 1
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end.
-`bevel2`             | Set bevel for top end.
+`starts`             | The number of lead starts, a positive integer. Default: 1
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See [`generic_threaded_rod()`](#module-generic_threaded_rod) for sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
 `internal`           | If true, make this a mask for making internal threads.  Default: false
 `d1`                 | Bottom outside diameter of threads.
 `d2`                 | Top outside diameter of threads.
@@ -729,7 +729,7 @@ You can also specify your own trapezoid parameters.  For ACME threads see acme_t
 
 **Usage:** 
 
-- trapezoidal_threaded_nut(nutwidth, id, h|height|thickness, pitch, [thread_angle=|flank_angle=], [thread_depth], ...) [ATTACHMENTS];
+- trapezoidal_threaded_nut(nutwidth, id, h|height|thickness, pitch, [thread_angle=|flank_angle=], [thread_depth=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -755,13 +755,13 @@ acme_threaded_nut().
 `shape`              | specifies shape of nut, either "hex" or "square".  Default: "hex"
 `left_handed`        | if true, create left-handed threads.  Default = false
 `starts`             | The number of lead starts.  Default = 1
-`bevel`              | if true, bevel the outside of the nut.  Default: true for hex nuts, false for square nuts
-`bevel1`             | if true, bevel the outside of the nut bottom.
-`bevel2`             | if true, bevel the outside of the nut top.
+`bevel`              | Outside nut bevel: true for automatic size, a nonnegative number for radial inset in mm, or false for no bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true for hex nuts, false for square nuts
+`bevel1`             | Bottom outside bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top outside bevel; accepts the same values as bevel and overrides it.
 `bevang`             | set the angle for the outside nut bevel.  Default: 30
-`ibevel`             | if true, bevel the inside (the hole).   Default: true
-`ibevel1`            | if true bevel the inside, bottom end.
-`ibevel2`            | if true bevel the inside, top end.
+`ibevel`             | Inside bevel: true for automatic size, a number for size in mm, false for none, or "reverse" for an inverted automatic bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true
+`ibevel1`            | Bottom inside bevel; accepts the same values as ibevel and overrides it.
+`ibevel2`            | Top inside bevel; accepts the same values as ibevel and overrides it.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
@@ -872,9 +872,9 @@ symmetric trapezoidal thread.
 `pitch`              | thread spacing (alternative to tpi)
 `starts`             | The number of lead starts.  Default = 1
 `left_handed`        | if true, create left-handed threads.  Default = false
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end.
-`bevel2`             | Set bevel for top end.
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See [`generic_threaded_rod()`](#module-generic_threaded_rod) for sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
 `internal`           | If true, this is a mask for making internal threads.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
@@ -977,13 +977,13 @@ Constructs a hexagonal or square nut for an ACME threaded screw rod.
 `shape`              | specifies shape of nut, either "hex" or "square".  Default: "hex"
 `left_handed`        | if true, create left-handed threads.  Default = false
 `starts`             | Number of lead starts.  Default: 1
-`bevel`              | if true, bevel the outside of the nut.  Default: true for hex nuts, false for square nuts
-`bevel1`             | if true, bevel the outside of the nut bottom.
-`bevel2`             | if true, bevel the outside of the nut top.
+`bevel`              | Outside nut bevel: true for automatic size, a nonnegative number for radial inset in mm, or false for no bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true for hex nuts, false for square nuts
+`bevel1`             | Bottom outside bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top outside bevel; accepts the same values as bevel and overrides it.
 `bevang`             | set the angle for the outside nut bevel.  Default: 30
-`ibevel`             | if true, bevel the inside (the hole).   Default: true
-`ibevel1`            | if true bevel the inside, bottom end.
-`ibevel2`            | if true bevel the inside, top end.
+`ibevel`             | Inside bevel: true for automatic size, a number for size in mm, false for none, or "reverse" for an inverted automatic bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true
+`ibevel1`            | Bottom inside bevel; accepts the same values as ibevel and overrides it.
+`ibevel2`            | Top inside bevel; accepts the same values as ibevel and overrides it.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
@@ -1051,7 +1051,7 @@ In other countries, a British Standard Pipe (BSP) thread is used, which is 14 TP
 
 **Usage:** 
 
-- garden_hose_threaded_rod(d, l|length, [internal=], ...) [ATTACHMENTS];
+- garden_hose_threaded_rod(l|length=, [internal=], [undersize=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1066,10 +1066,10 @@ Constructs a threaded rod compatible with 3/4-11.5NH garden hose threads as desc
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end.
-`bevel2`             | Set bevel for top end.
-`internal`           | If true, make this a mask for making internal threads.  Default: false
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See [`generic_threaded_rod()`](#module-generic_threaded_rod) for sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
+`internal`           | If true, make this a mask for making internal threads. Positive undersize makes the hole smaller; negative values enlarge it. Faceting compensation and $slop are applied afterward. Default: false
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
@@ -1084,6 +1084,7 @@ Constructs a threaded rod compatible with 3/4-11.5NH garden hose threads as desc
 `lead_in_ang2`       | Specify angular length in degrees of the lead in section of the threading at the top with blunt start threads
 `lead_in_shape`      | Specify the shape of the thread lead in by giving a text string or function.  Default: "default"
 `teardrop`           | If true, adds a teardrop profile to the back (Y+) side of the threaded rod, for 3d printability of horizontal holes. If numeric, specifies the proportional extra distance of the teardrop flat top from the screw center, or set to "max" for a pointed teardrop. Default: false
+`undersize`          | Amount to decrease the thread diameters, in mm, without changing pitch or thread depth. Negative values enlarge the thread. Default: 0
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin). Default: 0
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
@@ -1111,7 +1112,7 @@ Constructs a threaded rod compatible with 3/4-11.5NH garden hose threads as desc
 
 **Usage:** 
 
-- garden_hose_male([wall], ...) [ATTACHMENTS];
+- garden_hose_male([wall], [undersize=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1124,7 +1125,8 @@ For structural integrity when 3D printing, you may want to make the wall thickne
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`wall`               | wall thickness inside the inner thread diameter. Default = 2.13729
+`wall`               | Wall thickness below the thread root. The bore is derived from the undersized thread diameter and this wall thickness. Default: 2.13729
+`undersize`          | Amount to decrease the thread diameters, in mm, without changing pitch or thread depth. Negative values enlarge the thread. Default: 0
 `anchor`             | Translate so anchor point is at origin (0,0,0). See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor. See [spin](attachments.scad#subsection-spin).  Default: 0
 `orient`             | Vector to rotate top toward, after spin. See [orient](attachments.scad#subsection-orient). Default: `UP`
@@ -1151,7 +1153,7 @@ For structural integrity when 3D printing, you may want to make the wall thickne
 
 **Usage:** 
 
-- garden_hose_female([gasket_seat], [wall=], [texture=], ...) [ATTACHMENTS];
+- garden_hose_female([gasket_seat], [wall=], [texture=], [addl_space=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1260,7 +1262,7 @@ Constructs a garden hose washer that fits inside a female hose coupler compatibl
 
 **Usage:** 
 
-- npt_threaded_rod(size, [internal=], ...) [ATTACHMENTS];
+- npt_threaded_rod(size, [internal=], [undersize=], [hollow=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1278,11 +1280,12 @@ hollowed out into a pipe with the apropriate internal diameter.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `left_handed`        | If true, create left-handed threads.  Default = false
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end.
-`bevel2`             | Set bevel for top end.
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See [`generic_threaded_rod()`](#module-generic_threaded_rod) for sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
 `hollow`             | If true, create a pipe with the correct internal diameter.
-`internal`           | If true, make this a mask for making internal threads.
+`internal`           | If true, make this a mask for making internal threads. Positive undersize makes the hole smaller; negative values enlarge it. Faceting compensation and $slop are applied afterward. Default: false
+`undersize`          | Amount to decrease the thread diameters, in mm, without changing pitch or thread depth. Negative values enlarge the thread. Default: 0
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin). Default: 0
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
@@ -1368,7 +1371,7 @@ hollowed out into a pipe with the apropriate internal diameter.
 
 **Usage:** 
 
-- bspp_threaded_rod(size, [internal=], ...) [ATTACHMENTS];
+- bspp_threaded_rod(size, l|length=|h=|height=, [internal=], [undersize=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1390,11 +1393,11 @@ thinner walls, and hence an inner diameter larger than the nominal size.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `left_handed`        | If true, create left-handed threads.  Default: false
-`starts`             | The number of lead starts.  Default: 1
-`internal`           | If true, make this a mask for making internal threads.  Default: false
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end. Overrides bevel=.
-`bevel2`             | Set bevel for top end. Overrides bevel=.
+`starts`             | The number of lead starts, a positive integer. Default: 1
+`internal`           | If true, make this a mask for making internal threads. Positive undersize makes the hole smaller; negative values enlarge it. Faceting compensation and $slop are applied afterward. Default: false
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See [`generic_threaded_rod()`](#module-generic_threaded_rod) for sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
@@ -1408,6 +1411,7 @@ thinner walls, and hence an inner diameter larger than the nominal size.
 `lead_in_ang1`       | Specify angular length in degrees of the lead in section of the threading at the bottom with blunt start threads
 `lead_in_ang2`       | Specify angular length in degrees of the lead in section of the threading at the top with blunt start threads
 `lead_in_shape`      | Specify the shape of the thread lead in by giving a text string or function.  Default: "default"
+`undersize`          | Amount to decrease the thread diameters, in mm, without changing pitch or thread depth. Negative values enlarge the thread. Default: 0
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin). Default: 0
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
@@ -1505,9 +1509,9 @@ vises, which are loaded only in one direction.
 -------------------- | ------------
 `left_handed`        | if true, create left-handed threads.  Default = false
 `starts`             | Number of lead starts.  Default: 1
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end.
-`bevel2`             | Set bevel for top end.
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See [`generic_threaded_rod()`](#module-generic_threaded_rod) for sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
 `internal`           | If true, this is a mask for making internal threads.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
@@ -1610,14 +1614,14 @@ Constructs a hexagonal or square nut for a simple buttress threaded screw rod.
 -------------------- | ------------
 `shape`              | specifies shape of nut, either "hex" or "square".  Default: "hex"
 `left_handed`        | if true, create left-handed threads.  Default = false
-`starts`             | The number of lead starts.  Default: 1
-`bevel`              | if true, bevel the outside of the nut.  Default: true for hex nuts, false for square nuts
-`bevel1`             | if true, bevel the outside of the nut bottom.
-`bevel2`             | if true, bevel the outside of the nut top.
+`starts`             | The number of lead starts, a positive integer. Default: 1
+`bevel`              | Outside nut bevel: true for automatic size, a nonnegative number for radial inset in mm, or false for no bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true for hex nuts, false for square nuts
+`bevel1`             | Bottom outside bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top outside bevel; accepts the same values as bevel and overrides it.
 `bevang`             | set the angle for the outside nut bevel.  Default: 30
-`ibevel`             | if true, bevel the inside (the hole).   Default: true
-`ibevel1`            | if true bevel the inside, bottom end.
-`ibevel2`            | if true bevel the inside, top end.
+`ibevel`             | Inside bevel: true for automatic size, a number for size in mm, false for none, or "reverse" for an inverted automatic bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true
+`ibevel1`            | Bottom inside bevel; accepts the same values as ibevel and overrides it.
+`ibevel2`            | Top inside bevel; accepts the same values as ibevel and overrides it.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
@@ -1681,9 +1685,9 @@ They produce no radial load on the nut.  However, square threads cannot carry as
 -------------------- | ------------
 `left_handed`        | if true, create left-handed threads.  Default = false
 `starts`             | The number of lead starts.  Default = 1
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end.
-`bevel2`             | Set bevel for top end.
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See [`generic_threaded_rod()`](#module-generic_threaded_rod) for sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
 `internal`           | If true, this is a mask for making internal threads.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
@@ -1777,13 +1781,13 @@ Constructs a hexagonal or square nut for a square profile threaded screw rod.
 `shape`              | specifies shape of nut, either "hex" or "square".  Default: "hex"
 `left_handed`        | if true, create left-handed threads.  Default = false
 `starts`             | The number of lead starts.  Default = 1
-`bevel`              | if true, bevel the outside of the nut.  Default: true for hex nuts, false for square nuts
-`bevel1`             | if true, bevel the outside of the nut bottom.
-`bevel2`             | if true, bevel the outside of the nut top.
+`bevel`              | Outside nut bevel: true for automatic size, a nonnegative number for radial inset in mm, or false for no bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true for hex nuts, false for square nuts
+`bevel1`             | Bottom outside bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top outside bevel; accepts the same values as bevel and overrides it.
 `bevang`             | set the angle for the outside nut bevel.  Default: 30
-`ibevel`             | if true, bevel the inside (the hole).   Default: true
-`ibevel1`            | if true bevel the inside, bottom end.
-`ibevel2`            | if true bevel the inside, top end.
+`ibevel`             | Inside bevel: true for automatic size, a number for size in mm, false for none, or "reverse" for an inverted automatic bevel. See [`generic_threaded_nut()`](#module-generic_threaded_nut). Default: true
+`ibevel1`            | Bottom inside bevel; accepts the same values as ibevel and overrides it.
+`ibevel2`            | Top inside bevel; accepts the same values as ibevel and overrides it.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
@@ -1837,17 +1841,17 @@ Constructs a ball screw rod.  This type of rod is used with ball bearings.
 -------------------- | ------------
 `d`                  | Outer diameter of threaded rod.
 `l`                  / `length`             / `h`                  / `height`             | Length of threaded rod.
-`pitch`              | Thread spacing. Also, the diameter of the ball bearings used.
-`ball_diam`          | The diameter of the ball bearings to use with this ball screw.
-`ball_arc`           | The arc portion, in degrees, that should touch the ball bearings. Default: 120
+`pitch`              | Thread spacing.
+`ball_diam`          | The diameter of the ball bearings to use with this ball screw. Default: 5
+`ball_arc`           | The arc portion, in degrees, that should touch the ball bearings. Default: 100
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `left_handed`        | if true, create left-handed threads.  Default = false
 `starts`             | The number of lead starts.  Default = 1
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end.
-`bevel2`             | Set bevel for top end.
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See [`generic_threaded_rod()`](#module-generic_threaded_rod) for sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
 `internal`           | If true, make this a mask for making internal threads.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
@@ -1960,14 +1964,28 @@ horizontally in the interval [-1/2, 1/2].
 If internal is true then produce a thread mask to difference from an object.  When internal is true the rod
 diameter is enlarged to correct for the polygonal nature of circles to ensure that the internal diameter is the
 specified size.  The diameter is also increased by `4 * $slop` to create clearance for threading by allowing a
-`2 * $slop` gap on each side. If `bevel=true` and `internal=false` then the ends of the rod are beveled.
-When `bevel=true` and `internal=true`, the ends of the rod are filled in so that the rod mask creates a
-bevel when subtracted from an object.  The bevel is at 45° and is the depth of the threads.
+`2 * $slop` gap on each side.
 
 Blunt start threading, which is the default, specifies that the thread ends abruptly at its full width instead of
 running off the end of the shaft and leaving a sharp edged partial thread at the end of the screw.  This makes
 screws easier to start and prevents cross threading.  Blunt start threads should always be superior, and they are
 faster to model, but if you really need standard threads that run off the end you can set `blunt_start=false`.
+
+If `bevel=true` and `internal=false` then the ends of the rod are beveled.
+When `bevel=true` and `internal=true`, the ends of the rod are filled in so that the rod mask creates a
+bevel when subtracted from an object. For straight rods the bevel is at 45 degrees.
+Bevels default to `false` for blunt starts and `true` otherwise.  Bevels on blunt starts apply beyond the threading
+and decrease the space available for threads: their purpose is to round off the sharp edges and possibly ease
+alignment. Bevels on conventional threads clip sharp thread ends.
+The default bevel size is half the thread depth for blunt starts, the full thread depth for conventional starts,
+or 5% of the hole diameter in the unthreaded case (`pitch=0`).  The size is limited
+to one quarter of the rod length at each end, and when `internal=false` the size is also
+limited to half the minor radius to avoid beveling to a sharp point.  With conventional threads on short
+rods this may leave a partly unclipped sharp thread end.  In the unthreaded case (`pitch=0`) the bevel is 5% of the diameter.
+You can also supply any bevel as a numerical size.
+Explicit numeric sizes are not limited
+automatically and must fit the available length and radius. Positive values bevel the rod inward, or
+flare an internal mask outward; negative values reverse this direction.
 
 The teardrop option cuts off the threads with a teardrop for 3d printability of horizontal holes.  By default,
 if the screw outer radius is r then the flat top is distance 1.05r from the center, adding a 5% space.
@@ -1986,13 +2004,13 @@ You can set teardrop to "max" to create a pointy-top teardrop with no flat secti
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `left_handed`        | If true, create left-handed threads.  Default: false
-`starts`             | The number of lead starts.  Default: 1
+`starts`             | The number of lead starts, a positive integer. Default: 1
 `internal`           | If true, make this a mask for making internal threads.  Default: false
 `d1`                 | Bottom outside diameter of threads.
 `d2`                 | Top outside diameter of threads.
-`bevel`              | Sets bevel for both ends. Set to true for default size, a number to specify a bevel size, false for no bevel, and "reverse" for an inverted bevel. Default: false for blunt start ends, true otherwise
-`bevel1`             | Set bevel for bottom end. Overrides bevel=.
-`bevel2`             | Set bevel for top end. Overrides bevel=.
+`bevel`              | Bevel both ends. True selects automatic sizing, a number specifies the size in mm, false disables beveling, and "reverse" reverses an automatic bevel. See above for automatic sizing. Default: false for blunt start ends, true otherwise
+`bevel1`             | Bottom bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top bevel; accepts the same values as bevel and overrides it.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
@@ -2064,12 +2082,27 @@ You can set teardrop to "max" to create a pointy-top teardrop with no flat secti
 
 **Usage:** 
 
-- generic_threaded_nut(nutwidth, id, h|height|thickness, pitch, profile, [$slop], ...) [ATTACHMENTS];
+- generic_threaded_nut(nutwidth, id, h|height|thickness, pitch, profile, [$slop=], ...) [ATTACHMENTS];
 
 **Description:** 
 
 Constructs a hexagonal or square nut for an generic threaded rod using a user-supplied thread profile.
 See [`generic_threaded_rod()`](#module-generic_threaded_rod) for details on the profile specification.
+
+When `ibevel=true` (the default), the threads will be beveled where they meet the nut face.
+Bevels on blunt starts apply beyond the threading
+and decrease the space available for threads: their purpose is to round off the sharp edges and possibly ease
+alignment. Bevels on conventional threads clip sharp thread ends.
+The default bevel size is half the thread depth for blunt starts, the full thread depth for conventional starts,
+or 5% of the hole diameter in the unthreaded case (`pitch=0`).  The size is limited
+to one quarter of the nut thickness at each end.  The bevel is also capped so that it uses at most half of the
+wall thickness.  You can also specify the bevel size numerically.
+Numeric ibevel sizes are not automatically reduced: they must fit the thickness and leave material around the
+opening. Positive values flare the hole and negative values reverse the bevel.
+
+Outside bevels retain their shape-dependent automatic size. Numeric outside bevels specify a nonnegative radial
+inset of the circumscribed cutting cylinder at bevang, not an axial distance or an inset from the nut flats.
+Their combined axial extent must fit the nut.
 
 **Arguments:** 
 
@@ -2088,13 +2121,13 @@ See [`generic_threaded_rod()`](#module-generic_threaded_rod) for details on the 
 `starts`             | The number of lead starts.  Default = 1
 `id1`                | inner diameter at the bottom
 `id2`                | inner diameter at the top
-`bevel`              | if true, bevel the outside of the nut.  Default: true for hex nuts, false for square nuts
-`bevel1`             | if true, bevel the outside of the nut bottom.
-`bevel2`             | if true, bevel the outside of the nut top.
+`bevel`              | Outside nut bevel: true for automatic size, a nonnegative number for radial inset in mm, or false for no bevel. See above for sizing. Default: true for hex nuts, false for square nuts
+`bevel1`             | Bottom outside bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top outside bevel; accepts the same values as bevel and overrides it.
 `bevang`             | set the angle for the outside nut bevel.  Default: 30
-`ibevel`             | if true, bevel the inside (the hole).   Default: true
-`ibevel1`            | if true bevel the inside, bottom end.
-`ibevel2`            | if true bevel the inside, top end.
+`ibevel`             | Inside bevel: true for automatic size, a number for size in mm, false for none, or "reverse" for an inverted automatic bevel. See above for sizing. Default: true
+`ibevel1`            | Bottom inside bevel; accepts the same values as ibevel and overrides it.
+`ibevel2`            | Top inside bevel; accepts the same values as ibevel and overrides it.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
@@ -2131,7 +2164,7 @@ See [`generic_threaded_rod()`](#module-generic_threaded_rod) for details on the 
 **Description:** 
 
 Creates a right-handed helical thread with optional end tapering.  Unlike
-{{generic_threaded_rod()}, this module just generates the thread, and you specify the total
+[`generic_threaded_rod()`](#module-generic_threaded_rod), this module just generates the thread, and you specify the total
 angle of threading that you want, which makes it easy to put complete threads onto a longer
 shaft.  It also optionally makes a finely divided taper at the thread ends.  However, it takes
 2-3 times as long to render compared to [`generic_threaded_rod()`](#module-generic_threaded_rod).  This module was designed
@@ -2139,23 +2172,23 @@ to handle threads found in plastic and glass bottles.
 
 You can specify a thread_depth and flank_angle, in which case you get a symmetric trapezoidal
 thread, whose inner diameter (the base of the threads for external threading) is `d` (so the
-total diameter is `d + thread_depth`). This differs from the threaded_rod modules, where
+total diameter is `d + 2*thread_depth`). This differs from [`threaded_rod()`](#module-threaded_rod) and related modules, where
 the specified diameter is the outer diameter. Alternatively you can give a profile, following
-the same rules as for general_threaded_rod.  The Y=0 point align1 with the specified
+the same rules as for [`generic_threaded_rod()`](#module-generic_threaded_rod).  The Y=0 point aligns with the specified
 diameter, and the profile should range in X from -1/2 to 1/2. You cannot specify both the
-profile and the `thread_depth` or `flank_angle`.
+profile and `thread_depth`, `flank_angle`, or `thread_angle`.
 
-Unlike {{generic_threaded_rod()}, when internal=true this module generates the threads, not a thread mask.
+Unlike [`generic_threaded_rod()`](#module-generic_threaded_rod), when internal=true this module generates the threads, not a thread mask.
 The profile needs to be inverted to produce the proper thread form.  If you use the built-in trapezoidal
 thread you get the inverted thread, designed so that the inner diameter is d.  If you supply a custom profile
 you must invert it yourself to get internal threads.  With adequate clearance
 this thread would mate with the thread that uses the same parameters but has `internal=false`.
-Unlike the threaded_rod modules, `thread_helix()` does not adjust the diameter for faceting, nor does it
+Unlike [`threaded_rod()`](#module-threaded_rod) and related modules, this module does not adjust the diameter for faceting, nor does it
 subtract any `$slop` for clearance.
 
 The `lead_in` options specify a lead-in section where the ends of the threads scale down to avoid a sharp face at the thread ends.
 You can specify the length of this scaling directly with the `lead_in` parameters or as an angle using the `lead_in_ang` parameters.
-If you give a positive value, the extrusion is lengthenend by the specified distance or angle; if you give a negative
+If you give a positive value, the extrusion is lengthened by the specified distance or angle; if you give a negative
 value then the scaled end is included in the extrusion length specified by `turns`.  If the value is zero then no scaled ends
 are produced.  The shape of the scaled ends can be controlled with the lead_in_shape parameter.  Supported options are "sqrt", "linear"
 "smooth" and "cut".  Lead-in works on both internal and external threads.
@@ -2176,8 +2209,8 @@ are produced.  The shape of the scaled ends can be controlled with the lead_in_s
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`d`                  | Base diameter of threads.  Default: 10
-`pitch`              | Distance between threads.  Default: 2
+`d`                  | Base diameter of threads.
+`pitch`              | Distance between threads.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -2186,9 +2219,9 @@ are produced.  The shape of the scaled ends can be controlled with the lead_in_s
 `flank_angle`        | Angle of thread faces to plane perpendicular to screw. Default: 15°
 `thread_angle`       | Angle between two thread faces.
 `profile`            | If an asymmetrical thread profile is needed, it can be specified here.
-`starts`             | The number of thread starts.  Default: 1
+`starts`             | The number of thread starts, a positive integer. Default: 1
 `left_handed`        | If true, thread has a left-handed winding.
-`internal`           | if true make internal threads.  The only effect this has is to change how the thread lead_in is constructed. When true, the lead-in section tapers toward the outside; when false, it tapers toward the inside.  Default: false
+`internal`           | If true, invert the built-in profile and taper lead-in sections toward the outside; otherwise taper them toward the inside. Custom profiles must be inverted by the caller. Default: false
 `d1`                 | Bottom inside base diameter of threads.
 `d2`                 | Top inside base diameter of threads.
 `lead_in`            | Specify linear length of the lead in section of the threading with blunt start threads

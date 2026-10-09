@@ -249,7 +249,7 @@ An index of topics, with related functions, modules, and constants.
 - [`bezier_vnf()`](beziers.scad#function-bezier_vnf) Func – Generates a (probably non-manifold) VNF for one or more bezier surface patches. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`bezier_vnf_degenerate_patch()`](beziers.scad#function-bezier_vnf_degenerate_patch) Func – Generates a VNF for a degenerate bezier surface patch. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`debug_bezier_patches()`](beziers.scad#module-debug_bezier_patches) Mod – Shows a bezier surface patch and its associated control points. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`is_bezier_patch()`](beziers.scad#function-is_bezier_patch) Func – Returns true if the given item is a bezier patch.
+- [`is_bezier_patch()`](beziers.scad#function-is_bezier_patch) Func – Returns true if the given item appears to be a bezier patch.
 
 ### Bezier Paths
 
@@ -1156,7 +1156,7 @@ An index of topics, with related functions, modules, and constants.
 - [`partition()`](partitions.scad#module-partition) Mod – Cuts an object in two with matched joining edges, then separates the parts. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`partition_cut_mask()`](partitions.scad#module-partition_cut_mask) Mod – Creates a mask to cut an object into two subparts that can be reassembled. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`partition_mask()`](partitions.scad#module-partition_mask) Mod – Creates a mask to remove half an object with the remaining half suitable for reassembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`partition_path()`](partitions.scad#module-partition_path) Mod – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`partition_path()`](partitions.scad#function-partition_path) Func – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`right_half()`](partitions.scad#functionmodule-right_half) Func/Mod – Masks the left half of an object along the Y-Z plane, leaving the right half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`rounding_corner_mask()`](masks.scad#module-rounding_corner_mask) Mod – Creates a shape to round 90° corners. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`rounding_cylinder_mask()`](masks.scad#module-rounding_cylinder_mask) Mod – Creates a shape to round the end of a cylinder. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -1246,6 +1246,7 @@ An index of topics, with related functions, modules, and constants.
 - [`quant()`](math.scad#function-quant) Func – Returns `x` quantized to the nearest integer multiple of `y`.
 - [`quantdn()`](math.scad#function-quantdn) Func – Returns `x` quantized down to an integer multiple of `y`.
 - [`quantup()`](math.scad#function-quantup) Func – Returns `x` quantized uo to an integer multiple of `y`.
+- [`rational_approx()`](math.scad#function-rational_approx) Func – Returns a bounded-denominator continued-fraction approximation.
 - [`real_roots()`](math.scad#function-real_roots) Func – Returns all real roots of the given real polynomial.
 - [`root_find()`](math.scad#function-root_find) Func – Finds a root of the given continuous function.
 - [`sinh()`](math.scad#function-sinh) Func – Returns the hyperbolic sine of the given value.
@@ -1463,7 +1464,7 @@ An index of topics, with related functions, modules, and constants.
 - [`partition()`](partitions.scad#module-partition) Mod – Cuts an object in two with matched joining edges, then separates the parts. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`partition_cut_mask()`](partitions.scad#module-partition_cut_mask) Mod – Creates a mask to cut an object into two subparts that can be reassembled. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`partition_mask()`](partitions.scad#module-partition_mask) Mod – Creates a mask to remove half an object with the remaining half suitable for reassembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`partition_path()`](partitions.scad#module-partition_path) Mod – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`partition_path()`](partitions.scad#function-partition_path) Func – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`right_half()`](partitions.scad#functionmodule-right_half) Func/Mod – Masks the left half of an object along the Y-Z plane, leaving the right half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`top_half()`](partitions.scad#functionmodule-top_half) Func/Mod – Masks the bottom half of an object along the X-Y plane, leaving the top half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
@@ -1615,7 +1616,7 @@ An index of topics, with related functions, modules, and constants.
 - [`partition()`](partitions.scad#module-partition) Mod – Cuts an object in two with matched joining edges, then separates the parts. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`partition_cut_mask()`](partitions.scad#module-partition_cut_mask) Mod – Creates a mask to cut an object into two subparts that can be reassembled. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`partition_mask()`](partitions.scad#module-partition_mask) Mod – Creates a mask to remove half an object with the remaining half suitable for reassembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`partition_path()`](partitions.scad#module-partition_path) Mod – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`partition_path()`](partitions.scad#function-partition_path) Func – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`path2d()`](coords.scad#function-path2d) Func – Convert a path to 2D. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`path3d()`](coords.scad#function-path3d) Func – Convert a path to 3D. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`path4d()`](coords.scad#function-path4d) Func – Convert a path to 4d. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -2127,11 +2128,11 @@ An index of topics, with related functions, modules, and constants.
 - [`starts_with()`](strings.scad#function-starts_with) Func – Returns true if the string starts with a given substring.
 - [`str_collapse_char()`](strings.scad#function-str_collapse_char) Func – Collapse a specific repeating character in a string.
 - [`str_find()`](strings.scad#function-str_find) Func – Finds a substring in a string.
-- [`str_join()`](strings.scad#function-str_join) Func – Joints a list of strings into a single string.
+- [`str_join()`](strings.scad#function-str_join) Func – Joins a list of strings into a single string.
 - [`str_pad()`](strings.scad#function-str_pad) Func – Pads a string to a given length.
 - [`str_replace()`](strings.scad#function-str_replace) Func – Replace all occurrences of the specified substring in a string with another string.
 - [`str_replace_char()`](strings.scad#function-str_replace_char) Func – Replace specified character in a string with a string.
-- [`str_split()`](strings.scad#function-str_split) Func – Splits a longer string wherever a given substring occurs.
+- [`str_split()`](strings.scad#function-str_split) Func – Splits a string at delimiter characters.
 - [`str_strip()`](strings.scad#function-str_strip) Func – Strips given leading and trailing characters from a string.
 - [`substr()`](strings.scad#function-substr) Func – Returns a substring from a string.
 - [`substr_match()`](strings.scad#function-substr_match) Func – Returns true if the string `pattern` matches the string `str`.
@@ -2165,7 +2166,7 @@ An index of topics, with related functions, modules, and constants.
 ### Testing
 
 - [`is_consistent()`](utility.scad#function-is_consistent) Func – Returns true if the argument is a list with consistent structure and finite numerical data.
-- [`same_shape()`](utility.scad#function-same_shape) Func – Returns true if the argument lists are numeric and of the same shape.
+- [`same_shape()`](utility.scad#function-same_shape) Func – Checks that the second argument is numeric and matches the first argument's structure.
 - [`shape_compare()`](utility.scad#module-shape_compare) Mod – Compares two child shapes. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
 ### Text
@@ -2406,7 +2407,7 @@ An index of topics, with related functions, modules, and constants.
 - [`all()`](utility.scad#function-all) Func – Returns true if all items in the argument list are true.
 - [`all_integer()`](utility.scad#function-all_integer) Func – Returns true if all of the numbers in the argument are integers.
 - [`any()`](utility.scad#function-any) Func – Returns true if any item in the argument list is true.
-- [`is_bezier_patch()`](beziers.scad#function-is_bezier_patch) Func – Returns true if the given item is a bezier patch.
+- [`is_bezier_patch()`](beziers.scad#function-is_bezier_patch) Func – Returns true if the given item appears to be a bezier patch.
 - [`is_consistent()`](utility.scad#function-is_consistent) Func – Returns true if the argument is a list with consistent structure and finite numerical data.
 - [`is_def()`](utility.scad#function-is_def) Func – Returns true if `x` is not `undef`.
 - [`is_finite()`](utility.scad#function-is_finite) Func – Returns true if the argument is a finite number.
@@ -2420,7 +2421,7 @@ An index of topics, with related functions, modules, and constants.
 - [`is_range()`](utility.scad#function-is_range) Func – Returns true if the argument is a range.
 - [`is_str()`](utility.scad#function-is_str) Func – Returns true if the argument is a string.
 - [`is_type()`](utility.scad#function-is_type) Func – Returns true if the type of 'x' is one of those in the list `types`.
-- [`same_shape()`](utility.scad#function-same_shape) Func – Returns true if the argument lists are numeric and of the same shape.
+- [`same_shape()`](utility.scad#function-same_shape) Func – Checks that the second argument is numeric and matches the first argument's structure.
 - [`typeof()`](utility.scad#function-typeof) Func – Returns a string representing the type of the value.
 - [`valid_range()`](utility.scad#function-valid_range) Func – Returns true if the argument is a valid range.
 

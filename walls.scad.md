@@ -188,6 +188,10 @@ the need for support material in 3D printing.
 
 - sparse_cuboid(size, [dir], [maxang=], [strut=], [max_bridge=]) [ATTACHMENTS];
 
+**Usage:** With edge rounding or chamfers
+
+- sparse_cuboid(size, [dir], rounding=|chamfer=, [edges=], [except=], ...) [ATTACHMENTS];
+
 **Description:** 
 
 Makes an open rectangular cuboid with X-shaped cross-bracing to reduce the need for material in 3d printing.

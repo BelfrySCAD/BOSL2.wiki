@@ -435,7 +435,7 @@ An index of Functions, Modules, and Constants by name.
 - [`intersect()`](attachments.scad#module-intersect) Mod – Perform an intersection operation on children using tags rather than hierarchy to control what happens.
 - [`intersection()`](regions.scad#functionmodule-intersection) Func/Mod – Performs a Boolean intersection operation. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`is_1region()`](paths.scad#function-is_1region) Func – Returns true if [path](Glossary#path) is a [region](Glossary#region) with one component.
-- [`is_bezier_patch()`](beziers.scad#function-is_bezier_patch) Func – Returns true if the given item is a bezier patch.
+- [`is_bezier_patch()`](beziers.scad#function-is_bezier_patch) Func – Returns true if the given item appears to be a bezier patch.
 - [`is_bool_list()`](utility.scad#function-is_bool_list) Func – Returns true if the argument list contains only booleans.
 - [`is_collinear()`](geometry.scad#function-is_collinear) Func – Determine if points are collinear.
 - [`is_consistent()`](utility.scad#function-is_consistent) Func – Returns true if the argument is a list with consistent structure and finite numerical data.
@@ -641,7 +641,7 @@ An index of Functions, Modules, and Constants by name.
 - [`partition()`](partitions.scad#module-partition) Mod – Cuts an object in two with matched joining edges, then separates the parts. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`partition_cut_mask()`](partitions.scad#module-partition_cut_mask) Mod – Creates a mask to cut an object into two subparts that can be reassembled. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`partition_mask()`](partitions.scad#module-partition_mask) Mod – Creates a mask to remove half an object with the remaining half suitable for reassembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`partition_path()`](partitions.scad#module-partition_path) Mod – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`partition_path()`](partitions.scad#function-partition_path) Func – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`path2d()`](coords.scad#function-path2d) Func – Convert a path to 2D. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`path3d()`](coords.scad#function-path3d) Func – Convert a path to 3D. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`path4d()`](coords.scad#function-path4d) Func – Convert a path to 4d. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -738,6 +738,7 @@ An index of Functions, Modules, and Constants by name.
 - [`rand_str()`](strings.scad#function-rand_str) Func – Create a randomized string.
 - [`random_points()`](math.scad#function-random_points) Func – Returns a list of random points.
 - [`random_polygon()`](math.scad#function-random_polygon) Func – Returns the clockwise path of a simple random polygon.
+- [`rational_approx()`](math.scad#function-rational_approx) Func – Returns a bounded-denominator continued-fraction approximation.
 - [`RAY`](constants.scad#constant-ray) Const – A constant for specifying a ray line in various geometry.scad functions.  `[true,false]`
 - [`real_roots()`](math.scad#function-real_roots) Func – Returns all real roots of the given real polynomial.
 - [`recolor()`](color.scad#module-recolor) Mod – Sets the color for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
@@ -790,7 +791,7 @@ An index of Functions, Modules, and Constants by name.
 
 ## S
 
-- [`same_shape()`](utility.scad#function-same_shape) Func – Returns true if the argument lists are numeric and of the same shape.
+- [`same_shape()`](utility.scad#function-same_shape) Func – Checks that the second argument is numeric and matches the first argument's structure.
 - [`scalar_vec3()`](utility.scad#function-scalar_vec3) Func – Expands a scalar or a list with length less than 3 to a length 3 vector.
 - [`scale()`](transforms.scad#functionmodule-scale) Func/Mod – Scales children arbitrarily. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup> <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
 - [`screw()`](screws.scad#module-screw) Mod – Creates a standard screw with optional tolerances. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -858,11 +859,11 @@ An index of Functions, Modules, and Constants by name.
 - [`starts_with()`](strings.scad#function-starts_with) Func – Returns true if the string starts with a given substring.
 - [`str_collapse_char()`](strings.scad#function-str_collapse_char) Func – Collapse a specific repeating character in a string.
 - [`str_find()`](strings.scad#function-str_find) Func – Finds a substring in a string.
-- [`str_join()`](strings.scad#function-str_join) Func – Joints a list of strings into a single string.
+- [`str_join()`](strings.scad#function-str_join) Func – Joins a list of strings into a single string.
 - [`str_pad()`](strings.scad#function-str_pad) Func – Pads a string to a given length.
 - [`str_replace()`](strings.scad#function-str_replace) Func – Replace all occurrences of the specified substring in a string with another string.
 - [`str_replace_char()`](strings.scad#function-str_replace_char) Func – Replace specified character in a string with a string.
-- [`str_split()`](strings.scad#function-str_split) Func – Splits a longer string wherever a given substring occurs.
+- [`str_split()`](strings.scad#function-str_split) Func – Splits a string at delimiter characters.
 - [`str_strip()`](strings.scad#function-str_strip) Func – Strips given leading and trailing characters from a string.
 - [`stroke()`](drawing.scad#module-stroke) Mod – Draws a line along a path or region boundary. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`struct_keys()`](structs.scad#function-struct_keys) Func – Returns a list of keys for a struct.

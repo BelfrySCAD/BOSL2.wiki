@@ -66,7 +66,7 @@ To use, add the following lines to the beginning of your file:
 Given a list of two or more path `profiles` in 3d space, produces faces to skin a surface between
 the profiles.  Optionally the first and last profiles can have endcaps, or the first and last profiles
 can be connected together.  Each profile should be roughly planar, but some variation is allowed.
-Each profile must rotate in the same clockwise direction.  If called as a function, returns a
+Each profile must use the same winding direction.  If called as a function, returns a
 [VNF structure](vnf.scad) `[VERTICES, FACES]`.  If called as a module, creates a polyhedron
  of the skinned profiles.
 
@@ -197,7 +197,7 @@ transition, the refined number of points matches.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `refine`             | resample profiles to this number of points per edge.  Can be a list to give a refinement for each profile.  Recommend using a value above 10 when using the "distance" or "fast_distance" methods.  Default: 1.
-`sampling`           | sampling method to use with "direct" and "reindex" methods.  Can be "length" or "segment".  Ignored if any profile pair uses either the "distance", "fast_distance", or "tangent" methods.  Default: "length".
+`sampling`           | Resampling method: "length" or "segment". Must be "segment" if any connection uses "distance", "fast_distance", or "tangent"; defaults to "segment" in that case and "length" otherwise.
 `closed`             | set to true to connect first and last profile (to make a torus).  Default: false
 `caps`               | true to create endcap faces when closed is false.  Can be a length 2 boolean array.  Default is true if closed is false.
 `method`             | method for connecting profiles, one of "distance", "fast_distance", "tangent", "direct" or "reindex".  Default: "direct".
@@ -789,12 +789,12 @@ The anchors for twisted shapes may be inaccurate.
 `tex_rot`            | Rotate texture by specified angle, which must be a multiple of 90 degrees.  Default: 0
 `tex_depth`          | Specify texture depth; if negative, invert the texture.  Default: 1.
 `tex_samples`        | Minimum number of "bend points" to have in VNF texture tiles.  Default: 8
-`style`              | The style to use when triangulating the surface of the object.  Valid values are `"default"`, `"alt"`, or `"quincunx"`.
+`style`              | Triangulation style. See [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_array) for options. Default: "default"
 `caps`               | If false do not create end caps.  Can be a boolean vector.  Default: true
 `convexity`          | Max number of surfaces any single ray could pass through.  Module use only.
 `cp`                 | Centerpoint for determining intersection anchors or centering the shape.  Determines the base of the anchor vector.  Can be "centroid", "mean", "box" or a 3D point.  Default: `"centroid"`
-`atype`              | Set to "hull" or "intersect" to select anchor type.  Default: "hull"
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `"origin"`
+`atype`              | Set to "hull", "intersect", or "bbox" to select anchor type. Default: "hull"
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `"original_base"`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -804,7 +804,7 @@ Anchor Type | What it is
 ----------- | ----------
 "hull" | Anchors to the virtual convex hull of the shape.
 "intersect" | Anchors to the surface of the shape.
-"bbox" | Anchors to the bounding box of the extruded shape.
+"bbox" | Anchors to the bounding box of the nominal untextured extrusion at its slice positions.
 
 **Named Anchors:** 
 
@@ -1134,7 +1134,8 @@ it is obvious what the horizontal arc length is; for other objects this is compu
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`start`              | Start extrusion at this angle counterclockwise from the X+ axis.  Default:0
+`start`              | Start extrusion at this angle counterclockwise from the X+ axis.  Default: 0
+`shift`              | Shear the revolved object so its top is displaced by this XY vector relative to its bottom.  Default: [0,0]
 `texture`            | A texture name string, or a rectangular array of scalar height values (0.0 to 1.0), or a VNF tile that defines the texture to apply to vertical surfaces.  See [`texture()`](#function-texture) for what named textures are supported.
 `tex_size`           | An optional 2D target size (2-vector or scalar) for the textures.  Actual texture sizes are scaled somewhat to evenly fit the available surface. Default: `[5,5]`
 `tex_reps`           | If given instead of tex_size, a scalar or 2-vector giving the integer number of texture tile repetitions in the horizontal and vertical directions.
@@ -1152,15 +1153,15 @@ it is obvious what the horizontal arc length is; for other objects this is compu
 `atype`              | Select "hull" or "intersect" anchor types.  Default: "hull"
 `anchor`             | Translate so anchor point is at the origin. Default: "origin"
 `spin`               | Rotate this many degrees around Z axis after anchor. Default: 0
-`orient`             | Vector to rotate top toward after spin (module only)
+`orient`             | Vector to rotate top toward after spin. Default: UP
 
 **Named Anchors:** 
 
 Anchor Name | Position
 ----------- | --------
 "origin" | The native position of the shape.
-"start-centroid" | (module only) When `angle<360`, the centroid of the shape, on the face at the starting face of the object
-"end-centroid" | (module only) When `angle<360`, the centroid of the shape, on the face at the ending face of the object
+"start-centroid" | When `angle<360`, the centroid of the shape, on the face at the starting face of the object
+"end-centroid" | When `angle<360`, the centroid of the shape, on the face at the ending face of the object
 
 **Anchor Types:** 
 
@@ -1647,13 +1648,13 @@ Anchor Type | What it is
 
 **Usage:** As Module
 
-- spiral_sweep(poly, h, r|d=, turns, [taper=], [center=], [taper1=], [taper2=], [internal=], ...)[ATTACHMENTS];
-- spiral_sweep(poly, h, r1=|d1=, r2=|d2=, turns, [taper=], [center=], [taper1=], [taper2=], [internal=], ...)[ATTACHMENTS];
+- spiral_sweep(poly, h, r|d=, [turns], [lead_in=|lead_in_ang=], [lead_in_shape=], [internal=], ...)[ATTACHMENTS];
+- spiral_sweep(poly, h, r1=|d1=, r2=|d2=, [turns=], [lead_in1=], [lead_in2=], [lead_in_shape=], [internal=], ...)[ATTACHMENTS];
 
 **Usage:** As Function
 
-- vnf = spiral_sweep(poly, h, r|d=, turns, ...);
-- vnf = spiral_sweep(poly, h, r1=|d1=, r1=|d2=, turns, ...);
+- vnf = spiral_sweep(poly, h, r|d=, [turns], ...);
+- vnf = spiral_sweep(poly, h, r1=|d1=, r2=|d2=, [turns=], ...);
 
 **Description:** 
 
@@ -1678,9 +1679,9 @@ toward the inside, like would be appropriate for external threads.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `poly`               | Array of points of a polygon path, to be extruded.
-`h`                  | height of the spiral extrusion path
+`h`                  / `height`             / `l`                  / `length`             | height of the spiral extrusion path
 `r`                  | Radius of the spiral extrusion path
-`turns`              | number of revolutions to include in the spiral
+`turns`              | number of revolutions to include in the spiral. Default: 1
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -1838,7 +1839,7 @@ The "manual" method allows you to specify your desired normal either globally wi
 a list of normal vectors for every path point.  The normal you supply is projected to be orthogonal to the tangent to the
 path, and the Y direction of your shape is aligned with the projected normal. (This is different from the "natural" method.)
 Careless choice of a normal may result in a twist in the shape, or an error if your normal is parallel to the path tangent.
-If you set `relax=true` then the condition that the cross sections are orthogonal to the path is relaxed and the swept object
+If you set `relaxed=true` then the condition that the cross sections are orthogonal to the path is relaxed and the swept object
 uses the actual specified normal.  In this case, the tangent is projected to be orthogonal to your supplied normal to define
 the cross section orientation.  Specifying a list of normal vectors gives you complete control over the orientation of your
 cross sections and can be useful if you want to position your model to be on the surface of some solid.
@@ -2908,8 +2909,8 @@ Anchor Type | What it is
 
 **Usage:** 
 
-- path_sweep(...) { sweep_attach(parent, [child], [frac], [idx=], [len=], [spin=], [overlap=], [atype=]) CHILDREN; }
-- sweep(...) { sweep_attach(parent, [child], [frac], [idx=], [len=], [spin=], [overlap=], [atype=]) CHILDREN; }
+- path_sweep(...) { sweep_attach(parent, [child], [frac], [idx=], [pathlen=], [spin=], [overlap=], [atype=]) CHILDREN; }
+- sweep(...) { sweep_attach(parent, [child], [frac], [idx=], [pathlen=], [spin=], [overlap=], [atype=]) CHILDREN; }
 
 **Description:** 
 
@@ -2954,7 +2955,7 @@ the input used to calculate the attachment transform.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `idx`                | index into the path_sweep path (use instead of frac)
-`len`                | absolute length along the path_sweep path (use instead of frac)
+`pathlen`            | Distance along the sweep path from its start. Use instead of frac or idx.
 `spin`               | spin the child this amount around the anchor axis.  Default: 0
 `overlap`            | Amount to lower the shape into the parent.  Default: 0
 `cp`                 | Centerpoint for determining intersection anchors or centering the shape.  Determintes the base of the anchor vector.  Can be "centroid", "mean", "box" or a 2D point.  Default: "centroid"
@@ -3631,7 +3632,7 @@ A globe created using the **geotiff2scad.py** script to generate the texture arr
 
 **Usage:** 
 
-- tx = texture(tex, [n=], [inset=], [gap=], [roughness=]);
+- tx = texture(tex, [n=], [border=], [gap=], [roughness=]);
 
 **Description:** 
 

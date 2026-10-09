@@ -81,6 +81,9 @@ To use, add the following lines to the beginning of your file:
 
 ## Section: Lines, Rays, and Segments
 
+At large coordinate magnitudes, use well-separated points to define a line. Near-coincident
+defining points are rejected when their separation is at most `eps` times the larger endpoint
+distance from the origin (default `eps=1e-9`).
 
 ### Function: is\_point\_on\_line()
 
@@ -478,7 +481,7 @@ means minimal perpendiclular point-line distances, not minimal vertical distance
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `points`             | The list of points to find the line through.
-`check_collinear`    | If true, don't verify that all points are collinear.  Default: false
+`check_collinear`    | If true, verify that all points are collinear within eps. Default: false
 `eps`                | How much variance is allowed in testing each point against the line.  Default: 1e-9
 
 **Example 1:** A line fitted to a cloud of points.
@@ -570,7 +573,7 @@ Returns undef, if the points are collinear.
 Given a list of 3d points, and the indices of three of those points,
 generates the normalized cartesian equation of a plane that those points all
 lie on. If the points are not collinear, returns [A,B,C,D] where Ax+By+Cz=D is the equation of a plane.
-If they are collinear, returns [].
+If they are collinear, returns undef.
 
 **Arguments:** 
 
@@ -675,16 +678,16 @@ The direction of the plane's normal is arbitrary and is not determined by the po
 
 **Usage:** 
 
-- plane = plane_from_polygon(points, [check_coplanar], [eps]);
+- plane = plane_from_polygon(poly, [check_coplanar], [eps]);
 
 **Description:** 
 
 Given a 3D planar polygon, returns the normalized cartesian equation of its plane.
 Returns [A,B,C,D] where Ax+By+Cz=D is the equation of the plane where norm([A,B,C])=1.
-If not all the points in the polygon are coplanar, then [] is returned.
-If `check_coplanar=true` and the points in the list are collinear or not coplanar, then `undef` is returned.
-if `check_coplanar=false`, then the coplanarity test is skipped and a plane passing through 3 non-collinear arbitrary points is returned.
-The normal direction is determined by the order of the points and the right hand rule.
+If `check_coplanar=true` and the points are collinear or not coplanar, returns `undef`.
+If `check_coplanar=false`, skips the coplanarity test and uses the polygon normal with a plane
+passing through the first point. A zero-area polygon has no normal and returns `undef`.
+When viewed from the side toward which the normal points, the polygon winds clockwise.
 
 **Arguments:** 
 
@@ -807,7 +810,7 @@ If `line` is parallel to, but not on `plane`, then undef is returned.
 Compute the point that is the intersection of the three planes, or the line intersection of two planes.
 If you give three planes the intersection is returned as a point.  If you give two planes the intersection
 is returned as a list of two points on the line of intersection.  If any two input planes are parallel
-or coincident then returns undef.
+or coincident, or three planes do not have a unique intersection point, returns undef.
 
 **Arguments:** 
 
@@ -853,8 +856,8 @@ the same side of the plane as the plane's normal vector.
 
 **Description:** 
 
-Given a plane definition `[A,B,C,D]`, where `Ax+By+Cz=D`, and a list of 2d or
-3d points, return the closest 3D orthogonal projection of the points on the plane.
+Given a plane definition `[A,B,C,D]`, where `Ax+By+Cz=D`, and a list of 3D
+points, return the closest 3D orthogonal projection of the points on the plane.
 In other words, for every point given, returns the closest point to it on the plane.
 If points is a single point then returns a single point result.
 
@@ -956,8 +959,8 @@ Returns true if the given 3D points are on the given plane.
 
 Display a rectangular portion of the specified plane for debugging or visualization purposes.
 The size parameter specifies the size of the plane when projected along the coordinate axis that is closest to
-the plane's normal vector.  The offset parameter shifts the plane location perpendicular to the normal vector.
-This object is a non-manifold VNF (it has edges) so it will not render.
+the plane's normal vector. The offset shifts the rectangle in that coordinate projection
+before lifting it onto the same plane.  This object is a non-manifold VNF (it has edges) so it will not render.
 
 **Arguments:** 
 
@@ -965,7 +968,7 @@ This object is a non-manifold VNF (it has edges) so it will not render.
 -------------------- | ------------
 `plane`              | Plane to display
 `size`               | scalar or 2-vector size parameter
-`offset`             | scalar of 2-vector offset
+`offset`             | Scalar or 2-vector offset in the selected coordinate projection. A scalar offsets its first coordinate. Default: 0
 
 **Example 1:** 
 
@@ -1090,7 +1093,7 @@ By default the line is unbounded.  Returns the list of zero or more intersection
 
 Compute the intersection points of two circles.  Returns a list of the intersection points, which
 contains two points in the general case, one point for tangent circles, or returns an empty list
-if the circles do not intersect.
+if the circles do not intersect. Identical circles are not permitted.
 
 **Arguments:** 
 
@@ -2170,7 +2173,7 @@ Reverses a polygon's winding direction, while still using the same start point.
 
 **Usage:** 
 
-- newpoly = reindex_polygon(reference, poly);
+- newpoly = reindex_polygon(reference, poly, [return_error=]);
 
 **Description:** 
 
@@ -2189,6 +2192,10 @@ reversed.
 -------------------- | ------------
 `reference`          | reference polygon path
 `poly`               | input polygon to reindex
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`return_error`       | Return [reindexed_polygon, error], where error is the sum of paired vertex distances. Default: false
 
 **Example 1:** The red dots show the 0th entry in the two input path lists.  Note that the red dots are not near each other.  The blue dot shows the 0th entry in the output polygon
 
@@ -2230,7 +2237,7 @@ reversed.
 
 **Usage:** 
 
-- newpoly = align_polygon(reference, poly, [angles], [cp], [tran], [return_ind]);
+- newpoly = align_polygon(reference, poly, [angles], [cp], [trans=], [return_ind=]);
 
 **Description:** 
 
@@ -2252,7 +2259,7 @@ the best angle or the index into the transformation list be returned.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`tran`               | list of 2D transformation matrices to optimize over
+`trans`              | list of 2D transformation matrices to optimize over
 `return_ind`         | if true, return the best angle (if you specified angles) or the index into tran otherwise of best alignment
 
 **Example 1:** Rotating the poorly aligned light gray triangle by 105 degrees produces the best alignment, shown in blue:
@@ -2662,7 +2669,8 @@ may flip the axis (if you gave an angle outside of [0,180]).  The returned axis 
 the centerpoint lies on the plane through the origin that is perpendicular to the axis.  It may be different
 than the centerpoint you used to construct the transformation.
 
-If you set `long` to true then return the reversed rotation, with the angle in [180,360].
+If you set `long` to true, nonzero rotations use the reversed rotation, with the angle in [180,360].
+Identity rotations and pure translations still return angle zero.
 
 **Arguments:** 
 

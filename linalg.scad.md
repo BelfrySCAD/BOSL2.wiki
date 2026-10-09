@@ -502,8 +502,9 @@ Returns a matrix where columns i and j are swapped.  The input must be a list of
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`M`                  | matrix to transpose
-`reverse`            | if true reflect across secondary diagonal.  Default: false
+`M`                  | Matrix whose columns to swap.
+`i`                  | First column index.
+`j`                  | Second column index.
 
 **Example 1:** 
 
@@ -699,7 +700,7 @@ in each row must be equal. Strings will stay strings.
 
 **Usage:** 
 
-- solv = linear_solve(A,b,[pivot])
+- solv = linear_solve(A,b,[pivot],[method]);
 
 **Description:** 
 
@@ -770,7 +771,7 @@ the highest accuracy on ill-conditioned problems you may want to use the general
 
 **Description:** 
 
-Compute the matrix inverse of the square matrix `A`.  If `A` is singular, returns `undef`.
+Compute the matrix inverse of the square matrix `A`.  If `A` is singular, returns `[]`.
 Note that if you just want to solve a linear system of equations you should NOT use this function.
 Instead use [`linear_solve()`](#function-linear_solve), or use [`qr_factor()`](#function-qr_factor).  The computation
 will be faster and more accurate.
@@ -806,12 +807,19 @@ so it may include a translation.  This is faster and likely to be more accurate 
 
 **Usage:** 
 
-- x = null_space(A)
+- x = null_space(A, [eps]);
 
 **Description:** 
 
 Returns an orthonormal basis for the null space of `A`, namely the vectors {x} such that Ax=0.
 If the null space is just the origin then returns an empty list.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`A`                  | Matrix whose null space to compute.
+`eps`                | Absolute tolerance for identifying zero rows of the pivoted QR factor. Default: 1e-12
 
 ---
 
@@ -832,7 +840,7 @@ If the null space is just the origin then returns an empty list.
 Calculates the QR factorization of the input matrix A and returns it as the list [Q,R,P].  This factorization can be
 used to solve linear systems of equations.  The factorization is `A = Q*R*transpose(P)`.  If pivot is false (the default)
 then P is the identity matrix and A = Q*R.  If pivot is true then column pivoting results in an R matrix where the diagonal
-is non-decreasing.  The use of pivoting is supposed to increase accuracy for poorly conditioned problems, and is necessary
+has non-increasing magnitudes.  The use of pivoting is supposed to increase accuracy for poorly conditioned problems, and is necessary
 for rank estimation or computation of the null space, but it may be slower.
 
 ---
@@ -890,7 +898,7 @@ is singular (e.g. has a zero on the diagonal) then it returns [].
 
 **Usage:** 
 
-- L = cholesky(A);
+- L = cholesky(A, [transpose]);
 
 **Description:** 
 
@@ -898,6 +906,14 @@ Compute the cholesky factor, L, of the symmetric positive definite matrix A.
 The matrix L is lower triangular and `L * transpose(L) = A`.  If the A is
 not symmetric then an error is displayed.  If the matrix is symmetric but
 not positive definite then undef is returned.
+With `transpose=true`, returns the upper triangular factor `U`, where `transpose(U)*U = A`.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`A`                  | Symmetric positive definite matrix.
+`transpose`          | Return the upper triangular factor instead of the lower triangular factor. Default: false
 
 ---
 

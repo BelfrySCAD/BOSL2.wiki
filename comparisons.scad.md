@@ -748,7 +748,7 @@ An empty selection returns `[]`, including when the data is empty and `indices` 
 
 **Usage:** 
 
-- list_wrap(path, [eps]);
+- list_wrap(list, [eps]);
 
 **Description:** 
 

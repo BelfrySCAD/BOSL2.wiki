@@ -2308,6 +2308,10 @@ For a step-by-step explanation of tagged attachments, see the [Attachments Tutor
 
 **See Also:** [tag()](#module-tag), [recolor()](color.scad#module-recolor), [show\_only()](#module-show_only), [show\_int()](#module-show_int), [diff()](#module-diff), [intersect()](#module-intersect)
 
+**Usage:** 
+
+- show_all() CHILDREN;
+
 **Description:** 
 
 Shows all children.  Clears the list of hidden tags and shown tags so that all child objects are
@@ -2931,8 +2935,8 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 
 **Usage:** Spheroid/Ovoid Geometry
 
-- mat = reorient(anchor, spin, [orient], r|d=, ...);
-- vnf = reorient(anchor, spin, [orient], r|d=, p=, ...);
+- mat = reorient(anchor, spin, [orient], r=|d=, ...);
+- vnf = reorient(anchor, spin, [orient], r=|d=, p=, ...);
 
 **Usage:** Extruded Path/Polygon Geometry
 
@@ -3014,8 +3018,8 @@ For a step-by-step explanation of attachments, see the [Attachments Tutorial](Tu
 
 **Usage:** 
 
-- a = named_anchor(name, pos, [orient], [spin]);
-- a = named_anchor(name, [pos], rot=, [flip=]);
+- a = named_anchor(name, pos, [orient], [spin], [info=]);
+- a = named_anchor(name, [pos], rot=, [flip=], [info=]);
 
 **Description:** 
 
@@ -3118,7 +3122,7 @@ This works by setting a `$change_anchors` which will be interpreted by the first
 
 **Usage:** Conical Geometry
 
-- geom = attach_geom(r1|d1=, r2=|d2=, l=, [axis=], ...);
+- geom = attach_geom(r1=|d1=, r2=|d2=, l=, [axis=], ...);
 
 **Usage:** Spheroid/Ovoid Geometry
 
@@ -3858,7 +3862,8 @@ geometry being duplicated multiple times onto itself, which will look identical,
 
 **Usage:** 
 
-- point = desc_point(desc,[p],[anchor]);
+- point = desc_point(desc, [p]);
+- point = desc_point(desc, anchor=);
 
 **Description:** 
 
@@ -3914,7 +3919,8 @@ Computes the coordinates of the specified point or anchor point in the given des
 
 **Usage:** 
 
-- dir = desc_dir(desc,[dir], [anchor]);
+- dir = desc_dir([desc], [dir]);
+- dir = desc_dir(desc, anchor=);
 
 **Description:** 
 

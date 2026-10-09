@@ -152,6 +152,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>[show\_only](attachments.scad#module-show_only)(tags) CHILDREN;</code>  
 
+><code>[show\_all](attachments.scad#module-show_all)() CHILDREN;</code>  
+
 ><code>[show\_int](attachments.scad#module-show_int)(tags) CHILDREN;</code>  
 
 
@@ -184,8 +186,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], r=|d=, l=, [axis=], p=, ...);</code>  
 ><code>mat = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], r1=|d1=, r2=|d2=, l=, [axis=], ...);</code>  
 ><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], r1=|d1=, r2=|d2=, l=, [axis=], p=, ...);</code>  
-><code>mat = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], r|d=, ...);</code>  
-><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], r|d=, p=, ...);</code>  
+><code>mat = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], r=|d=, ...);</code>  
+><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], r=|d=, p=, ...);</code>  
 ><code>mat = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], path=, l=|h=, [extent=], ...);</code>  
 ><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], path=, l=|h=, [extent=], p=, ...);</code>  
 ><code>mat = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], region=, l=|h=, [extent=], ...);</code>  
@@ -193,8 +195,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>mat = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], vnf=, [extent=], ...);</code>  
 ><code>vnf = [reorient](attachments.scad#function-reorient)(anchor, spin, [orient], vnf=, [extent=], p=, ...);</code>  
 
-><code>a = [named\_anchor](attachments.scad#function-named_anchor)(name, pos, [orient], [spin]);</code>  
-><code>a = [named\_anchor](attachments.scad#function-named_anchor)(name, [pos], rot=, [flip=]);</code>  
+><code>a = [named\_anchor](attachments.scad#function-named_anchor)(name, pos, [orient], [spin], [info=]);</code>  
+><code>a = [named\_anchor](attachments.scad#function-named_anchor)(name, [pos], rot=, [flip=], [info=]);</code>  
 
 ><code>[change\_anchors](attachments.scad#module-change_anchors)([named],[alias=],[remove=]) PARENT() CHILDREN;</code>  
 
@@ -204,7 +206,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>geom = [attach\_geom](attachments.scad#function-attach_geom)(two\_d=true, region=, [extent=], ...);</code>  
 ><code>geom = [attach\_geom](attachments.scad#function-attach_geom)(size=, [size2=], [shift=], ...);</code>  
 ><code>geom = [attach\_geom](attachments.scad#function-attach_geom)(r=|d=, l=|h=, [axis=], ...);</code>  
-><code>geom = [attach\_geom](attachments.scad#function-attach_geom)(r1|d1=, r2=|d2=, l=, [axis=], ...);</code>  
+><code>geom = [attach\_geom](attachments.scad#function-attach_geom)(r1=|d1=, r2=|d2=, l=, [axis=], ...);</code>  
 ><code>geom = [attach\_geom](attachments.scad#function-attach_geom)(r=|d=, ...);</code>  
 ><code>geom = [attach\_geom](attachments.scad#function-attach_geom)(region=, l=|h=, [extent=], [shift=], [scale=], [twist=], ...);</code>  
 ><code>geom = [attach\_geom](attachments.scad#function-attach_geom)(vnf=, [extent=], ...);</code>  
@@ -238,9 +240,9 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>[restore](attachments.scad#module-restore)([desc]) CHILDREN;</code>  
 
-><code>point = [desc\_point](attachments.scad#function-desc_point)(desc,[p],[anchor]);</code>  
+><code>point = [desc\_point](attachments.scad#function-desc_point)(desc, [p]);</code>  &nbsp; &nbsp; <code>point = [desc\_point](attachments.scad#function-desc_point)(desc, anchor=);</code>  
 
-><code>dir = [desc\_dir](attachments.scad#function-desc_dir)(desc,[dir], [anchor]);</code>  
+><code>dir = [desc\_dir](attachments.scad#function-desc_dir)([desc], [dir]);</code>  &nbsp; &nbsp; <code>dir = [desc\_dir](attachments.scad#function-desc_dir)(desc, anchor=);</code>  
 
 ><code>dist = [desc\_dist](attachments.scad#function-desc_dist)(desc1,anchor1,desc2,anchor2);</code>  
 ><code>dest = [desc\_dist](attachments.scad#function-desc_dist)(desc1=, desc2=, [anchor1=], [anchor2=]);</code>  
@@ -259,8 +261,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[square](shapes2d.scad#functionmodule-square)(size, [center], ...);</code>  
 ><code>[square](shapes2d.scad#functionmodule-square)(size, [center], ...) [ATTACHMENTS];</code>  &nbsp; &nbsp; <code>path = [square](shapes2d.scad#functionmodule-square)(size, [center], ...);</code>  
 
-><code>[rect](shapes2d.scad#functionmodule-rect)(size, [rounding], [chamfer], ...) [ATTACHMENTS];</code>  
-><code>path = [rect](shapes2d.scad#functionmodule-rect)(size, [rounding], [chamfer], ...);</code>  
+><code>[rect](shapes2d.scad#functionmodule-rect)(size, [rounding=], [chamfer=], [corner\_flip=], ...) [ATTACHMENTS];</code>  
+><code>path = [rect](shapes2d.scad#functionmodule-rect)(size, [rounding=], [chamfer=], [corner\_flip=], ...);</code>  
 
 ><code>[circle](shapes2d.scad#functionmodule-circle)(r|d=, ...) [ATTACHMENTS];</code>  &nbsp; &nbsp; <code>[circle](shapes2d.scad#functionmodule-circle)(points=) [ATTACHMENTS];</code>  
 ><code>[circle](shapes2d.scad#functionmodule-circle)(r|d=, corner=) [ATTACHMENTS];</code>  &nbsp; &nbsp; <code>path = [circle](shapes2d.scad#functionmodule-circle)(r|d=, ...);</code>  
@@ -272,13 +274,14 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Polygons
 
-><code>[regular\_ngon](shapes2d.scad#functionmodule-regular_ngon)(n, r|d=|or=|od=, [realign=]) [ATTACHMENTS];</code>  
-><code>[regular\_ngon](shapes2d.scad#functionmodule-regular_ngon)(n, ir=|id=, [realign=]) [ATTACHMENTS];</code>  
-><code>[regular\_ngon](shapes2d.scad#functionmodule-regular_ngon)(n, side=, [realign=]) [ATTACHMENTS];</code>  
+><code>[regular\_ngon](shapes2d.scad#functionmodule-regular_ngon)(n, r|d=|or=|od=, [realign=], [rounding=], [align\_tip=|align\_side=]) [ATTACHMENTS];</code>  
+><code>[regular\_ngon](shapes2d.scad#functionmodule-regular_ngon)(n, ir=|id=, [realign=], [rounding=], [align\_tip=|align\_side=]) [ATTACHMENTS];</code>  
+><code>[regular\_ngon](shapes2d.scad#functionmodule-regular_ngon)(n, side=, [realign=], [rounding=], [align\_tip=|align\_side=]) [ATTACHMENTS];</code>  
+><code>path = [regular\_ngon](shapes2d.scad#functionmodule-regular_ngon)(...);</code>  
 
-><code>[pentagon](shapes2d.scad#functionmodule-pentagon)(or|od=, [realign=], [align\_tip=|align\_side=]) [ATTACHMENTS];</code>  
-><code>[pentagon](shapes2d.scad#functionmodule-pentagon)(ir=|id=, [realign=], [align\_tip=|align\_side=]) [ATTACHMENTS];</code>  
-><code>[pentagon](shapes2d.scad#functionmodule-pentagon)(side=, [realign=], [align\_tip=|align\_side=]) [ATTACHMENTS];</code>  
+><code>[pentagon](shapes2d.scad#functionmodule-pentagon)(or|od=, [realign=], [rounding=], [align\_tip=|align\_side=]) [ATTACHMENTS];</code>  
+><code>[pentagon](shapes2d.scad#functionmodule-pentagon)(ir=|id=, [realign=], [rounding=], [align\_tip=|align\_side=]) [ATTACHMENTS];</code>  
+><code>[pentagon](shapes2d.scad#functionmodule-pentagon)(side=, [realign=], [rounding=], [align\_tip=|align\_side=]) [ATTACHMENTS];</code>  
 ><code>path = [pentagon](shapes2d.scad#functionmodule-pentagon)(...);</code>  
 
 ><code>[hexagon](shapes2d.scad#functionmodule-hexagon)(r/or, [realign=], &lt;align\_tip=|align\_side=&gt;, [rounding=], ...) [ATTACHMENTS];</code>  
@@ -316,10 +319,12 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>region=[ring](shapes2d.scad#functionmodule-ring)(n, r1=|d1=, r2=|d2=, [full=], [angle=], [start=]);</code>  
 ><code>region=[ring](shapes2d.scad#functionmodule-ring)(n, [ring](shapes2d.scad#functionmodule-ring)\_width, r=|d=, [full=], [angle=], [start=]);</code>  
-><code>region=[ring](shapes2d.scad#functionmodule-ring)(n, [[ring](shapes2d.scad#functionmodule-ring)\_width], [r=,d=], points=[P0,P1,P2], [full=]);</code>  
+><code>region=[ring](shapes2d.scad#functionmodule-ring)(n, [[ring](shapes2d.scad#functionmodule-ring)\_width], [r=|d=], points=[P0,P1,P2], [full=]);</code>  
 ><code>region=[ring](shapes2d.scad#functionmodule-ring)(n, corner=[P0,P1,P2], r1=|d1=, r2=|d2=, [full=]);</code>  
 ><code>region=[ring](shapes2d.scad#functionmodule-ring)(n, [[ring](shapes2d.scad#functionmodule-ring)\_width], [r=|d=], width=, thickness=, [full=]);</code>  
 ><code>[ring](shapes2d.scad#functionmodule-ring)(...) [ATTACHMENTS];</code>  
+><code>shape = [ring](shapes2d.scad#functionmodule-ring)(n, [ring](shapes2d.scad#functionmodule-ring)\_width, cp=, points=[P0,P1], [full=], [long=], [cw=], [ccw=]);</code>  
+><code>shape = [ring](shapes2d.scad#functionmodule-ring)(n, r=|d=, cp=, points=[P0,P1], [full=], [long=], [cw=], [ccw=]);</code>  
 
 ><code>[glued\_circles](shapes2d.scad#functionmodule-glued_circles)(r/d=, [spread], [r1=/d1=], [r2=/d2=], [tangent=], [bulge=], [width=], [blendR=/blendD=], anchor=, spin=) [ATTACHMENTS];</code>  
 ><code>path = [glued\_circles](shapes2d.scad#functionmodule-glued_circles)(r/d=, [spread], [r1=/d1=], [r2=/d2=], [tangent=], [bulge=], [width=], [blendR=/blendD=], anchor=, spin=) [ATTACHMENTS];</code>  
@@ -346,7 +351,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Text
 
-><code>[text](shapes2d.scad#module-text)([text](shapes2d.scad#module-text), [size], [font], ...);</code>  
+><code>[text](shapes2d.scad#module-text)([text](shapes2d.scad#module-text), [size], [font], [halign=], [valign=], [spacing=], ...);</code>  
+><code>[text](shapes2d.scad#module-text)([text](shapes2d.scad#module-text), em=, [font=], [halign=], [valign=], [spacing=], ...);</code>  
 
 
 ### Section: Rounding 2D shapes
@@ -368,7 +374,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[cuboid](shapes3d.scad#module-cuboid)(size, [anchor=], [spin=], [orient=]);</code>  &nbsp; &nbsp; <code>[cuboid](shapes3d.scad#module-cuboid)(size, p1=, ...);</code>  
 ><code>[cuboid](shapes3d.scad#module-cuboid)(p1=, p2=, ...);</code>  
 ><code>[cuboid](shapes3d.scad#module-cuboid)(size, [chamfer=], [edges=], [except=], [trimcorners=], ...);</code>  
-><code>[cuboid](shapes3d.scad#module-cuboid)(size, [rounding=], [teardrop=], [edges=], [except=], [trimcorners=], ...);</code>  
+><code>[cuboid](shapes3d.scad#module-cuboid)(size, [rounding=], [clip\_angle=], [teardrop=], [edges=], [except=], [trimcorners=], ...);</code>  
 ><code>[cuboid](shapes3d.scad#module-cuboid)(...) ATTACHMENTS;</code>  
 
 ><code>[prismoid](shapes3d.scad#functionmodule-prismoid)(size1, size2, [h|l|height|length], [shift], [xang=], [yang=], ...) [ATTACHMENTS];</code>  
@@ -387,10 +393,15 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[regular\_prism](shapes3d.scad#functionmodule-regular_prism)(n, h, r, rounding2=, ...);</code>  
 ><code>[regular\_prism](shapes3d.scad#functionmodule-regular_prism)(n, h, r, rounding1=, rounding2=, ...);</code>  
 ><code>[regular\_prism](shapes3d.scad#functionmodule-regular_prism)(n, h, r, texture=, [tex\_size=]|[tex\_reps=], [tex\_depth=], [tex\_rot=], [tex\_samples=], [style=], [tex\_inset=], ...);</code>  
-><code>vnf = rounded\_prism(...);</code>  
+><code>vnf = [regular\_prism](shapes3d.scad#functionmodule-regular_prism)(...);</code>  
+><code>[regular\_prism](shapes3d.scad#functionmodule-regular_prism)(n, h, r1=|d1=, ang=, ...) [ATTACHMENTS];</code>  
+><code>[regular\_prism](shapes3d.scad#functionmodule-regular_prism)(n, r1=|d1=, r2=|d2=, ang=, ...) [ATTACHMENTS];</code>  
 
-><code>[textured\_tile](shapes3d.scad#functionmodule-textured_tile)(texture, [size], [w1=], [w2=], [ang=], [shift=], [h=/height=/thickness=], [atype=], [diff=], [tex\_extra=], [tex\_skip=], ...) [ATTACHMENTS];</code>  
-><code>vnf = [textured\_tile](shapes3d.scad#functionmodule-textured_tile)(texture, [size], [w1=], [w2=], [ang=], [shift=], [h=/height=/thickness=], [atype=], [tex\_extra=], [tex\_skip=], ...);</code>  
+><code>[textured\_tile](shapes3d.scad#functionmodule-textured_tile)(texture, size, tex\_size=|tex\_reps=, [tex\_depth=], [atype=], [diff=], [tex\_extra=], [tex\_skip=], ...) [ATTACHMENTS];</code>  
+><code>[textured\_tile](shapes3d.scad#functionmodule-textured_tile)(texture, ysize=, w1=, w2=, [shift=], [h=|height=|thickness=], tex\_size=|tex\_reps=, [tex\_depth=], [atype=], [diff=], ...) [ATTACHMENTS];</code>  
+><code>[textured\_tile](shapes3d.scad#functionmodule-textured_tile)(texture, ysize=, w1=|w2=, ang=, [h=|height=|thickness=], tex\_size=|tex\_reps=, [tex\_depth=], [atype=], [diff=], ...) [ATTACHMENTS];</code>  
+><code>vnf = [textured\_tile](shapes3d.scad#functionmodule-textured_tile)(texture, size, tex\_size=|tex\_reps=, [tex\_depth=], [atype=], [tex\_extra=], [tex\_skip=], ...);</code>  
+><code>vnf = [textured\_tile](shapes3d.scad#functionmodule-textured_tile)(texture, ysize=, w1=, w2=, [shift=], [h=|height=|thickness=], tex\_size=|tex\_reps=, [tex\_depth=], [atype=], ...);</code>  
 
 ><code>[rect\_tube](shapes3d.scad#module-rect_tube)(h, size, isize, [center|anchor=], [shift]);</code>  
 ><code>[rect\_tube](shapes3d.scad#module-rect_tube)(h, size, wall=, [center=|anchor=]);</code>  
@@ -475,19 +486,24 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[sphere](shapes3d.scad#functionmodule-sphere)(r|d=, [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 ><code>vnf = [sphere](shapes3d.scad#functionmodule-sphere)(r|d=, [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
-><code>[spheroid](shapes3d.scad#functionmodule-spheroid)(r|d, [circum], [style]) [ATTACHMENTS];</code>  
-><code>vnf = [spheroid](shapes3d.scad#functionmodule-spheroid)(r|d, [circum], [style]);</code>  
+><code>[spheroid](shapes3d.scad#functionmodule-spheroid)(r, [style], [circum=]) [ATTACHMENTS];</code>  
+><code>[spheroid](shapes3d.scad#functionmodule-spheroid)(d=, [style=], [circum=]) [ATTACHMENTS];</code>  
+><code>vnf = [spheroid](shapes3d.scad#functionmodule-spheroid)(r, [style], [circum=]);</code>  &nbsp; &nbsp; <code>vnf = [spheroid](shapes3d.scad#functionmodule-spheroid)(d=, [style=], [circum=]);</code>  
 
-><code>[torus](shapes3d.scad#functionmodule-torus)(r\_maj|d\_maj, r\_min|d\_min, [center], ...) [ATTACHMENTS];</code>  
-><code>[torus](shapes3d.scad#functionmodule-torus)(or|od, ir|id, ...) [ATTACHMENTS];</code>  
-><code>[torus](shapes3d.scad#functionmodule-torus)(r\_maj|d\_maj, or|od, ...) [ATTACHMENTS];</code>  
-><code>[torus](shapes3d.scad#functionmodule-torus)(r\_maj|d\_maj, ir|id, ...) [ATTACHMENTS];</code>  
-><code>[torus](shapes3d.scad#functionmodule-torus)(r\_min|d\_min, or|od, ...) [ATTACHMENTS];</code>  
-><code>[torus](shapes3d.scad#functionmodule-torus)(r\_min|d\_min, ir|id, ...) [ATTACHMENTS];</code>  
-><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_maj|d\_maj, r\_min|d\_min, [center], ...);</code>  
-><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(or|od, ir|id, ...);</code>  &nbsp; &nbsp; <code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_maj|d\_maj, or|od, ...);</code>  
-><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_maj|d\_maj, ir|id, ...);</code>  &nbsp; &nbsp; <code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_min|d\_min, or|od, ...);</code>  
-><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_min|d\_min, ir|id, ...);</code>  
+><code>[torus](shapes3d.scad#functionmodule-torus)(r\_maj, r\_min, [center], ...) [ATTACHMENTS];</code>  
+><code>[torus](shapes3d.scad#functionmodule-torus)(r\_maj=|d\_maj=, r\_min=|d\_min=, [center=], ...) [ATTACHMENTS];</code>  
+><code>[torus](shapes3d.scad#functionmodule-torus)(or=|od=, ir=|id=, ...) [ATTACHMENTS];</code>  
+><code>[torus](shapes3d.scad#functionmodule-torus)(r\_maj=|d\_maj=, or=|od=, ...) [ATTACHMENTS];</code>  
+><code>[torus](shapes3d.scad#functionmodule-torus)(r\_maj=|d\_maj=, ir=|id=, ...) [ATTACHMENTS];</code>  
+><code>[torus](shapes3d.scad#functionmodule-torus)(r\_min=|d\_min=, or=|od=, ...) [ATTACHMENTS];</code>  
+><code>[torus](shapes3d.scad#functionmodule-torus)(r\_min=|d\_min=, ir=|id=, ...) [ATTACHMENTS];</code>  
+><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_maj, r\_min, [center], ...);</code>  
+><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_maj=|d\_maj=, r\_min=|d\_min=, [center=], ...);</code>  
+><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(or=|od=, ir=|id=, ...);</code>  
+><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_maj=|d\_maj=, or=|od=, ...);</code>  
+><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_maj=|d\_maj=, ir=|id=, ...);</code>  
+><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_min=|d\_min=, or=|od=, ...);</code>  
+><code>vnf = [torus](shapes3d.scad#functionmodule-torus)(r\_min=|d\_min=, ir=|id=, ...);</code>  
 
 ><code>[teardrop](shapes3d.scad#functionmodule-teardrop)(h|l=|length=|height=, r, [ang], [cap\_h], [chamfer=], [bot\_corner=], ...) [ATTACHMENTS];</code>  
 ><code>[teardrop](shapes3d.scad#functionmodule-teardrop)(h|l=|length=|height=, d=, [ang=], [cap\_h=], [chamfer=], [bot\_corner=], ...) [ATTACHMENTS];</code>  
@@ -503,9 +519,10 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Text
 
-><code>[text3d](shapes3d.scad#module-text3d)(text, [h], [size], [font], [em=], [language=], [script=], [direction=], [atype=], [anchor=], [spin=], [orient=]);</code>  
+><code>[text3d](shapes3d.scad#module-text3d)(text, [h], [size], [font], [em=], [spacing=], [center=], [language=], [script=], [direction=], [atype=], [anchor=], [spin=], [orient=]);</code>  
 
-><code>[path\_text](shapes3d.scad#module-path_text)(path, text, [size], [thickness], [font], [lettersize=], [offset=], [reverse=], [normal=], [top=], [textmetrics=], [kern=])</code>  
+><code>[path\_text](shapes3d.scad#module-path_text)(path, text, size, [font=], [lettersize=], [center=], [top=], [textmetrics=], [valign=], [kern=], [language=], [script=]);</code>  
+><code>[path\_text](shapes3d.scad#module-path_text)(path, text, size, [thickness], [font], [lettersize=], [offset=], [reverse=], [normal=|top=], [center=], [textmetrics=], [valign=], [kern=], [language=], [script=]);</code>  
 
 
 ### Section: Miscellaneous
@@ -516,9 +533,11 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[plot3d](shapes3d.scad#functionmodule-plot3d)(f, x, y, [zclip=], [zspan=], [base=], [convexity=], [style=]) [ATTACHMENTS];</code>  
 ><code>vnf = [plot3d](shapes3d.scad#functionmodule-plot3d)(f, x, y, [zclip=], [zspan=], [base=], [style=]);</code>  
 
-><code>[plot\_revolution](shapes3d.scad#functionmodule-plot_revolution)(f, angle, z, [r=/d=] [r1=/d1], [r2=/d2=], [rclip=], [rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];</code>  
-><code>[plot\_revolution](shapes3d.scad#functionmodule-plot_revolution)(f, arclength=, z=, [r=/d=] [r1=/d1], [r2=/d2=], [rclip=], [rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];</code>  
-><code>[plot\_revolution](shapes3d.scad#functionmodule-plot_revolution)(f, [angle], [arclength=], path=, [rclip=], [rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];</code>  
+><code>[plot\_revolution](shapes3d.scad#functionmodule-plot_revolution)(f, angle, z, r=|d=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];</code>  
+><code>[plot\_revolution](shapes3d.scad#functionmodule-plot_revolution)(f, arclength=, z=, r=|d=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];</code>  
+><code>[plot\_revolution](shapes3d.scad#functionmodule-plot_revolution)(f, angle, z, r1=|d1=, r2=|d2=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];</code>  
+><code>[plot\_revolution](shapes3d.scad#functionmodule-plot_revolution)(f, arclength=, z=, r1=|d1=, r2=|d2=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];</code>  
+><code>[plot\_revolution](shapes3d.scad#functionmodule-plot_revolution)(f, angle=|arclength=, path=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];</code>  
 ><code>vnf = [plot\_revolution](shapes3d.scad#functionmodule-plot_revolution)(...);</code>  
 
 ><code>[ruler](shapes3d.scad#module-ruler)(length, width, [thickness=], [depth=], [labels=], [pipscale=], [maxscale=], [colors=], [alpha=], [unit=], [inch=]) [ATTACHMENTS];</code>  
@@ -531,30 +550,39 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[mask2d\_roundover](masks.scad#functionmodule-mask2d_roundover)(r|d=|h=|height=|cut=|joint=, [inset], [mask\_angle], [excess], [flat\_top=], [quarter\_round=], [clip\_angle=]) [ATTACHMENTS];</code>  
 ><code>path = [mask2d\_roundover](masks.scad#functionmodule-mask2d_roundover)(r|d=|h=|height=|cut=|joint=, [inset], [mask\_angle], [excess], [flat\_top=], [quarter\_round=], [clip\_angle=]);</code>  
 
-><code>[mask2d\_smooth](masks.scad#functionmodule-mask2d_smooth)([mask\_angle], [cut=], [joint=], [inset=], [excess=], [flat\_top=], [anchor=], [spin=]) [ATTACHMENTS];</code>  
-><code>path = [mask2d\_smooth](masks.scad#functionmodule-mask2d_smooth)([mask\_angle], [cut=], [joint=], [inset=], [excess=], [flat\_top=], [anchor=], [spin=]);</code>  
+><code>[mask2d\_smooth](masks.scad#functionmodule-mask2d_smooth)([mask\_angle], [cut=], [joint=], [inset=], [excess=], [flat\_top=], [k=], [splinesteps=], [anchor=], [spin=]) [ATTACHMENTS];</code>  
+><code>path = [mask2d\_smooth](masks.scad#functionmodule-mask2d_smooth)([mask\_angle], [cut=], [joint=], [inset=], [excess=], [flat\_top=], [k=], [splinesteps=], [anchor=], [spin=]);</code>  
+><code>[mask2d\_smooth](masks.scad#functionmodule-mask2d_smooth)([mask\_angle], joint=, h=|height=, [inset=], [excess=], [flat\_top=], [k=], [splinesteps=], [anchor=], [spin=]) [ATTACHMENTS];</code>  
+><code>path = [mask2d\_smooth](masks.scad#functionmodule-mask2d_smooth)([mask\_angle], joint=, h=|height=, [inset=], [excess=], [flat\_top=], [k=], [splinesteps=], [anchor=], [spin=]);</code>  
 
-><code>[mask2d\_teardrop](masks.scad#functionmodule-mask2d_teardrop)(r|d=, [angle], [inset] [mask\_angle], [excess], [cut=], [joint=], [h=|height=]) [ATTACHMENTS];</code>  
-><code>path = [mask2d\_teardrop](masks.scad#functionmodule-mask2d_teardrop)(r|d=, [angle], [inset], [mask\_angle], [excess], [cut=], [joint=], [h=|height=]);</code>  
+><code>[mask2d\_teardrop](masks.scad#functionmodule-mask2d_teardrop)(r|d=, [angle], [inset], [mask\_angle], [excess], [cut=], [joint=], [h=|height=], [flat\_top=]) [ATTACHMENTS];</code>  
+><code>path = [mask2d\_teardrop](masks.scad#functionmodule-mask2d_teardrop)(r|d=, [angle], [inset], [mask\_angle], [excess], [cut=], [joint=], [h=|height=], [flat\_top=]);</code>  
 
 ><code>[mask2d\_cove](masks.scad#functionmodule-mask2d_cove)(r|d=|h=|height=, [inset], [mask\_angle], [excess], [bulge=], [flat\_top=], [quarter\_round=]) [ATTACHMENTS];</code>  
 ><code>path = [mask2d\_cove](masks.scad#functionmodule-mask2d_cove)(r|d=|h=, [inset], [mask\_angle], [excess], [bulge=], [flat\_top=]);</code>  
 
-><code>[mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(edge, [angle], [inset], [excess]) [ATTACHMENTS];</code>  
-><code>[mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(y=, [angle=], [inset=], [excess=]) [ATTACHMENTS];</code>  
-><code>[mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(x=, [angle=], [inset=], [excess=]) [ATTACHMENTS];</code>  
-><code>path = [mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(edge, [angle], [inset], [excess]);</code>  
-><code>path = [mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(y=, [angle=], [inset=], [excess=]);</code>  
-><code>path = [mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(x=, [angle=], [inset=], [excess=]);</code>  
+><code>[mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(edge, [angle], [inset], [excess], [mask\_angle], [flat\_top=]) [ATTACHMENTS];</code>  
+><code>[mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(y=, [angle=], [inset=], [excess=], [flat\_top=]) [ATTACHMENTS];</code>  
+><code>[mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(x=, [angle=], [inset=], [excess=], [flat\_top=]) [ATTACHMENTS];</code>  
+><code>path = [mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(edge, [angle], [inset], [excess], [mask\_angle], [flat\_top=]);</code>  
+><code>path = [mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(y=, [angle=], [inset=], [excess=], [flat\_top=]);</code>  
+><code>path = [mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(x=, [angle=], [inset=], [excess=], [flat\_top=]);</code>  
+><code>[mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(w=|width=, [angle=], [mask\_angle=], [inset=], [excess=], [flat\_top=]) [ATTACHMENTS];</code>  
+><code>[mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(h=|height=, [angle=], [mask\_angle=], [inset=], [excess=], [flat\_top=]) [ATTACHMENTS];</code>  
+><code>path = [mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(w=|width=, [angle=], [mask\_angle=], [inset=], [excess=], [flat\_top=]);</code>  
+><code>path = [mask2d\_chamfer](masks.scad#functionmodule-mask2d_chamfer)(h=|height=, [angle=], [mask\_angle=], [inset=], [excess=], [flat\_top=]);</code>  
 
 ><code>[mask2d\_rabbet](masks.scad#functionmodule-mask2d_rabbet)(size, [mask\_angle], [excess]) [ATTACHMENTS];</code>  
 ><code>path = [mask2d\_rabbet](masks.scad#functionmodule-mask2d_rabbet)(size, [mask\_angle], [excess]);</code>  
 
-><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(edge, angle, [inset], [shelf], [excess], ...) [ATTACHMENTS];</code>  
-><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(width=, angle=, [inset=], [shelf=], [excess=], ...) [ATTACHMENTS];</code>  
-><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(height=, angle=, [inset=], [shelf=], [excess=], ...) [ATTACHMENTS];</code>  
-><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(width=, height=, [inset=], [shelf=], [excess=], ...) [ATTACHMENTS];</code>  
-><code>path = [mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(edge, [angle], [inset], [shelf], [excess]);</code>  
+><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(edge, angle, [shelf], [inset], [mask\_angle], [excess], [flat\_top=], ...) [ATTACHMENTS];</code>  
+><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(width=, angle=, [inset=], [shelf=], [excess=], [flat\_top=], ...) [ATTACHMENTS];</code>  
+><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(height=, angle=, [inset=], [shelf=], [excess=], [flat\_top=], ...) [ATTACHMENTS];</code>  
+><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(width=, height=, [inset=], [shelf=], [excess=], [flat\_top=], ...) [ATTACHMENTS];</code>  
+><code>path = [mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(edge, angle, [shelf], [inset], [mask\_angle], [excess], [flat\_top=]);</code>  
+><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(edge, slope=, [shelf=], [inset=], [mask\_angle=], [excess=], [flat\_top=]) [ATTACHMENTS];</code>  
+><code>[mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(width=|height=, slope=, [shelf=], [inset=], [mask\_angle=], [excess=], [flat\_top=]) [ATTACHMENTS];</code>  
+><code>path = [mask2d\_dovetail](masks.scad#functionmodule-mask2d_dovetail)(edge, slope=, [shelf=], [inset=], [mask\_angle=], [excess=], [flat\_top=]);</code>  
 
 ><code>[mask2d\_ogee](masks.scad#functionmodule-mask2d_ogee)(pattern, [excess], ...) [ATTACHMENTS];</code>  
 ><code>path = [mask2d\_ogee](masks.scad#functionmodule-mask2d_ogee)(pattern, [excess], ...);</code>  
@@ -562,23 +590,23 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Modules for Applying 2D Masks
 
-><code>PARENT() [face\_profile](masks.scad#module-face_profile)(faces, r|d=, [convexity=]) CHILDREN;</code>  
+><code>PARENT() [face\_profile](masks.scad#module-face_profile)(faces, r|d=, [excess=], [convexity=], [axis=]) CHILDREN;</code>  
 
-><code>PARENT() [edge\_profile](masks.scad#module-edge_profile)([edges], [except], [convexity]) CHILDREN;</code>  
+><code>PARENT() [edge\_profile](masks.scad#module-edge_profile)([edges], [except], [excess], [convexity=]) CHILDREN;</code>  
 
-><code>PARENT() edge\_profile([edges], [except], [convexity=], [flip=], [corner\_type=]) CHILDREN;</code>  
+><code>PARENT() [edge\_profile\_asym](masks.scad#module-edge_profile_asym)([edges], [except], [excess=], [size=], [convexity=], [flip=], [corner\_type=]) CHILDREN;</code>  
 
-><code>PARENT() [corner\_profile](masks.scad#module-corner_profile)([corners], [except], [r=|d=], [convexity=]) CHILDREN;</code>  
+><code>PARENT() [corner\_profile](masks.scad#module-corner_profile)([corners], [except], [r=|d=], [convexity=], [axis=]) CHILDREN;</code>  
 
 
 ### Section: 3D Edge Masks
 
 ><code>[chamfer\_edge\_mask](masks.scad#module-chamfer_edge_mask)(l|h=|length=|height=, chamfer, [excess]) [ATTACHMENTS];</code>  
 
-><code>[rounding\_edge\_mask](masks.scad#module-rounding_edge_mask)(l|h=|length=|height=, r|d=, [ang], [excess=], [rounding=|chamfer=], ) [ATTACHMENTS];</code>  
+><code>[rounding\_edge\_mask](masks.scad#module-rounding_edge_mask)(l|h=|length=|height=, r|d=, [ang], [excess=], [rounding=|chamfer=]) [ATTACHMENTS];</code>  
 ><code>[rounding\_edge\_mask](masks.scad#module-rounding_edge_mask)(l|h=|length=|height=, r1=|d1=, r2=|d2=, [ang=], [excess=], [rounding=|chamfer=]) [ATTACHMENTS];</code>  
 
-><code>[teardrop\_edge\_mask](masks.scad#module-teardrop_edge_mask)(l|h=|length=|height=, r|d=, [angle], [excess], [anchor], [spin], [orient]) [ATTACHMENTS];</code>  
+><code>[teardrop\_edge\_mask](masks.scad#module-teardrop_edge_mask)(l|h=|length=|height=, r|d=, [angle], [excess], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
 ><code>[polygon\_edge\_mask](masks.scad#module-polygon_edge_mask)(mask, l|h=|length=|height=, [scale=]) [ATTACHMENTS];</code>  
 
@@ -587,21 +615,21 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>[chamfer\_corner\_mask](masks.scad#module-chamfer_corner_mask)(chamfer) [ATTACHMENTS];</code>  
 
-><code>[rounding\_corner\_mask](masks.scad#module-rounding_corner_mask)(r|d, [ang], [excess=], [style=]) [ATTACHMENTS];</code>  
+><code>[rounding\_corner\_mask](masks.scad#module-rounding_corner_mask)(r|d=, [ang], [excess=], [style=]) [ATTACHMENTS];</code>  
 
-><code>[teardrop\_corner\_mask](masks.scad#module-teardrop_corner_mask)(r|d=, [angle], [excess], [anchor], [spin], [orient]) [ATTACHMENTS];</code>  
+><code>[teardrop\_corner\_mask](masks.scad#module-teardrop_corner_mask)(r|d=, [angle], [excess], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
 
 ### Section: 3D Cylinder End Masks
 
-><code>[chamfer\_cylinder\_mask](masks.scad#module-chamfer_cylinder_mask)(r|d=, chamfer, [ang], [from\_end]) [ATTACHMENTS];</code>  
+><code>[chamfer\_cylinder\_mask](masks.scad#module-chamfer_cylinder_mask)(r|d=, chamfer, [ang=], [from\_end=]) [ATTACHMENTS];</code>  
 
 ><code>[rounding\_cylinder\_mask](masks.scad#module-rounding_cylinder_mask)(r|d=, rounding);</code>  
 
 
 ### Section: 3D Cylindrical Hole Masks
 
-><code>[rounding\_hole\_mask](masks.scad#module-rounding_hole_mask)(r|d, rounding, [excess]) [ATTACHMENTS];</code>  
+><code>[rounding\_hole\_mask](masks.scad#module-rounding_hole_mask)(r|d=, rounding, [excess]) [ATTACHMENTS];</code>  
 
 
 ### Section: Modules for Applying 3D Masks
@@ -620,16 +648,19 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcaps=], [endcap\_width=], [endcap\_length=], [endcap\_extent=], [trim=]);</code>  
 ><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcap1=], [endcap2=], [endcap\_width1=], [endcap\_width2=], [endcap\_length1=], [endcap\_length2=], [endcap\_extent1=], [endcap\_extent2=], [trim1=], [trim2=]);</code>  
 
-><code>[dashed\_stroke](drawing.scad#functionmodule-dashed_stroke)(path, dashpat, [width=], [closed=]);</code>  
-><code>dashes = [dashed\_stroke](drawing.scad#functionmodule-dashed_stroke)(path, dashpat, [closed=]);</code>  
+><code>[dashed\_stroke](drawing.scad#functionmodule-dashed_stroke)(path, [dashpat], [width=], [closed=], [fit=], [roundcaps=]);</code>  
+><code>dashes = [dashed\_stroke](drawing.scad#functionmodule-dashed_stroke)(path, [dashpat], [closed=], [fit=], [mindash=]);</code>  
 
 
 ### Section: Computing paths
 
-><code>path=[arc](drawing.scad#functionmodule-arc)(n, r|d=, angle);</code>  &nbsp; &nbsp; <code>path=[arc](drawing.scad#functionmodule-arc)(n, r|d=, angle=[START,END]);</code>  
-><code>path=[arc](drawing.scad#functionmodule-arc)(n, r|d=, start=, angle=);</code>  &nbsp; &nbsp; <code>path=[arc](drawing.scad#functionmodule-arc)(n, width=, thickness=);</code>  
-><code>path=[arc](drawing.scad#functionmodule-arc)(n, cp=, points=[P0,P1], [long=], [cw=], [ccw=]);</code>  
-><code>path=[arc](drawing.scad#functionmodule-arc)(n, points=[P0,P1,P2]);</code>  &nbsp; &nbsp; <code>path=[arc](drawing.scad#functionmodule-arc)(n, corner=[P0,P1,P2], r=);</code>  
+><code>path=[arc](drawing.scad#functionmodule-arc)(n, r|d=, angle, [endpoint=]);</code>  
+><code>path=[arc](drawing.scad#functionmodule-arc)(n, r|d=, angle=[START,END], [endpoint=]);</code>  
+><code>path=[arc](drawing.scad#functionmodule-arc)(n, r|d=, start=, angle=, [endpoint=]);</code>  
+><code>path=[arc](drawing.scad#functionmodule-arc)(n, width=, thickness=, [endpoint=]);</code>  
+><code>path=[arc](drawing.scad#functionmodule-arc)(n, cp=, points=[P0,P1], [long=], [cw=], [ccw=], [endpoint=]);</code>  
+><code>path=[arc](drawing.scad#functionmodule-arc)(n, points=[P0,P1,P2], [endpoint=]);</code>  
+><code>path=[arc](drawing.scad#functionmodule-arc)(n, corner=[P0,P1,P2], r=, [endpoint=]);</code>  
 ><code>path=[arc](drawing.scad#functionmodule-arc)(wedge=true,[rounding=],...)</code>  &nbsp; &nbsp; <code>[arc](drawing.scad#functionmodule-arc)(...) [ATTACHMENTS];</code>  
 
 ><code>path = [catenary](drawing.scad#functionmodule-catenary)(width, droop=|angle=, [n=]);</code>  
@@ -684,18 +715,18 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>mats = [line\_copies](distributors.scad#functionmodule-line_copies)([n=], [l=], [p1=]);</code>  &nbsp; &nbsp; <code>mats = [line\_copies](distributors.scad#functionmodule-line_copies)([n=], [p1=], [p2=]);</code>  
 ><code>mats = [line\_copies](distributors.scad#functionmodule-line_copies)([spacing], [p1=], [p2=]);</code>  
 
-><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [axes=]) CHILDREN;</code>  
-><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [axes=]) CHILDREN;</code>  
-><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [axes=]) CHILDREN;</code>  
-><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [stagger=], [axes=]) CHILDREN;</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [axes=], p=);</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [axes=], p=);</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [axes=], p=);</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [stagger=], [axes=], p=);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [axes=]);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [axes=]);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [axes=]);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [stagger=], [axes=]);</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [nonzero=], [stagger=], [axes=]) CHILDREN;</code>  
+><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=], p=);</code>  
+><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [nonzero=], [axes=], p=);</code>  
+><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=], p=);</code>  
+><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [nonzero=], [stagger=], [axes=], p=);</code>  
+><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=]);</code>  
+><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [nonzero=], [axes=]);</code>  
+><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=]);</code>  
+><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [nonzero=], [stagger=], [axes=]);</code>  
 
 
 ### Section: Rotating copies of all children
@@ -821,34 +852,51 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Planar Cutting
 
-><code>[half\_of](partitions.scad#functionmodule-half_of)(v, [cp], [s], [planar]) CHILDREN;</code>  &nbsp; &nbsp; <code>result = [half\_of](partitions.scad#functionmodule-half_of)(p,v,[cp]);</code>  
+><code>[half\_of](partitions.scad#functionmodule-half_of)([v], [cp], [s], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[half\_of](partitions.scad#functionmodule-half_of)(planar=true, [v], [cp], [s], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
+><code>result = [half\_of](partitions.scad#functionmodule-half_of)(p, [v], [cp], [cut\_path=], [offset=]);</code>  
+><code>result = [half\_of](partitions.scad#functionmodule-half_of)(p, [v], [cp], [offset=]);</code>  
 
-><code>[left\_half](partitions.scad#functionmodule-left_half)([s], [x]) CHILDREN;</code>  
-><code>[left\_half](partitions.scad#functionmodule-left_half)(planar=true, [s], [x]) CHILDREN;</code>  &nbsp; &nbsp; <code>result = [left\_half](partitions.scad#functionmodule-left_half)(p, [x]);</code>  
+><code>[left\_half](partitions.scad#functionmodule-left_half)([s], [x], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[left\_half](partitions.scad#functionmodule-left_half)(planar=true, [s], [x], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
+><code>result = [left\_half](partitions.scad#functionmodule-left_half)(p, [x], [cut\_path=], [offset=]);</code>  
+><code>result = [left\_half](partitions.scad#functionmodule-left_half)(p, [x], [offset=]);</code>  
 
-><code>[right\_half](partitions.scad#functionmodule-right_half)([s=], [x=]) CHILDREN;</code>  
-><code>[right\_half](partitions.scad#functionmodule-right_half)(planar=true, [s=], [x=]) CHILDREN;</code>  &nbsp; &nbsp; <code>result = [right\_half](partitions.scad#functionmodule-right_half)(p, [x=]);</code>  
+><code>[right\_half](partitions.scad#functionmodule-right_half)([s], [x], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[right\_half](partitions.scad#functionmodule-right_half)(planar=true, [s], [x], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
+><code>result = [right\_half](partitions.scad#functionmodule-right_half)(p, [x], [cut\_path=], [offset=]);</code>  
+><code>result = [right\_half](partitions.scad#functionmodule-right_half)(p, [x], [offset=]);</code>  
 
-><code>[front\_half](partitions.scad#functionmodule-front_half)([s], [y]) CHILDREN;</code>  
-><code>[front\_half](partitions.scad#functionmodule-front_half)(planar=true, [s], [y]) CHILDREN;</code>  &nbsp; &nbsp; <code>result = [front\_half](partitions.scad#functionmodule-front_half)(p, [y]);</code>  
+><code>[front\_half](partitions.scad#functionmodule-front_half)([s], [y], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[front\_half](partitions.scad#functionmodule-front_half)(planar=true, [s], [y], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
+><code>result = [front\_half](partitions.scad#functionmodule-front_half)(p, [y], [cut\_path=], [offset=]);</code>  
+><code>result = [front\_half](partitions.scad#functionmodule-front_half)(p, [y], [offset=]);</code>  
 
-><code>[back\_half](partitions.scad#functionmodule-back_half)([s], [y]) CHILDREN;</code>  
-><code>[back\_half](partitions.scad#functionmodule-back_half)(planar=true, [s], [y]) CHILDREN;</code>  &nbsp; &nbsp; <code>result = [back\_half](partitions.scad#functionmodule-back_half)(p, [y]);</code>  
+><code>[back\_half](partitions.scad#functionmodule-back_half)([s], [y], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[back\_half](partitions.scad#functionmodule-back_half)(planar=true, [s], [y], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
+><code>result = [back\_half](partitions.scad#functionmodule-back_half)(p, [y], [cut\_path=], [offset=]);</code>  
+><code>result = [back\_half](partitions.scad#functionmodule-back_half)(p, [y], [offset=]);</code>  
 
-><code>[bottom\_half](partitions.scad#functionmodule-bottom_half)([s], [z]) CHILDREN;</code>  &nbsp; &nbsp; <code>result = [bottom\_half](partitions.scad#functionmodule-bottom_half)(p, [z]);</code>  
+><code>[bottom\_half](partitions.scad#functionmodule-bottom_half)([s], [z], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[bottom\_half](partitions.scad#functionmodule-bottom_half)([s], [z], planar=true, [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
+><code>result = [bottom\_half](partitions.scad#functionmodule-bottom_half)(p, [z], planar=true, [cut\_path=], [offset=]);</code>  
+><code>result = [bottom\_half](partitions.scad#functionmodule-bottom_half)(p, [z], [offset=]);</code>  
 
-><code>[top\_half](partitions.scad#functionmodule-top_half)([s], [z]) CHILDREN;</code>  &nbsp; &nbsp; <code>result = [top\_half](partitions.scad#functionmodule-top_half)(p, [z]);</code>  
+><code>[top\_half](partitions.scad#functionmodule-top_half)([s], [z], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[top\_half](partitions.scad#functionmodule-top_half)(planar=true, [s], [z], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
+><code>result = [top\_half](partitions.scad#functionmodule-top_half)(p, [z], planar=true, [cut\_path=], [offset=]);</code>  
+><code>result = [top\_half](partitions.scad#functionmodule-top_half)(p, [z], [offset=]);</code>  
 
 
-### Section: Partioning into Interlocking Pieces
+### Section: Partitioning into Interlocking Pieces
 
-><code>[partition\_mask](partitions.scad#module-partition_mask)(l, w, h, [cutsize], [cutpath], [gap], [inverse], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+><code>[partition\_mask](partitions.scad#module-partition_mask)([l], [w], [h], [cutsize=], [cutpath=], [gap=], [cutpath\_centered=], [inverse=], [$slop=], [anchor=], [spin=], [orient=], [convexity=]) [ATTACHMENTS];</code>  
 
-><code>[partition\_cut\_mask](partitions.scad#module-partition_cut_mask)(l, [cutsize], [cutpath], [gap], [inverse], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+><code>[partition\_cut\_mask](partitions.scad#module-partition_cut_mask)([l], [h], [cutsize=], [cutpath=], [gap=], [cutpath\_centered=], [$slop=], [anchor=], [spin=], [orient=], [convexity=]) [ATTACHMENTS];</code>  
 
-><code>[partition](partitions.scad#module-partition)(size, [spread], [cutsize], [cutpath], [gap], [spin], [$slop=]) CHILDREN;</code>  
+><code>[partition](partitions.scad#module-partition)([size], [spread], [cutsize=], [cutpath=], [gap=], [cutpath\_centered=], [spin=], [$slop=], [convexity=]) CHILDREN;</code>  
 
-><code>path = [partition\_path](partitions.scad#module-partition_path)(pathdesc, [repeat=], [y=], [altpath=], [seglen=], [segwidth=]);</code>  
+><code>path = [partition\_path](partitions.scad#function-partition_path)(pathdesc, [repeat=], [y=], [altpath=], [seglen=], [segwidth=]);</code>  
 
 
 ## LibFile: miscellaneous.scad
@@ -876,12 +924,12 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Minkowski and 3D Offset
 
-><code>[minkowski\_difference](miscellaneous.scad#module-minkowski_difference)() { BASE; DIFF1; DIFF2; ... }</code>  
+><code>[minkowski\_difference](miscellaneous.scad#module-minkowski_difference)([planar]) { BASE; DIFF1; DIFF2; ... }</code>  
 
 ><code>[offset3d](miscellaneous.scad#module-offset3d)(r, [size], [convexity]) CHILDREN;</code>  
 
-><code>[round3d](miscellaneous.scad#module-round3d)(r) CHILDREN;</code>  &nbsp; &nbsp; <code>[round3d](miscellaneous.scad#module-round3d)(or) CHILDREN;</code>  &nbsp; &nbsp; <code>[round3d](miscellaneous.scad#module-round3d)(ir) CHILDREN;</code>  
-><code>[round3d](miscellaneous.scad#module-round3d)(or, ir) CHILDREN;</code>  
+><code>[round3d](miscellaneous.scad#module-round3d)(r, [size=]) CHILDREN;</code>  &nbsp; &nbsp; <code>[round3d](miscellaneous.scad#module-round3d)(or=, [size=]) CHILDREN;</code>  
+><code>[round3d](miscellaneous.scad#module-round3d)(ir=, [size=]) CHILDREN;</code>  &nbsp; &nbsp; <code>[round3d](miscellaneous.scad#module-round3d)(or=, ir=, [size=]) CHILDREN;</code>  
 
 
 ## LibFile: paths.scad
@@ -894,9 +942,9 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>outpath = [force\_path](paths.scad#function-force_path)(path, [name])</code>  
 
-><code>newpath = [path\_merge\_collinear](paths.scad#function-path_merge_collinear)(path, [eps]);</code>  
+><code>newpath = [path\_merge\_collinear](paths.scad#function-path_merge_collinear)(path, [closed], [eps]);</code>  
 
-><code>ind = path\_merge\_collinear(path, [eps]);</code>  
+><code>ind = [path\_merge\_collinear\_indexed](paths.scad#function-path_merge_collinear_indexed)(path, [indices], [closed], [eps]);</code>  
 
 
 ### Section: Path length calculation
@@ -921,7 +969,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>bool = [is\_path\_simple](paths.scad#function-is_path_simple)(path, [closed], [eps]);</code>  
 
-><code>index\_pt = [path\_closest\_point](paths.scad#function-path_closest_point)(path, pt);</code>  
+><code>index\_pt = [path\_closest\_point](paths.scad#function-path_closest_point)(path, pt, [closed]);</code>  
 
 ><code>tangs = [path\_tangents](paths.scad#function-path_tangents)(path, [closed], [uniform]);</code>  
 
@@ -1024,10 +1072,10 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[rotate\_sweep](skin.scad#functionmodule-rotate_sweep)(shape, [angle], ...) [ATTACHMENTS];</code>  
 ><code>[rotate\_sweep](skin.scad#functionmodule-rotate_sweep)(shape, texture=, [tex\_size=]|[tex\_reps=], [tex\_depth=], [tex\_samples=], [tex\_rot=], [tex\_inset=], ...) [ATTACHMENTS];</code>  
 
-><code>[spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r|d=, turns, [taper=], [center=], [taper1=], [taper2=], [internal=], ...)[ATTACHMENTS];</code>  
-><code>[spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r1=|d1=, r2=|d2=, turns, [taper=], [center=], [taper1=], [taper2=], [internal=], ...)[ATTACHMENTS];</code>  
-><code>vnf = [spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r|d=, turns, ...);</code>  
-><code>vnf = [spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r1=|d1=, r1=|d2=, turns, ...);</code>  
+><code>[spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r|d=, [turns], [lead\_in=|lead\_in\_ang=], [lead\_in\_shape=], [internal=], ...)[ATTACHMENTS];</code>  
+><code>[spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r1=|d1=, r2=|d2=, [turns=], [lead\_in1=], [lead\_in2=], [lead\_in\_shape=], [internal=], ...)[ATTACHMENTS];</code>  
+><code>vnf = [spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r|d=, [turns], ...);</code>  
+><code>vnf = [spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r1=|d1=, r2=|d2=, [turns=], ...);</code>  
 
 ><code>[path\_sweep](skin.scad#functionmodule-path_sweep)(shape, path, [method], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [tangent=], [uniform=], [relaxed=], [caps=], [style=], [convexity=], [anchor=], [cp=], [spin=], [orient=], [atype=]) [ATTACHMENTS];</code>  
 ><code>vnf = [path\_sweep](skin.scad#functionmodule-path_sweep)(shape, path, [method], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [tangent=], [uniform=], [relaxed=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);</code>  
@@ -1041,8 +1089,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Attaching children to sweeps
 
-><code>path\_sweep(...) { [sweep\_attach](skin.scad#module-sweep_attach)(parent, [child], [frac], [idx=], [len=], [spin=], [overlap=], [atype=]) CHILDREN; }</code>  
-><code>sweep(...) { [sweep\_attach](skin.scad#module-sweep_attach)(parent, [child], [frac], [idx=], [len=], [spin=], [overlap=], [atype=]) CHILDREN; }</code>  
+><code>path\_sweep(...) { [sweep\_attach](skin.scad#module-sweep_attach)(parent, [child], [frac], [idx=], [pathlen=], [spin=], [overlap=], [atype=]) CHILDREN; }</code>  
+><code>sweep(...) { [sweep\_attach](skin.scad#module-sweep_attach)(parent, [child], [frac], [idx=], [pathlen=], [spin=], [overlap=], [atype=]) CHILDREN; }</code>  
 
 
 ### Section: Functions for resampling and slicing profile lists
@@ -1058,7 +1106,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Texturing
 
-><code>tx = [texture](skin.scad#function-texture)(tex, [n=], [inset=], [gap=], [roughness=]);</code>  
+><code>tx = [texture](skin.scad#function-texture)(tex, [n=], [border=], [gap=], [roughness=]);</code>  
 
 
 ## LibFile: vnf.scad
@@ -1066,21 +1114,29 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ### Section: Creating Polyhedrons with VNF Structures
 
 ><code>vnf = [vnf\_vertex\_array](vnf.scad#functionmodule-vnf_vertex_array)(points, [caps=], [cap1=], [cap2=], [style=], [reverse=], [col\_wrap=], [row\_wrap=], [triangulate=]);</code>  
-><code>[vnf\_vertex\_array](vnf.scad#functionmodule-vnf_vertex_array)(points, [caps=], [cap1=], [cap2=], [style=], [reverse=], [col\_wrap=], [row\_wrap=], [triangulate=],...) [ATTACHMENTS];</code>  
+><code>[vnf\_vertex\_array](vnf.scad#functionmodule-vnf_vertex_array)(points, [caps=], [cap1=], [cap2=], [style=], [reverse=], [col\_wrap=], [row\_wrap=], [triangulate=], [convexity=], ...) [ATTACHMENTS];</code>  
+><code>vnf = [vnf\_vertex\_array](vnf.scad#functionmodule-vnf_vertex_array)(points, texture=, [tex\_size=|tex\_reps=], [tex\_depth=], ...);</code>  
+><code>[vnf\_vertex\_array](vnf.scad#functionmodule-vnf_vertex_array)(points, texture=, [tex\_size=|tex\_reps=], [tex\_depth=], [convexity=], ...) [ATTACHMENTS];</code>  
 
 ><code>vnf = [vnf\_tri\_array](vnf.scad#functionmodule-vnf_tri_array)(points, [caps=], [cap1=], [cap2=], [reverse=], [col\_wrap=], [row\_wrap=], [limit\_bunching=])</code>  
-><code>[vnf\_tri\_array](vnf.scad#functionmodule-vnf_tri_array)(points, [caps=], [cap1=], [cap2=], [reverse=], [col\_wrap=], [row\_wrap=], [limit\_bunching=],...) [ATTACHMENTS];</code>  
+><code>[vnf\_tri\_array](vnf.scad#functionmodule-vnf_tri_array)(points, [caps=], [cap1=], [cap2=], [reverse=], [col\_wrap=], [row\_wrap=], [limit\_bunching=], [convexity=], ...) [ATTACHMENTS];</code>  
 
 ><code>vnf = [vnf\_join](vnf.scad#function-vnf_join)([VNF, VNF, VNF, ...]);</code>  
 
-><code>vnf = [vnf\_from\_polygons](vnf.scad#function-vnf_from_polygons)(polygons, [eps]);</code>  
+><code>vnf = [vnf\_from\_polygons](vnf.scad#function-vnf_from_polygons)(polygons, [fast], [eps]);</code>  
 
-><code>vnf = [vnf\_from\_region](vnf.scad#function-vnf_from_region)(region, [transform], [reverse]);</code>  
+><code>vnf = [vnf\_from\_region](vnf.scad#function-vnf_from_region)(region, [transform], [reverse], [triangulate=]);</code>  
 
 
 ### Section: VNF Testing and Access
 
 ><code>bool = [is\_vnf](vnf.scad#function-is_vnf)(x);</code>  
+
+><code>bool = [is\_vnf\_list](vnf.scad#function-is_vnf_list)(x);</code>  
+
+><code>vertices = [vnf\_vertices](vnf.scad#function-vnf_vertices)(vnf);</code>  
+
+><code>faces = [vnf\_faces](vnf.scad#function-vnf_faces)(vnf);</code>  
 
 
 ### Section: Altering the VNF Internals
@@ -1102,8 +1158,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Turning a VNF into geometry
 
-><code>[vnf\_polyhedron](vnf.scad#module-vnf_polyhedron)(vnf) [ATTACHMENTS];</code>  
-><code>[vnf\_polyhedron](vnf.scad#module-vnf_polyhedron)([VNF, VNF, VNF, ...]) [ATTACHMENTS];</code>  
+><code>[vnf\_polyhedron](vnf.scad#module-vnf_polyhedron)(vnf, [convexity=]) [ATTACHMENTS];</code>  
+><code>[vnf\_polyhedron](vnf.scad#module-vnf_polyhedron)([VNF, VNF, VNF, ...], [convexity=]) [ATTACHMENTS];</code>  
 
 ><code>[vnf\_wireframe](vnf.scad#module-vnf_wireframe)(vnf, [width]);</code>  
 
@@ -1122,18 +1178,18 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>bentvnf = [vnf\_bend](vnf.scad#function-vnf_bend)(vnf,r|d=,[axis=]);</code>  
 
-><code>[vnf\_hull](vnf.scad#functionmodule-vnf_hull) = hull\_vnf(vnf);</code>  &nbsp; &nbsp; <code>[vnf\_hull](vnf.scad#functionmodule-vnf_hull)(vnf,[fast]);</code>  
+><code>hull\_vnf = [vnf\_hull](vnf.scad#functionmodule-vnf_hull)(vnf);</code>  &nbsp; &nbsp; <code>[vnf\_hull](vnf.scad#functionmodule-vnf_hull)(vnf,[fast]);</code>  
 
 ><code>boundary = [vnf\_boundary](vnf.scad#function-vnf_boundary)(vnf, [merge=], [idx=]);</code>  
 
-><code>newvnf = vnf(vnf, delta, [merge=]);</code>  
+><code>newvnf = [vnf\_small\_offset](vnf.scad#function-vnf_small_offset)(vnf, delta, [merge=]);</code>  
 
 ><code>newvnf = [vnf\_sheet](vnf.scad#function-vnf_sheet)(vnf, delta, [style=], [merge=]);</code>  
 
 
 ### Section: Debugging Polyhedrons
 
-><code>[debug\_vnf](vnf.scad#module-debug_vnf)(vnfs, [faces=], [vertices=], [opacity=], [size=], [convexity=], [filter=]);</code>  
+><code>[debug\_vnf](vnf.scad#module-debug_vnf)(vnf, [faces=], [vertices=], [opacity=], [size=], [convexity=], [filter=]);</code>  
 
 ><code>[vnf\_validate](vnf.scad#module-vnf_validate)(vnf, [size], [show\_warns=], [check\_isects=], [big\_face=], [opacity=], [adjacent=], [label\_verts=], [label\_faces=], [wireframe=]);</code>  
 
@@ -1154,8 +1210,9 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>tanvec = [bezier\_tangent](beziers.scad#function-bezier_tangent)(bezier, u);</code>  &nbsp; &nbsp; <code>tanvecs = [bezier\_tangent](beziers.scad#function-bezier_tangent)(bezier, LIST);</code>  
 ><code>tanvecs = [bezier\_tangent](beziers.scad#function-bezier_tangent)(bezier, RANGE);</code>  
 
-><code>crv = [bezier\_curvature](beziers.scad#function-bezier_curvature)(curve, u);</code>  &nbsp; &nbsp; <code>crvlist = [bezier\_curvature](beziers.scad#function-bezier_curvature)(curve, LIST);</code>  
-><code>crvlist = [bezier\_curvature](beziers.scad#function-bezier_curvature)(curve, RANGE);</code>  
+><code>crv = [bezier\_curvature](beziers.scad#function-bezier_curvature)(bezier, u);</code>  
+><code>crvlist = [bezier\_curvature](beziers.scad#function-bezier_curvature)(bezier, LIST);</code>  
+><code>crvlist = [bezier\_curvature](beziers.scad#function-bezier_curvature)(bezier, RANGE);</code>  
 
 ><code>u = [bezier\_closest\_point](beziers.scad#function-bezier_closest_point)(bezier, pt, [max\_err]);</code>  
 
@@ -1174,7 +1231,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>res = [bezpath\_closest\_point](beziers.scad#function-bezpath_closest_point)(bezpath, pt, [N], [max\_err]);</code>  
 
-><code>plen = [bezpath\_length](beziers.scad#function-bezpath_length)(path, [N], [max\_deflect]);</code>  
+><code>plen = [bezpath\_length](beziers.scad#function-bezpath_length)(bezpath, [N], [max\_deflect]);</code>  
 
 ><code>bezpath = [path\_to\_bezpath](beziers.scad#function-path_to_bezpath)(path, [closed], [tangents], [uniform], [size=]|[relsize=]);</code>  
 
@@ -1220,15 +1277,19 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>vnf = [bezier\_sheet](beziers.scad#function-bezier_sheet)(patch, delta, [splinesteps=], [style=]);</code>  
 
 ><code>[bezier\_sweep](beziers.scad#functionmodule-bezier_sweep)(shape, bezier, [splinesteps], [method], [endpoint=], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [caps=], [style=], [convexity=], [anchor=], [cp=], [spin=], [orient=], [atype=]) [ATTACHMENTS];</code>  
-><code>vnf = path\_sweep(shape, bezier, [splinesteps], [method], [endpoint=], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);</code>  
+><code>vnf = [bezier\_sweep](beziers.scad#functionmodule-bezier_sweep)(shape, bezier, [splinesteps], [method], [endpoint=], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);</code>  
+><code>[bezier\_sweep](beziers.scad#functionmodule-bezier_sweep)(shape, bezier, texture=, [tex\_size=|tex\_reps=], [tex\_depth=], ...) [ATTACHMENTS];</code>  
+><code>vnf = [bezier\_sweep](beziers.scad#functionmodule-bezier_sweep)(shape, bezier, texture=, [tex\_size=|tex\_reps=], [tex\_depth=], ...);</code>  
 
-><code>bezier\_sweep(shape, bezier, [splinesteps], [method], [endpoint=], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [caps=], [style=], [convexity=], [anchor=], [cp=], [spin=], [orient=], [atype=]) [ATTACHMENTS];</code>  
-><code>vnf = path\_sweep(shape, bezier, [splinesteps], [method], [endpoint=], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);</code>  
+><code>[bezpath\_sweep](beziers.scad#functionmodule-bezpath_sweep)(shape, bezpath, [splinesteps], [N], [method], [endpoint=], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [caps=], [style=], [convexity=], [anchor=], [cp=], [spin=], [orient=], [atype=]) [ATTACHMENTS];</code>  
+><code>vnf = [bezpath\_sweep](beziers.scad#functionmodule-bezpath_sweep)(shape, bezpath, [splinesteps], [N], [method], [endpoint=], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);</code>  
+><code>[bezpath\_sweep](beziers.scad#functionmodule-bezpath_sweep)(shape, bezpath, texture=, [tex\_size=|tex\_reps=], [tex\_depth=], ...) [ATTACHMENTS];</code>  
+><code>vnf = [bezpath\_sweep](beziers.scad#functionmodule-bezpath_sweep)(shape, bezpath, texture=, [tex\_size=|tex\_reps=], [tex\_depth=], ...);</code>  
 
 
 ### Section: Debugging Beziers
 
-><code>[debug\_bezier](beziers.scad#module-debug_bezier)(bez, [size], [N=]);</code>  
+><code>[debug\_bezier](beziers.scad#module-debug_bezier)(bezpath, [width], [N=]);</code>  
 
 ><code>[debug\_bezier\_patches](beziers.scad#module-debug_bezier_patches)(patches, [size=], [splinesteps=], [showcps=], [showdots=], [showpatch=], [convexity=], [style=]);</code>  
 
@@ -1284,7 +1345,9 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Rounding Paths
 
-><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, [method], [radius=], [cut=], [joint=], [closed=], [verbose=]);</code>  
+><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, radius=|r=|cut=|joint=, [closed=], [verbose=]);</code>  
+><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, "chamfer", width=|cut=|joint=, [closed=], [verbose=]);</code>  
+><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, "smooth", cut=|joint=, [k=], [closed=], [verbose=]);</code>  
 
 ><code>smoothed = [smooth\_path](rounding.scad#function-smooth_path)(path, [tangents], [size=|relsize=], [method="edges"], [splinesteps=], [closed=], [uniform=]);</code>  
 ><code>smoothed = [smooth\_path](rounding.scad#function-smooth_path)(path, [size=|relsize=], method="corners", [splinesteps=], [closed=]);</code>  
@@ -1301,7 +1364,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[offset\_sweep](rounding.scad#functionmodule-offset_sweep)(path, [height|length=|h=|l=], [bottom], [top], [offset=], [convexity=],...) [ATTACHMENTS];</code>  
 ><code>vnf = [offset\_sweep](rounding.scad#functionmodule-offset_sweep)(path, [height|length=|h=|l=], [bottom], [top], [offset=], ...);</code>  
 
-><code>[convex\_offset\_extrude](rounding.scad#module-convex_offset_extrude)(height, [bottom], [top], ...) 2D-CHILDREN;</code>  
+><code>[convex\_offset\_extrude](rounding.scad#module-convex_offset_extrude)(height, [bottom], [top], [offset=], [steps=], [extra=], [convexity=], ...) 2D-CHILDREN;</code>  
 
 ><code>[rounded\_prism](rounding.scad#functionmodule-rounded_prism)(bottom, [top], [height=|h=|length=|l=], [joint\_top=], [joint\_bot=], [joint\_sides=], [k=], [k\_top=], [k\_bot=], [k\_sides=], [splinesteps=], [debug=], [convexity=],...) [ATTACHMENTS];</code>  
 ><code>vnf = [rounded\_prism](rounding.scad#functionmodule-rounded_prism)(bottom, [top], [height=|h=|length=|l=], [joint\_top=], [joint\_bot=], [joint\_sides=], [k=], [k\_top=], [k\_bot=], [k\_sides=], [splinesteps=], [debug=]);</code>  
@@ -1311,8 +1374,11 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, base, length=|height=|l=|h=, fillet=, [base\_T=], [scale=], [prism\_end\_T=], [short=], ...) [ATTACHMENTS];</code>  
 ><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, base, aux=, fillet=, [base\_T=], [aux\_T=], [scale=], [prism\_end\_T=], [short=], ...) [ATTACHMENTS];</code>  
 ><code>vnf = [join\_prism](rounding.scad#functionmodule-join_prism)( ... );</code>  
+><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, "cyl", base\_r=|base\_d=, length=|height=|l=|h=, fillet=, [base\_T=], ...) [ATTACHMENTS];</code>  
+><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, "sphere", base\_r=|base\_d=, length=|height=|l=|h=, fillet=, [base\_T=], ...) [ATTACHMENTS];</code>  
+><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, "cyl", base\_r=|base\_d=, aux="sphere", aux\_r=|aux\_d=, fillet=, [base\_T=], [aux\_T=], ...) [ATTACHMENTS];</code>  
 
-><code>[prism\_connector](rounding.scad#module-prism_connector)(profile, desc1, anchor1, desc2, anchor2, [fillet=], [fillet1=], [fillet2=], [spin\_align=], [scale=], [shift1=], [shift2]=, [shift=], [n=], [n1=], [n2=], [k=], [k1=], [k2=], [uniform=], [uniform1=], [uniform2=], [overlap=], [overlap1=], [overlap2=], [smooth\_normals=], [smooth\_normals=], [smooth\_normals1]=, [smooth\_normals2=], [debug=], [debug\_pos=]);</code>  
+><code>[prism\_connector](rounding.scad#module-prism_connector)(profile, desc1, anchor1, desc2, anchor2, [fillet=], [fillet1=], [fillet2=], [spin\_align=], [scale=], [shift1=], [shift2=], [shift=], [n=], [n1=], [n2=], [k=], [k1=], [k2=], [uniform=], [uniform1=], [uniform2=], [overlap=], [overlap1=], [overlap2=], [smooth\_normals=], [smooth\_normals1=], [smooth\_normals2=], [debug=], [debug\_pos=]);</code>  
 
 ><code>PARENT() [attach\_prism](rounding.scad#module-attach_prism)(profile, anchor, [fillet], [rounding], [l=/h=/length=/height=], [endpoint=], [T=], [shift=], [scale=], [inside=], [n=], [n\_base=], [n\_end=], [k=], [k\_base=], [k\_end=], [overlap=], [uniform=], [smooth\_normals=], [edge\_r=], [edge\_joint=], [edge\_k=], [debug=] ) CHILDREN;</code>  
 
@@ -1360,7 +1426,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>x = [lerpn](math.scad#function-lerpn)(a, b, n);</code>  &nbsp; &nbsp; <code>x = [lerpn](math.scad#function-lerpn)(a, b, n, [endpoint]);</code>  
 
-><code>x = [bilerp](math.scad#function-bilerp)(pts, x, y);</code>  
+><code>x = [bilerp](math.scad#function-bilerp)(points, x, y);</code>  
 
 ><code>interp\_vector = [slerp](math.scad#function-slerp)(v1, v2, u);</code>  
 
@@ -1385,6 +1451,8 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>x = [gcd](math.scad#function-gcd)(a,b)</code>  
 
 ><code>div = [lcm](math.scad#function-lcm)(a, b);</code>  &nbsp; &nbsp; <code>divs = [lcm](math.scad#function-lcm)(list);</code>  
+
+><code>pq = [rational\_approx](math.scad#function-rational_approx)(x, maxq);</code>  
 
 
 ### Section: Hyperbolic Trigonometry
@@ -1436,7 +1504,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>sums = [cumsum](math.scad#function-cumsum)(v);</code>  
 
-><code>x = [product](math.scad#function-product)(v);</code>  
+><code>x = [product](math.scad#function-product)(list);</code>  
 
 ><code>prod\_list = [cumprod](math.scad#function-cumprod)(list, [right]);</code>  
 
@@ -1553,7 +1621,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Solving Linear Equations and Matrix Factorizations
 
-><code>solv = [linear\_solve](linalg.scad#function-linear_solve)(A,b,[pivot])</code>  
+><code>solv = [linear\_solve](linalg.scad#function-linear_solve)(A,b,[pivot],[method]);</code>  
 
 ><code>x = [linear\_solve3](linalg.scad#function-linear_solve3)(A,b)</code>  
 
@@ -1561,7 +1629,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>B = [rot\_inverse](linalg.scad#function-rot_inverse)(A)</code>  
 
-><code>x = [null\_space](linalg.scad#function-null_space)(A)</code>  
+><code>x = [null\_space](linalg.scad#function-null_space)(A, [eps]);</code>  
 
 ><code>qr = [qr\_factor](linalg.scad#function-qr_factor)(A,[pivot]);</code>  
 
@@ -1569,7 +1637,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>x = [back\_substitute](linalg.scad#function-back_substitute)(R, b, [transpose]);</code>  
 
-><code>L = [cholesky](linalg.scad#function-cholesky)(A);</code>  
+><code>L = [cholesky](linalg.scad#function-cholesky)(A, [transpose]);</code>  
 
 
 ### Section: Matrix Properties: Determinants, Norm, Trace
@@ -1734,7 +1802,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>plane = [plane\_from\_points](geometry.scad#function-plane_from_points)(points, [check\_coplanar], [eps]);</code>  
 
-><code>plane = [plane\_from\_polygon](geometry.scad#function-plane_from_polygon)(points, [check\_coplanar], [eps]);</code>  
+><code>plane = [plane\_from\_polygon](geometry.scad#function-plane_from_polygon)(poly, [check\_coplanar], [eps]);</code>  
 
 ><code>vec = [plane\_normal](geometry.scad#function-plane_normal)(plane);</code>  
 
@@ -1799,9 +1867,9 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>newpoly = [reverse\_polygon](geometry.scad#function-reverse_polygon)(poly)</code>  
 
-><code>newpoly = [reindex\_polygon](geometry.scad#function-reindex_polygon)(reference, poly);</code>  
+><code>newpoly = [reindex\_polygon](geometry.scad#function-reindex_polygon)(reference, poly, [return\_error=]);</code>  
 
-><code>newpoly = [align\_polygon](geometry.scad#function-align_polygon)(reference, poly, [angles], [cp], [tran], [return\_ind]);</code>  
+><code>newpoly = [align\_polygon](geometry.scad#function-align_polygon)(reference, poly, [angles], [cp], [trans=], [return\_ind=]);</code>  
 
 ><code>bool = [are\_polygons\_equal](geometry.scad#function-are_polygons_equal)(poly1, poly2, [eps])</code>  
 
@@ -1966,7 +2034,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>new\_idxs = [deduplicate\_indexed](comparisons.scad#function-deduplicate_indexed)(list, [indices], [closed], [eps]);</code>  
 
-><code>[list\_wrap](comparisons.scad#function-list_wrap)(path, [eps]);</code>  
+><code>[list\_wrap](comparisons.scad#function-list_wrap)(list, [eps]);</code>  
 
 ><code>[list\_unwrap](comparisons.scad#function-list_unwrap)(list, [eps]);</code>  
 
@@ -1998,7 +2066,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: List Query Operations
 
-><code>bool = [is\_homogeneous](lists.scad#function-is_homogeneous)(list, [depth]);</code>  
+><code>bool = [is\_homogeneous](lists.scad#function-is_homogeneous)(l, [depth]);</code>  
 
 ><code>llen = [min\_length](lists.scad#function-min_length)(list);</code>  
 
@@ -2014,7 +2082,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>item = [select](lists.scad#function-select)(list, start);</code>  &nbsp; &nbsp; <code>item = [select](lists.scad#function-select)(list, [s:d:e]);</code>  
 ><code>item = [select](lists.scad#function-select)(list, [i0,i1...,ik]);</code>  &nbsp; &nbsp; <code>list = [select](lists.scad#function-select)(list, start, end);</code>  
 
-><code>list = [slice](lists.scad#function-slice)(list, s, e);</code>  
+><code>list = [slice](lists.scad#function-slice)(list, start, end);</code>  
 
 ><code>item = [last](lists.scad#function-last)(list);</code>  
 
@@ -2142,7 +2210,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Handling `undef`s.
 
-><code>val = [default](utility.scad#function-default)(val, dflt);</code>  
+><code>val = [default](utility.scad#function-default)(v, dflt);</code>  
 
 ><code>val = [first\_defined](utility.scad#function-first_defined)(v, [recursive]);</code>  
 
@@ -2220,6 +2288,8 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>ind = [str\_find](strings.scad#function-str_find)(str,pattern,[last=],[all=],[start=]);</code>  
 
+><code>bool = [substr\_match](strings.scad#function-substr_match)(str,start,pattern);</code>  
+
 ><code>bool = [starts\_with](strings.scad#function-starts_with)(str,pattern);</code>  
 
 ><code>bool = [ends\_with](strings.scad#function-ends_with)(str,pattern);</code>  
@@ -2233,13 +2303,13 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>str = [str\_strip](strings.scad#function-str_strip)(s,c,[start],[end]);</code>  
 
-><code>padded = [str\_pad](strings.scad#function-str_pad)(str, length, char, [left]);</code>  
+><code>padded = [str\_pad](strings.scad#function-str_pad)(str, length, [char], [left]);</code>  
 
 ><code>newstr = [str\_replace](strings.scad#function-str_replace)(str, search, replace);</code>  
 
 ><code>newstr = [str\_replace\_char](strings.scad#function-str_replace_char)(str, char, replace);</code>  
 
-><code>newstr = [str\_collapse\_char](strings.scad#function-str_collapse_char)(str, char);</code>  
+><code>newstr = [str\_collapse\_char](strings.scad#function-str_collapse_char)(str, [char]);</code>  
 
 ><code>newstr = [downcase](strings.scad#function-downcase)(str);</code>  
 
@@ -2534,7 +2604,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>[trapezoidal\_threaded\_rod](threading.scad#module-trapezoidal_threaded_rod)(d, l|length, pitch, [thread\_angle=|flank\_angle=], [thread\_depth=], [internal=], ...) [ATTACHMENTS];</code>  
 
-><code>[trapezoidal\_threaded\_nut](threading.scad#module-trapezoidal_threaded_nut)(nutwidth, id, h|height|thickness, pitch, [thread\_angle=|flank\_angle=], [thread\_depth], ...) [ATTACHMENTS];</code>  
+><code>[trapezoidal\_threaded\_nut](threading.scad#module-trapezoidal_threaded_nut)(nutwidth, id, h|height|thickness, pitch, [thread\_angle=|flank\_angle=], [thread\_depth=], ...) [ATTACHMENTS];</code>  
 
 ><code>[acme\_threaded\_rod](threading.scad#module-acme_threaded_rod)(d, l|length, tpi|pitch=, [internal=], ...) [ATTACHMENTS];</code>  
 
@@ -2543,20 +2613,20 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Garden hose connectors
 
-><code>[garden\_hose\_threaded\_rod](threading.scad#module-garden_hose_threaded_rod)(d, l|length, [internal=], ...) [ATTACHMENTS];</code>  
+><code>[garden\_hose\_threaded\_rod](threading.scad#module-garden_hose_threaded_rod)(l|length=, [internal=], [undersize=], ...) [ATTACHMENTS];</code>  
 
-><code>[garden\_hose\_male](threading.scad#module-garden_hose_male)([wall], ...) [ATTACHMENTS];</code>  
+><code>[garden\_hose\_male](threading.scad#module-garden_hose_male)([wall], [undersize=], ...) [ATTACHMENTS];</code>  
 
-><code>[garden\_hose\_female](threading.scad#module-garden_hose_female)([gasket\_seat], [wall=], [texture=], ...) [ATTACHMENTS];</code>  
+><code>[garden\_hose\_female](threading.scad#module-garden_hose_female)([gasket\_seat], [wall=], [texture=], [addl\_space=], ...) [ATTACHMENTS];</code>  
 
 ><code>[garden\_hose\_gasket](threading.scad#module-garden_hose_gasket)([od=], [id=], [thickness=]) [ATTACHMENTS];</code>  
 
 
 ### Section: Pipe Threading
 
-><code>[npt\_threaded\_rod](threading.scad#module-npt_threaded_rod)(size, [internal=], ...) [ATTACHMENTS];</code>  
+><code>[npt\_threaded\_rod](threading.scad#module-npt_threaded_rod)(size, [internal=], [undersize=], [hollow=], ...) [ATTACHMENTS];</code>  
 
-><code>[bspp\_threaded\_rod](threading.scad#module-bspp_threaded_rod)(size, [internal=], ...) [ATTACHMENTS];</code>  
+><code>[bspp\_threaded\_rod](threading.scad#module-bspp_threaded_rod)(size, l|length=|h=|height=, [internal=], [undersize=], ...) [ATTACHMENTS];</code>  
 
 
 ### Section: Buttress Threading
@@ -2582,7 +2652,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>[generic\_threaded\_rod](threading.scad#module-generic_threaded_rod)(d, l|length, pitch, profile, [internal=], ...) [ATTACHMENTS];</code>  
 
-><code>[generic\_threaded\_nut](threading.scad#module-generic_threaded_nut)(nutwidth, id, h|height|thickness, pitch, profile, [$slop], ...) [ATTACHMENTS];</code>  
+><code>[generic\_threaded\_nut](threading.scad#module-generic_threaded_nut)(nutwidth, id, h|height|thickness, pitch, profile, [$slop=], ...) [ATTACHMENTS];</code>  
 
 ><code>[thread\_helix](threading.scad#module-thread_helix)(d, pitch, turns=, [thread\_depth=], [thread\_angle=|flank\_angle=], [profile=], [starts=], [internal=], ...) {ATTACHMENTS};</code>  
 ><code>[thread\_helix](threading.scad#module-thread_helix)(d1=,d2=, pitch=, turns=, [thread\_depth=], [thread\_angle=|flank\_angle=], [profile=], [starts=], [internal=], ...) {ATTACHMENTS};</code>  
@@ -2594,25 +2664,25 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>[screw](screws.scad#module-screw)([spec], [head], [drive], [thread=], [drive\_size=], [length=|l=], [thread\_len=], [undersize=], [shaft\_undersize=], [head\_undersize=], [tolerance=], [blunt\_start=], [details=], [anchor=], [atype=], [orient=], [spin=]) [ATTACHMENTS];</code>  
 
-><code>[screw\_hole](screws.scad#module-screw_hole)([spec], [head], [thread=], [length=|l=], [oversize=], [hole\_oversize=], [teardrop=], [head\_oversize], [tolerance=], [$slop=], [blunt\_start=], [anchor=], [atype=], [orient=], [spin=]) [ATTACHMENTS];</code>  
+><code>[screw\_hole](screws.scad#module-screw_hole)([spec], [head], [thread=], [length=|l=], [oversize=], [hole\_oversize=], [teardrop=], [head\_oversize=], [tolerance=], [$slop=], [blunt\_start=], [anchor=], [atype=], [orient=], [spin=], [counterbore=]) [ATTACHMENTS];</code>  
 
-><code>[shoulder\_screw](screws.scad#module-shoulder_screw)(s, d, length, [head=], [thread\_len=], [tolerance=], [head\_size=], [drive=], [drive\_size=], [thread=], [undersize=], [shaft\_undersize=], [head\_undersize=], [shoulder\_undersize=],[atype=],[anchor=],[orient=],[spin=]) [ATTACHMENTS];</code>  
+><code>[shoulder\_screw](screws.scad#module-shoulder_screw)(spec, d, length, [head=], [thread\_len=], [tolerance=], [head\_size=], [drive=], [drive\_size=], [thread=], [undersize=], [shaft\_undersize=], [head\_undersize=], [shoulder\_undersize=],[atype=],[anchor=],[orient=],[spin=]) [ATTACHMENTS];</code>  
 
-><code>[screw\_head](screws.scad#module-screw_head)(screw\_info, [details],[counterbore],[flat\_height],[teardrop],[internal])</code>  
+><code>[screw\_head](screws.scad#module-screw_head)(screw\_info, [details=], [counterbore=], [flat\_height=], [teardrop=], [slop=]);</code>  
 
 
 ### Section: Nuts and nut traps
 
-><code>[nut](screws.scad#module-nut)([spec], [shape], [thickness], [[nut](screws.scad#module-nut)width], [thread=], [tolerance=], [hole\_oversize=], [bevel=], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+><code>[nut](screws.scad#module-nut)([spec], [shape], [thickness], [[nut](screws.scad#module-nut)width=], [thread=], [tolerance=], [hole\_oversize=], [bevel=], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
 ><code>[nut\_trap\_side](screws.scad#module-nut_trap_side)(trap\_width, [spec], [shape], [thickness], [nutwidth=], [poke\_len=], [poke\_diam=], [$slop=], [anchor=], [orient=], [spin=]) [ATTACHMENTS];</code>  
 
-><code>[nut\_trap\_inline](screws.scad#module-nut_trap_inline)(length|l|heigth|h, [spec], [shape], [$slop=], [anchor=], [orient=], [spin=]) [ATTACHMENTS];</code>  
+><code>[nut\_trap\_inline](screws.scad#module-nut_trap_inline)(length|l|height|h, [spec], [shape], [$slop=], [anchor=], [orient=], [spin=], [nutwidth=]) [ATTACHMENTS];</code>  
 
 
 ### Section: Screw and Nut Information
 
-><code>info = [screw\_info](screws.scad#function-screw_info)(name, [head], [drive], [thread=], [drive\_size=], [oversize=], [head\_oversize=])</code>  
+><code>info = [screw\_info](screws.scad#function-screw_info)(name, [head], [drive], [thread=], [drive\_size=], [shaft\_oversize=], [head\_oversize=]);</code>  
 
 ><code>nut\_spec = [nut\_info](screws.scad#function-nut_info)(name, [shape], [thickness=], [thread=], [width=], [hole\_oversize=]);</code>  
 
@@ -2764,15 +2834,15 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>[ring\_gear2d](gears.scad#module-ring_gear2d)(mod=, teeth=, [backing=|od=|or=|width=], [pressure\_angle=], [helical=], [profile\_shift=], [clearance=], [backlash=]) [ATTACHMENTS];</code>  
 ><code>[ring\_gear2d](gears.scad#module-ring_gear2d)(diam\_pitch=, teeth=, [backing=|od=|or=|width=], [pressure\_angle=], [helical=], [profile\_shift=], [clearance=], [backlash=]) [ATTACHMENTS];</code>  
 
-><code>[rack](gears.scad#functionmodule-rack)(pitch, teeth, thickness, [base|bottom=|width=], [helical=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
-><code>[rack](gears.scad#functionmodule-rack)(mod=, teeth=, thickness=, [base=|bottom=|width=], [helical=], [pressure\_angle=], [backlash]=, [clearance=]) [ATTACHMENTS];</code>  
-><code>vnf = [rack](gears.scad#functionmodule-rack)(pitch, teeth, thickness, [base|bottom=|width=], [helical=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
-><code>vnf = [rack](gears.scad#functionmodule-rack)(mod=, teeth=, thickness=, [base=|bottom=|width=], [helical=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
+><code>[rack](gears.scad#functionmodule-rack)(pitch, teeth, thickness, [backing|bottom=|width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
+><code>[rack](gears.scad#functionmodule-rack)(mod=, teeth=, thickness=, [backing=|bottom=|width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
+><code>vnf = [rack](gears.scad#functionmodule-rack)(pitch, teeth, thickness, [backing|bottom=|width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
+><code>vnf = [rack](gears.scad#functionmodule-rack)(mod=, teeth=, thickness=, [backing=|bottom=|width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
 
-><code>[rack2d](gears.scad#functionmodule-rack2d)(pitch, teeth, [base|bottom=|width=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
-><code>[rack2d](gears.scad#functionmodule-rack2d)(mod=, teeth=, [base=|bottom=|width=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
-><code>path = [rack2d](gears.scad#functionmodule-rack2d)(pitch, teeth, [base|bottom=|width=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
-><code>path = [rack2d](gears.scad#functionmodule-rack2d)(mod=, teeth=, [base=|bottom=|width=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
+><code>[rack2d](gears.scad#functionmodule-rack2d)(pitch, teeth, [backing|bottom=|width=], [helical=], [profile\_shift=], [rounding=], [gear\_travel=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
+><code>[rack2d](gears.scad#functionmodule-rack2d)(mod=, teeth=, [backing=|bottom=|width=], [helical=], [profile\_shift=], [rounding=], [gear\_travel=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
+><code>path = [rack2d](gears.scad#functionmodule-rack2d)(pitch, teeth, [backing|bottom=|width=], [helical=], [profile\_shift=], [rounding=], [gear\_travel=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
+><code>path = [rack2d](gears.scad#functionmodule-rack2d)(mod=, teeth=, [backing=|bottom=|width=], [helical=], [profile\_shift=], [rounding=], [gear\_travel=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
 
 ><code>[crown\_gear](gears.scad#functionmodule-crown_gear)(circ\_pitch, teeth, backing, face\_width, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
 ><code>[crown\_gear](gears.scad#functionmodule-crown_gear)(diam\_pitch=, teeth=, backing=, face\_width=, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
@@ -2780,9 +2850,11 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>vnf = [crown\_gear](gears.scad#functionmodule-crown_gear)(circ\_pitch, teeth, backing, face\_width, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
 ><code>vnf = [crown\_gear](gears.scad#functionmodule-crown_gear)(diam\_pitch=, teeth=, backing=, face\_width=, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
 ><code>vnf = [crown\_gear](gears.scad#functionmodule-crown_gear)(mod=, teeth=, backing=, face\_width=, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
+><code>[crown\_gear](gears.scad#functionmodule-crown_gear)(circ\_pitch, teeth, bottom=|thickness=, [face\_width=], [profile\_shift=], ...) [ATTACHMENTS];</code>  
+><code>vnf = [crown\_gear](gears.scad#functionmodule-crown_gear)(circ\_pitch, teeth, bottom=|thickness=, [face\_width=], [profile\_shift=], ...);</code>  
 
-><code>gear\_dist(mod=|diam\_pitch=|circ\_pitch=, teeth, mate\_teeth, [shaft\_angle], [shaft\_diam], [face\_width=], [hide=], [spiral=], [cutter\_radius=], [right\_handed=], [pressure\_angle=], [backing=|thickness=|bottom=], [cone\_backing=], [backlash=], [slices=], [internal=], [gear\_spin=], ...) [ATTACHMENTS];</code>  
-><code>vnf = gear\_dist(mod=|diam\_pitch=|circ\_pitch=, teeth, mate\_teeth, [shaft\_angle], [face\_width=], [hide=], [spiral=], [cutter\_radius=], [right\_handed=], [pressure\_angle=], , [backing=|thickness=|bottom=], [cone\_backing=], [backlash=], [slices=], [internal=], [gear\_spin=], ...);</code>  
+><code>[bevel\_gear](gears.scad#functionmodule-bevel_gear)(mod=|diam\_pitch=|circ\_pitch=, teeth, mate\_teeth, [shaft\_angle], [shaft\_diam=], [face\_width=], [spiral=], [cutter\_radius=], [right\_handed=], [pressure\_angle=], [backing=|thickness=|bottom=], [cone\_backing=], [backlash=], [slices=], [gear\_spin=], ...) [ATTACHMENTS];</code>  
+><code>vnf = [bevel\_gear](gears.scad#functionmodule-bevel_gear)(mod=|diam\_pitch=|circ\_pitch=, teeth, mate\_teeth, [shaft\_angle], [face\_width=], [spiral=], [cutter\_radius=], [right\_handed=], [pressure\_angle=], [backing=|thickness=|bottom=], [cone\_backing=], [backlash=], [slices=], [gear\_spin=], ...);</code>  
 
 ><code>[worm](gears.scad#functionmodule-worm)(circ\_pitch, d, l, [starts=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
 ><code>[worm](gears.scad#functionmodule-worm)(mod=, d=, l=, [starts=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
@@ -2796,10 +2868,10 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>vnf = [enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(mod=, mate\_teeth=, d=, [left\_handed=], [starts=], [arc=], [pressure\_angle=]);</code>  
 ><code>vnf = [enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(diam\_pitch=, mate\_teeth=, d=, [left\_handed=], [starts=], [arc=], [pressure\_angle=]);</code>  
 
-><code>[worm\_gear](gears.scad#functionmodule-worm_gear)(circ\_pitch, teeth, worm\_diam, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [slices=], [shaft\_diam=]) [ATTACHMENTS];</code>  
-><code>[worm\_gear](gears.scad#functionmodule-worm_gear)(mod=, teeth=, worm\_diam=, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [slices=], [shaft\_diam=]) [ATTACHMENTS];</code>  
-><code>vnf = [worm\_gear](gears.scad#functionmodule-worm_gear)(circ\_pitch, teeth, worm\_diam, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [slices=]);</code>  
-><code>vnf = [worm\_gear](gears.scad#functionmodule-worm_gear)(mod=, teeth=, worm\_diam=, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [slices=]);</code>  
+><code>[worm\_gear](gears.scad#functionmodule-worm_gear)(circ\_pitch, teeth, worm\_diam, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [profile\_shift=], [slices=], [shaft\_diam=]) [ATTACHMENTS];</code>  
+><code>[worm\_gear](gears.scad#functionmodule-worm_gear)(mod=, teeth=, worm\_diam=, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [profile\_shift=], [slices=], [shaft\_diam=]) [ATTACHMENTS];</code>  
+><code>vnf = [worm\_gear](gears.scad#functionmodule-worm_gear)(circ\_pitch, teeth, worm\_diam, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [profile\_shift=], [slices=]);</code>  
+><code>vnf = [worm\_gear](gears.scad#functionmodule-worm_gear)(mod=, teeth=, worm\_diam=, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [profile\_shift=], [slices=]);</code>  
 
 
 ### Section: Gear Assemblies
@@ -2818,29 +2890,29 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>mod = [module\_value](gears.scad#function-module_value)(circ\_pitch);</code>  &nbsp; &nbsp; <code>mod = [module\_value](gears.scad#function-module_value)(mod=);</code>  
 ><code>mod = [module\_value](gears.scad#function-module_value)(diam\_pitch=);</code>  
 
-><code>pr = [pitch\_radius](gears.scad#function-pitch_radius)(pitch, teeth, [helical]);</code>  
+><code>pr = [pitch\_radius](gears.scad#function-pitch_radius)(circ\_pitch, teeth, [helical]);</code>  
 ><code>pr = [pitch\_radius](gears.scad#function-pitch_radius)(mod=, teeth=, [helical=]);</code>  
 
 ><code>or = [outer\_radius](gears.scad#function-outer_radius)(circ\_pitch, teeth, [helical=], [clearance=], [internal=], [profile\_shift=], [shorten=]);</code>  
 ><code>or = [outer\_radius](gears.scad#function-outer_radius)(mod=, teeth=, [helical=], [clearance=], [internal=], [profile\_shift=], [shorten=]);</code>  
 ><code>or = [outer\_radius](gears.scad#function-outer_radius)(diam\_pitch=, teeth=, [helical=], [clearance=], [internal=], [profile\_shift=], [shorten=]);</code>  
 
-><code>rr = outer\_radius(mod=|circ\_pitch=|diam\_pitch=, teeth, [helical], [pressure\_angle=], [clearance=], [internal=], [profile\_shift=], [backlash=]);</code>  
+><code>rr = [root\_radius](gears.scad#function-root_radius)(mod=|circ\_pitch=|diam\_pitch=, teeth, [helical], [pressure\_angle=], [clearance=], [internal=], [profile\_shift=], [backlash=]);</code>  
 
 ><code>ang = [bevel\_pitch\_angle](gears.scad#function-bevel_pitch_angle)(teeth, mate\_teeth, [drive\_angle=]);</code>  
 
-><code>thick = [worm\_gear\_thickness](gears.scad#function-worm_gear_thickness)(pitch, teeth, worm\_diam, [worm\_arc=], [crowning=], [clearance=]);</code>  
-><code>thick = [worm\_gear\_thickness](gears.scad#function-worm_gear_thickness)(mod=, teeth=, worm\_diam=, [worm\_arc=], [crowning=], [clearance=]);</code>  
+><code>thick = [worm\_gear\_thickness](gears.scad#function-worm_gear_thickness)(circ\_pitch, teeth, worm\_diam, [worm\_arc=], [crowning=], [clearance=], [pressure\_angle=]);</code>  
+><code>thick = [worm\_gear\_thickness](gears.scad#function-worm_gear_thickness)(mod=, teeth=, worm\_diam=, [worm\_arc=], [crowning=], [clearance=], [pressure\_angle=]);</code>  
 
-><code>dist = [worm\_dist](gears.scad#function-worm_dist)(mod=|diam\_pitch=|circ\_pitch=, d, starts, teeth, [profile\_shift], [pressure\_angle=]);</code>  
+><code>dist = [worm\_dist](gears.scad#function-worm_dist)(mod=|diam\_pitch=|circ\_pitch=, d, starts, teeth, [profile\_shift], [pressure\_angle=], [backlash=]);</code>  
 
-><code>dist = [gear\_dist](gears.scad#function-gear_dist)(mod=|diam\_pitch=|circ\_pitch=, teeth1, teeth2, [helical], [profile\_shift1], [profile\_shift2], [pressure\_angle=], [backlash=]);</code>  
+><code>dist = [gear\_dist](gears.scad#function-gear_dist)(mod=|diam\_pitch=|circ\_pitch=, teeth1, teeth2, [helical], [profile\_shift1], [profile\_shift2], [pressure\_angle=], [backlash=], [internal1=], [internal2=]);</code>  
 
-><code>dist = [gear\_dist\_skew](gears.scad#function-gear_dist_skew)(mod=|diam\_pitch=|circ\_pitch=, teeth1, teeth2, helical1, helical2, [profile\_shift1], [profile\_shift2], [pressure\_angle=]</code>  
+><code>dist = [gear\_dist\_skew](gears.scad#function-gear_dist_skew)(mod=|diam\_pitch=|circ\_pitch=, teeth1, teeth2, helical1, helical2, [profile\_shift1], [profile\_shift2], [pressure\_angle=], [backlash=]);</code>  
 
-><code>ang = [gear\_skew\_angle](gears.scad#function-gear_skew_angle)(teeth1, teeth2, helical1, helical2, [profile\_shift1], [profile\_shift2], [pressure\_angle=]</code>  
+><code>ang = [gear\_skew\_angle](gears.scad#function-gear_skew_angle)(teeth1, teeth2, helical1, helical2, [profile\_shift1], [profile\_shift2], [pressure\_angle=]);</code>  
 
-><code>total\_shift = [get\_profile\_shift](gears.scad#function-get_profile_shift)(mod=|diam\_pitch=|circ\_pitch=, desired, teeth1, teeth2, [helical], [pressure\_angle=],</code>  
+><code>total\_shift = [get\_profile\_shift](gears.scad#function-get_profile_shift)(mod=|diam\_pitch=|circ\_pitch=, desired, teeth1, teeth2, [helical], [pressure\_angle=], [internal1=], [internal2=]);</code>  
 
 ><code>x = [auto\_profile\_shift](gears.scad#function-auto_profile_shift)(teeth, [pressure\_angle], [helical], [profile\_shift=]);</code>  
 ><code>x = [auto\_profile\_shift](gears.scad#function-auto_profile_shift)(teeth, [pressure\_angle], [helical], get\_min=);</code>  
@@ -2892,7 +2964,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Dovetails
 
-><code>[dovetail](joiners.scad#module-dovetail)(gender, w=|width, h=|height, slide|thickness=, [slope=|angle=], [taper=|back\_width=], [chamfer=], [r=|radius=], [round=], [extra=], [entry\_slot\_length=], [$slop=])</code>  
+><code>[dovetail](joiners.scad#module-dovetail)(gender, w=|width=, h=|height=, slide=|thickness=, [slope=|angle=], [taper=|back\_width=], [chamfer=], [r=|radius=], [round=], [extra=], [entry\_slot\_length=], [$slop=]);</code>  
 
 
 ### Section: Tension Clips
@@ -2908,7 +2980,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Splines
 
-><code>[hirth](joiners.scad#module-hirth)(n, ir|id=, or|od=, tooth\_angle, [cone\_angle=], [chamfer=], [rounding=], [base=], [crop=], [anchor=], [spin=], [orient=]</code>  
+><code>[hirth](joiners.scad#module-hirth)(n, ir|id=, or|od=, [tooth\_angle=], [cone\_angle=], [chamfer=], [rounding=], [base=], [crop=], [skew=], [rot=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
 
 ## LibFile: linear\_bearings.scad
@@ -2945,12 +3017,12 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Motor Models
 
-><code>[nema\_stepper\_motor](nema_steppers.scad#module-nema_stepper_motor)(size, h, shaft\_len, [$slop=], ...) [ATTACHMENTS];</code>  
+><code>[nema\_stepper\_motor](nema_steppers.scad#module-nema_stepper_motor)(size, h, shaft\_len, [details=], [$slop=], ...) [ATTACHMENTS];</code>  
 
 
 ### Section: Masking Modules
 
-><code>[nema\_mount\_mask](nema_steppers.scad#module-nema_mount_mask)(size, depth, l, [$slop], ...);</code>  
+><code>[nema\_mount\_mask](nema_steppers.scad#module-nema_mount_mask)(size, depth, l, [$slop=], ...);</code>  
 
 
 ### Section: Functions
@@ -2974,7 +3046,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Modules
 
-><code>[slider](sliders.scad#module-slider)(l, w, h, [base=], [wall=], [ang=], [$slop=]) [ATTACHMENTS];</code>  
+><code>[slider](sliders.scad#module-slider)(l, w, h, [base=], [wall=], [ang=], [chamfer=], [$slop=]) [ATTACHMENTS];</code>  
 
 ><code>[rail](sliders.scad#module-rail)(l, w, h, [chamfer=], [ang=]) [ATTACHMENTS];</code>  
 
@@ -2995,6 +3067,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>[sparse\_wall2d](walls.scad#module-sparse_wall2d)(size, [maxang=], [strut=], [max\_bridge=]) [ATTACHMENTS];</code>  
 
 ><code>[sparse\_cuboid](walls.scad#module-sparse_cuboid)(size, [dir], [maxang=], [strut=], [max\_bridge=]) [ATTACHMENTS];</code>  
+><code>[sparse\_cuboid](walls.scad#module-sparse_cuboid)(size, [dir], rounding=|chamfer=, [edges=], [except=], ...) [ATTACHMENTS];</code>  
 
 ><code>[hex\_panel](walls.scad#module-hex_panel)(shape, strut, spacing, [frame=], [bevel=], [bevel\_frame=], [shift=], [h=|height=|l=|length=], [anchor=], [orient=], [spin=])</code>  
 
@@ -3018,6 +3091,6 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: 
 
-><code>[ring\_hook](hooks.scad#module-ring_hook)(base\_size, hole\_z, [or], [od=], [ir=|id=], [wall=], [hole=], [rounding=], [fillet=], [hole\_rounding=], [anchor=], [spin=], [orient=])</code>  
+><code>[ring\_hook](hooks.scad#module-ring_hook)(base\_size, hole\_z, [or], [od=], [ir=|id=], [wall=], [hole=], [rounding=], [fillet=], [hole\_rounding=], [anchor=], [spin=], [orient=], [outside\_segments=]);</code>  
 
 

@@ -53,7 +53,7 @@ Spline Steps | The number of straight-line segments used to approximate a Bezier
     - [`bez_end()`](#function-bez_end) – Calculates ending bezier path control points.
 
 4. [Section: Bezier Surfaces](#section-bezier-surfaces)
-    - [`is_bezier_patch()`](#function-is_bezier_patch) – Returns true if the given item is a bezier patch.
+    - [`is_bezier_patch()`](#function-is_bezier_patch) – Returns true if the given item appears to be a bezier patch.
     - [`bezier_patch_flat()`](#function-bezier_patch_flat) – Creates a flat bezier patch.
     - [`bezier_patch_reverse()`](#function-bezier_patch_reverse) – Reverses the orientation of a bezier patch.
     - [`bezier_patch_points()`](#function-bezier_patch_points) – Computes one or more specified points across a bezier surface patch.
@@ -298,9 +298,9 @@ Returns the unit tangent vector at the given parameter values on a bezier curve 
 
 **Usage:** 
 
-- crv = bezier_curvature(curve, u);
-- crvlist = bezier_curvature(curve, LIST);
-- crvlist = bezier_curvature(curve, RANGE);
+- crv = bezier_curvature(bezier, u);
+- crvlist = bezier_curvature(bezier, LIST);
+- crvlist = bezier_curvature(bezier, RANGE);
 
 **Description:** 
 
@@ -342,7 +342,7 @@ Returns `u` for the closest position on the bezier curve to the given point `pt`
 -------------------- | ------------
 `bezier`             | The list of control points that define the Bezier curve.
 `pt`                 | The point to find the closest curve point to.
-`max_err`            | The maximum allowed error when approximating the closest approach.
+`max_err`            | The maximum allowed error when approximating the closest approach.  Default: 0.01
 
 **Example 1:** 
 
@@ -381,9 +381,9 @@ Approximates the length of the portion of the bezier curve between start_u and e
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `bezier`             | The list of control points that define the Bezier curve.
-`start_u`            | The Bezier parameter to start measuring measuring from.  Between 0 and 1.
+`start_u`            | The Bezier parameter to start measuring from.  Between 0 and 1.
 `end_u`              | The Bezier parameter to end measuring at.  Between 0 and 1.  Greater than start_u.
-`max_deflect`        | The largest amount of deflection from the true curve to allow for approximation.
+`max_deflect`        | The largest amount of deflection from the true curve to allow for approximation.  Default: 0.01
 
 **Example 1:** 
 
@@ -476,16 +476,16 @@ get the first curve.  The number of curves is `(len(bezpath)-1)/N` so the maximu
 
 **Description:** 
 
-Computes a number of uniformly distributed points along a bezier path.  Optionally also compute derivatives along the path.
+Samples each curve uniformly in its Bezier parameter, not in arc length. Optionally also computes derivatives.
 If order is not given, returns a list of points on the bezier path, with splinesteps segments in each bezier portion, but
 with collinear and duplicate points removed. Even if `endpoint=true`, if the curve's first and last points are equal
-then the last point is not returned.  Points are always returned at the locations where the individual beziers join,
-where corners may be located.
+then the last point is not returned. Collinear joins between individual beziers may also be removed.
 
 If order is a number or list of numbers then compute derivatives of the specified order(s) and return a list of paths, where
 the first entry in the list is the bezier curve and subsequent entries are derivatives of the specified orders.  At the points
-where beziers join, returns an average derivative, `(unit(a)+unit(b))*(norm(a)+norm(b))/4`, which has the average direction
-and average length of the derivatives from two two curves.
+where beziers join, combines the derivatives using `(unit(a)+unit(b))*(norm(a)+norm(b))/4`.
+Its direction bisects the two directions, but its magnitude is not generally their average magnitude.
+A zero derivative contributes a zero direction vector.
 
 **Arguments:** 
 
@@ -542,7 +542,7 @@ Returns [segnum, u] for the closest position on the bezier path to the given poi
 `bezpath`            | A bezier path to approximate.
 `pt`                 | The point to find the closest curve point to.
 `N`                  | The degree of the bezier curves.  Cubic beziers have N=3.  Default: 3
-`max_err`            | The maximum allowed error when approximating the closest approach.
+`max_err`            | The maximum allowed error when approximating the closest approach.  Default: 0.01
 
 **Example 1:** 
 
@@ -572,7 +572,7 @@ Returns [segnum, u] for the closest position on the bezier path to the given poi
 
 **Usage:** 
 
-- plen = bezpath_length(path, [N], [max_deflect]);
+- plen = bezpath_length(bezpath, [N], [max_deflect]);
 
 **Description:** 
 
@@ -582,9 +582,9 @@ Approximates the length of the bezier path.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`path`               | A bezier path to approximate.
+`bezpath`            | A bezier path to approximate.
 `N`                  | The degree of the bezier curves.  Cubic beziers have N=3.  Default: 3
-`max_deflect`        | The largest amount of deflection from the true curve to allow for approximation.
+`max_deflect`        | The largest amount of deflection from the true curve to allow for approximation.  Default: 0.001
 
 ---
 
@@ -960,7 +960,7 @@ See [`bez_begin()`](#function-bez_begin) for examples.
 
 ### Function: is\_bezier\_patch()
 
-**Synopsis:** Returns true if the given item is a bezier patch.
+**Synopsis:** Returns true if the given item appears to be a bezier patch.
 
 **Topics:** [Bezier Patches](Topics#bezier-patches), [Type Checking](Topics#type-checking)
 
@@ -970,7 +970,8 @@ See [`bez_begin()`](#function-bez_begin) for examples.
 
 **Description:** 
 
-Returns true if the given item is a bezier patch. (a 2D array of 3D points.)
+Shallow check that the input appears to be a Bezier patch: the first point must be a numeric vector,
+and the first and last rows must have the same length. Does not validate every row, point, or point dimension.
 
 **Arguments:** 
 
@@ -1072,8 +1073,8 @@ get a list of points.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `patch`              | The 2D array of control points for a Bezier patch.
-`u`                  | The bezier u parameter (inner list of patch).  Generally between 0 and 1. Can be a list, range or value.
-`v`                  | The bezier v parameter (outer list of patch).  Generally between 0 and 1. Can be a list, range or value.
+`u`                  | The bezier u parameter (outer list of patch).  Generally between 0 and 1. Can be a list, range or value.
+`v`                  | The bezier v parameter (inner list of patch).  Generally between 0 and 1. Can be a list, range or value.
 
 **Example 1:** 
 
@@ -1149,12 +1150,12 @@ The patches must mate exactly along their edges to ensure a valid VNF.
 
     include <BOSL2/std.scad>
     patch = [
-        // u=0,v=0                                         u=1,v=0
+        // u=0,v=0                                         u=0,v=1
         [[-50,-50,  0], [-16,-50,  20], [ 16,-50, -20], [50,-50,  0]],
         [[-50,-16, 20], [-16,-16,  20], [ 16,-16, -20], [50,-16, 20]],
         [[-50, 16, 20], [-16, 16, -20], [ 16, 16,  20], [50, 16, 20]],
         [[-50, 50,  0], [-16, 50, -20], [ 16, 50,  20], [50, 50,  0]],
-        // u=0,v=1                                         u=1,v=1
+        // u=1,v=0                                         u=1,v=1
     ];
     vnf = bezier_vnf(patch, splinesteps=16);
     vnf_polyhedron(vnf);
@@ -1165,12 +1166,12 @@ The patches must mate exactly along their edges to ensure a valid VNF.
 
     include <BOSL2/std.scad>
     patch = 100*[
-        // u=0,v=0                                u=1,v=0
+        // u=0,v=0                                u=0,v=1
         [[0,  0,0], [1/3,  0,  0], [2/3,  0,  0], [1,  0,0]],
         [[0,1/3,0], [1/3,1/3,1/3], [2/3,1/3,1/3], [1,1/3,0]],
         [[0,2/3,0], [1/3,2/3,1/3], [2/3,2/3,1/3], [1,2/3,0]],
         [[0,  1,0], [1/3,  1,  0], [2/3,  1,  0], [1,  1,0]],
-        // u=0,v=1                                u=1,v=1
+        // u=1,v=0                                u=1,v=1
     ];
     fpatch = bezier_patch_flat([100,100]);
     tpatch = translate([-50,-50,50], patch);
@@ -1215,18 +1216,18 @@ The patches must mate exactly along their edges to ensure a valid VNF.
     include <BOSL2/std.scad>
     steps = 8;
     edge_patch = [
-        // u=0, v=0                    u=1,v=0
+        // u=0,v=0                    u=0,v=1
         [[-60, 0,-40], [0, 0,-40], [60, 0,-40]],
         [[-60, 0,  0], [0, 0,  0], [60, 0,  0]],
         [[-60,40,  0], [0,40,  0], [60,40,  0]],
-        // u=0, v=1                    u=1,v=1
+        // u=1,v=0                    u=1,v=1
     ];
     corner_patch = [
-        // u=0, v=0                    u=1,v=0
+        // u=0,v=0                    u=0,v=1
         [[ 0, 40,-40], [ 0,  0,-40], [40,  0,-40]],
         [[ 0, 40,  0], [ 0,  0,  0], [40,  0,  0]],
         [[40, 40,  0], [40, 40,  0], [40, 40,  0]],
-        // u=0, v=1                    u=1,v=1
+        // u=1,v=0                    u=1,v=1
     ];
     face_patch = bezier_patch_flat([120,120],orient=LEFT);
     edges = [
@@ -1468,8 +1469,8 @@ so that the u and v directions are parallel at the corner.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `patch`              | The 2D array of control points for a Bezier patch.
-`u`                  | The bezier u parameter (inner list of patch).  Generally between 0 and 1. Can be a list, range or value.
-`v`                  | The bezier v parameter (outer list of patch).  Generally between 0 and 1. Can be a list, range or value.
+`u`                  | The bezier u parameter (outer list of patch).  Generally between 0 and 1. Can be a list, range or value.
+`v`                  | The bezier v parameter (inner list of patch).  Generally between 0 and 1. Can be a list, range or value.
 
 **Example 1:** Normal vectors on a patch
 
@@ -1479,12 +1480,12 @@ so that the u and v directions are parallel at the corner.
 
     include <BOSL2/std.scad>
     patch = [
-         // u=0,v=0                                         u=1,v=0
+         // u=0,v=0                                         u=0,v=1
          [[-50,-50,  0], [-16,-50,  20], [ 16,-50, -20], [50,-50,  0]],
          [[-50,-16, 40], [-16,-16,  20], [ 16,-16, -20], [50,-16, 70]],
          [[-50, 16, 20], [-16, 16, -20], [ 16, 37,  20], [70, 16, 20]],
          [[-50, 50,  0], [73, 50, -40], [ 16, 50,  20], [50, 50,  0]],
-         // u=0,v=1                                         u=1,v=1
+         // u=1,v=0                                         u=1,v=1
     ];
     vnf_polyhedron(bezier_vnf(patch,splinesteps=30));
     uv = lerpn(0,1,12);
@@ -1614,12 +1615,12 @@ Both offset surfaces may be extended in the same direction as long as the offset
 
     include <BOSL2/std.scad>
     patch = [
-         // u=0,v=0                                         u=1,v=0
+         // u=0,v=0                                         u=0,v=1
          [[-50,-50,  0], [-16,-50,  20], [ 16,-50, -20], [50,-50,  0]],
          [[-50,-16, 20], [-16,-16,  20], [ 16,-16, -20], [50,-16, 20]],
          [[-50, 16, 20], [-16, 16, -20], [ 16, 16,  20], [50, 16, 20]],
          [[-50, 50,  0], [-16, 50, -20], [ 16, 50,  20], [50, 50,  0]],
-         // u=0,v=1                                         u=1,v=1
+         // u=1,v=0                                         u=1,v=1
     ];
     vnf_polyhedron(bezier_sheet(patch, [0,-10]));
 
@@ -1631,12 +1632,12 @@ Both offset surfaces may be extended in the same direction as long as the offset
 
     include <BOSL2/std.scad>
     patch = [
-         // u=0,v=0                                         u=1,v=0
+         // u=0,v=0                                         u=0,v=1
          [[-50,-50,  0], [-16,-50,  20], [ 16,-50, -20], [50,-50,  0]],
          [[-50,-16, 20], [-16,-16,  20], [ 16,-16, -20], [50,-16, 20]],
          [[-50, 16, 20], [-16, 16, -20], [ 16, 16,  20], [50, 16, 20]],
          [[-50, 50,  0], [-16, 50, -20], [ 16, 50,  20], [50, 50,  0]],
-         // u=0,v=1                                         u=1,v=1
+         // u=1,v=0                                         u=1,v=1
     ];
     color("lime") vnf_polyhedron(bezier_vnf(patch));
     vnf_polyhedron(bezier_sheet(patch, [10,15]));
@@ -1657,7 +1658,12 @@ Both offset surfaces may be extended in the same direction as long as the offset
 
 **Usage:** As function
 
-- vnf = path_sweep(shape, bezier, [splinesteps], [method], [endpoint=], [normal=], [closed=], [twist=], [twist_by_length=], [symmetry=], [scale=], [scale_by_length=], [last_normal=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);
+- vnf = bezier_sweep(shape, bezier, [splinesteps], [method], [endpoint=], [normal=], [closed=], [twist=], [twist_by_length=], [symmetry=], [scale=], [scale_by_length=], [last_normal=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);
+
+**Usage:** With a texture
+
+- bezier_sweep(shape, bezier, texture=, [tex_size=|tex_reps=], [tex_depth=], ...) [ATTACHMENTS];
+- vnf = bezier_sweep(shape, bezier, texture=, [tex_size=|tex_reps=], [tex_depth=], ...);
 
 **Description:** 
 
@@ -1679,6 +1685,7 @@ use [`bezpath_sweep()`](#functionmodule-bezpath_sweep).
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`endpoint`           | Include the final endpoint when sampling the Bezier curve. Default: true
 `normal`             | normal vector for initializing the incremental method, or for setting normals with method="manual".  Default: UP if the path makes an angle lower than 45 degrees to the xy plane, BACK otherwise.
 `closed`             | path is a closed loop.  Default: false
 `twist`              | amount of twist to add in degrees.  For closed sweeps must be a multiple of 360/symmetry.  Default: 0
@@ -1752,7 +1759,7 @@ Anchor Name | Position
 
 <br clear="all" /><br/>
 
-**Example 2:** Using `bezier_curve()` instead produces the correct derivatives at the ends and the swept object mates correctly with the cylinder.
+**Example 2:** Using `bezier_sweep()` instead produces the correct derivatives at the ends and the swept object mates correctly with the cylinder.
 
 <img align="left" alt="bezier\_sweep() Example 2" src="images/beziers/bezier_sweep_2.png" width="480" height="360">
 
@@ -1781,11 +1788,16 @@ Anchor Name | Position
 
 **Usage:** As module
 
-- bezier_sweep(shape, bezier, [splinesteps], [method], [endpoint=], [normal=], [closed=], [twist=], [twist_by_length=], [symmetry=], [scale=], [scale_by_length=], [last_normal=], [caps=], [style=], [convexity=], [anchor=], [cp=], [spin=], [orient=], [atype=]) [ATTACHMENTS];
+- bezpath_sweep(shape, bezpath, [splinesteps], [N], [method], [endpoint=], [normal=], [closed=], [twist=], [twist_by_length=], [symmetry=], [scale=], [scale_by_length=], [last_normal=], [caps=], [style=], [convexity=], [anchor=], [cp=], [spin=], [orient=], [atype=]) [ATTACHMENTS];
 
 **Usage:** As function
 
-- vnf = path_sweep(shape, bezier, [splinesteps], [method], [endpoint=], [normal=], [closed=], [twist=], [twist_by_length=], [symmetry=], [scale=], [scale_by_length=], [last_normal=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);
+- vnf = bezpath_sweep(shape, bezpath, [splinesteps], [N], [method], [endpoint=], [normal=], [closed=], [twist=], [twist_by_length=], [symmetry=], [scale=], [scale_by_length=], [last_normal=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);
+
+**Usage:** With a texture
+
+- bezpath_sweep(shape, bezpath, texture=, [tex_size=|tex_reps=], [tex_depth=], ...) [ATTACHMENTS];
+- vnf = bezpath_sweep(shape, bezpath, texture=, [tex_size=|tex_reps=], [tex_depth=], ...);
 
 **Description:** 
 
@@ -1807,6 +1819,7 @@ For full information about the operation and parameters of `bezpath_sweep` see [
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`endpoint`           | Include the final endpoint when sampling the Bezier path. Default: true
 `normal`             | normal vector for initializing the incremental method, or for setting normals with method="manual".  Default: UP if the path makes an angle lower than 45 degrees to the xy plane, BACK otherwise.
 `closed`             | path is a closed loop.  Default: false
 `twist`              | amount of twist to add in degrees.  For closed sweeps must be a multiple of 360/symmetry.  Default: 0
@@ -1868,11 +1881,11 @@ Anchor Name | Position
 
     include <BOSL2/std.scad>
     bezpath = flatten([
-        bez_begin([0,0,0], UP, 3),
-        bez_tang([0,0,1],UP,8,p=52),
-        bez_end  ([8,9,3], FWD,10)
+        bez_begin([0,0,0], UP, 1),
+        bez_tang([0,0,1],UP, 1, 4),
+        bez_end  ([8,9,8], FWD,10)
     ]);
-    cyl(d=4,h=3,anchor=TOP,$fn=12);
+    cyl(r=2,h=3,anchor=TOP,$fn=12);
     path_sweep(circle(r=2,$fn=12),
             bezpath_curve(bezpath));
 
@@ -1884,11 +1897,11 @@ Anchor Name | Position
 
     include <BOSL2/std.scad>
     bezpath = flatten([
-        bez_begin([0,0,0], UP, 3),
-        bez_tang([0,0,1],UP,8,p=52),
-        bez_end  ([8,9,3], FWD,10)
+        bez_begin([0,0,0], UP, 1),
+        bez_tang([0,0,1],UP, 1, 4),
+        bez_end  ([8,9,8], FWD,10)
     ]);
-    cyl(d=4,h=3,anchor=TOP,$fn=12);
+    cyl(r=2,h=3,anchor=TOP,$fn=12);
     bezpath_sweep(circle(r=2,$fn=12),
                   bezpath);
 
@@ -1909,7 +1922,7 @@ Anchor Name | Position
 
 **Usage:** 
 
-- debug_bezier(bez, [size], [N=]);
+- debug_bezier(bezpath, [width], [N=]);
 
 **Description:** 
 
@@ -1924,8 +1937,8 @@ the bezier degree when it is not a cubic bezier.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`bez`                | the array of points in the bezier.
-`size`               | diameter of the lines drawn.
+`bezpath`            | the array of points in the bezier.
+`width`              | Diameter of the lines drawn.  Default: 1
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------

@@ -27,7 +27,7 @@ To use, add the following lines to the beginning of your file:
 
 **Usage:** 
 
-- slider(l, w, h, [base=], [wall=], [ang=], [$slop=]) [ATTACHMENTS];
+- slider(l, w, h, [base=], [wall=], [ang=], [chamfer=], [$slop=]) [ATTACHMENTS];
 
 **Description:** 
 

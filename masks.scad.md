@@ -319,11 +319,16 @@ calculated and a clipped circle of the specified height and radius is produced.
 
 **Usage:** As module
 
-- mask2d_smooth([mask_angle], [cut=], [joint=], [inset=], [excess=], [flat_top=], [anchor=], [spin=]) [ATTACHMENTS];
+- mask2d_smooth([mask_angle], [cut=], [joint=], [inset=], [excess=], [flat_top=], [k=], [splinesteps=], [anchor=], [spin=]) [ATTACHMENTS];
 
 **Usage:** As function
 
-- path = mask2d_smooth([mask_angle], [cut=], [joint=], [inset=], [excess=], [flat_top=], [anchor=], [spin=]);
+- path = mask2d_smooth([mask_angle], [cut=], [joint=], [inset=], [excess=], [flat_top=], [k=], [splinesteps=], [anchor=], [spin=]);
+
+**Usage:** Specifying height and a scalar joint distance
+
+- mask2d_smooth([mask_angle], joint=, h=|height=, [inset=], [excess=], [flat_top=], [k=], [splinesteps=], [anchor=], [spin=]) [ATTACHMENTS];
+- path = mask2d_smooth([mask_angle], joint=, h=|height=, [inset=], [excess=], [flat_top=], [k=], [splinesteps=], [anchor=], [spin=]);
 
 **Description:** 
 
@@ -364,6 +369,7 @@ the `height` parameter, which determines the length of the other joint so that i
 `joint`              | Joint distance.  IE: How far from the edge the roundover should start.  See [Types of Roundovers](rounding.scad#section-types-of-roundovers).
 `h`                  / `height`             | Mask height excluding inset and excess.  This determines the height of the mask when you want a consistent mask height, no matter what the mask angle.  You must provide a scalar joint value to define the mask width, and you cannot give cut.
 `flat_top`           | If true, the top inset of the mask will be horizontal instead of angled by the mask_angle.  Default: false
+`k`                  | Continuous-curvature smoothness parameter, between 0 and 1. Larger values shorten the transition into the rounding. Default: 0.5
 `splinesteps`        | Numbers of segments to create on the roundover.  Default: 16
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
@@ -497,11 +503,11 @@ the `height` parameter, which determines the length of the other joint so that i
 
 **Usage:** As Module
 
-- mask2d_teardrop(r|d=, [angle], [inset] [mask_angle], [excess], [cut=], [joint=], [h=|height=]) [ATTACHMENTS];
+- mask2d_teardrop(r|d=, [angle], [inset], [mask_angle], [excess], [cut=], [joint=], [h=|height=], [flat_top=]) [ATTACHMENTS];
 
 **Usage:** As Function
 
-- path = mask2d_teardrop(r|d=, [angle], [inset], [mask_angle], [excess], [cut=], [joint=], [h=|height=]);
+- path = mask2d_teardrop(r|d=, [angle], [inset], [mask_angle], [excess], [cut=], [joint=], [h=|height=], [flat_top=]);
 
 **Description:** 
 
@@ -530,7 +536,7 @@ The roundover can be specified by radius, diameter, height, cut, or joint length
 `h`                  / `height`             | Mask height excluding inset and excess.  Given instead of r or d when you want a consistent mask height, no matter what the mask angle.
 `cut`                | Cut distance.  IE: How much of the corner to cut off.  See [Types of Roundovers](rounding.scad#section-types-of-roundovers).
 `joint`              | Joint distance.  IE: How far from the edge the roundover should start.  See [Types of Roundovers](rounding.scad#section-types-of-roundovers).
-`flat_top`           | If true, the top inset of the mask will be horizontal instead of angled by the mask_angle.  Default: true.
+`flat_top`           | If true, the top inset of the mask will be horizontal instead of angled by the mask_angle.  Default: false.
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 
@@ -849,15 +855,22 @@ plane at 90 degrees.
 
 **Usage:** As Module
 
-- mask2d_chamfer(edge, [angle], [inset], [excess]) [ATTACHMENTS];
-- mask2d_chamfer(y=, [angle=], [inset=], [excess=]) [ATTACHMENTS];
-- mask2d_chamfer(x=, [angle=], [inset=], [excess=]) [ATTACHMENTS];
+- mask2d_chamfer(edge, [angle], [inset], [excess], [mask_angle], [flat_top=]) [ATTACHMENTS];
+- mask2d_chamfer(y=, [angle=], [inset=], [excess=], [flat_top=]) [ATTACHMENTS];
+- mask2d_chamfer(x=, [angle=], [inset=], [excess=], [flat_top=]) [ATTACHMENTS];
 
 **Usage:** As Function
 
-- path = mask2d_chamfer(edge, [angle], [inset], [excess]);
-- path = mask2d_chamfer(y=, [angle=], [inset=], [excess=]);
-- path = mask2d_chamfer(x=, [angle=], [inset=], [excess=]);
+- path = mask2d_chamfer(edge, [angle], [inset], [excess], [mask_angle], [flat_top=]);
+- path = mask2d_chamfer(y=, [angle=], [inset=], [excess=], [flat_top=]);
+- path = mask2d_chamfer(x=, [angle=], [inset=], [excess=], [flat_top=]);
+
+**Usage:** Specifying width or vertical height
+
+- mask2d_chamfer(w=|width=, [angle=], [mask_angle=], [inset=], [excess=], [flat_top=]) [ATTACHMENTS];
+- mask2d_chamfer(h=|height=, [angle=], [mask_angle=], [inset=], [excess=], [flat_top=]) [ATTACHMENTS];
+- path = mask2d_chamfer(w=|width=, [angle=], [mask_angle=], [inset=], [excess=], [flat_top=]);
+- path = mask2d_chamfer(h=|height=, [angle=], [mask_angle=], [inset=], [excess=], [flat_top=]);
 
 **Description:** 
 
@@ -876,8 +889,8 @@ of angle.  You can specify any combination of parameters that determines a chamf
 `edge`               | The length of the edge of the chamfer.
 `angle`              | The angle of the chamfer edge, away from vertical.  Default: mask_angle/2.
 `inset`              | Optional amount to inset perpendicular to each edge.  Scalar or 2-vector.  Default: 0
-`mask_angle`         | Number of degrees in the corner angle to mask.  Default: $edge_angle if defined, otherwise 90
 `excess`             | Extra amount of mask shape to creates on the X- and Y- sides of the shape.  Default: 0.01
+`mask_angle`         | Number of degrees in the corner angle to mask.  Default: $edge_angle if defined, otherwise 90
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -885,8 +898,7 @@ of angle.  You can specify any combination of parameters that determines a chamf
 `y`                  | The set-back (joint distance) in the non-x direction of the chamfer.
 `h`                  / `height`             | The height of the chamfer (excluding inset and excess).
 `w`                  / `width`              | The width of the chamfer (excluding inset and excess).
-`quarter_round`      | If true, make a roundover independent of the mask_angle, defined based on a 90 deg angle, with a constant height.  Default: false.
-`flat_top`           | If true, the top inset of the mask will be horizontal instead of angled by the mask_angle.  Default: true.
+`flat_top`           | If true, the top inset of the mask will be horizontal instead of angled by the mask_angle.  Default: false.
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 
@@ -1221,14 +1233,20 @@ If called as a function, returns a 2D path of the outline of the mask shape.
 
 **Usage:** As Module
 
-- mask2d_dovetail(edge, angle, [inset], [shelf], [excess], ...) [ATTACHMENTS];
-- mask2d_dovetail(width=, angle=, [inset=], [shelf=], [excess=], ...) [ATTACHMENTS];
-- mask2d_dovetail(height=, angle=, [inset=], [shelf=], [excess=], ...) [ATTACHMENTS];
-- mask2d_dovetail(width=, height=, [inset=], [shelf=], [excess=], ...) [ATTACHMENTS];
+- mask2d_dovetail(edge, angle, [shelf], [inset], [mask_angle], [excess], [flat_top=], ...) [ATTACHMENTS];
+- mask2d_dovetail(width=, angle=, [inset=], [shelf=], [excess=], [flat_top=], ...) [ATTACHMENTS];
+- mask2d_dovetail(height=, angle=, [inset=], [shelf=], [excess=], [flat_top=], ...) [ATTACHMENTS];
+- mask2d_dovetail(width=, height=, [inset=], [shelf=], [excess=], [flat_top=], ...) [ATTACHMENTS];
 
 **Usage:** As Function
 
-- path = mask2d_dovetail(edge, [angle], [inset], [shelf], [excess]);
+- path = mask2d_dovetail(edge, angle, [shelf], [inset], [mask_angle], [excess], [flat_top=]);
+
+**Usage:** Specifying slope instead of angle
+
+- mask2d_dovetail(edge, slope=, [shelf=], [inset=], [mask_angle=], [excess=], [flat_top=]) [ATTACHMENTS];
+- mask2d_dovetail(width=|height=, slope=, [shelf=], [inset=], [mask_angle=], [excess=], [flat_top=]) [ATTACHMENTS];
+- path = mask2d_dovetail(edge, slope=, [shelf=], [inset=], [mask_angle=], [excess=], [flat_top=]);
 
 **Description:** 
 
@@ -1250,6 +1268,7 @@ If called as a function, returns a 2D path of the outline of the mask shape.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`slope`              | Tangent of the dovetail angle, used instead of angle.
 `width`              | The width of the dovetail (excluding any inset)
 `height`             | The height of the dovetail (excluding any inset or shelf).
 `flat_top`           | If true, the top inset of the mask will be horizontal instead of angled by the mask_angle.  Default: true.
@@ -1458,7 +1477,7 @@ Type     | Argument  | Description
 
 **Usage:** 
 
-- PARENT() face_profile(faces, r|d=, [convexity=]) CHILDREN;
+- PARENT() face_profile(faces, r|d=, [excess=], [convexity=], [axis=]) CHILDREN;
 
 **Description:** 
 
@@ -1479,11 +1498,12 @@ For a step-by-step explanation of masking attachments, see the [Attachments Tuto
 `d`                  | Diameter of corner mask.
 `excess`             | Excess length to extrude the profile to make edge masks.  Default: 0.01
 `convexity`          | Max number of times a line could intersect the perimeter of the mask shape.  Default: 10
+`axis`               | Axis around which to revolve the corner profiles: "X", "Y", or "Z". Defaults to the axis perpendicular to the selected faces when they are parallel; otherwise "Z".
 
 **Side Effects:** 
 
 - Tags the children with "remove" (and hence sets `$tag`) if no tag is already set.
-- `$idx` is set to the index number of each face.
+- `$idx` is set to the index of the edge or corner currently being processed.
 - `$attach_anchor` is set for each edge or corner given, to the `[ANCHOR, POSITION, ORIENT, SPIN]` information for that anchor.
 - `$profile_type` is set to `"edge"` or `"corner"`, depending on what is being masked.
 
@@ -1511,7 +1531,7 @@ For a step-by-step explanation of masking attachments, see the [Attachments Tuto
 
 **Usage:** 
 
-- PARENT() edge_profile([edges], [except], [convexity]) CHILDREN;
+- PARENT() edge_profile([edges], [except], [excess], [convexity=]) CHILDREN;
 
 **Description:** 
 
@@ -1529,6 +1549,9 @@ For a step-by-step explanation of masking attachments, see the [Attachments Tuto
 `edges`              | Edges to mask.  See [Specifying Edges](attachments.scad#subsection-specifying-edges).  Default: All edges.
 `except`             | Edges to explicitly NOT mask.  See [Specifying Edges](attachments.scad#subsection-specifying-edges).  Default: No edges.
 `excess`             | Excess length to extrude the profile to make edge masks.  Default: 0.01
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `convexity`          | Max number of times a line could intersect the perimeter of the mask shape.  Default: 10
 
 **Side Effects:** 
@@ -1591,7 +1614,7 @@ For a step-by-step explanation of masking attachments, see the [Attachments Tuto
 
 **Usage:** 
 
-- PARENT() edge_profile([edges], [except], [convexity=], [flip=], [corner_type=]) CHILDREN;
+- PARENT() edge_profile_asym([edges], [except], [excess=], [size=], [convexity=], [flip=], [corner_type=]) CHILDREN;
 
 **Description:** 
 
@@ -1647,7 +1670,7 @@ may partially work but is **not** the correct way to flip edge profile; it can p
 **Side Effects:** 
 
 - Tags the children with "remove" (and hence sets `$tag`) if no tag is already set.
-- `$idx` is set to the index number of each edge.
+- `$idx` is the index of the current edge in the list of selected edges.
 - `$attach_anchor` is set for each edge given, to the `[ANCHOR, POSITION, ORIENT, SPIN]` information for that anchor.
 - `$profile_type` is set to `"edge"`.
 - `$edge_angle` is set to the inner angle of the current edge.
@@ -1826,7 +1849,7 @@ may partially work but is **not** the correct way to flip edge profile; it can p
 
 **Usage:** 
 
-- PARENT() corner_profile([corners], [except], [r=|d=], [convexity=]) CHILDREN;
+- PARENT() corner_profile([corners], [except], [r=|d=], [convexity=], [axis=]) CHILDREN;
 
 **Description:** 
 
@@ -1976,7 +1999,7 @@ Anchor Name | Position
 
 **Usage:** 
 
-- rounding_edge_mask(l|h=|length=|height=, r|d=, [ang], [excess=], [rounding=|chamfer=], ) [ATTACHMENTS];
+- rounding_edge_mask(l|h=|length=|height=, r|d=, [ang], [excess=], [rounding=|chamfer=]) [ATTACHMENTS];
 - rounding_edge_mask(l|h=|length=|height=, r1=|d1=, r2=|d2=, [ang=], [excess=], [rounding=|chamfer=]) [ATTACHMENTS];
 
 **Description:** 
@@ -2011,7 +2034,7 @@ parameter will add extra length to the mask when you use these settings.
 `d`                  | Diameter of the rounding.
 `d1`                 | Bottom diameter of rounding.
 `d2`                 | Top diameter of rounding.
-`excess`             | Extra size for the mask.  Defaults: 0.1
+`excess`             | Extra size for the mask.  Default: 0.01
 `rounding`           | Radius of roundong along ends.  Default: 0
 `rounding1`          | Radius of rounding along bottom end
 `rounding2`          | Radius of rounding along top end
@@ -2215,7 +2238,7 @@ Anchor Name | Position
 
 **Usage:** 
 
-- teardrop_edge_mask(l|h=|length=|height=, r|d=, [angle], [excess], [anchor], [spin], [orient]) [ATTACHMENTS];
+- teardrop_edge_mask(l|h=|length=|height=, r|d=, [angle], [excess], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2298,7 +2321,7 @@ because it creates a "corner" named anchor that is correctly located to attach t
 object but at the corner point that needs to align with the corner being masked.  If you use [`linear_sweep()`](skin.scad#functionmodule-linear_sweep)
 you will need to adjust for the excess manually, because the FWD+LEFT anchor is at the actual corner of the geometry.
 
-For correct definition of the "corner" anchor this module assumes that the bottom edge is parallel to the Y axis, the bottom and
+For correct definition of the "corner" anchor this module assumes that the bottom edge is parallel to the X axis, the bottom and
 left edges are at the same angle as the corner the mask applies to, and that the mask corner point aligns with the origin.
 
 **Arguments:** 
@@ -2311,7 +2334,10 @@ left edges are at the same angle as the corner the mask applies to, and that the
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `scale`              | Scaling multiplier for the top end of the mask object compared to the bottom.  Default: 1
-`atype`              | Anchor type, either "hull" or "intersect".  Default: "intersect"
+`atype`              | Anchor type, either "hull" or "intersect".  Default: "hull"
+`anchor`             | Translate so the anchor is at the origin. Default: "origin"
+`spin`               | Rotate this many degrees about Z after anchoring. Default: 0
+`orient`             | Vector to rotate top toward after spin. Default: UP
 
 **Anchor Types:** 
 
@@ -2455,7 +2481,7 @@ the mask object should align exactly with the corner to be chamfered.
 
 **Usage:** 
 
-- rounding_corner_mask(r|d, [ang], [excess=], [style=]) [ATTACHMENTS];
+- rounding_corner_mask(r|d=, [ang], [excess=], [style=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2572,7 +2598,7 @@ object should align exactly with the corner to be rounded.
 
 **Usage:** 
 
-- teardrop_corner_mask(r|d=, [angle], [excess], [anchor], [spin], [orient]) [ATTACHMENTS];
+- teardrop_corner_mask(r|d=, [angle], [excess], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2636,7 +2662,7 @@ Makes an apropriate 3D corner rounding mask that keeps within `angle` degrees of
 
 **Usage:** 
 
-- chamfer_cylinder_mask(r|d=, chamfer, [ang], [from_end]) [ATTACHMENTS];
+- chamfer_cylinder_mask(r|d=, chamfer, [ang=], [from_end=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2817,7 +2843,7 @@ cylinder to be rounded.
 
 **Usage:** 
 
-- rounding_hole_mask(r|d, rounding, [excess]) [ATTACHMENTS];
+- rounding_hole_mask(r|d=, rounding, [excess]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2910,7 +2936,7 @@ For a step-by-step explanation of masking attachments, see the [Attachments Tuto
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`edges`              | Faces to mask.  See  [Specifying Faces](attachments.scad#subsection-specifying-faces) for information on specifying faces.  Default: All faces
+`faces`              | Faces to mask.  See  [Specifying Faces](attachments.scad#subsection-specifying-faces) for information on specifying faces.  Default: All faces
 
 **Side Effects:** 
 

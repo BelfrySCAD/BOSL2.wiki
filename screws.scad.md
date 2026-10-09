@@ -134,7 +134,8 @@ as marked in the first column.
 |X| |"cheese"        | slot, phillips, torx |
 
 The drive size is specified appropriately for the drive type: drive number for phillips or torx,
-and recess width in mm or inches (as appropriate) for hex.  Drive size is determined automatically
+and recess width in millimeters for hex or slot drives, regardless of the screw system.
+Specify inch-sized recesses explicitly: `1/8*INCH`. Drive size is determined automatically
 from the screw size, but by passing the `drive_size=` argument you can override the default, or
 in cases where no default exists you can specify it.  Flat head screws have variations such as 100 degree
 angle for UTS, or undercut heads.  You can also request a "sharp" screw which will set the screw diameter
@@ -252,6 +253,8 @@ Various anchor types refer to different parts of the screw, some of which are la
 end and tip respectively, and CENTER is the midpoint of the whole screw, including the head.  The
 "head" anchor refers to the head alone.  Both of these anchor types refer to the bounding
 cylinder for the specified screw part, except for hex heads, which anchor to a hexagonal prism.
+Named anchors are axial reference points and all point in the native +Z direction.  Shank and
+thread anchors follow the nominal division specified by `thread_len`, even when threading is disabled.
 
 **Figure 2.1.1:** 
 
@@ -271,8 +274,8 @@ cylinder for the specified screw part, except for hex heads, which anchor to a h
 -------------------- | ------------
 `length`             / `l`                  | length of screw (in mm)
 `thread`             | thread type or specification. See [screw pitch](#subsection-standard-screw-pitch). Default: "coarse"
-`drive_size`         | size of drive recess to override computed value
-`thread_len`         | length of threaded portion of screw (in mm), for making partly threaded screws.  Default: fully threaded
+`drive_size`         | drive number for Phillips or Torx, or recess width in millimeters for hex or slot drives. Specify inch-sized recesses explicitly: `1/8*INCH`.
+`thread_len`         | length of threaded portion of screw (in mm), no greater than the available shaft length. Default: fully threaded
 `details`            | toggle some details in rendering.  Default: true
 `tolerance`          | screw tolerance.  Determines actual screw thread geometry based on nominal sizing.  See [tolerance](#subsection-tolerance). Default is "2A" for UTS and "6g" for ISO.
 `undersize`          | amount to decrease screw diameter, a scalar to apply to all parts, or a 2-vector to control shaft and head.  Replaces rather than adding to the head_oversize value in a screw specification.
@@ -300,7 +303,7 @@ Anchor Type | What it is
 screw | the entire screw (default)
 head | screw head (invalid for headless screws)
 shaft | screw shaft
-shank | unthreaded section of shaft (invalid if screw is fully threaded)
+shank | unthreaded section of shaft (invalid when the shank length is zero)
 threads | threaded section of screw
 
 **Named Anchors:** 
@@ -316,12 +319,12 @@ Anchor Name | Position
 "shaft_top" | top of shaft
 "shaft_bot" | bottom of shaft
 "shaft_center" | center of shaft
-"shank_top" | top of shank (invalid if screw is fully threaded)
-"shank_bot" | bottom of shank (invalid if screw is fully threaded)
-"shank_center" | center of shank (invalid if screw is fully threaded)
-"threads_top" | top of threaded portion of screw (invalid if thread_len=0)
-"threads_bot" | bottom of threaded portion of screw (invalid if thread_len=0)
-"threads_center" | center of threaded portion of screw (invalid if thread_len=0)
+"shank_top" | top of shank (invalid when the shank length is zero)
+"shank_bot" | bottom of shank (invalid when the shank length is zero)
+"shank_center" | center of shank (invalid when the shank length is zero)
+"threads_top" | top of threaded portion of screw (shaft bottom if thread_len=0)
+"threads_bot" | bottom of threaded portion of screw (shaft bottom if thread_len=0)
+"threads_center" | center of threaded portion of screw (shaft bottom if thread_len=0)
 
 **Example 1:** Selected UTS (English) screws
 
@@ -563,7 +566,7 @@ Anchor Name | Position
 
 **Usage:** 
 
-- screw_hole([spec], [head], [thread=], [length=|l=], [oversize=], [hole_oversize=], [teardrop=], [head_oversize], [tolerance=], [$slop=], [blunt_start=], [anchor=], [atype=], [orient=], [spin=]) [ATTACHMENTS];
+- screw_hole([spec], [head], [thread=], [length=|l=], [oversize=], [hole_oversize=], [teardrop=], [head_oversize=], [tolerance=], [$slop=], [blunt_start=], [anchor=], [atype=], [orient=], [spin=], [counterbore=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -596,8 +599,16 @@ For 3d printing circular holes can be problematic.  One solution is to use octag
 can be accomplished by setting `teardrop=true`.  The point of the teardrop will point in the Y direction (BACK) so you will need to ensure that you orient it
 correctly in your final model.
 
-Anchoring for screw_hole() is the same as anchoring for [`screw()`](#module-screw), with all the same anchor types and named anchors.  If you specify a counterbore it is treated as
-the "head", or in the case of flat heads, it becomes part of the head.  If you make a teardrop hole the point is ignored for purposes of anchoring.
+Anchoring follows [`screw()`](#module-screw). The "screw" anchor type and named "top", "bot", and "center" anchors
+describe the entire hole mask, including the counterbore. The "head" anchor type includes the
+counterbore, but for flat heads the named "head_top", "head_bot", and "head_center" anchors describe
+only the countersunk head recess below it. For other heads, these named anchors describe the
+counterbore that replaces the head recess. Teardrop extensions are ignored for anchoring.
+
+All named anchors point in the native +Z direction. Shank and thread anchors follow the
+division specified by `thread_len`, even for an unthreaded hole. Shank anchors are unavailable when
+the shank length is zero. With `thread_len=0`, all thread anchors coincide at the shaft bottom.
+For headless holes, all head anchors coincide at the shaft top.
 
 **Arguments:** 
 
@@ -639,28 +650,28 @@ Anchor Type | What it is
 screw | the entire screw (default)
 head | screw head (invalid for headless screws)
 shaft | screw shaft
-shank | unthreaded section of shaft (invalid if screw is fully threaded)
+shank | unthreaded section of shaft (invalid when the shank length is zero)
 threads | threaded section of screw
 
 **Named Anchors:** 
 
 Anchor Name | Position
 ----------- | --------
-"top" | top of screw
-"bot" | bottom of screw
-"center" | center of screw
-"head_top" | top of head (invalid for headless screws)
-"head_bot" | bottom of head (invalid for headless screws)
-"head_center" | center of head (invalid for headless screws)
+"top" | top of the entire hole mask
+"bot" | bottom of the entire hole mask
+"center" | axial midpoint of the entire hole mask
+"head_top" | top of head (shaft top for headless screws)
+"head_bot" | bottom of head (shaft top for headless screws)
+"head_center" | center of head (shaft top for headless screws)
 "shaft_top" | top of shaft
 "shaft_bot" | bottom of shaft
 "shaft_center" | center of shaft
-"shank_top" | top of shank (invalid if screw is fully threaded)
-"shank_bot" | bottom of shank (invalid if screw is fully threaded)
-"shank_center" | center of shank (invalid if screw is fully threaded)
-"threads_top" | top of threaded portion of screw (invalid if thread_len=0)
-"threads_bot" | bottom of threaded portion of screw (invalid if thread_len=0)
-"threads_center" | center of threaded portion of screw (invalid if thread_len=0)
+"shank_top" | top of shank (invalid when the shank length is zero)
+"shank_bot" | bottom of shank (invalid when the shank length is zero)
+"shank_center" | center of shank (invalid when the shank length is zero)
+"threads_top" | top of threaded portion of screw (shaft bottom if thread_len=0)
+"threads_bot" | bottom of threaded portion of screw (shaft bottom if thread_len=0)
+"threads_center" | center of threaded portion of screw (shaft bottom if thread_len=0)
 
 **Example 1:** Counterbored clearance hole
 
@@ -714,7 +725,7 @@ Anchor Name | Position
 
 **Usage:** 
 
-- shoulder_screw(s, d, length, [head=], [thread_len=], [tolerance=], [head_size=], [drive=], [drive_size=], [thread=], [undersize=], [shaft_undersize=], [head_undersize=], [shoulder_undersize=],[atype=],[anchor=],[orient=],[spin=]) [ATTACHMENTS];
+- shoulder_screw(spec, d, length, [head=], [thread_len=], [tolerance=], [head_size=], [drive=], [drive_size=], [thread=], [undersize=], [shaft_undersize=], [head_undersize=], [shoulder_undersize=],[atype=],[anchor=],[orient=],[spin=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -742,19 +753,30 @@ refering to parts of the shoulder.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`s`                  | screw system to use, case insensitive, either "ISO", "UTS", "english" or "metric", or a screw name or specification.  See [screw naming](#subsection-screw-naming).
+`spec`               | screw system to use, case insensitive, either "ISO", "UTS", "english" or "metric", or a screw name or specification.  See [screw naming](#subsection-screw-naming).
 `d`                  | nominal shoulder diameter in mm for ISO or inches for UTS
 `length`             | length of the shoulder (in mm)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`head`               | head type. See [screw heads](#subsection-screw-heads). Default: "socket"
 `thread_len`         | length of threads
 `tolerance`          | screw tolerance.  Determines actual screw thread geometry based on nominal sizing.  See [tolerance](#subsection-tolerance). Default is "2A" for UTS and "6g" for ISO.
 `drive`              | drive type.  See [screw heads](#subsection-screw-heads) set to "none" for no drive.  Default: "hex"
-`drive_size`         | size of the drive recess
+`drive_size`         | drive number for Phillips or Torx, or recess width in millimeters for hex or slot drives. Specify inch-sized recesses explicitly: `1/8*INCH`.
 `thread`             | thread type or specification. See [screw pitch](#subsection-standard-screw-pitch). Default: "coarse"
-`spec`               | screw specification to define the thread size
 `head_size`          | scalar or vector to give width or [width, height].  If you only give width, height is computed using a formula for socket heads.  For flat head screws the second value in the vector is the sharp size; if you don't give it then the sharp size will be 12% more than the given size
+`undersize`          | amount to decrease shaft and head diameters, in millimeters; a scalar or a 2-vector.
+`shaft_undersize`    | amount to decrease the threaded shaft diameter, in millimeters.
+`head_undersize`     | amount to decrease the head diameter, in millimeters.
+`shoulder_undersize` | additional amount to decrease the shoulder diameter, in millimeters. Default: 0
+`blunt_start`        | If true, use blunt start threads at both ends. Default: true
+`blunt_start1`       | Use blunt start threads at the bottom end.
+`blunt_start2`       | Use blunt start threads at the top end.
+`atype`              | Anchor type. See [`screw()`](#module-screw); also accepts "shoulder". Default: "screw"
+`anchor`             | Translate so anchor point is at origin (0,0,0). See [anchor](attachments.scad#subsection-anchor). Default: `BOTTOM`
+`spin`               | Rotate this many degrees around the Z axis after anchor. See [spin](attachments.scad#subsection-spin). Default: 0
+`orient`             | Vector to rotate top toward, after spin. See [orient](attachments.scad#subsection-orient). Default: `UP`
 
 **Side Effects:** 
 
@@ -777,18 +799,18 @@ Anchor Name | Position
 "top" | top of screw
 "bot" | bottom of screw
 "center" | center of screw
-"head_top" | top of head (invalid for headless screws)
-"head_bot" | bottom of head (invalid for headless screws)
-"head_center" | center of head (invalid for headless screws)
+"head_top" | top of head (shaft top for headless screws)
+"head_bot" | bottom of head (shaft top for headless screws)
+"head_center" | center of head (shaft top for headless screws)
 "shoulder_top" | top of shoulder
 "shoulder_bot" | bottom of shoulder
 "shoulder_center" | center of shoulder
 "shaft_top" | top of shaft
 "shaft_bot" | bottom of shaft
 "shaft_center" | center of shaft
-"threads_top" | top of threaded portion of screw (invalid if thread_len=0)
-"threads_bot" | bottom of threaded portion of screw (invalid if thread_len=0)
-"threads_center" | center of threaded portion of screw (invalid if thread_len=0)
+"threads_top" | top of threaded portion of screw (shaft bottom if thread_len=0)
+"threads_bot" | bottom of threaded portion of screw (shaft bottom if thread_len=0)
+"threads_center" | center of threaded portion of screw (shaft bottom if thread_len=0)
 
 **Example 1:** ISO shoulder screw
 
@@ -882,7 +904,7 @@ Anchor Name | Position
 
 **Usage:** 
 
-- screw_head(screw_info, [details],[counterbore],[flat_height],[teardrop],[internal])
+- screw_head(screw_info, [details=], [counterbore=], [flat_height=], [teardrop=], [slop=]);
 
 **Description:** 
 
@@ -921,7 +943,7 @@ Other heads appear sitting on the xy plane.
 
 **Usage:** 
 
-- nut([spec], [shape], [thickness], [nutwidth], [thread=], [tolerance=], [hole_oversize=], [bevel=], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
+- nut([spec], [shape], [thickness], [nutwidth=], [thread=], [tolerance=], [hole_oversize=], [bevel=], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -933,7 +955,7 @@ a square nut.
 
 By default all nuts have the internal holes beveled and hex nuts have their corners beveled.  Square nuts get no outside bevel by default.
 ASME specifies that small square nuts should not be beveled, and many square nuts are beveled only on one side.   The bevel angle, specified with bevang,
-gives the angle for the bevel.  The default of 15 is shallow and may not be printable.  Internal hole are beveled at 45 deg by the depth of one thread.
+gives the angle for the bevel.  The default of 15 is shallow and may not be printable.  Internal bevels are sized from the thread depth and limited by nut thickness and wall. See [`generic_threaded_nut()`](threading.scad#module-generic_threaded_nut).
 
 The tolerance determines the actual thread sizing based on the nominal size in accordance with standards.
 The $slop parameter determines extra gaps left to account for printing overextrusion.  It defaults to 0.
@@ -951,19 +973,19 @@ The $slop parameter determines extra gaps left to account for printing overextru
 `nutwidth`           | width of nut (overrides table values)
 `thread`             | thread type or specification. See [screw pitch](#subsection-standard-screw-pitch). Default: "coarse"
 `hole_oversize`      | amount to increase hole diameter.  Default: 0
-`bevel`              | if true, bevel the outside of the nut.  Default: true for hex nuts, false for square nuts
-`bevel1`             | if true, bevel the outside of the nut bottom.
-`bevel2`             | if true, bevel the outside of the nut top.
+`bevel`              | Outside nut bevel: true for automatic size, a nonnegative number for radial inset in mm, or false for no bevel. See [`generic_threaded_nut()`](threading.scad#module-generic_threaded_nut). Default: true for hex nuts, false for square nuts
+`bevel1`             | Bottom outside bevel; accepts the same values as bevel and overrides it.
+`bevel2`             | Top outside bevel; accepts the same values as bevel and overrides it.
 `bevang`             | set the angle for the outside nut bevel.  Default: 15
-`ibevel`             | if true, bevel the inside (the hole).   Default: true
-`ibevel1`            | if true bevel the inside, bottom end.
-`ibevel2`            | if true bevel the inside, top end.
+`ibevel`             | Inside bevel: true for automatic size, a number for size in mm, false for none, or "reverse" for an inverted automatic bevel. See [`generic_threaded_nut()`](threading.scad#module-generic_threaded_nut). Default: true
+`ibevel1`            | Bottom inside bevel; accepts the same values as ibevel and overrides it.
+`ibevel2`            | Top inside bevel; accepts the same values as ibevel and overrides it.
 `blunt_start`        | If true apply truncated blunt start threads at both ends.  Default: true
 `blunt_start1`       | If true apply truncated blunt start threads bottom end.
 `blunt_start2`       | If true apply truncated blunt start threads top end.
 `tolerance`          | nut tolerance.  Determines actual nut thread geometry based on nominal sizing.  See [tolerance](#subsection-tolerance). Default is "2B" for UTS and "6H" for ISO.
 `$slop`              | extra space left to account for printing over-extrusion.  Default: 0
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top towards, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -1193,7 +1215,7 @@ The trap will have a default tag of "remove" if no other tag is in force.
 
 **Usage:** 
 
-- nut_trap_inline(length|l|heigth|h, [spec], [shape], [$slop=], [anchor=], [orient=], [spin=]) [ATTACHMENTS];
+- nut_trap_inline(length|l|height|h, [spec], [shape], [$slop=], [anchor=], [orient=], [spin=], [nutwidth=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1214,6 +1236,7 @@ the screw dimensions.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`nutwidth`           | width of the nut in millimeters. Default: determined from the specification
 `$slop`              | extra space left to account for printing over-extrusion.  Default: 0
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `TOP`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
@@ -1312,15 +1335,15 @@ the screw dimensions.
 
 **Usage:** 
 
-- info = screw_info(name, [head], [drive], [thread=], [drive_size=], [oversize=], [head_oversize=])
+- info = screw_info(name, [head], [drive], [thread=], [drive_size=], [shaft_oversize=], [head_oversize=]);
 
 **Description:** 
 
 Look up screw characteristics for the specified screw type.
 See [screw and nut parameters](#section-screw-and-nut-parameters) for details on the parameters that define a screw.
 
-The `oversize=` parameter adds the specified amount to the screw and head diameter to make an
-oversized screw.  Does not affect length, thread pitch or head height.
+The `shaft_oversize` and `head_oversize` parameters specify increases to the shaft and head
+diameters, respectively. They do not affect length, thread pitch, or head height.
 
 Note that flat head screws are defined by two different diameters, the theoretical maximum diameter, "head_size_sharp"
 and the actual diameter, "head_size".  The screw form is defined using the theoretical maximum, which gives
@@ -1333,28 +1356,29 @@ sharp circular edge at the top of the screw.  Real screws have a flat chamfer ar
 <br clear="all" />
 
 
-The output is a [struct](structs.scad) with the following fields:
+The output is a [struct](structs.scad). Head and drive fields depend on the selected geometry;
+fields marked optional are present only when supplied or added by a creating module.
 
 Field              | What it is
 ------------------ | ---------------
 "type"           | Always set to "screw_info"
 "system"         | Either `"UTS"` or `"ISO"` (used for correct tolerance computation).
-"origin"         | Module that generated the structure
+"origin"         | Creating module (optional; absent from direct calls).
 "name"           | Screw name used to make the structure
 "diameter"       | The nominal diameter of the screw shaft in mm.
 "pitch"          | The thread pitch in mm.  (0 for no threads)
 "head"           | The type of head (a string)
-"head_size"      | Size of the head (usually diameter) in mm.
-"head_size_sharp"| Theoretical head diameter for a flat head screw if it is made with sharp edges (or for countersinks)
-"head_angle"     | Countersink angle for flat heads.
-"head_height"    | Height of the head beyond the screw's nominal length.  The screw's total length is "length" + "head_height".  For flat heads "head_height" is zero, because they do not extend the screw.
+"head_size"      | Head diameter, or flat-to-flat width for a hex head, in mm.  Absent for headless screws.
+"head_size_sharp"| Theoretical sharp head diameter in mm (flat heads only).
+"head_angle"     | Included countersink angle (flat heads only).
+"head_height"    | For non-flat heads: Head height beyond the nominal screw length (in mm). For flat heads, optional ovveride to the natural geometry used to produced undercut or custom heads.
 "drive"          | The drive type (`"phillips"`, `"torx"`, `"slot"`, `"hex"`, `"none"`)
-"drive_size"     | The drive size, either a drive number (phillips, torx) or a dimension in mm (hex, slot).
-"drive_depth"    | Depth of the drive recess.
-"length"         | Length of the screw in mm measured in the customary fashion.  For flat head screws the total length and for other screws, the length from the bottom of the head to the screw tip.
-"thread_len"     | Length of threaded portion of screw in mm
-"shaft_oversize"| Amount to oversize the threads
-"head_oversize"   | Amount to oversize the head
+"drive_size"     | Drive number (Phillips or Torx) or recess width in mm (hex or slot); present when a size is known or supplied.
+"drive_depth"    | Drive recess depth in mm, when supplied by the selected drive data.
+"length"         | Optional nominal length in mm: total length for flat heads, otherwise from the head underside to the screw tip.
+"thread_len"     | Optional threaded-section length in mm, added when specified to a creating module.
+"shaft_oversize"| Optional shaft-diameter increase in mm; zero when absent.
+"head_oversize"   | Optional head-diameter increase in mm; zero when absent.
 
 If you want to define a custom drive for a screw you will need to provide the drive size and drive depth.
 
@@ -1369,7 +1393,7 @@ If you want to define a custom drive for a screw you will need to provide the dr
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `thread`             | thread type or specification. See [screw pitch](#subsection-standard-screw-pitch). Default: "coarse"
-`drive_size`         | size of drive recess to override computed value
+`drive_size`         | drive number for Phillips or Torx, or recess width in millimeters for hex or slot drives. Specify inch-sized recesses explicitly: `1/8*INCH`.
 `shaft_oversize`     | amount to increase screw diameter for clearance holes.  Default: 0
 `head_oversize`      | amount to increase head diameter for countersink holes.  Default: 0
 
@@ -1401,7 +1425,7 @@ Field              | What it is
 ------------------ | ---------------
 "type"           | Always set to "nut_info"
 "system"         | Either `"UTS"` or `"ISO"` (used for correct tolerance computation).
-"origin"         | Module that created the structure
+"origin"         | Creating module (optional; absent from direct calls).
 "name"           | Name used to specify threading, such as "M6" or "#8"
 "diameter"       | The nominal diameter of the screw hole in mm.
 "pitch"          | The thread pitch in mm.  (0 for no threads)
@@ -1443,6 +1467,10 @@ Field              | What it is
 Determines actual thread geometry for a given screw with specified tolerance and nominal size.  See [tolerance](#subsection-tolerance) for
 information on tolerances.  If tolerance is omitted the default is used.  If tolerance
 is "none" or 0 then return the nominal thread geometry.  When `internal=true` the nut tolerance is used.
+
+ISO tolerance calculations support diameters from 0.99 to 300 mm; internal-thread calculations
+require pitch of at least 0.2 mm. These limits do not apply to nominal geometry requested with
+tolerance=0 or "none". UTS tolerance classes must agree with `internal`: A for external, B for internal.
 
 The return value is a structure with the following fields:
 - pitch: the thread pitch

@@ -75,7 +75,12 @@ merge the various VNFs to get the completed polyhedron vertex list and faces.
 **Usage:** 
 
 - vnf = vnf_vertex_array(points, [caps=], [cap1=], [cap2=], [style=], [reverse=], [col_wrap=], [row_wrap=], [triangulate=]);
-- vnf_vertex_array(points, [caps=], [cap1=], [cap2=], [style=], [reverse=], [col_wrap=], [row_wrap=], [triangulate=],...) [ATTACHMENTS];
+- vnf_vertex_array(points, [caps=], [cap1=], [cap2=], [style=], [reverse=], [col_wrap=], [row_wrap=], [triangulate=], [convexity=], ...) [ATTACHMENTS];
+
+**Usage:** With a texture
+
+- vnf = vnf_vertex_array(points, texture=, [tex_size=|tex_reps=], [tex_depth=], ...);
+- vnf_vertex_array(points, texture=, [tex_size=|tex_reps=], [tex_depth=], [convexity=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -138,7 +143,7 @@ You can set `return_edges=true` to return the paths of the four edges of the out
 is `[vnf,edgelist]` where edgelist is [left (column 0 of points), right (last column of points), top (points[0]), bottom (last(points)]. If a given
 edge does not exist then it will be the empty list in the output.  An edge only exists it is not capped and not wrapped.  The main
 need for this feature is when you have added a texture and need a way to interface the shape with something else.  In this case you cannot
-easily determine the edges yourself from the input point list. edges are not easily
+easily determine the edges yourself from the input point list. A single-row or single-column input returns an empty VNF and four empty edge lists.
 
 **Arguments:** 
 
@@ -148,15 +153,15 @@ easily determine the edges yourself from the input point list. edges are not eas
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`caps`               | If true, add endcap faces to the first **and** last rows.
-`cap1`               | If true, add an endcap face to the first row.
-`cap2`               | If true, add an endcap face to the last row.
-`col_wrap`           | If true, add faces to connect the last column to the first.
-`row_wrap`           | If true, add faces to connect the last row to the first.
-`reverse`            | If true, reverse all face normals.
-`style`              | The style of subdividing the quads into faces.  Valid options are "default", "alt", "flip1", "flip2",  "min_edge", "min_area", "quincunx", "convex" and "concave".
+`caps`               | If true, add endcap faces to the first **and** last rows. Default: false
+`cap1`               | If true, add an endcap face to the first row. Default: caps
+`cap2`               | If true, add an endcap face to the last row. Default: caps
+`col_wrap`           | If true, add faces to connect the last column to the first. Default: false
+`row_wrap`           | If true, add faces to connect the last row to the first. Default: false
+`reverse`            | If true, reverse all face normals. Default: false
+`style`              | The style of subdividing the quads into faces.  Valid styles are listed above. Default: "default"
 `triangulate`        | If true, triangulates endcaps to resolve possible CGAL issues.  This can be an expensive operation if the endcaps are complex.  Default: false
-`convexity`          | (module) Max number of times a line could intersect a wall of the shape.
+`convexity`          | (module) Max number of times a line could intersect a wall of the shape. Default: 4
 `texture`            | A texture name string, or a rectangular array of scalar height values (0.0 to 1.0), or a VNF tile that defines the texture to apply to vertical surfaces.  See [`texture()`](skin.scad#function-texture) for what named textures are supported.
 `tex_size`           | An optional 2D target size for the textures at `points[0][0]`.  Actual texture sizes are scaled somewhat to evenly fit the available surface.
 `tex_reps`           | If given instead of tex_size, a 2-vector giving the number of texture tile repetitions in the horizontal and vertical directions.
@@ -171,7 +176,7 @@ easily determine the edges yourself from the input point list. edges are not eas
 `sidecap2`           | set sidecap only for the `points[][max]` edge of the output
 `tex_scaling`        | set to "const" to disable grid size vertical scaling of the texture.  Default: "default"
 `normals`            | array of normal vectors to each point in the point array for more accurate texture height calculation
-`return_edges`       | if true return [vnf,edgelist] where edgelist is the paths of four edges, [left (column 0 of points), right (last column of points), top (points[0]), bottom (last(points)].  Default: false
+`return_edges`       | (function only) if true return [vnf,edgelist] where edgelist is the paths of four edges, [left (column 0 of points), right (last column of points), top (points[0]), bottom (last(points)].  Default: false
 `cp`                 | (module) Centerpoint for determining intersection anchors or centering the shape.  Determines the base of the anchor vector.  Can be "centroid", "mean", "box" or a 3D point.  Default: "centroid"
 `anchor`             | (module) Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `"origin"`
 `spin`               | (module) Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
@@ -718,7 +723,7 @@ Anchor Name | Position
 **Usage:** 
 
 - vnf = vnf_tri_array(points, [caps=], [cap1=], [cap2=], [reverse=], [col_wrap=], [row_wrap=], [limit_bunching=])
-- vnf_tri_array(points, [caps=], [cap1=], [cap2=], [reverse=], [col_wrap=], [row_wrap=], [limit_bunching=],...) [ATTACHMENTS];
+- vnf_tri_array(points, [caps=], [cap1=], [cap2=], [reverse=], [col_wrap=], [row_wrap=], [limit_bunching=], [convexity=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -754,14 +759,14 @@ duplicated vertices using `vnf_merge_points()`.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`caps`               | If true, add endcap faces to the first **and** last rows.
-`cap1`               | If true, add an endcap face to the first row.
-`cap2`               | If true, add an endcap face to the last row.
-`col_wrap`           | If true, add faces to connect the last column to the first.
-`row_wrap`           | If true, add faces to connect the last row to the first.
-`reverse`            | If true, reverse all face normals.
-`limit_buncthing`    | If true, when triangulating between two rows of unequal length, then limit the number of additional triangles that would normally share a vertex. Ignored when the two row lengths are equal. If false, a vertex can be shared by unlimited triangles. Default: true
-`convexity`          | (module) Max number of times a line could intersect a wall of the shape.
+`caps`               | If true, add endcap faces to the first **and** last rows. Default: false
+`cap1`               | If true, add an endcap face to the first row. Default: caps
+`cap2`               | If true, add an endcap face to the last row. Default: caps
+`col_wrap`           | If true, add faces to connect the last column to the first. Default: false
+`row_wrap`           | If true, add faces to connect the last row to the first. Default: false
+`reverse`            | If true, reverse all face normals. Default: false
+`limit_bunching`     | If true, when triangulating between two rows of unequal length, then limit the number of additional triangles that would normally share a vertex. Ignored when the two row lengths are equal. If false, a vertex can be shared by unlimited triangles. Default: true
+`convexity`          | (module) Max number of times a line could intersect a wall of the shape. Default: 2
 `cp`                 | (module) Centerpoint for determining intersection anchors or centering the shape.  Determines the base of the anchor vector.  Can be "centroid", "mean", "box" or a 3D point.  Default: "centroid"
 `anchor`             | (module) Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `"origin"`
 `spin`               | (module) Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
@@ -1010,7 +1015,7 @@ then join them into a cube with a point.
 
 **Usage:** 
 
-- vnf = vnf_from_polygons(polygons, [eps]);
+- vnf = vnf_from_polygons(polygons, [fast], [eps]);
 
 **Description:** 
 
@@ -1062,11 +1067,11 @@ about 10x for pentagons; the checks can be disabled by setting fast=true.
 
 **Usage:** 
 
-- vnf = vnf_from_region(region, [transform], [reverse]);
+- vnf = vnf_from_region(region, [transform], [reverse], [triangulate=]);
 
 **Description:** 
 
-Given a (two-dimensional) region, applies the given transformation matrix to it and makes a (three-dimensional) triangulated VNF of
+Given a (two-dimensional) region, applies the given transformation matrix to it and makes a (three-dimensional) VNF of
 faces for that region, reversed if desired.
 
 **Arguments:** 
@@ -1076,6 +1081,10 @@ faces for that region, reversed if desired.
 `region`             | The region to convert to a VNF.
 `transform`          | If given, a transformation matrix to apply to the faces generated from the region. Default: No transformation applied.
 `reverse`            | If true, reverse the normals of the faces generated from the region. An untransformed region has face normals pointing `UP`. Default: false
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`triangulate`        | Triangulate the region faces. Default: true
 
 **Example 1:** 
 
@@ -1123,6 +1132,10 @@ Returns true if the given value looks like a VNF structure.
 
 **See Also:** [is\_vnf()](#function-is_vnf), [vnf\_vertices()](#function-vnf_vertices), [vnf\_faces()](#function-vnf_faces)
 
+**Usage:** 
+
+- bool = is_vnf_list(x);
+
 **Description:** 
 
 Returns true if the given value looks passingly like a list of VNF structures.
@@ -1137,6 +1150,10 @@ Returns true if the given value looks passingly like a list of VNF structures.
 
 **See Also:** [is\_vnf()](#function-is_vnf), [is\_vnf\_list()](#function-is_vnf_list), [vnf\_faces()](#function-vnf_faces)
 
+**Usage:** 
+
+- vertices = vnf_vertices(vnf);
+
 **Description:** 
 
 Given a VNF structure, returns the list of vertex points.
@@ -1150,6 +1167,10 @@ Given a VNF structure, returns the list of vertex points.
 **Topics:** [VNF Manipulation](Topics#vnf-manipulation)
 
 **See Also:** [is\_vnf()](#function-is_vnf), [is\_vnf\_list()](#function-is_vnf_list), [vnf\_vertices()](#function-vnf_vertices)
+
+**Usage:** 
+
+- faces = vnf_faces(vnf);
 
 **Description:** 
 
@@ -1388,8 +1409,8 @@ applying a nonlinear transformation to its vertex set.
 
 **Usage:** 
 
-- vnf_polyhedron(vnf) [ATTACHMENTS];
-- vnf_polyhedron([VNF, VNF, VNF, ...]) [ATTACHMENTS];
+- vnf_polyhedron(vnf, [convexity=]) [ATTACHMENTS];
+- vnf_polyhedron([VNF, VNF, VNF, ...], [convexity=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1898,7 +1919,7 @@ avoid this situation.  The 1:1
 radius is where the curved length of the bent VNF matches the length of the original VNF.  If the
 `r` or `d` arguments are given, then they specify the 1:1 radius or diameter.  If they are
 not given, then the 1:1 radius is defined by the distance of the furthest vertex in the
-original VNF from the Z=0 plane.  You can adjust the granularity of the bend using the standard
+original VNF from the Y=0 plane for axis="Z", or the Z=0 plane for axis="X" or "Y". You can adjust the granularity of the bend using the standard
 `$fa`, `$fs`, and `$fn` variables.
 
 **Arguments:** 
@@ -2030,7 +2051,7 @@ original VNF from the Z=0 plane.  You can adjust the granularity of the bend usi
 
 **Usage:** (as a function)
 
-- vnf_hull = hull_vnf(vnf);
+- hull_vnf = vnf_hull(vnf);
 
 **Usage:** (as a module)
 
@@ -2054,7 +2075,7 @@ it calls [`hull_points()`](geometry.scad#module-hull_points) and passes the `fas
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`region`             | region or path listing points to compute the hull from.
+`vnf`                | VNF or list of 3D points to compute the hull from.
 `fast`               | (module only) if input is a point list (not a VNF) use a fasterer cheat that may handle more points, but could emit warnings.  Ignored if input is a VNF.  Default: false.
 
 **Example 1:** Input is a VNF
@@ -2182,7 +2203,7 @@ the output consists of indices into the VNF vertex list, which enables you to as
 
 **Usage:** 
 
-- newvnf = vnf(vnf, delta, [merge=]);
+- newvnf = vnf_small_offset(vnf, delta, [merge=]);
 
 **Description:** 
 
@@ -2203,7 +2224,7 @@ be incorrect or invalid.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`vnf`                | vnf to offset
+`vnf`                | vnf to offset. Unreferenced vertices are preserved at their original positions.
 `delta`              | distance of offset, positive to offset out, negative to offset in
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -2368,7 +2389,7 @@ result of running on a VNF with duplicate points is likely to be incorrect or in
 
 **Usage:** 
 
-- debug_vnf(vnfs, [faces=], [vertices=], [opacity=], [size=], [convexity=], [filter=]);
+- debug_vnf(vnf, [faces=], [vertices=], [opacity=], [size=], [convexity=], [filter=]);
 
 **Description:** 
 

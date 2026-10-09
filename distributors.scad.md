@@ -776,24 +776,24 @@ Line endpoints, Spacing distance | `line_copies(p1=[10,10], p2=[60,-10], spacing
 
 **Usage:** 
 
-- grid_copies(spacing, size=, [stagger=], [inside=], [axes=]) CHILDREN;
-- grid_copies(n=, size=, [stagger=], [inside=], [axes=]) CHILDREN;
-- grid_copies(spacing, [n], [stagger=], [inside=], [axes=]) CHILDREN;
-- grid_copies(n=, inside=, [stagger=], [axes=]) CHILDREN;
+- grid_copies(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;
+- grid_copies(n=, size=, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;
+- grid_copies(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;
+- grid_copies(n=, inside=, [nonzero=], [stagger=], [axes=]) CHILDREN;
 
 **Usage:** As a function to translate points, VNF, or Bezier patches
 
-- copies = grid_copies(spacing, size=, [stagger=], [inside=], [axes=], p=);
-- copies = grid_copies(n=, size=, [stagger=], [inside=], [axes=], p=);
-- copies = grid_copies(spacing, [n], [stagger=], [inside=], [axes=], p=);
-- copies = grid_copies(n=, inside=, [stagger=], [axes=], p=);
+- copies = grid_copies(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=], p=);
+- copies = grid_copies(n=, size=, [stagger=], [inside=], [nonzero=], [axes=], p=);
+- copies = grid_copies(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=], p=);
+- copies = grid_copies(n=, inside=, [nonzero=], [stagger=], [axes=], p=);
 
 **Usage:** Get Translation Matrices
 
-- mats = grid_copies(spacing, size=, [stagger=], [inside=], [axes=]);
-- mats = grid_copies(n=, size=, [stagger=], [inside=], [axes=]);
-- mats = grid_copies(spacing, [n], [stagger=], [inside=], [axes=]);
-- mats = grid_copies(n=, inside=, [stagger=], [axes=]);
+- mats = grid_copies(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=]);
+- mats = grid_copies(n=, size=, [stagger=], [inside=], [nonzero=], [axes=]);
+- mats = grid_copies(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=]);
+- mats = grid_copies(n=, inside=, [nonzero=], [stagger=], [axes=]);
 
 **Description:** 
 

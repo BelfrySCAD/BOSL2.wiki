@@ -84,11 +84,11 @@ When called as a function, returns a [VNF](vnf.scad) for a cube.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `size`               | The size of the cube.  Default: 1
-`center`             | A true value sets `anchor=CENTER`, false sets `anchor=FRONT+LEFT+BOTTOM`.  Default: `anchor=CENTER`
+`center`             | A true value sets `anchor=CENTER`, false sets `anchor=FRONT+LEFT+BOTTOM`.  Default: `anchor=FRONT+LEFT+BOTTOM`
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `FRONT+LEFT+BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -178,7 +178,7 @@ When called as a function, returns a [VNF](vnf.scad) for a cube.
 
 **Usage:** Rounded Cubes
 
-- cuboid(size, [rounding=], [teardrop=], [edges=], [except=], [trimcorners=], ...);
+- cuboid(size, [rounding=], [clip_angle=], [teardrop=], [edges=], [except=], [trimcorners=], ...);
 
 **Usage:** Attaching children
 
@@ -746,7 +746,12 @@ in the Z direction and provides no edge data.
 
 **Usage:** Called as a function to get a VNF
 
-- vnf = rounded_prism(...);
+- vnf = regular_prism(...);
+
+**Usage:** Angle-defined prisms
+
+- regular_prism(n, h, r1=|d1=, ang=, ...) [ATTACHMENTS];
+- regular_prism(n, r1=|d1=, r2=|d2=, ang=, ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -792,6 +797,7 @@ Anchor Name | Position
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
+`n`                  | Number of sides of each polygonal end.
 `l`                  / `h`                  / `length`             / `height`             | Length of prism
 `r`                  | Outer radius of prism.
 `center`             | A true value sets `anchor=CENTER`, false sets `anchor=DOWN`.  Default is `anchor=CENTER`.
@@ -984,10 +990,19 @@ Anchor Name | Position
 
 **See Also:** [cuboid()](#module-cuboid), [prismoid()](#functionmodule-prismoid), [texture()](skin.scad#function-texture), [cyl()](#functionmodule-cyl), [rotate\_sweep()](skin.scad#functionmodule-rotate_sweep), [linear\_sweep()](skin.scad#functionmodule-linear_sweep), [plot3d()](#functionmodule-plot3d)
 
-**Usage:** 
+**Usage:** Rectangular base
 
-- textured_tile(texture, [size], [w1=], [w2=], [ang=], [shift=], [h=/height=/thickness=], [atype=], [diff=], [tex_extra=], [tex_skip=], ...) [ATTACHMENTS];
-- vnf = textured_tile(texture, [size], [w1=], [w2=], [ang=], [shift=], [h=/height=/thickness=], [atype=], [tex_extra=], [tex_skip=], ...);
+- textured_tile(texture, size, tex_size=|tex_reps=, [tex_depth=], [atype=], [diff=], [tex_extra=], [tex_skip=], ...) [ATTACHMENTS];
+
+**Usage:** Trapezoidal base
+
+- textured_tile(texture, ysize=, w1=, w2=, [shift=], [h=|height=|thickness=], tex_size=|tex_reps=, [tex_depth=], [atype=], [diff=], ...) [ATTACHMENTS];
+- textured_tile(texture, ysize=, w1=|w2=, ang=, [h=|height=|thickness=], tex_size=|tex_reps=, [tex_depth=], [atype=], [diff=], ...) [ATTACHMENTS];
+
+**Usage:** As a Function
+
+- vnf = textured_tile(texture, size, tex_size=|tex_reps=, [tex_depth=], [atype=], [tex_extra=], [tex_skip=], ...);
+- vnf = textured_tile(texture, ysize=, w1=, w2=, [shift=], [h=|height=|thickness=], tex_size=|tex_reps=, [tex_depth=], [atype=], ...);
 
 **Description:** 
 
@@ -1053,10 +1068,10 @@ Anchor Type | What it is
 `ysize`              | The Y axis length of the trapezoidal prism
 `w1`                 | The X axis width of the front end of the trapezoidal prism.
 `w2`                 | The X axis width of the back end of the trapezoidal prism
-`ang`                | Specify the front angle(s) of the trapezoidal prism.  Can give a scalar for an isosceles trapezoidal prism or a list of two angles, the left angle and right angle.  You must omit one of `h`, `w1`, or `w2` to allow the freedom to control the angles.
+`ang`                | Specify the front angle(s) of the trapezoidal prism.  Can give a scalar for an isosceles trapezoidal prism or a list of two angles, the left angle and right angle.  You must omit one of `ysize`, `w1`, or `w2` to allow the freedom to control the angles.
 `shift`              | Scalar value to shift the back of the trapezoidal prism along the X axis by.  Cannot be combined with ang.  Default: 0
 `h`                  / `height`             / `thickness`          | The thickness in the Z direction of the base that the texture sits on.  Default: 0.1 or for inset textures 0.1 more than the inset depth
-`tex_size`           | An optional 2D target size (2-vector or scalar) for the textures.  Actual texture sizes are scaled somewhat to fit evenly on the available surface. Default: `[5,5]`
+`tex_size`           | An optional 2D target size (2-vector or scalar) for the textures.  Actual texture sizes are scaled somewhat to fit evenly on the available surface. Supply either tex_size or tex_reps.
 `tex_reps`           | If given instead of tex_size, a scalar or 2-vector giving the integer number of texture tile repetitions in the horizontal and vertical directions.
 `tex_inset`          | If numeric, lowers the texture into the surface by the specified proportion, e.g. 0.5 would lower it half way into the surface.  If `true`, insets by exactly its full depth.  Default: `false`
 `tex_rot`            | Rotate texture by specified angle, which must be a multiple of 90 degrees.  Default: 0
@@ -1065,7 +1080,8 @@ Anchor Type | What it is
 `tex_extra`          | number of extra lines of a hightfield texture to add at the end.  Can be a scalar or 2-vector to give x and y values.  Default: 0 if `tex_reps=[1,1]`, 1 otherwise
 `tex_skip`           | number of lines of a heightfield texture to skip when starting.  Can be a scalar or two vector to give x and y values.  Default: 0
 `style`              | [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_array) style used to triangulate heightfield textures.  Default: "min_edge"
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM` if `astyle` is "tex", `CENTER` otherwise
+`atype`              | Anchor type: "tex" anchors around the texture alone; "std" anchors around the base object, ignoring the texture. Default: "tex"
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM` if `atype` is "tex", `CENTER` otherwise
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -1861,13 +1877,13 @@ has a default of `r2=1` so `cylinder(10,5)` produces a cone with radius 1 at the
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `l`                  / `h`                  / `length`             / `height`             | Length of cylinder along oriented axis.  Default: 1
-`r`                  | Radius of cylinder.  Default: 1
+`r`                  | Radius of cylinder, or radius of the negative end when r2 is given.  Default: 1
+`r2`                 | Radius of the positive (X+, Y+, Z+) end of cylinder.
 `center`             | A true value sets `anchor=CENTER`, false sets `anchor=DOWN`.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `r1`                 | Radius of the negative (X-, Y-, Z-) end of cylinder.
-`r2`                 | Radius of the positive (X+, Y+, Z+) end of cylinder.
 `d`                  | Diameter of cylinder.
 `d1`                 | Diameter of the negative (X-, Y-, Z-) end of cylinder.
 `d2`                 | Diameter of the positive (X+, Y+, Z+) end of cylinder.
@@ -2739,7 +2755,7 @@ Attachable Part | What it is
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `h`                  / `l`                  / `height`             / `length`             | height of tube. Default: 1
-`or`                 | Outer radius. Default: 1
+`or`                 | Outer radius.
 `ir`                 | Inner radius.
 `center`             | A true value sets `anchor=CENTER`, false sets `anchor=DOWN`. Default: `anchor=CENTER`
 
@@ -2965,10 +2981,10 @@ Creates a pie slice shape.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  / `l`                  / `height`             / `length`             | height of pie slice.
-`r`                  | radius of pie slice.
-`ang`                | pie slice angle in degrees.
-`center`             | A true value sets `anchor=CENTER`, false sets `anchor=DOWN`.  Default: `anchor=CENTER`
+`h`                  / `l`                  / `height`             / `length`             | height of pie slice. Default: 1
+`r`                  | radius of pie slice. Default: 10
+`ang`                | pie slice angle in degrees. Default: 30
+`center`             | A true value sets `anchor=CENTER`, false sets `anchor=DOWN`.  Default: `anchor=BOTTOM`
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -2977,7 +2993,7 @@ Creates a pie slice shape.
 `d`                  | diameter of pie slice.
 `d1`                 | bottom diameter of pie slice.
 `d2`                 | top diameter of pie slice.
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -3126,13 +3142,15 @@ When called as a function, returns a [VNF](vnf.scad) for a sphere.
 
 **See Also:** [sphere()](#functionmodule-sphere)
 
-**Usage:** Typical
+**Usage:** As a Module
 
-- spheroid(r|d, [circum], [style]) [ATTACHMENTS];
+- spheroid(r, [style], [circum=]) [ATTACHMENTS];
+- spheroid(d=, [style=], [circum=]) [ATTACHMENTS];
 
-**Usage:** As Function
+**Usage:** As a Function
 
-- vnf = spheroid(r|d, [circum], [style]);
+- vnf = spheroid(r, [style], [circum=]);
+- vnf = spheroid(d=, [style=], [circum=]);
 
 **Description:** 
 
@@ -3414,23 +3432,25 @@ This is true for both the regular and circumscribed "octa" spheroid.
 
 **See Also:** [spheroid()](#functionmodule-spheroid), [cyl()](#functionmodule-cyl)
 
-**Usage:** As Module
+**Usage:** As a Module
 
-- torus(r_maj|d_maj, r_min|d_min, [center], ...) [ATTACHMENTS];
-- torus(or|od, ir|id, ...) [ATTACHMENTS];
-- torus(r_maj|d_maj, or|od, ...) [ATTACHMENTS];
-- torus(r_maj|d_maj, ir|id, ...) [ATTACHMENTS];
-- torus(r_min|d_min, or|od, ...) [ATTACHMENTS];
-- torus(r_min|d_min, ir|id, ...) [ATTACHMENTS];
+- torus(r_maj, r_min, [center], ...) [ATTACHMENTS];
+- torus(r_maj=|d_maj=, r_min=|d_min=, [center=], ...) [ATTACHMENTS];
+- torus(or=|od=, ir=|id=, ...) [ATTACHMENTS];
+- torus(r_maj=|d_maj=, or=|od=, ...) [ATTACHMENTS];
+- torus(r_maj=|d_maj=, ir=|id=, ...) [ATTACHMENTS];
+- torus(r_min=|d_min=, or=|od=, ...) [ATTACHMENTS];
+- torus(r_min=|d_min=, ir=|id=, ...) [ATTACHMENTS];
 
-**Usage:** As Function
+**Usage:** As a Function
 
-- vnf = torus(r_maj|d_maj, r_min|d_min, [center], ...);
-- vnf = torus(or|od, ir|id, ...);
-- vnf = torus(r_maj|d_maj, or|od, ...);
-- vnf = torus(r_maj|d_maj, ir|id, ...);
-- vnf = torus(r_min|d_min, or|od, ...);
-- vnf = torus(r_min|d_min, ir|id, ...);
+- vnf = torus(r_maj, r_min, [center], ...);
+- vnf = torus(r_maj=|d_maj=, r_min=|d_min=, [center=], ...);
+- vnf = torus(or=|od=, ir=|id=, ...);
+- vnf = torus(r_maj=|d_maj=, or=|od=, ...);
+- vnf = torus(r_maj=|d_maj=, ir=|id=, ...);
+- vnf = torus(r_min=|d_min=, or=|od=, ...);
+- vnf = torus(r_min=|d_min=, ir=|id=, ...);
 
 **Description:** 
 
@@ -3539,6 +3559,8 @@ and odd otherwise.
 -------------------- | ------------
 `circum`             | produce a circumscribing teardrop shape.  Default: false
 `bot_corner`         | create a bottom corner the specified distance below the given radius.  Default: 0
+`bot_corner1`        | Bottom-corner distance below the circular radius at the front end. Overrides bot_corner.
+`bot_corner2`        | Bottom-corner distance below the circular radius at the back end. Overrides bot_corner.
 `r1`                 | Radius of circular portion of the front end of the teardrop shape.
 `r2`                 | Radius of circular portion of the back end of the teardrop shape.
 `d`                  | Diameter of circular portion of the teardrop shape.
@@ -3785,7 +3807,7 @@ Anchor Name | Position
 
 **Usage:** 
 
-- text3d(text, [h], [size], [font], [em=], [language=], [script=], [direction=], [atype=], [anchor=], [spin=], [orient=]);
+- text3d(text, [h], [size], [font], [em=], [spacing=], [center=], [language=], [script=], [direction=], [atype=], [anchor=], [spin=], [orient=]);
 
 **Description:** 
 
@@ -3828,8 +3850,8 @@ go to the Help menu and select "Font List".
 `language`           | The language the text is in.  Default: `"en"`
 `script`             | The script the text is in.  Default: `"latin"`
 `atype`              | Change vertical center between "baseline" and "ycenter".  Default: "baseline"
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `"baseline"`
-`center`             | Center the text.  Equivalent to `atype="center", anchor=CENTER`.  Default: false
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `LEFT`
+`center`             | Center the text.  Equivalent to `atype="ycenter", anchor=CENTER`.  Default: false
 `spin`               | Rotate this many degrees around the Z axis.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 
@@ -3902,9 +3924,13 @@ ycenter | Anchor center is relative to the actual y direction center of the text
 
 **Topics:** [Text](Topics#text), [Paths](Topics#paths), [Paths (2D)](Topics#paths-2d), [Paths (3D)](Topics#paths-3d), [Path Generators](Topics#path-generators), [Path Generators (2D)](Topics#path-generators-2d)
 
-**Usage:** 
+**Usage:** Along a 2D path
 
-- path_text(path, text, [size], [thickness], [font], [lettersize=], [offset=], [reverse=], [normal=], [top=], [textmetrics=], [kern=])
+- path_text(path, text, size, [font=], [lettersize=], [center=], [top=], [textmetrics=], [valign=], [kern=], [language=], [script=]);
+
+**Usage:** Along a 3D path
+
+- path_text(path, text, size, [thickness], [font], [lettersize=], [offset=], [reverse=], [normal=|top=], [center=], [textmetrics=], [valign=], [kern=], [language=], [script=]);
 
 **Description:** 
 
@@ -4169,7 +4195,7 @@ face you want the fillet.
 `d`                  | Diameter of the fillet.
 `d1`                 | Bottom diameter of fillet.
 `d2`                 | Top diameter of fillet.
-`excess`             | Extra size for the fillet.  Defaults: .1
+`excess`             | Extra size for the fillet.  Default: .01
 `rounding`           | Radius of roundong along ends.  Default: 0
 `rounding1`          | Radius of rounding along bottom end
 `rounding2`          | Radius of rounding along top end
@@ -4314,17 +4340,15 @@ in `zspan`.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `zclip`              | A vector `[zmin,zmax]' that constrains the output of function to these bounds. Cannot be used with `zspan`.
-`zspan`              | Rescale and shift the function values so the minimum value of f appears at zspan[0] and the maximum at zspan[1].  Cannot be used with `zclip`.
+`zspan`              | Rescale and shift the function values so the minimum value of f appears at zspan[0] and the maximum at zspan[1].
 `base`               | Amount of extra thickness to add at the bottom of the model.  If set to zero, produce a non-manifold zero-thickness VNF.  Default: 1
 `style`              | [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_array) style used to triangulate heightfield textures.  Default: "default"
-`convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
-`spin`               | Rotate this many degrees around the Z axis.  See [spin](attachments.scad#subsection-spin).  Default: `0`
-`orient`             | Vector to rotate top toward.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+`convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 4
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `"origin"`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin. See [orient](attachments.scad#subsection-orient).  Default: `UP`
 `atype`              | Select "hull" or "intersect" anchor type.  Default: "hull"
-`cp`                 | Centerpoint for determining intersection anchors or centering the shape.  Determines the base of the anchor vector.  Can be "centroid", "mean", "box" or a 3D point.  Default: "centroid"
+`cp`                 | Centerpoint for determining intersection anchors or centering the shape.  Determines the base of the anchor vector.  Can be "centroid", "mean", "box" or a 3D point.  Default: "box"
 
 **Anchor Types:** 
 
@@ -4402,19 +4426,21 @@ Anchor Name | Position
 
 **See Also:** [plot3d()](#functionmodule-plot3d)
 
-**Usage:** To create a cylinder or cone (by angle)
+**Usage:** Around a cylinder
 
-- plot_revolution(f, angle, z, [r=/d=] [r1=/d1], [r2=/d2=], [rclip=], [rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];
+- plot_revolution(f, angle, z, r=|d=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];
+- plot_revolution(f, arclength=, z=, r=|d=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];
 
-**Usage:** To create a cylinder or cone (by arclength)
+**Usage:** Around a cone
 
-- plot_revolution(f, arclength=, z=, [r=/d=] [r1=/d1], [r2=/d2=], [rclip=], [rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];
+- plot_revolution(f, angle, z, r1=|d1=, r2=|d2=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];
+- plot_revolution(f, arclength=, z=, r1=|d1=, r2=|d2=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];
 
-**Usage:** To create a surface of revolution
+**Usage:** Revolving a profile
 
-- plot_revolution(f, [angle], [arclength=], path=, [rclip=], [rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];
+- plot_revolution(f, angle=|arclength=, path=, [rclip=|rspan=], [horiz=], [style=], [convexity=], ...) [ATTACHMENTS];
 
-**Usage:** As Function
+**Usage:** As a Function
 
 - vnf = plot_revolution(...);
 
@@ -4464,13 +4490,12 @@ be flat.
 `r2`                 / `d2`                 | radius or diameter of top end (not allowed with `path`)
 `arclength`          | list or range of arc length values where the function is calculated
 `path`               | path to revolve to produce the shape.  (If omitted you must supply cylinder parameters.)
+`horiz`              | If true, apply the plotted displacement radially; otherwise apply it along the profile normal. Default: false
 `rclip`              | A vector `[rmin,rmax]' that constrains the output of function to these bounds, which may be infinite. Cannot be used with `rspan`.
 `rspan`              | Rescale and shift the function values so the minimum value of f appears at rspan[0] and the maximum at rspan[1].  Cannot be used with `rclip`.
-`style`              | [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_array) style used to triangulate heightfield textures.  Default: "default"
-`convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 10
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
-`spin`               | Rotate this many degrees around the Z axis.  See [spin](attachments.scad#subsection-spin).  Default: `0`
-`orient`             | Vector to rotate top toward.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+`style`              | [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_array) style used to triangulate heightfield textures.  Default: "min_edge"
+`convexity`          | Max number of times a line could intersect a wall of the surface being formed. Module only.  Default: 4
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `"origin"`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin. See [orient](attachments.scad#subsection-orient).  Default: `UP`
 `atype`              | Select "hull" or "intersect" anchor type.  Default: "hull"

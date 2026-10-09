@@ -733,7 +733,7 @@ Returns true if the components of region1 and region2 are the same polygons (in 
 
 **Description:** 
 
-Splits the {{region} `region1` at the places where its [polygons](Glossary#polygon) touches each other at corners and at locations
+Splits the [region](Glossary#region) `region1` at the places where its [polygons](Glossary#polygon) touches each other at corners and at locations
 where `region1` intersects `region2`.  Split `region2` similarly with respect to `region1`.
 The return is a pair of results of the form [split1, split2] where split1=[frags1,frags2,...]
 and frags1 is a list of paths that when placed end to end (in the given order), give the first polygon of region1.
@@ -821,6 +821,8 @@ components cross each other.
 
 ## Section: Offset and 2D Boolean Set Operations
 
+Boolean shared-boundary probes adapt to local feature clearance. Features at or below `eps`
+may not be distinguishable. Empty Boolean results (`[]`) may be passed to subsequent Boolean operations.
 
 ### Function: offset()
 

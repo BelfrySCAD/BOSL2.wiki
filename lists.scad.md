@@ -86,7 +86,7 @@ Name | Definition
 
 **Usage:** 
 
-- bool = is_homogeneous(list, [depth]);
+- bool = is_homogeneous(l, [depth]);
 
 **Description:** 
 
@@ -312,7 +312,7 @@ a list of indices or a range.
 
 **Usage:** 
 
-- list = slice(list, s, e);
+- list = slice(list, start, end);
 
 **Description:** 
 
@@ -627,7 +627,7 @@ consistently as a singleton list, as well as list inputs.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `value`              | The value or list to coerce into a list.
-`n`                  | The number of items in the coerced list.  Default: 1
+`n`                  | Nonnegative integer number of items in the coerced list. Zero returns an empty list. Default: 1
 `fill`               | The value to pad the coerced list with, after the first value.  Default: undef (pad with copies of `value`)
 
 **Example 1:** 
@@ -868,8 +868,8 @@ If `indices` is given as a scalar, then that index of the given `list` will be s
 `list`               | List to set items in.  Default: []
 `indices`            | List of indices into `list` to set.
 `values`             | List of values to set.
-`dflt`               | Default value to store in sparse skipped indices.
-`minlen`             | Minimum length to expand list to.
+`dflt`               | Default value to store in sparse skipped indices. Default: 0
+`minlen`             | Minimum length to expand list to. Default: 0
 
 **Example 1:** 
 
@@ -901,7 +901,7 @@ Takes the input list and returns a new list where `list[i]` and `list[j]` have s
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`list`               | List to set items in.  Default: []
+`list`               | List whose items to swap.
 `i`                  | first index to swap.
 `j`                  | second index to swap.
 
@@ -1289,7 +1289,7 @@ For the list `[1,2,3]`, with `n=3`, this will return `[[1,2,3],[1,3,2],[2,1,3],[
 **Description:** 
 
 Takes a flat list of values, and groups items in sets of `cnt` length.
-The opposite of this is `flatten()`.
+The opposite of this is `flatten()`. Existing `undef` entries are also replaced by `dflt`.
 
 **Arguments:** 
 

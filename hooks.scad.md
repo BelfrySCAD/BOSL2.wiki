@@ -23,7 +23,7 @@ To use, add the following lines to the beginning of your file:
 
 **Usage:** 
 
-- ring_hook(base_size, hole_z, [or], [od=], [ir=|id=], [wall=], [hole=], [rounding=], [fillet=], [hole_rounding=], [anchor=], [spin=], [orient=])
+- ring_hook(base_size, hole_z, [or], [od=], [ir=|id=], [wall=], [hole=], [rounding=], [fillet=], [hole_rounding=], [anchor=], [spin=], [orient=], [outside_segments=]);
 
 **Description:** 
 

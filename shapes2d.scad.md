@@ -82,12 +82,12 @@ When called as a function, returns a 2D path/list of points for a square/rectang
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`size`               | The size of the square to create.  If given as a scalar, both X and Y will be the same size.
+`size`               | The size of the square to create.  If given as a scalar, both X and Y will be the same size. Default: 1
 `center`             | If given and true, overrides `anchor` to be `CENTER`.  If given and false, overrides `anchor` to be `FRONT+LEFT`.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `FRONT+LEFT`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 
 **Example 1:** 
@@ -131,11 +131,11 @@ When called as a function, returns a 2D path/list of points for a square/rectang
 
 **Usage:** As Module
 
-- rect(size, [rounding], [chamfer], ...) [ATTACHMENTS];
+- rect(size, [rounding=], [chamfer=], [corner_flip=], ...) [ATTACHMENTS];
 
 **Usage:** As Function
 
-- path = rect(size, [rounding], [chamfer], ...);
+- path = rect(size, [rounding=], [chamfer=], [corner_flip=], ...);
 
 **Description:** 
 
@@ -321,11 +321,13 @@ If `points=` is given three 2D points, centers and sizes the circle so that it p
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`r`                  | The radius of the circle to create.
+`r`                  | The radius of the circle to create. Default: 1 when not fitted through points.
 `d`                  | The diameter of the circle to create.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`points`             | Three non-collinear 2D points through which the circle passes. Cannot be combined with corner, r, or d.
+`corner`             | Three 2D points defining a corner to which the circle is tangent. Cannot be combined with points.
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 
@@ -407,7 +409,7 @@ If you set `uniform` to true then you will get a polygon with congruent sides wh
 requests a polygon that circumscribes the requested ellipse (so the specified ellipse will fit into the resulting polygon).  You cannot
 combine `circum=true` and `uniform=true`.
 
-When the `realign` parameter is false the shape appears with its first vertex on the X+ axis and points moving counterclockwise from there.
+When the `realign` parameter is false the shape appears with its first vertex on the X+ axis and points moving clockwise from there.
 If `realign` is true then the midpoint of an edge is on the X+ axis and the first point of the polygon is below the X+ axis.  By default,
 `realign` is false when `circum` is false and true if `circum` is true.  This means that when `$fn` is a multiple of four the ellipse always
 has exactly correct dimensions on the X and Y axes regardless of the setting for circum, and it also means that circles match "octa"
@@ -418,7 +420,7 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`r`                  | Radius of the circle or pair of semiaxes of ellipse
+`r`                  | Radius of the circle or pair of semiaxes of ellipse. Default: 1
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -563,9 +565,13 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
 
 **Usage:** 
 
-- regular_ngon(n, r|d=|or=|od=, [realign=]) [ATTACHMENTS];
-- regular_ngon(n, ir=|id=, [realign=]) [ATTACHMENTS];
-- regular_ngon(n, side=, [realign=]) [ATTACHMENTS];
+- regular_ngon(n, r|d=|or=|od=, [realign=], [rounding=], [align_tip=|align_side=]) [ATTACHMENTS];
+- regular_ngon(n, ir=|id=, [realign=], [rounding=], [align_tip=|align_side=]) [ATTACHMENTS];
+- regular_ngon(n, side=, [realign=], [rounding=], [align_tip=|align_side=]) [ATTACHMENTS];
+
+**Usage:** As a Function
+
+- path = regular_ngon(...);
 
 **Description:** 
 
@@ -576,7 +582,7 @@ When called as a module, creates a 2D regular N-sided polygon.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`n`                  | The number of sides.
+`n`                  | The number of sides. Default: 6
 `r`                  / `or`                 | Outside radius, at points.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -689,9 +695,9 @@ Anchor Name | Position
 
 **Usage:** 
 
-- pentagon(or|od=, [realign=], [align_tip=|align_side=]) [ATTACHMENTS];
-- pentagon(ir=|id=, [realign=], [align_tip=|align_side=]) [ATTACHMENTS];
-- pentagon(side=, [realign=], [align_tip=|align_side=]) [ATTACHMENTS];
+- pentagon(or|od=, [realign=], [rounding=], [align_tip=|align_side=]) [ATTACHMENTS];
+- pentagon(ir=|id=, [realign=], [rounding=], [align_tip=|align_side=]) [ATTACHMENTS];
+- pentagon(side=, [realign=], [rounding=], [align_tip=|align_side=]) [ATTACHMENTS];
 
 **Usage:** as function
 
@@ -1681,6 +1687,8 @@ When called as a function, returns a 2D path for an egg-shaped object.
 `d1`                 | diameter of the left-hand circle
 `d2`                 | diameter of the right-hand circle
 `D`                  | diameter of the joining arcs
+`anchor`             | Translate so anchor point is at origin (0,0,0). See [anchor](attachments.scad#subsection-anchor). Default: `CENTER`
+`spin`               | Rotate this many degrees around the Z axis after anchor. See [spin](attachments.scad#subsection-spin). Default: `0`
 
 **Named Anchors:** 
 
@@ -1757,7 +1765,7 @@ Anchor Name | Position
 
 **Usage:** ring or partial ring passing through three points
 
-- region=ring(n, [ring_width], [r=,d=], points=[P0,P1,P2], [full=]);
+- region=ring(n, [ring_width], [r=|d=], points=[P0,P1,P2], [full=]);
 
 **Usage:** ring or partial ring from tangent point on segment `[P0,P1]` to the tangent point on segment `[P1,P2]`.
 
@@ -1770,6 +1778,11 @@ Anchor Name | Position
 **Usage:** as a module
 
 - ring(...) [ATTACHMENTS];
+
+**Usage:** Center and two endpoints
+
+- shape = ring(n, ring_width, cp=, points=[P0,P1], [full=], [long=], [cw=], [ccw=]);
+- shape = ring(n, r=|d=, cp=, points=[P0,P1], [full=], [long=], [cw=], [ccw=]);
 
 **Description:** 
 
@@ -2915,7 +2928,8 @@ many points are often required to give a good result.
 
 **Usage:** 
 
-- text(text, [size], [font], ...);
+- text(text, [size], [font], [halign=], [valign=], [spacing=], ...);
+- text(text, em=, [font=], [halign=], [valign=], [spacing=], ...);
 
 **Description:** 
 
