@@ -645,8 +645,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Line Drawing
 
-><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcaps=], [endcap\_width=], [endcap\_length=], [endcap\_extent=], [trim=]);</code>  
-><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcap1=], [endcap2=], [endcap\_width1=], [endcap\_width2=], [endcap\_length1=], [endcap\_length2=], [endcap\_extent1=], [endcap\_extent2=], [trim1=], [trim2=]);</code>  
+><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcaps=], [endcap\_width=], [endcap\_length=], [endcap\_extent=], [trim=], [align\_faces=]);</code>  
+><code>[stroke](drawing.scad#module-stroke)(path, [width], [closed], [endcap1=], [endcap2=], [endcap\_width1=], [endcap\_width2=], [endcap\_length1=], [endcap\_length2=], [endcap\_extent1=], [endcap\_extent2=], [trim1=], [trim2=], [align\_faces=]);</code>  
 
 ><code>[dashed\_stroke](drawing.scad#functionmodule-dashed_stroke)(path, [dashpat], [width=], [closed=], [fit=], [roundcaps=]);</code>  
 ><code>dashes = [dashed\_stroke](drawing.scad#functionmodule-dashed_stroke)(path, [dashpat], [closed=], [fit=], [mindash=]);</code>  

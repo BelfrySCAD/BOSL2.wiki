@@ -40,8 +40,8 @@ To use, add the following lines to the beginning of your file:
 
 **Usage:** 
 
-- stroke(path, [width], [closed], [endcaps=], [endcap_width=], [endcap_length=], [endcap_extent=], [trim=]);
-- stroke(path, [width], [closed], [endcap1=], [endcap2=], [endcap_width1=], [endcap_width2=], [endcap_length1=], [endcap_length2=], [endcap_extent1=], [endcap_extent2=], [trim1=], [trim2=]);
+- stroke(path, [width], [closed], [endcaps=], [endcap_width=], [endcap_length=], [endcap_extent=], [trim=], [align_faces=]);
+- stroke(path, [width], [closed], [endcap1=], [endcap2=], [endcap_width1=], [endcap_width2=], [endcap_length1=], [endcap_length2=], [endcap_extent1=], [endcap_extent2=], [trim1=], [trim2=], [align_faces=]);
 
 **Description:** 
 
@@ -52,17 +52,41 @@ given with a region or list of paths, then each path is drawn without the closin
 When drawing a closed path or region, there are no endcaps, so you cannot give the endcap parameters.
 To facilitate debugging, stroke() accepts "paths" that have a single point.  These are drawn with
 the style of endcap1, but have their own scale parameter, `singleton_scale`, which defaults to 2
-so that singleton dots with endcap "round" are clearly visible. An explicit "butt" singleton uses
-the "square" profile: a square in 2D, a cylinder when revolved in 3D, or an extruded marker
+so that singleton dots with endcap "round" are clearly visible.  In 2D round singletons are circles;
+in 3D they are spheres.  An explicit "butt" singleton uses
+the "square" profile: a square in 2D, a cylinder in 3D, or an extruded marker
 when endcap_angle is specified. Setting the endcap to false suppresses the singleton marker.
 
-In 2d the stroke module works by creating a sequence of rectangles (or trapezoids if line width varies) and
-filling in the gaps with rounded wedges.  This is fast and produces a good result.  In 3d the modules
-creates a cylinders (or cones) and fills the gaps with rounded wedges made using rotate_extrude.  This process is slow for
-long paths due to the 3d unions, and the faces on sequential cylinders may not line up.  In many cases, [`path_sweep()`](skin.scad#functionmodule-path_sweep) is
-a better choice, both running faster and producing superior output, when working in three dimensions.
+In 2D, `stroke()` joins rectangles or trapezoids with round (the default) or flat wedges (`joints="round"` and
+`joints="square"` respectively).  In 3D it
+joins cylinders or cones with polygonal joint wedges.  The 3D body and spun markers
+share a circular facet count based on the smallest path width, rounded
+up to a multiple of four.  The default `joints="round"` in 3D gives a circular rounding at
+bends and `joints="square"` gives single facet joints.  Very short, thick segments and near reversals
+may give poor results.
 
-**Figure 1.1.1:** Endcap Types
+Closed 3D paths often arrive back at the start with a twist mismatch between the
+facets of the stroke.  To correct for this, the segments are twisted by the smallest
+amount to create a clean joint taking account the number of facets.  This means a facet
+doesn't necessarily join back to itself.
+With align_faces=true, the full twist is chosen so the faces return to themselves at the joint,
+which will typically require more twist.  This option has no effect on open or 2D paths.
+This also affects the orientation of joint markers.
+
+The `stroke()` module works by constructing a union of segments and joint wedges, which may be slow in 3D.
+This enables it to cleanly handle sharp corners and global self-intersections.  If your 3D path has many short
+segments and no extreme corners or global interseections it may be better to use [`path_sweep()`](skin.scad#functionmodule-path_sweep).
+
+This module has many parameters for tuning its behavior describe below in the argument list.
+Parameters begining with `dots_` provide shared settings for both joints and endcaps.  Corresponding
+`joint_` and `endcap_` parameters override them.  The joints and endcaps can be chosen from a list of
+standard shapes or you can give custom 2D polygons.
+
+Especially with closed shapes which create twist, the stroke() may have degenerate polygons which
+do not export properly in STL files.  If this occurs use 3MF instead.
+
+
+**Figure 1.1.1:** Joing and endcap Types
 
 <img align="left" alt="stroke() Figure 1.1.1" src="images/drawing/figure_1_1_1.png" width="480" height="360">
 
@@ -78,7 +102,7 @@ a better choice, both running faster and producing superior output, when working
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`joints`             | Specifies the joint shape for each joint of the line. If a 2D polygon is given, use that to draw custom joints. Default: "round"
+`joints`             | Specifies the joint shape for each joint of the line: "round" and "square" give round and flat joints, respectively.  The various endcap shapes can also be given for joints.  In 2D if if a polygon is given, draw that.  In 3D if a polygon is given it is rotated or extruded based on the value of `joint_angle`.  Values of "butt" or `false` give no joint between the segments.  Default: "round"
 `endcaps`            | Specifies the endcap type for both ends of the line. If a 2D polygon is given, use that to draw custom endcaps. Default: "round"
 `endcap1`            | Specifies the endcap type for the start of the line.  If a 2D polygon is given, use that to draw a custom endcap.
 `endcap2`            | Specifies the endcap type for the end of the line.  If a 2D polygon is given, use that to draw a custom endcap.
@@ -98,11 +122,11 @@ a better choice, both running faster and producing superior output, when working
 `endcap_extent1`     | Extents length of starting endcap, in multiples of the line width.
 `endcap_extent2`     | Extents length of ending endcap, in multiples of the line width.
 `dots_extent`        | Extents length of both joints and endcaps, in multiples of the line width.
-`joint_angle`        | Extra rotation given to joint shapes, in degrees.  If not given, the shapes are fully spun (for 3D lines).
-`endcap_angle`       | Extra rotation given to endcaps, in degrees.  If not given, the endcaps are fully spun (for 3D lines).
-`endcap_angle1`      | Extra rotation given to a starting endcap, in degrees.  If not given, the endcap is fully spun (for 3D lines).
-`endcap_angle2`      | Extra rotation given to a ending endcap, in degrees.  If not given, the endcap is fully spun (for 3D lines).
-`dots_angle`         | Extra rotation given to both joints and endcaps, in degrees.  If not given, the endcap is fully spun (for 3D lines).
+`dots_angle`         | If not set, joint and endcap shapes in 2D are rotated to match the direction of the stroke and in 3D joint and endcap shapes are revolved into round surfaces, using only the right half of a specificed polygon.  If you specify a numeric value then in 2D it gives an absolute rotation angle for the polygon: all joints and endcaps will be oriented the same way independently of the direction of the stroke.  In 3D a numeric value gives a rotation applied to your polygon before the full polygon (both halves) is linearly extruded into the joint/endcap shape.  In 3D the shape is still oriented along the direction of the stroke.  Does not affect "round" or "square" joints.
+`joint_angle`        | Set or override dots_angle for joints.
+`endcap_angle`       | Set or override dots_angle for endcaps.
+`endcap_angle1`      | Set or override dots_angle for starting endcap.
+`endcap_angle2`      | Set or override dots_angle for ending endcap.
 `trim`               | Trim both ends, in multiples of appropriate line width, to avoid interference with custom endcaps.
 `trim1`              | Trim the start, in multiples of starting line width, to avoid interference with a custom endcap.
 `trim2`              | Trim the end, in multiples of ending line width, to avoid interference with a custom endcap.
@@ -114,6 +138,7 @@ a better choice, both running faster and producing superior output, when working
 `dots_color`         | If given, sets the color of the endcaps and joints.  Overrides `color=`.
 `singleton_scale`    | Change the scale of the endcap shape drawn for singleton paths.  Default: 2.
 `convexity`          | Max number of times a line could intersect a wall of an endcap. Default: 10
+`align_faces`        | For closed 3D paths, require each face to return to itself after one circuit. If false, use the cross section's rotational symmetry to minimize twist, allowing faces to cycle into one another. Setting true may require more twist. Ignored for open paths and 2D paths. Default: false
 
 **Example 1:** Drawing a Path
 
@@ -202,9 +227,19 @@ a better choice, both running faster and producing superior output, when working
 
 <br clear="all" /><br/>
 
-**Example 10:** Joints and Endcaps
+**Example 10:** Flat Outside Joints on a 3D Path
 
 <img align="left" alt="stroke() Example 10" src="images/drawing/stroke_10.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    path = [[0,0,0], [20,0,0], [20,20,10], [0,25,5]];
+    stroke(path, width=3, joints="square", $fn=16);
+
+<br clear="all" /><br/>
+
+**Example 11:** Joints and Endcaps
+
+<img align="left" alt="stroke() Example 11" src="images/drawing/stroke_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     path = [for (a=[0:30:360]) [a-180, 60*sin(a)]];
@@ -212,9 +247,9 @@ a better choice, both running faster and producing superior output, when working
 
 <br clear="all" /><br/>
 
-**Example 11:** Custom Endcap Shapes
+**Example 12:** Custom Endcap Shapes
 
-<img align="left" alt="stroke() Example 11" src="images/drawing/stroke_11.png" width="320" height="240">
+<img align="left" alt="stroke() Example 12" src="images/drawing/stroke_12.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -223,9 +258,9 @@ a better choice, both running faster and producing superior output, when working
     arrow = [[0,0], [2,-3], [0.5,-2.3], [2,-4], [0.5,-3.5], [-0.5,-3.5], [-2,-4], [-0.5,-2.3], [-2,-3]];
     stroke(path, width=10, trim=3.5, endcaps=arrow);
 
-**Example 12:** Variable Line Width
+**Example 13:** Variable Line Width
 
-<img align="left" alt="stroke() Example 12" src="images/drawing/stroke_12.png" width="320" height="240">
+<img align="left" alt="stroke() Example 13" src="images/drawing/stroke_13.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     path = circle(d=50,$fn=18);
@@ -234,9 +269,9 @@ a better choice, both running faster and producing superior output, when working
 
 <br clear="all" /><br/>
 
-**Example 13:** 3D Path with Endcaps
+**Example 14:** 3D Path with Endcaps
 
-<img align="left" alt="stroke() Example 13" src="images/drawing/stroke_13.png" width="320" height="240">
+<img align="left" alt="stroke() Example 14" src="images/drawing/stroke_14.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     path = rot([15,30,0], p=path3d(pentagon(d=50)));
@@ -244,17 +279,7 @@ a better choice, both running faster and producing superior output, when working
 
 <br clear="all" /><br/>
 
-**Example 14:** 3D Path with Flat Endcaps
-
-<img align="left" alt="stroke() Example 14" src="images/drawing/stroke_14.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    path = rot([15,30,0], p=path3d(pentagon(d=50)));
-    stroke(path, width=2, endcaps="arrow2", endcap_angle=0, $fn=18);
-
-**Example 15:** 3D Path with Mixed Endcaps
+**Example 15:** 3D Path with Flat Endcaps
 
 <img align="left" alt="stroke() Example 15" src="images/drawing/stroke_15.png" width="320" height="240">
 
@@ -262,11 +287,21 @@ a better choice, both running faster and producing superior output, when working
 
     include <BOSL2/std.scad>
     path = rot([15,30,0], p=path3d(pentagon(d=50)));
-    stroke(path, width=2, endcap1="arrow2", endcap2="tail", endcap_angle2=0, $fn=18);
+    stroke(path, width=2, endcaps="arrow2", endcap_angle=0, $fn=18);
 
-**Example 16:** 3D Path with Joints and Endcaps
+**Example 16:** 3D Path with Mixed Endcaps
 
 <img align="left" alt="stroke() Example 16" src="images/drawing/stroke_16.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    path = rot([15,30,0], p=path3d(pentagon(d=50)));
+    stroke(path, width=2, endcap1="arrow2", endcap2="tail", endcap_angle2=0, $fn=18);
+
+**Example 17:** 3D Path with Joints and Endcaps
+
+<img align="left" alt="stroke() Example 17" src="images/drawing/stroke_17.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -274,9 +309,9 @@ a better choice, both running faster and producing superior output, when working
     path = [for (i=[0:10:360]) [(i-180)/2,20*cos(3*i),20*sin(3*i)]];
     stroke(path, width=2, joints="dot", endcap1="round", endcap2="arrow2", joint_width=2.0, endcap_width2=3, $fn=18);
 
-**Example 17:** Coloring Lines, Joints, and Endcaps
+**Example 18:** Coloring Lines, Joints, and Endcaps
 
-<img align="left" alt="stroke() Example 17" src="images/drawing/stroke_17.png" width="320" height="240">
+<img align="left" alt="stroke() Example 18" src="images/drawing/stroke_18.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -288,9 +323,9 @@ a better choice, both running faster and producing superior output, when working
         joint_width=2.0, endcap_width2=3, $fn=18
     );
 
-**Example 18:** Simplified Plotting
+**Example 19:** Simplified Plotting
 
-<img align="left" alt="stroke() Example 18" src="images/drawing/stroke_18.png" width="320" height="240">
+<img align="left" alt="stroke() Example 19" src="images/drawing/stroke_19.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -298,9 +333,9 @@ a better choice, both running faster and producing superior output, when working
     path = [for (i=[0:15:360]) [(i-180)/3,20*cos(2*i)]];
     stroke(path, width=2, dots=true, color="lightgreen", dots_color="red", $fn=18);
 
-**Example 19:** Drawing a Region
+**Example 20:** Drawing a Region
 
-<img align="left" alt="stroke() Example 19" src="images/drawing/stroke_19.png" width="320" height="240">
+<img align="left" alt="stroke() Example 20" src="images/drawing/stroke_20.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     rgn = [square(100,center=true), circle(d=60,$fn=18)];
@@ -308,9 +343,9 @@ a better choice, both running faster and producing superior output, when working
 
 <br clear="all" /><br/>
 
-**Example 20:** Drawing a List of Lines
+**Example 21:** Drawing a List of Lines
 
-<img align="left" alt="stroke() Example 20" src="images/drawing/stroke_20.png" width="320" height="240">
+<img align="left" alt="stroke() Example 21" src="images/drawing/stroke_21.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     paths = [
@@ -323,9 +358,9 @@ a better choice, both running faster and producing superior output, when working
 
 <br clear="all" /><br/>
 
-**Example 21:** Paths with a singleton.  Note that the singleton is not a single point, but a list containing a single point.
+**Example 22:** Paths with a singleton.  Note that the singleton is not a single point, but a list containing a single point.
 
-<img align="left" alt="stroke() Example 21" src="images/drawing/stroke_21.png" width="320" height="240">
+<img align="left" alt="stroke() Example 22" src="images/drawing/stroke_22.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     stroke([
