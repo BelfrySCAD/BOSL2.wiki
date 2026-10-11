@@ -778,43 +778,66 @@ Line endpoints, Spacing distance | `line_copies(p1=[10,10], p2=[60,-10], spacing
 
 - grid_copies(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;
 - grid_copies(n=, size=, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;
-- grid_copies(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;
+- grid_copies(spacing, n, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;
 - grid_copies(n=, inside=, [nonzero=], [stagger=], [axes=]) CHILDREN;
+- grid_copies(spacing, inside=, [nonzero=], [stagger=], [axes=]) CHILDREN;
 
 **Usage:** As a function to translate points, VNF, or Bezier patches
 
-- copies = grid_copies(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=], p=);
-- copies = grid_copies(n=, size=, [stagger=], [inside=], [nonzero=], [axes=], p=);
-- copies = grid_copies(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=], p=);
-- copies = grid_copies(n=, inside=, [nonzero=], [stagger=], [axes=], p=);
+- copies = grid_copies(..., p=);
 
-**Usage:** Get Translation Matrices
+**Usage:** As a function to get a list of translation matrices
 
-- mats = grid_copies(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=]);
-- mats = grid_copies(n=, size=, [stagger=], [inside=], [nonzero=], [axes=]);
-- mats = grid_copies(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=]);
-- mats = grid_copies(n=, inside=, [nonzero=], [stagger=], [axes=]);
+- mat_list = grid_copies(...);
 
 **Description:** 
 
-When called as a module, makes a square or hexagonal grid of copies of children, with an optional masking polygon or region.
+When called as a module, makes a square or staggered (possibly equilateral) grid of copies of children,
+with an optional masking polygon or region.
 When called as a function, *without* a `p=` argument, returns a list of transformation matrices, one for each copy.
 When called as a function, *with* a `p=` argument, returns a list of transformed copies of `p=`.
 
-The `stagger` parameter causes each row to be offset from the one below.
-By default the layout is in the xy plane where a row runs in the x direction.  You can choose
-any pair of axes for the layout using the `axes` parameter, which is a two letter parameter
-where the first letter gives the direction of a row.  The default is "xy".  The order matters because
-whichever axis is first will correspond to the first entry in `size`, and if you set `stagger=true` that
-operates on rows, so interchanging the axes will produce a different result.  Staggering works by
-skipping items, so you will get about half as many child objects as when `stagger=false`.
+The grid is centered on the origin and is determined by two of `n`, `spacing` and `size`.  (The `inside` parameter can
+stand in for `size` as described below.)  The `spacing` parameter sets the distance between copies as
+a number or `[spacing1,spacing2]` pair; a negative value reverses the order in which the copies are generated.
+The `n` parameter specifies the dimensions of the grid either as a scalar or a pair giving
+the number of columns and number of rows, [width,height].  The `size` parameter specifies a rectangular
+size to fill with copies either as a scalar or as a [width,height] pair.  When you combine `size` with
+`n` the copies exactly fill the specified rectangle (except when `n=1`).  If you combine `size` with `spacing` then
+the copies are placed exactly `spacing` apart, as many as fit within `size`, so `size` acts as
+a bound, and the copies won't necessarily reach its edges.
+
+When `stagger=true` only half the items appear in each row, with every alternate item being omitted.
+The first item in the first row is retained unless you specify `stagger="alt"`, in which case the first item
+is omitted (and the second retained).  The rows alternate the pattern, resulting in a triangular grid.  If you give a scalar `spacing` value
+it sets the spacing between the items to form a grid of equilateral triangles with that spacing.  If you give a vector
+for `spacing` then it specifies the spacing in the usual way of the underlying grid, before items have been ommitted.
+This means that spacing.x gives half the space between items horizontally, and spacing.y gives the vertical
+spacing; with stagger enabled, `spacing=5` and `spacing=[5,5]` are **not** equivalent.  A scalar spacing of `s` is equivalent
+to `[s/2, s*sqrt(3)/2]`.  If spacing is derived from `size` and `n` then the computed spacing vector applies directly
+and the layout is not likely to be equilateral.  Since staggering works by skipping items you will always get
+about half as many child objects as when `stagger=false`.
+
+The `inside` argument, a polygon or region applies on top of all of the above.  It removes every copy
+whose center is not inside the shape (the boundary counts as inside).  If every copy is removed, nothing is produced.
+If you give two of `n`, `spacing` and `size` then `inside` only filters the result.  If you give
+just one of `spacing` or `n` and do not supply `size` then `inside` provides the size as the smallest rectangle centered
+on the origin that contains the shape.  If you give `inside` alone or with only size that is an error.
+
+Both forms of grid_copies() distributes their grid on a plane, but using the `axes=` argument you can choose
+any of the coordinate planes and you can also flip the meaning of "rows" and "columns".  The `axes=` parameter accepts
+a two letter string giving the two axes that define the grid plane.  The default is `axes="xy"`.  If you
+specify `axes="xz"` then the children are distributed on the XZ plane.  If you specify `axes="yx"` then the items
+still appear in the XY plane, but with the axes interchanged, so in this case, n=[2,5] will produce a grid that is
+five objects along X and two objects along Y.  If staggering is enabled then alternate items will be removed from
+each **column** (a line of constant X) rather than each row.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `spacing`            | Distance between copies in [X,Y] or scalar distance.
-`n`                  | How many columns and rows of copies to make.  Can be given as `[COLS,ROWS]`, or just as a scalar that specifies both.  If staggered, count both staggered and unstaggered columns and rows.  Each count must be at least 2. Default: 2 (3 if staggered), unless derived from size and spacing
+`n`                  | Number of columns and rows.  Can give as `[COLS,ROWS]`, or a scalar that specifies both.  If staggered, count both staggered and unstaggered columns and rows.  Each count must be at least 1. Default: 2 (3 if staggered), unless derived from size and spacing
 `size`               | The [X,Y] size to spread the copies over.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -827,8 +850,8 @@ skipping items, so you will get about half as many child objects as when `stagge
 
 **Side Effects:** 
 
-- `$pos` is set to the relative centerpoint of each child copy, and can be used to modify each child individually.
-- `$col` is set to the integer column number for each child.
+- `$pos` is set to the center coordinates of the child.
+- `$col` is set to the integer column number for each child (in the unstaggered grid).
 - `$row` is set to the integer row number for each child.
 - `$idx` is set to a unique index for each child, progressing across rows first, from the bottom
 
@@ -837,67 +860,124 @@ skipping items, so you will get about half as many child objects as when `stagge
 <img align="left" alt="grid\_copies() Example 1" src="images/distributors/grid_copies.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    grid_copies(size=50, spacing=10) cylinder(d=10, h=1);
+    grid_copies(n=7, spacing=10) circle(d=10);
 
 <br clear="all" /><br/>
 
-**Example 2:** 
+**Example 2:** Staggered items form an equilateral grid
 
 <img align="left" alt="grid\_copies() Example 2" src="images/distributors/grid_copies_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    grid_copies(n=7, spacing=10, stagger=true) circle(d=10);
+
+<br clear="all" /><br/>
+
+**Example 3:** Alternate grid form
+
+<img align="left" alt="grid\_copies() Example 3" src="images/distributors/grid_copies_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    grid_copies(n=7, spacing=10, stagger="alt") circle(d=10);
+
+<br clear="all" /><br/>
+
+**Example 4:** Vector spacing with staggered items
+
+<img align="left" alt="grid\_copies() Example 4" src="images/distributors/grid_copies_4.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    grid_copies(n=7, spacing=[10,10], stagger=true) circle(d=10);
+
+<br clear="all" /><br/>
+
+**Example 5:** Fitting to a size: items centers fill the size
+
+<img align="left" alt="grid\_copies() Example 5" src="images/distributors/grid_copies_5.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    grid_copies(size=50, n=5) circle(d=10);
+    stroke(rect(50),color="red",closed=true);
+
+<br clear="all" /><br/>
+
+**Example 6:** Fitting to a size with spacing and stagger gives equilateral spacing
+
+<img align="left" alt="grid\_copies() Example 6" src="images/distributors/grid_copies_6.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    grid_copies(size=50, spacing=10, stagger=true) circle(d=10);
+    stroke(rect(50),color="red",closed=true);
+
+<br clear="all" /><br/>
+
+**Example 7:** Fitting to a size with n and stagger does not
+
+<img align="left" alt="grid\_copies() Example 7" src="images/distributors/grid_copies_7.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    grid_copies(size=50, n=6,stagger=true) circle(d=10);
+    stroke(rect(50),color="red",closed=true);
+
+<br clear="all" /><br/>
+
+**Example 8:** 
+
+<img align="left" alt="grid\_copies() Example 8" src="images/distributors/grid_copies_8.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     grid_copies(size=50, spacing=[10,15]) cylinder(d=10, h=1);
 
 <br clear="all" /><br/>
 
-**Example 3:** 
+**Example 9:** 
 
-<img align="left" alt="grid\_copies() Example 3" src="images/distributors/grid_copies_3.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 9" src="images/distributors/grid_copies_9.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     grid_copies(spacing=10, n=[13,7], stagger=true) cylinder(d=6, h=5);
 
-**Example 4:** 
+**Example 10:** 
 
-<img align="left" alt="grid\_copies() Example 4" src="images/distributors/grid_copies_4.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 10" src="images/distributors/grid_copies_10.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     grid_copies(spacing=10, n=[13,7], stagger="alt") cylinder(d=6, h=5);
 
-**Example 5:** 
+**Example 11:** 
 
-<img align="left" alt="grid\_copies() Example 5" src="images/distributors/grid_copies_5.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 11" src="images/distributors/grid_copies_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     grid_copies(size=50, n=11, stagger=true) cylinder(d=5, h=1);
 
 <br clear="all" /><br/>
 
-**Example 6:** Setting the axes to "xz"
+**Example 12:** Setting the axes to "xz"
 
-<img align="left" alt="grid\_copies() Example 6" src="images/distributors/grid_copies_6.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 12" src="images/distributors/grid_copies_12.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     grid_copies(size=50, n=[13,7], stagger=true, axes="xz") cylinder(d=5, h=4);
 
-**Example 7:** The layout is different with axes="zx"
+**Example 13:** The layout is different with axes="zx"
 
-<img align="left" alt="grid\_copies() Example 7" src="images/distributors/grid_copies_7.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 13" src="images/distributors/grid_copies_13.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     grid_copies(size=50, n=[13,7], stagger=true, axes="zx") cylinder(d=5, h=4);
 
-**Example 8:** 
+**Example 14:** 
 
-<img align="left" alt="grid\_copies() Example 8" src="images/distributors/grid_copies_8.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 14" src="images/distributors/grid_copies_14.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     poly = [[-25,-25], [25,25], [-25,25], [25,-25]];
@@ -907,9 +987,9 @@ skipping items, so you will get about half as many child objects as when `stagge
 
 <br clear="all" /><br/>
 
-**Example 9:** Using `$row` and `$col`
+**Example 15:** Using `$row` and `$col`
 
-<img align="left" alt="grid\_copies() Example 9" src="images/distributors/grid_copies_9.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 15" src="images/distributors/grid_copies_15.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     grid_copies(spacing=8, n=8)
@@ -918,9 +998,9 @@ skipping items, so you will get about half as many child objects as when `stagge
 
 <br clear="all" /><br/>
 
-**Example 10:** Makes a grid of hexagon pillars whose tops are all angled to reflect light at [0,0,50], if they were shiny.
+**Example 16:** Makes a grid of hexagon pillars whose tops are all angled to reflect light at [0,0,50], if they were shiny.
 
-<img align="left" alt="grid\_copies() Example 10" src="images/distributors/grid_copies_10.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 16" src="images/distributors/grid_copies_16.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     hexregion = circle(r=50.01,$fn=6);

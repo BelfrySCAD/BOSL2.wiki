@@ -717,16 +717,10 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;</code>  
 ><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;</code>  
-><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, n, [stagger=], [inside=], [nonzero=], [axes=]) CHILDREN;</code>  
 ><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [nonzero=], [stagger=], [axes=]) CHILDREN;</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=], p=);</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [nonzero=], [axes=], p=);</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=], p=);</code>  
-><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [nonzero=], [stagger=], [axes=], p=);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, size=, [stagger=], [inside=], [nonzero=], [axes=]);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, size=, [stagger=], [inside=], [nonzero=], [axes=]);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, [n], [stagger=], [inside=], [nonzero=], [axes=]);</code>  
-><code>mats = [grid\_copies](distributors.scad#functionmodule-grid_copies)(n=, inside=, [nonzero=], [stagger=], [axes=]);</code>  
+><code>[grid\_copies](distributors.scad#functionmodule-grid_copies)(spacing, inside=, [nonzero=], [stagger=], [axes=]) CHILDREN;</code>  
+><code>copies = [grid\_copies](distributors.scad#functionmodule-grid_copies)(..., p=);</code>  &nbsp; &nbsp; <code>mat\_list = [grid\_copies](distributors.scad#functionmodule-grid_copies)(...);</code>  
 
 
 ### Section: Rotating copies of all children
