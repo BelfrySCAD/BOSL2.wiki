@@ -836,17 +836,17 @@ each **column** (a line of constant X) rather than each row.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`spacing`            | Distance between copies in [X,Y] or scalar distance.
-`n`                  | Number of columns and rows.  Can give as `[COLS,ROWS]`, or a scalar that specifies both.  If staggered, count both staggered and unstaggered columns and rows.  Each count must be at least 1. Default: 2 (3 if staggered), unless derived from size and spacing
-`size`               | The [X,Y] size to spread the copies over.
+`spacing`            | Distance between copies as a scalar or [spacing1,spacing2].  When `stagger` is enabled, a scalar gives equilateral separation.
+`n`                  | Number of columns and rows, either a vector `[width, height]` or a scalar to give both.  If staggered, the count includes omitted items that appear in the rows.
+`size`               | Size of a rectangle to bound the centerpoints of all of the copies, can be a scalar or vector.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`stagger`            | If true, make a staggered (hexagonal) grid.  If false, make square grid.  If `"alt"`, makes alternate staggered pattern.  Default: false
-`inside`             | If given a list of polygon points, or a region, only creates copies whose center would be inside the polygon or region.  Polygon can be concave and/or self crossing.
+`stagger`            | If true, make a staggered (possibly equilateral) grid.  If false, make square grid.  If `"alt"`, makes the alternate staggered pattern.  Default: false
+`inside`             | If given a list of polygon points, or a region, only creates copies whose centers are inside the polygon or region (including on the boundary).  Polygon can be concave and/or self crossing.
 `nonzero`            | If inside is set to a polygon with self-crossings then use the nonzero method for deciding if points are in the polygon.  Default: false
-`axes`               | Specify the axes to use for the row and column directions as a 2 character string.  Default: "xy"
-`p`                  | Either a point, pointlist, VNF or Bezier patch to be translated when used as a function.
+`axes`               | Specify the axes from "x", "y" and "z" to use for the row and column directions as a 2 character string.  Default: "xy"
+`p`                  | Either a point, pointlist, VNF, or Bezier patch to be translated when used as a function.
 
 **Side Effects:** 
 
@@ -882,18 +882,28 @@ each **column** (a line of constant X) rather than each row.
 
 <br clear="all" /><br/>
 
-**Example 4:** Vector spacing with staggered items
+**Example 4:** Interchanging the axes
 
 <img align="left" alt="grid\_copies() Example 4" src="images/distributors/grid_copies_4.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    grid_copies(n=7, spacing=10, stagger=true,axes="yx")
+      circle(d=10);
+
+<br clear="all" /><br/>
+
+**Example 5:** Vector spacing with staggered items
+
+<img align="left" alt="grid\_copies() Example 5" src="images/distributors/grid_copies_5.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     grid_copies(n=7, spacing=[10,10], stagger=true) circle(d=10);
 
 <br clear="all" /><br/>
 
-**Example 5:** Fitting to a size: items centers fill the size
+**Example 6:** Fitting to a size: item centers fill the size
 
-<img align="left" alt="grid\_copies() Example 5" src="images/distributors/grid_copies_5.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 6" src="images/distributors/grid_copies_6.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     grid_copies(size=50, n=5) circle(d=10);
@@ -901,9 +911,9 @@ each **column** (a line of constant X) rather than each row.
 
 <br clear="all" /><br/>
 
-**Example 6:** Fitting to a size with spacing and stagger gives equilateral spacing
+**Example 7:** Fitting to a size with spacing and stagger gives equilateral spacing
 
-<img align="left" alt="grid\_copies() Example 6" src="images/distributors/grid_copies_6.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 7" src="images/distributors/grid_copies_7.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     grid_copies(size=50, spacing=10, stagger=true) circle(d=10);
@@ -911,9 +921,9 @@ each **column** (a line of constant X) rather than each row.
 
 <br clear="all" /><br/>
 
-**Example 7:** Fitting to a size with n and stagger does not
+**Example 8:** Fitting to a size with n and stagger does not give equilateral spacing
 
-<img align="left" alt="grid\_copies() Example 7" src="images/distributors/grid_copies_7.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 8" src="images/distributors/grid_copies_8.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     grid_copies(size=50, n=6,stagger=true) circle(d=10);
@@ -921,23 +931,14 @@ each **column** (a line of constant X) rather than each row.
 
 <br clear="all" /><br/>
 
-**Example 8:** 
+**Example 9:** 
 
-<img align="left" alt="grid\_copies() Example 8" src="images/distributors/grid_copies_8.png" width="320" height="240">
+<img align="left" alt="grid\_copies() Example 9" src="images/distributors/grid_copies_9.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     grid_copies(size=50, spacing=[10,15]) cylinder(d=10, h=1);
 
 <br clear="all" /><br/>
-
-**Example 9:** 
-
-<img align="left" alt="grid\_copies() Example 9" src="images/distributors/grid_copies_9.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    grid_copies(spacing=10, n=[13,7], stagger=true) cylinder(d=6, h=5);
 
 **Example 10:** 
 
@@ -946,46 +947,48 @@ each **column** (a line of constant X) rather than each row.
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    grid_copies(spacing=10, n=[13,7], stagger="alt") cylinder(d=6, h=5);
+    grid_copies(spacing=10, n=[13,7], stagger=true) cylinder(d=6, h=5);
 
-**Example 11:** 
+**Example 11:** Setting the axes to "xz" puts copies in the XZ plane.
 
 <img align="left" alt="grid\_copies() Example 11" src="images/distributors/grid_copies_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    grid_copies(size=50, n=11, stagger=true) cylinder(d=5, h=1);
+    grid_copies(size=50, n=[13,7], stagger=true, axes="xz")
+      cylinder(d=5, h=4);
 
 <br clear="all" /><br/>
 
-**Example 12:** Setting the axes to "xz"
+**Example 12:** The layout is different with axes="zx"
 
 <img align="left" alt="grid\_copies() Example 12" src="images/distributors/grid_copies_12.png" width="320" height="240">
 
-<br clear="all" />
-
     include <BOSL2/std.scad>
-    grid_copies(size=50, n=[13,7], stagger=true, axes="xz") cylinder(d=5, h=4);
+    grid_copies(size=50, n=[13,7], stagger=true, axes="zx")
+      cylinder(d=5, h=4);
 
-**Example 13:** The layout is different with axes="zx"
+<br clear="all" /><br/>
+
+**Example 13:** Using `inside` constrains the centerpoints of the copies to lie in a polygon
 
 <img align="left" alt="grid\_copies() Example 13" src="images/distributors/grid_copies_13.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    grid_copies(size=50, n=[13,7], stagger=true, axes="zx") cylinder(d=5, h=4);
-
-**Example 14:** 
-
-<img align="left" alt="grid\_copies() Example 14" src="images/distributors/grid_copies_14.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     poly = [[-25,-25], [25,25], [-25,25], [25,-25]];
     grid_copies(spacing=5, stagger=true, inside=poly)
-       zrot(180/6) cylinder(d=5, h=1, $fn=6);
+       zrot(180/6) hexagon(d=5);
     %polygon(poly);
 
 <br clear="all" /><br/>
+
+**Example 14:** Using `inside` to provide the size with just spacing
+
+<img align="left" alt="grid\_copies() Example 14" src="images/distributors/grid_copies_14.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    grid_copies(inside=star(id=30,od=75,n=5), spacing=2) star(id=1,od=2,n=7);
 
 **Example 15:** Using `$row` and `$col`
 
@@ -1074,7 +1077,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 `sa`                 | Starting angle, in degrees.  For use with `n`.  Angle is in degrees counter-clockwise.  Default: 0
 `delta`              | [X,Y,Z] amount to move away from cp before rotating.  Makes rings of copies.  Default: `[0,0,0]`
 `subrot`             | If false, don't sub-rotate children as they are copied around the ring.  Instead maintain their native orientation.  The false setting is only allowed when `delta` is given.  Default: `true`
-`p`                  | Either a point, pointlist, VNF or Bezier patch to be translated when used as a function.
+`p`                  | Either a point, pointlist, VNF, or Bezier patch to be translated when used as a function.
 
 **Side Effects:** 
 
