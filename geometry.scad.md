@@ -1335,7 +1335,8 @@ as a list given in `pt1`, leaving `pt2`and `pt3` as undef.
 **Description:** 
 
 Given a 2d circle and a 2d point outside that circle, finds the 2d tangent point(s) on the circle for a
-line passing through the point.  Returns a list of zero or more 2D tangent points.
+line passing through the point.  Returns a list of zero or more 2D tangent points.  When two tangents
+exist the first point is the one that is right of the circle center as viewed from `pt`.
 
 **Arguments:** 
 
@@ -1353,15 +1354,15 @@ line passing through the point.  Returns a list of zero or more 2D tangent point
 
 <img align="left" alt="circle\_point\_tangents() Example 1" src="images/geometry/circle_point_tangents.png" width="320" height="240">
 
-<br clear="all" />
-
     include <BOSL2/std.scad>
     cp = [-10,-10];  r = 30;  pt = [30,10];
     tanpts = circle_point_tangents(r=r, cp=cp, pt=pt);
-    color("yellow") translate(cp) circle(r=r);
-    color("cyan") for(tp=tanpts) {stroke([tp,pt]); stroke([tp,cp]);}
-    color("red") move_copies(tanpts) circle(d=3,$fn=12);
-    color("blue") move_copies([cp,pt]) circle(d=3,$fn=12);
+    move(cp) circle(r=r);
+    recolor("cyan") for(tp=tanpts) stroke([cp,tp,pt]);
+    recolor("red") move_copies(tanpts) circle(d=3,$fn=12);
+    recolor("blue") move_copies([cp,pt]) circle(d=3,$fn=12);
+
+<br clear="all" /><br/>
 
 ---
 
