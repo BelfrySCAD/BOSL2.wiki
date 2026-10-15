@@ -844,53 +844,65 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ## LibFile: partitions.scad
 
-### Section: Planar Cutting
+### Section: Cutting Objects
 
-><code>[half\_of](partitions.scad#functionmodule-half_of)([v], [cp], [s], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
-><code>[half\_of](partitions.scad#functionmodule-half_of)(planar=true, [v], [cp], [s], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
-><code>result = [half\_of](partitions.scad#functionmodule-half_of)(p, [v], [cp], [cut\_path=], [offset=]);</code>  
-><code>result = [half\_of](partitions.scad#functionmodule-half_of)(p, [v], [cp], [offset=]);</code>  
+><code>[half\_of](partitions.scad#functionmodule-half_of)([v], [cp], [s], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>[half\_of](partitions.scad#functionmodule-half_of)([v], [cp], [s], pattern=, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [cut\_angle=], [flip=], [spread=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[half\_of](partitions.scad#functionmodule-half_of)([v], [cp], [s], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>result = [half\_of](partitions.scad#functionmodule-half_of)(p, [v], [cp], [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]);</code>  
+><code>result = [half\_of](partitions.scad#functionmodule-half_of)(p, [v], [cp], [flip=], [spread=], [offset=]);</code>  
 
-><code>[left\_half](partitions.scad#functionmodule-left_half)([s], [x], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
-><code>[left\_half](partitions.scad#functionmodule-left_half)(planar=true, [s], [x], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
-><code>result = [left\_half](partitions.scad#functionmodule-left_half)(p, [x], [cut\_path=], [offset=]);</code>  
-><code>result = [left\_half](partitions.scad#functionmodule-left_half)(p, [x], [offset=]);</code>  
+><code>[left\_half](partitions.scad#functionmodule-left_half)([s], [x], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>[left\_half](partitions.scad#functionmodule-left_half)([s], [x], pattern=, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [cut\_angle=], [flip=], [spread=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[left\_half](partitions.scad#functionmodule-left_half)([s], [x], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>result = [left\_half](partitions.scad#functionmodule-left_half)(p, [x], [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]);</code>  
+><code>result = [left\_half](partitions.scad#functionmodule-left_half)(p, [x], [flip=], [spread=], [offset=]);</code>  
 
-><code>[right\_half](partitions.scad#functionmodule-right_half)([s], [x], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
-><code>[right\_half](partitions.scad#functionmodule-right_half)(planar=true, [s], [x], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
-><code>result = [right\_half](partitions.scad#functionmodule-right_half)(p, [x], [cut\_path=], [offset=]);</code>  
-><code>result = [right\_half](partitions.scad#functionmodule-right_half)(p, [x], [offset=]);</code>  
+><code>[right\_half](partitions.scad#functionmodule-right_half)([s], [x], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>[right\_half](partitions.scad#functionmodule-right_half)([s], [x], pattern=, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [cut\_angle=], [flip=], [spread=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[right\_half](partitions.scad#functionmodule-right_half)([s], [x], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>result = [right\_half](partitions.scad#functionmodule-right_half)(p, [x], [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]);</code>  
+><code>result = [right\_half](partitions.scad#functionmodule-right_half)(p, [x], [flip=], [spread=], [offset=]);</code>  
 
-><code>[front\_half](partitions.scad#functionmodule-front_half)([s], [y], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
-><code>[front\_half](partitions.scad#functionmodule-front_half)(planar=true, [s], [y], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
-><code>result = [front\_half](partitions.scad#functionmodule-front_half)(p, [y], [cut\_path=], [offset=]);</code>  
-><code>result = [front\_half](partitions.scad#functionmodule-front_half)(p, [y], [offset=]);</code>  
+><code>[front\_half](partitions.scad#functionmodule-front_half)([s], [y], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>[front\_half](partitions.scad#functionmodule-front_half)([s], [y], pattern=, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [cut\_angle=], [flip=], [spread=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[front\_half](partitions.scad#functionmodule-front_half)([s], [y], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>result = [front\_half](partitions.scad#functionmodule-front_half)(p, [y], [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]);</code>  
+><code>result = [front\_half](partitions.scad#functionmodule-front_half)(p, [y], [flip=], [spread=], [offset=]);</code>  
 
-><code>[back\_half](partitions.scad#functionmodule-back_half)([s], [y], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
-><code>[back\_half](partitions.scad#functionmodule-back_half)(planar=true, [s], [y], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
-><code>result = [back\_half](partitions.scad#functionmodule-back_half)(p, [y], [cut\_path=], [offset=]);</code>  
-><code>result = [back\_half](partitions.scad#functionmodule-back_half)(p, [y], [offset=]);</code>  
+><code>[back\_half](partitions.scad#functionmodule-back_half)([s], [y], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>[back\_half](partitions.scad#functionmodule-back_half)([s], [y], pattern=, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [cut\_angle=], [flip=], [spread=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[back\_half](partitions.scad#functionmodule-back_half)([s], [y], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>result = [back\_half](partitions.scad#functionmodule-back_half)(p, [y], [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]);</code>  
+><code>result = [back\_half](partitions.scad#functionmodule-back_half)(p, [y], [flip=], [spread=], [offset=]);</code>  
 
-><code>[bottom\_half](partitions.scad#functionmodule-bottom_half)([s], [z], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
-><code>[bottom\_half](partitions.scad#functionmodule-bottom_half)([s], [z], planar=true, [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
-><code>result = [bottom\_half](partitions.scad#functionmodule-bottom_half)(p, [z], planar=true, [cut\_path=], [offset=]);</code>  
-><code>result = [bottom\_half](partitions.scad#functionmodule-bottom_half)(p, [z], [offset=]);</code>  
+><code>[bottom\_half](partitions.scad#functionmodule-bottom_half)([s], [z], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>[bottom\_half](partitions.scad#functionmodule-bottom_half)([s], [z], pattern=, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [cut\_angle=], [flip=], [spread=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[bottom\_half](partitions.scad#functionmodule-bottom_half)([s], [z], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>result = [bottom\_half](partitions.scad#functionmodule-bottom_half)(p, [z], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]);</code>  
+><code>result = [bottom\_half](partitions.scad#functionmodule-bottom_half)(p, [z], [flip=], [spread=], [offset=]);</code>  
 
-><code>[top\_half](partitions.scad#functionmodule-top_half)([s], [z], [cut\_path=], [cut\_angle=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
-><code>[top\_half](partitions.scad#functionmodule-top_half)(planar=true, [s], [z], [cut\_path=], [offset=], [convexity=]) CHILDREN;</code>  
-><code>result = [top\_half](partitions.scad#functionmodule-top_half)(p, [z], planar=true, [cut\_path=], [offset=]);</code>  
-><code>result = [top\_half](partitions.scad#functionmodule-top_half)(p, [z], [offset=]);</code>  
+><code>[top\_half](partitions.scad#functionmodule-top_half)([s], [z], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>[top\_half](partitions.scad#functionmodule-top_half)([s], [z], pattern=, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [cut\_angle=], [flip=], [spread=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
+><code>[top\_half](partitions.scad#functionmodule-top_half)([s], [z], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]) CHILDREN;</code>  
+><code>result = [top\_half](partitions.scad#functionmodule-top_half)(p, [z], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]);</code>  
+><code>result = [top\_half](partitions.scad#functionmodule-top_half)(p, [z], [flip=], [spread=], [offset=]);</code>  
 
 
-### Section: Partitioning into Interlocking Pieces
+### Section: Constructing Partition Paths and Masks
 
-><code>[partition\_mask](partitions.scad#module-partition_mask)([l], [w], [h], [cutsize=], [cutpath=], [gap=], [cutpath\_centered=], [inverse=], [$slop=], [anchor=], [spin=], [orient=], [convexity=]) [ATTACHMENTS];</code>  
+><code>p = [partition\_path](partitions.scad#functionmodule-partition_path)(pattern, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [length=|l=], [path=], [y=], [seglen=], [segwidth=]);</code>  
+><code>[partition\_path](partitions.scad#functionmodule-partition_path)(pattern, [width=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [length=|l=], [path=], [seglen=], [segwidth=]);</code>  
+><code>[partition\_path](partitions.scad#functionmodule-partition_path)(pattern, y=, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [length=|l=], [path=], [seglen=], [segwidth=]);</code>  
 
-><code>[partition\_cut\_mask](partitions.scad#module-partition_cut_mask)([l], [h], [cutsize=], [cutpath=], [gap=], [cutpath\_centered=], [$slop=], [anchor=], [spin=], [orient=], [convexity=]) [ATTACHMENTS];</code>  
 
-><code>[partition](partitions.scad#module-partition)([size], [spread], [cutsize=], [cutpath=], [gap=], [cutpath\_centered=], [spin=], [$slop=], [convexity=]) CHILDREN;</code>  
+### Section: Legacy Partitioning
 
-><code>path = [partition\_path](partitions.scad#function-partition_path)(pathdesc, [repeat=], [y=], [altpath=], [seglen=], [segwidth=]);</code>  
+><code>[partition\_mask](partitions.scad#module-partition_mask)(l, w, h, [cutsize], [cutpath], [gap], [inverse], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+
+><code>[partition\_cut\_mask](partitions.scad#module-partition_cut_mask)(l, [cutsize], [cutpath], [gap], [inverse], [$slop=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
+
+><code>[partition](partitions.scad#module-partition)(size, [spread], [cutsize], [cutpath], [gap], [spin], [$slop=]) CHILDREN;</code>  
 
 
 ## LibFile: miscellaneous.scad

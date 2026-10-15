@@ -120,7 +120,7 @@ all other components. See Example 24.
 The `bounding_box` parameter can be specified by its minimum and maximum corners:
 `[[xmin,ymin,zmin],[xmax,ymax,zmax]]` in 3D, or `[[xmin,ymin],[xmax,ymax]]` in 2D. The bounding
 box can also be specified as a scalar size of a cube (in 3D) or square (in 2D) centered on the
-origin. The contributions from **all**  metaballs, even those outside the box, are evaluated
+origin. The contributions from **all** metaballs, even those outside the box, are evaluated
 over the bounding box.
 
 This bounding box is divided into grid units, specified as `voxel_size` in 3D or `pixel_size`
@@ -179,7 +179,8 @@ processing and memory to generate the triangulated mesh.  On the other hand, a v
 over a 100×100×100 bounding box requires only 8,000 function values and a modest computation
 time. A good rule is to keep the number of voxels below 10,000 for preview, and adjust the
 voxel size smaller for final rendering. If you don't specify `voxel_size` or `voxel_count`,
-then a default count of 10,000 voxels is used, which should be reasonable for initial preview.
+then a default count of 10,648 (22^3) voxels is used, which should be reasonable for initial
+preview.
 
 In 2D, If you don't specify `pixel_size` or `pixel_count`, then a default count of 1024 pixels
 is used, which is reasonable for initial preview. You may find, however, that 2D metaballs are
@@ -189,6 +190,13 @@ Because a bounding box that is too large wastes time computing function values t
 needed, you can also set the parameter `show_stats=true` to get the actual bounds of the voxels
 intersected by the surface. With this information, you may be able to decrease run time, or
 keep the same run time but increase the resolution.
+
+Run time is improved when using this library with
+[BelfrySCAD](https://github.com/BelfrySCAD/BelfrySCAD) rather than OpenSCAD, because the
+built-in module
+[levelset()](https://github.com/BelfrySCAD/BelfrySCAD/wiki/Language-Extensions#levelset) is
+used to compute the isosurfaces, provided the parameters `closed=true` and `show_stats=false`
+(defaults). Otherwise the library falls back to computing isosurfaces using OpenSCAD code.
 
 ***Metaball functions and user defined functions***
 
@@ -305,8 +313,8 @@ radius). The size arguments are the same as those for the regular objects of the
 parameters always specify the size of the metaball **in isolation** with `isovalue=1`. The
 metaballs can grow much bigger than their specified sizes when they interact with each other.
 Changing `isovalue` also changes the sizes of metaballs. They grow bigger than their specified
-sizes, even in isolation, if `isovalue < 1` and smaller than their specified sizes if `isovalue
-> 1`.
+sizes, even in isolation, if `isovalue < 1` and smaller than their specified sizes if
+`isovalue > 1`.
 
 The built-in metaball functions are listed below. As usual, arguments without a trailing `=`
 can be used positionally; arguments with a trailing `=` must be used as named arguments.
@@ -1558,12 +1566,18 @@ of eight million function values, and more processing and memory to generate the
 mesh. On the other hand, a voxel size of 5 over a 100×100×100 bounding box requires only 8,000
 function values and a modest computation time. A good rule is to keep the number of voxels
 below 10,000 for preview, and adjust the voxel size smaller for final rendering. If you don't
-specify voxel_size or voxel_count then metaballs uses a default voxel_count of 22^3 (10,648),
-which should be reasonable for initial preview. Because a bounding box that is too large wastes
-time computing function values that are not needed, you can also set the parameter
-`show_stats=true` to get the actual bounds of the voxels intersected by the surface. With this
-information, you may be able to decrease run time, or keep the same run time but increase the
-resolution.
+specify `voxel_size` or `voxel_count`, then 10,648 (22^3) voxels are used by default, which
+should be reasonable for initial preview. Because a bounding box that is too large wastes time
+computing function values that are not needed, you can also set the parameter `show_stats=true`
+to get the actual bounds of the voxels intersected by the surface. With this information, you
+may be able to decrease run time, or keep the same run time but increase the resolution.
+
+Run time for a 3D isosurface is improved when using this library with
+[BelfrySCAD](https://github.com/BelfrySCAD/BelfrySCAD) rather than OpenSCAD, because the
+built-in module
+[levelset()](https://github.com/BelfrySCAD/BelfrySCAD/wiki/Language-Extensions#levelset) is
+used to compute the isosurfaces, provided the parameters `closed=true` and `show_stats=false`
+(defaults). Otherwise the library falls back to computing isosurfaces using OpenSCAD code.
 
 ### Function/Module: isosurface()
 
@@ -1581,7 +1595,8 @@ resolution.
 
 **Description:** 
 
-Computes a [VNF structure](vnf.scad) of an object bounded by an isosurface or a range between two isosurfaces, within a specified bounding box.
+Computes a [VNF structure](vnf.scad) of an object bounded by an isosurface or a range between
+two isosurfaces, within a specified bounding box.
 
 See [Isosurface contour parameters](#isosurface-contour-parameters) for details about how the
 primary parameters work for isosurfaces.
@@ -1597,9 +1612,9 @@ range. If you were using a finite range `[c1,c2]`, try changing it to `[c2,INF]`
 
 **Manifold warnings:**
 The point list in the generated VNF structure contains many duplicated points. This is normally
-not a problem for rendering the shape, but machine roundoff differences may result in Manifold
-issuing warnings when doing the final render, causing rendering to abort if you have enabled
-the "stop on first warning" setting. You can prevent this by passing the VNF through
+not a problem for rendering the shape, but machine roundoff differences may result in
+non-manifold warnings when doing the final render, causing rendering to abort if you have
+enabled the "stop on first warning" setting. You can prevent this by passing the VNF through
 [`vnf_quantize()`](vnf.scad#function-vnf_quantize) using a quantization of 1e-7, or you can pass the VNF structure into
 [`vnf_merge_points()`](vnf.scad#function-vnf_merge_points), which also removes the duplicates. Additionally, flat surfaces (often
 resulting from clipping by the bounding box) are triangulated at the voxel size resolution, and
@@ -1620,7 +1635,7 @@ These steps can be computationally expensive and are not normally necessary.
 `voxel_count`        | Approximate number of voxels in the bounding box. If `exact_bounds=true` then the voxels may not be cubes. Use with `show_stats=true` to see the corresponding voxel size. Default: 22^3 (10648) if `voxel_size` not set
 `closed`             | When true, close the surface if it intersects the bounding box by adding a closing face. When false, do not add a closing face and instead produce a non-manfold VNF that has holes.  Default: true
 `reverse`            | When true, reverses the orientation of the VNF faces. Default: false
-`exact_bounds`       | When true, shrinks voxels as needed to fit whole voxels inside the requested bounding box. When false, enlarges `bounding_box` as needed to fit whole voxels of `voxel_size`, and centers the new bounding box over the requested box. Default: false
+`exact_bounds`       | When true, shrinks voxels as needed to fit whole voxels inside the requested bounding box. When false, enlarges `bounding_box` as needed to fit whole voxels of `voxel_size`, and centers the new bounding box over the requested box. Default: false if ``f` is a function, true if `f` is an array
 `show_stats`         | If true, display statistics in the console window about the isosurface: number of voxels that the surface passes through, number of triangles, VNF bounds, and voxel-rounded bounding box of the surface, which may help you reduce your bounding box to improve speed. Enabling this parameter has a slight speed penalty. Default: false
 `show_box`           | (Module only) display the requested bounding box as transparent. This box may appear slightly different than specified if the actual bounding box had to be expanded to accommodate whole voxels. Default: false
 `convexity`          | (Module only) Maximum number of times a line could intersect a wall of the shape. Affects preview only. Default: 6

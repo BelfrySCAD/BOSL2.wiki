@@ -23,7 +23,7 @@ Copy or distribute objects onto a line, grid, or path.  Mirror shortcuts.
 - [color.scad](#9-colorscad) ([docs](color.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 HSL, HSV, and LCh conversion; mutable colors and object modifiers.
 - [partitions.scad](#10-partitionsscad) ([docs](partitions.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Cut objects with a plane or partition them into interlocking pieces.
+Plane cuts, mating patterned cuts, and partition paths and masks.
 - [miscellaneous.scad](#11-miscellaneousscad) ([docs](miscellaneous.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Extrusion, bounding box, chain hull and minkowski-based transforms.
 
@@ -472,22 +472,26 @@ HSL, HSV, and LCh conversion; mutable colors and object modifiers.
 
 ## 10. [partitions.scad](partitions.scad)
 
-Cut objects with a plane or partition them into interlocking pieces.  
+Plane cuts, mating patterned cuts, and partition paths and masks.  
 *Included in std.scad*  
-- [Planar Cutting](partitions.scad#section-planar-cutting)  
-    - [`half_of()`](partitions.scad#functionmodule-half_of) Func/Mod – Masks half of an object at a cut plane. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`left_half()`](partitions.scad#functionmodule-left_half) Func/Mod – Masks the right half of an object along the Y-Z plane, leaving the left half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`right_half()`](partitions.scad#functionmodule-right_half) Func/Mod – Masks the left half of an object along the Y-Z plane, leaving the right half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`front_half()`](partitions.scad#functionmodule-front_half) Func/Mod – Masks the back half of an object along the X-Z plane, leaving the front half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`back_half()`](partitions.scad#functionmodule-back_half) Func/Mod – Masks the front half of an object along the X-Z plane, leaving the back half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`bottom_half()`](partitions.scad#functionmodule-bottom_half) Func/Mod – Masks the top half of an object along the X-Y plane, leaving the bottom half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`top_half()`](partitions.scad#functionmodule-top_half) Func/Mod – Masks the bottom half of an object along the X-Y plane, leaving the top half. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+- [Cutting Objects](partitions.scad#section-cutting-objects)  
+    - [`half_of()`](partitions.scad#functionmodule-half_of) Func/Mod – Keeps either or both sides of a plane or patterned cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`left_half()`](partitions.scad#functionmodule-left_half) Func/Mod – Keeps the left side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`right_half()`](partitions.scad#functionmodule-right_half) Func/Mod – Keeps the right side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`front_half()`](partitions.scad#functionmodule-front_half) Func/Mod – Keeps the front side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`back_half()`](partitions.scad#functionmodule-back_half) Func/Mod – Keeps the back side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`bottom_half()`](partitions.scad#functionmodule-bottom_half) Func/Mod – Keeps the bottom side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`top_half()`](partitions.scad#functionmodule-top_half) Func/Mod – Keeps the top side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
     
-- [Partitioning into Interlocking Pieces](partitions.scad#section-partitioning-into-interlocking-pieces)  
+- [Constructing Partition Paths and Masks](partitions.scad#section-constructing-partition-paths-and-masks)  
+    - [`partition_path()`](partitions.scad#functionmodule-partition_path) Func/Mod – Builds a patterned seam, strokes it, or fills its closed polygon. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    
+- [Legacy Partitioning](partitions.scad#section-legacy-partitioning)  
     - [`partition_mask()`](partitions.scad#module-partition_mask) Mod – Creates a mask to remove half an object with the remaining half suitable for reassembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`partition_cut_mask()`](partitions.scad#module-partition_cut_mask) Mod – Creates a mask to cut an object into two subparts that can be reassembled. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`partition()`](partitions.scad#module-partition) Mod – Cuts an object in two with matched joining edges, then separates the parts. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`partition_path()`](partitions.scad#function-partition_path) Func – Creates a partition path from a path description. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    
+- [Partioning into Interlocking Pieces](partitions.scad#section-partioning-into-interlocking-pieces)  
     
 
 ## 11. [miscellaneous.scad](miscellaneous.scad)
@@ -1244,7 +1248,7 @@ Type checking, dealing with undefs, processing function args
     - [`get_anchor()`](utility.scad#function-get_anchor) Func – Returns the correct anchor from `anchor` and `center`.
     - [`get_radius()`](utility.scad#function-get_radius) Func – Given various radii and diameters, returns the most specific radius.
     - [`scalar_vec3()`](utility.scad#function-scalar_vec3) Func – Expands a scalar or a list with length less than 3 to a length 3 vector.
-    - [`segs()`](utility.scad#function-segs) Func – Returns the number of sides for a circle given `$fn`, `$fa`, and `$fs`.
+    - [`segs()`](utility.scad#function-segs) Func – Returns the number of sides for a circle given `$fn`, `$fe`, `$fa`, and `$fs`.
     - [`no_children()`](utility.scad#module-no_children) Mod – Assert that the calling module does not support children.
     - [`req_children()`](utility.scad#module-req_children) Mod – Assert that the calling module requires children.
     - [`no_function()`](utility.scad#function-no_function) Func – Assert that the argument exists only as a module and not as a function.

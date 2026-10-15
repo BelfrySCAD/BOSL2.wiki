@@ -48,7 +48,7 @@ To use, add the following lines to the beginning of your file:
     - [`get_anchor()`](#function-get_anchor) – Returns the correct anchor from `anchor` and `center`.
     - [`get_radius()`](#function-get_radius) – Given various radii and diameters, returns the most specific radius.
     - [`scalar_vec3()`](#function-scalar_vec3) – Expands a scalar or a list with length less than 3 to a length 3 vector.
-    - [`segs()`](#function-segs) – Returns the number of sides for a circle given `$fn`, `$fa`, and `$fs`.
+    - [`segs()`](#function-segs) – Returns the number of sides for a circle given `$fn`, `$fe`, `$fa`, and `$fs`.
     - [`no_children()`](#module-no_children) – Assert that the calling module does not support children.
     - [`req_children()`](#module-req_children) – Assert that the calling module requires children.
     - [`no_function()`](#function-no_function) – Assert that the argument exists only as a module and not as a function.
@@ -1151,7 +1151,7 @@ If `v` is `undef`, returns `undef`.
 
 ### Function: segs()
 
-**Synopsis:** Returns the number of sides for a circle given `$fn`, `$fa`, and `$fs`.
+**Synopsis:** Returns the number of sides for a circle given `$fn`, `$fe`, `$fa`, and `$fs`.
 
 **Topics:** [Geometry](Topics#geometry)
 
@@ -1163,8 +1163,19 @@ If `v` is `undef`, returns `undef`.
 
 **Description:** 
 
-Calculate the standard number of sides OpenSCAD would give a circle based on `$fn`, `$fa`, and `$fs`.
+Calculate the standard number of sides OpenSCAD would give a circle based on `$fn`, `$fe`, `$fa`, and `$fs`.
 If angle is given, calculate for an arc of the given angle.
+
+`$fn`, if greater than zero, sets the number of sides directly, with a minimum of 3.
+Otherwise `$fe`, if set and greater than zero, gives the largest distance any side may stray from the
+true circle, and the circle gets just enough sides to stay within it, with a minimum of 5.  This keeps
+small and large circles equally smooth.  When `$fe` is used, `$fa` and `$fs` are ignored.
+Otherwise `$fa` and `$fs` set the largest angle and the longest length of a side, with a minimum of 5 sides.
+
+`$fe` is supported by OpenSCAD when run with `--enable=discretization-by-error`, and by BelfrySCAD.
+It is not predefined, so anywhere it is not set, `segs()` uses `$fa` and `$fs` as before.
+If you set `$fe` in OpenSCAD without that option, `segs()` still uses it, but OpenSCAD's own
+`circle()`, `cylinder()` and `sphere()` ignore it, so the two will no longer agree.
 
 **Arguments:** 
 
@@ -1179,6 +1190,8 @@ If angle is given, calculate for an arc of the given angle.
     $fn=12; sides=segs(10);           // Returns: 12
     $fa=2; $fs=3; sides=segs(10);     // Returns: 21
     $fa=2; $fs=3; sides=segs(10,180); // Returns: 11
+    $fe=0.01; sides=segs(10);         // Returns: 71
+    $fe=0.01; sides=segs(10,180);     // Returns: 36
 
 <br clear="all" /><br/>
 
