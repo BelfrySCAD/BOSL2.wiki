@@ -2065,19 +2065,16 @@ In order to produce a mask for the mating part give `flip=true`.  Giving
 `orient`             | Orient local Z+ toward this direction. Ignored in 2D. Default: UP
 `convexity`          | Preview convexity. Default: 10
 
-**Example 1:** Keep the upper part of a cuboid, with a patterned interface.
+**Example 1:** In its native orientation, the basic mask keeps the part where Z&gt;0 and removes the part where Z&lt;0.
 
 <img align="left" alt="half\_mask() Example 1" src="images/partitions/half_mask.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    diff()
-        cuboid([80,50,40])
-            position(CENTER)
-                half_mask([100,70,60],pattern="jigsaw 16x6",cut_width=75,$fn=32);
+    half_mask([100,70,60],pattern="jigsaw 16x6",cut_width=75,$fn=32);
 
-**Example 2:** Cut a positive-octant parent through its center, retaining its right side.
+**Example 2:** Apply the above mask to keep the upper half of a cuboid
 
 <img align="left" alt="half\_mask() Example 2" src="images/partitions/half_mask_2.png" width="320" height="240">
 
@@ -2085,28 +2082,22 @@ In order to produce a mask for the mating part give `flip=true`.  Giving
 
     include <BOSL2/std.scad>
     diff()
-        cuboid([80,50,40],anchor=LEFT+FWD+BOT)
-            position(CENTER)
-                orient(RIGHT)
-                    half_mask([70,60,100],pattern="dovetail 14x6",cut_width=45);
+    cuboid([80,50,40])
+        half_mask([100,70,60],pattern="jigsaw 16x6",cut_width=75,$fn=32);
 
-**Example 3:** Orient to each side of a parent. Extrusion remains parallel to parent Z.
+**Example 3:** The mask is centered relative to the parent regardless of the parent location
 
-<img align="left" alt="half\_mask() Example 3" src="images/partitions/half_mask_3.png" width="640" height="480">
-
-<br clear="all" />
+<img align="left" alt="half\_mask() Example 3" src="images/partitions/half_mask_3.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    dirs=[FWD,RIGHT,BACK,LEFT];
-    for(i=[0:3])
-        right(110*i)
-            diff()
-                cuboid([80,60,40])
-                    position(CENTER)
-                        orient(dirs[i])
-                            half_mask([100,60,100],pattern="jigsaw 16x6",cut_width=55,$fn=24);
+    diff()
+    cube([80,50,40])
+      orient(RIGHT)
+        half_mask(100,pattern="dovetail 14x6",cut_width=45);
 
-**Example 4:** Keep the front side of a bottom-anchored cylinder.
+<br clear="all" /><br/>
+
+**Example 4:** If you use `orient=` instead of [`orient()`](attachments.scad#module-orient) then the mask appears with a different spin.
 
 <img align="left" alt="half\_mask() Example 4" src="images/partitions/half_mask_4.png" width="320" height="240">
 
@@ -2114,12 +2105,10 @@ In order to produce a mask for the mating part give `flip=true`.  Giving
 
     include <BOSL2/std.scad>
     diff()
-        cyl(h=50,d=80,anchor=BOT,$fn=64)
-            position(CENTER)
-                orient(FWD)
-                    half_mask([100,70,100],pattern="triangle 16x6",cut_width=70);
+    cube([80,50,40])
+        half_mask(100,pattern="dovetail 14x6",cut_width=45,orient=RIGHT);
 
-**Example 5:** Use a spherical parent's anchor frame for an oblique cut.
+**Example 5:** Adjusting the spin
 
 <img align="left" alt="half\_mask() Example 5" src="images/partitions/half_mask_5.png" width="320" height="240">
 
@@ -2127,53 +2116,71 @@ In order to produce a mask for the mating part give `flip=true`.  Giving
 
     include <BOSL2/std.scad>
     diff()
-        spheroid(d=80,$fn=64)
-            position(CENTER)
-                orient(UP+RIGHT)
-                    half_mask([120,120,120],pattern="jigsaw 16x5",cut_width=70,$fn=32);
+    cube([80,50,40])
+        half_mask(100,pattern="dovetail 14x6",cut_width=45,orient=LEFT,spin=35);
 
-**Example 6:** Mating pieces use the same frame, changing only flip.
+**Example 6:** Orienting the mask diagonally
 
 <img align="left" alt="half\_mask() Example 6" src="images/partitions/half_mask_6.png" width="320" height="240">
 
-<br clear="all" />
-
     include <BOSL2/std.scad>
-    for(i=[0:1])
-        right(110*i)
-            diff()
-                cuboid([80,50,40])
-                    position(CENTER)
-                        orient(BACK)
-                            half_mask([100,60,80],pattern="dovetail 20x8",cut_width=75,
-                                      flip=i==1,offset=-0.15);
+    diff()
+    cube([80,50,40])
+      orient(LEFT+BACK)
+        half_mask(100,pattern="dovetail 14x6",cut_width=45);
 
-**Example 7:** Remove only a clearance band, leaving both pieces in their original positions.
+<br clear="all" /><br/>
+
+**Example 7:** An angle mask on a cylinder
 
 <img align="left" alt="half\_mask() Example 7" src="images/partitions/half_mask_7.png" width="320" height="240">
 
-<br clear="all" />
-
     include <BOSL2/std.scad>
     diff()
-        cuboid([80,50,30])
-            position(CENTER)
-                orient(RIGHT)
-                    half_mask([80,50,110],pattern="jigsaw 12x4",cut_width=45,
-                              flip="both",offset=-0.5,$fn=32);
+    cyl(h=50,d=80,anchor=BOT,$fn=64)
+       orient(BACK+DOWN)
+          half_mask(100,pattern="triangle 16x6",cut_width=70);
 
-**Example 8:** A planar mask retains the positive-Y side of the patterned interface.
+<br clear="all" /><br/>
+
+**Example 8:** Constructing both parts using `flip`.
 
 <img align="left" alt="half\_mask() Example 8" src="images/partitions/half_mask_8.png" width="320" height="240">
 
+    include <BOSL2/std.scad>
+    ycopies(n=2, spacing=30)
+    diff()
+      cuboid([80,50,40])
+        orient(BACK)
+          half_mask(100,pattern="dovetail 20x8",cut_width=75,
+                    flip=$idx==0,offset=-0.15);
+
+<br clear="all" /><br/>
+
+**Example 9:** Using `flip="both"` with `offset` to remove only a clearance band, leaving both pieces in their original positions.
+
+<img align="left" alt="half\_mask() Example 9" src="images/partitions/half_mask_9.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    diff()
+      cuboid([40,50,30])
+         orient(RIGHT)
+           half_mask(60,pattern="jigsaw 12x4",cut_width=45,
+                     flip="both",offset=-0.5,$fn=32);
+
+<br clear="all" /><br/>
+
+**Example 10:** Masking in 2D
+
+<img align="left" alt="half\_mask() Example 10" src="images/partitions/half_mask_10.png" width="320" height="240">
+
 <br clear="all" />
 
     include <BOSL2/std.scad>
     diff()
-        rect([80,50])
-            position(CENTER)
-                half_mask([100,70],planar=true,pattern="sinewave 20x6",cut_width=75,
-                          offset=-0.15,$fn=32);
+      rect([80,50])
+         half_mask(100,planar=true,pattern="sinewave 20x6",cut_width=75,
+                   offset=-0.15,$fn=32);
 
 ---
 
