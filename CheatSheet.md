@@ -888,6 +888,9 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>result = [top\_half](partitions.scad#functionmodule-top_half)(p, [z], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [spread=], [offset=]);</code>  
 ><code>result = [top\_half](partitions.scad#functionmodule-top_half)(p, [z], [flip=], [spread=], [offset=]);</code>  
 
+><code>[half\_mask](partitions.scad#module-half_mask)([size], [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [offset=], [anchor=], [spin=], [orient=], [convexity=]) [ATTACHMENTS];</code>  
+><code>[half\_mask](partitions.scad#module-half_mask)([size], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [offset=], [anchor=], [spin=]) [ATTACHMENTS];</code>  
+
 
 ### Section: Constructing Partition Paths and Masks
 

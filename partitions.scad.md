@@ -16,6 +16,7 @@ To use, add the following lines to the beginning of your file:
     - [`back_half()`](#functionmodule-back_half) – Keeps the back side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
     - [`bottom_half()`](#functionmodule-bottom_half) – Keeps the bottom side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
     - [`top_half()`](#functionmodule-top_half) – Keeps the top side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`half_mask()`](#module-half_mask) – Difference mask retaining either or both sides of a patterned cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
 2. [Section: Constructing Partition Paths and Masks](#section-constructing-partition-paths-and-masks)
     - [`partition_path()`](#functionmodule-partition_path) – Builds a patterned seam, strokes it, or fills its closed polygon. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -179,22 +180,22 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    half_of(BACK,planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200)
+    half_of(BACK,planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200)
         rect([100,60]);
 
-**Example 4:** Patterned 2D cut with unconstrained repetition.
+**Example 4:** Patterned 2D cut with unconstrained repetition allows one more to fit.  A margin on the sides remains.
 
 <img align="left" alt="half\_of() Example 4" src="images/partitions/half_of_4.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    half_of(BACK,planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200,repeat="any")
+    half_of(BACK,planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200,repeat="any")
         rect([100,60]);
 
-**Example 5:** Specifying 7 repeats in this case creates a thin edge at the ends
+**Example 5:** Specifying 7 repeats in this case creates a thin edge at the ends, with no margin
 
-<img align="left" alt="half\_of() Example 5" src="images/partitions/half_of_5.png" width="320" height="240">
+<img align="left" alt="half\_of() Example 5" src="images/partitions/half_of_5.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -204,7 +205,7 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Example 6:** You can avoid the thin edge and fit 7 repeats in by specifying the repeats within the pattern and giving a pattern size smaller than your object to leave a margin
 
-<img align="left" alt="half\_of() Example 6" src="images/partitions/half_of_6.png" width="320" height="240">
+<img align="left" alt="half\_of() Example 6" src="images/partitions/half_of_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -212,9 +213,29 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     half_of(BACK,planar=true,pattern="jigsaw 7x",pattern_size=[90,8],s=200)
         rect([100,60]);
 
-**Example 7:** Two mating parts, offset for clearance and automatically spread.
+**Example 7:** A scalar `pattern_size` scales X and Y together, so the shapes get shorter as well as narrower from their original 25x25 size, preserving the aspect ratio.
 
 <img align="left" alt="half\_of() Example 7" src="images/partitions/half_of_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    half_of(BACK,planar=true,pattern="jigsaw",pattern_size=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 8:** `pattern_width` with the same width shrinks only X, so the shapes keep their original height of 25 and their aspect ratio changes.
+
+<img align="left" alt="half\_of() Example 8" src="images/partitions/half_of_8.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    half_of(BACK,planar=true,pattern="jigsaw",pattern_width=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 9:** Two mating parts, offset for clearance and automatically spread.
+
+<img align="left" alt="half\_of() Example 9" src="images/partitions/half_of_9.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -223,9 +244,20 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
             flip="both",offset=-0.15,s=200)
         cuboid([100,60,20]);
 
-**Example 8:** Place a centered pattern on a positive-octant object using `cp`.
+**Example 10:** Here a compound pattern is replicated in full to fill the space and we use an explicit `spread` to set the gap between the two halves.
 
-<img align="left" alt="half\_of() Example 8" src="images/partitions/half_of_8.png" width="320" height="240">
+<img align="left" alt="half\_of() Example 10" src="images/partitions/half_of_10.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    half_of(BACK,pattern=["flat 5","square 20x20 pinch:70","flat 5"],pattern_size=[20,8],cut_width=95,
+            flip="both",spread=2,s=200)
+        cuboid([100,60,20]);
+
+**Example 11:** Place a centered pattern on a positive-octant object using `cp`.
+
+<img align="left" alt="half\_of() Example 11" src="images/partitions/half_of_11.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -234,9 +266,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
             cut_width=100,flip="both",s=300)
         cube([120,60,20]);
 
-**Example 9:** Use the function to get two regions in their original positions
+**Example 12:** Use the function to get two regions in their original positions
 
-<img align="left" alt="half\_of() Example 9" src="images/partitions/half_of_9.png" width="320" height="240">
+<img align="left" alt="half\_of() Example 12" src="images/partitions/half_of_12.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -246,9 +278,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     region(parts[0]);
     region(parts[1]);
 
-**Example 10:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
+**Example 13:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
 
-<img align="left" alt="half\_of() Example 10" src="images/partitions/half_of_10.png" width="320" height="240">
+<img align="left" alt="half\_of() Example 13" src="images/partitions/half_of_13.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -257,15 +289,35 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
                        path=arc(n=100,cp=[0,100],r=100, angle=[-120, -60]));
     half_of(BACK,pattern=cut,flip="both",s=250,spread=0,offset=-0.5,planar=true) rect([120,70]);
 
-**Example 11:** Identify the two child evaluations.
+**Example 14:** Identify the two child evaluations.
 
-<img align="left" alt="half\_of() Example 11" src="images/partitions/half_of_11.png" width="320" height="240">
+<img align="left" alt="half\_of() Example 14" src="images/partitions/half_of_14.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     half_of(BACK,pattern="jigsaw 20x8",repeat=3,flip="both",s=200)
         color($idx==0 ? "orange" : "lightblue") cuboid([80,50,15]);
+
+**Example 15:** Using `cut_angle` to rotate the cutting mask
+
+<img align="left" alt="half\_of() Example 15" src="images/partitions/half_of_15.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    half_of(BACK,pattern="jigsaw 3x 60x12",cut_angle=45,s=300)
+        cuboid([140,60,40]);
+
+<br clear="all" /><br/>
+
+**Example 16:** Use `show_frameref` to see the cut frame.  The result is ghosted, Y (green) is the normal pointing into the retained side, and X (red) is the direction the cut path runs.
+
+<img align="left" alt="half\_of() Example 16" src="images/partitions/half_of_16.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    half_of(BACK,pattern="jigsaw 20x8",repeat=3,show_frameref=true,s=200)
+        cuboid([80,50,15]);
 
 ---
 
@@ -299,17 +351,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Description:** 
 
-Cuts the children at the Y-Z plane at X=`x`, or at a patterned interface lying in that plane,
-keeping the left (-X) side by default.  This is a directional wrapper for [`half_of()`](#functionmodule-half_of) with
-normal LEFT (-X) and cut-frame origin `[x,0,0]`.  The function accepts a 2D polygon/region or a
+Cuts the children at the YZ plane at X=`x`, or at a patterned interface lying in that plane,
+keeping the left (-X) side by default.  This is a wrapper for [`half_of()`](#functionmodule-half_of) with `v=LEFT`.
+The function accepts a 2D polygon/region or a
 VNF and returns a region or VNF, respectively.  When you give a VNF you cannot give a pattern.
 The module performs a 2D operation if you give `planar=true`; the function infers dimensionality from its input.
-
-The flat cut is the Y-Z plane at X=`x`, and the normal LEFT (-X) points into the retained side.
-In 3D the seam is a curve in the X-Y plane, extruded along Z.  The pattern X axis runs along the cut toward BACK (+Y) and the pattern Y axis points LEFT (-X).
-With `planar=true`, or for 2D data, the cut is the line X=`x` with the same orientation: pattern X runs BACK (+Y) and pattern Y points LEFT (-X).
-Everything about positioning the cut that is not controlled by `x` follows from the fixed origin
-`[x,0,0]`; to place a cut or pattern center elsewhere, use [`half_of()`](#functionmodule-half_of) with a point `cp`.
 
 The mask is finite: `s` controls its along-cut coverage, retained-side depth and, in 3D,
 extrusion height.  The mask is centered on the frame origin `[x,0,0]`: it spans Y and Z from -s/2 to s/2 (only Y if `planar=true`) and reaches `s` from the plane into the retained side, toward -X (toward +X when `flip=true`).  An object that lies far from Y=0 or Z=0 therefore needs a larger `s`.
@@ -420,17 +466,17 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    left_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200)
+    left_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200)
         rect([60,100]);
 
-**Example 4:** Patterned 2D cut with unconstrained repetition.
+**Example 4:** Patterned 2D cut with unconstrained repetition allows one more to fit.  A margin on the sides remains
 
 <img align="left" alt="left\_half() Example 4" src="images/partitions/left_half_4.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    left_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200,repeat="any")
+    left_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200,repeat="any")
         rect([60,100]);
 
 **Example 5:** Specifying 7 repeats in this case creates a thin edge at the ends
@@ -453,9 +499,29 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     left_half(planar=true,pattern="jigsaw 7x",pattern_size=[90,8],s=200)
         rect([60,100]);
 
-**Example 7:** Two mating parts, offset for clearance and automatically spread.
+**Example 7:** A scalar `pattern_size` scales X and Y together, so the shapes get shorter as well as narrower from their original 25x25 size, preserving the aspect ratio.
 
 <img align="left" alt="left\_half() Example 7" src="images/partitions/left_half_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    left_half(planar=true,pattern="jigsaw",pattern_size=15,cut_width=95,s=200)
+        rect([60,100]);
+
+**Example 8:** `pattern_width` with the same width shrinks only X, so the shapes keep their original height of 25 and their aspect ratio changes.
+
+<img align="left" alt="left\_half() Example 8" src="images/partitions/left_half_8.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    left_half(planar=true,pattern="jigsaw",pattern_width=15,cut_width=95,s=200)
+        rect([60,100]);
+
+**Example 9:** Two mating parts, offset for clearance and automatically spread.
+
+<img align="left" alt="left\_half() Example 9" src="images/partitions/left_half_9.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     left_half(pattern="jigsaw",pattern_size=[20,8],cut_width=95,
@@ -464,9 +530,20 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 8:** Place the cut through the middle of an object that is not centered on the origin by giving `x`.
+**Example 10:** Here a compound pattern is replicated in full to fill the space and we use an explicit `spread` to set the gap between the two halves.
 
-<img align="left" alt="left\_half() Example 8" src="images/partitions/left_half_8.png" width="320" height="240">
+<img align="left" alt="left\_half() Example 10" src="images/partitions/left_half_10.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    left_half(pattern=["flat 5","square 20x20 pinch:70","flat 5"],pattern_size=[20,8],cut_width=95,
+            flip="both",spread=2,s=200)
+        cuboid([60,100,20]);
+
+**Example 11:** Place the cut through the middle of an object that is not centered on the origin by giving `x`.
+
+<img align="left" alt="left\_half() Example 11" src="images/partitions/left_half_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     left_half(x=30,pattern="dovetail",pattern_size=[20,8],
@@ -475,9 +552,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 9:** Use the function to get two regions in their original positions
+**Example 12:** Use the function to get two regions in their original positions
 
-<img align="left" alt="left\_half() Example 9" src="images/partitions/left_half_9.png" width="320" height="240">
+<img align="left" alt="left\_half() Example 12" src="images/partitions/left_half_12.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -487,9 +564,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     region(parts[0]);
     region(parts[1]);
 
-**Example 10:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
+**Example 13:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
 
-<img align="left" alt="left\_half() Example 10" src="images/partitions/left_half_10.png" width="320" height="240">
+<img align="left" alt="left\_half() Example 13" src="images/partitions/left_half_13.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -498,15 +575,25 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
                        path=arc(n=100,cp=[0,100],r=100, angle=[-120, -60]));
     left_half(pattern=cut,flip="both",s=250,spread=0,offset=-0.5,planar=true) rect([70,120]);
 
-**Example 11:** Identify the two child evaluations.
+**Example 14:** Identify the two child evaluations.
 
-<img align="left" alt="left\_half() Example 11" src="images/partitions/left_half_11.png" width="320" height="240">
+<img align="left" alt="left\_half() Example 14" src="images/partitions/left_half_14.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     left_half(pattern="jigsaw 20x8",repeat=3,flip="both",s=200)
         color($idx==0 ? "orange" : "lightblue") cuboid([50,80,15]);
+
+**Example 15:** Using `cut_angle` to rotate the cutting mask about the cut normal.
+
+<img align="left" alt="left\_half() Example 15" src="images/partitions/left_half_15.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    left_half(pattern="jigsaw 3x 60x12",cut_angle=45,s=300)
+        cuboid([60,140,40]);
+
+<br clear="all" /><br/>
 
 ---
 
@@ -540,17 +627,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Description:** 
 
-Cuts the children at the Y-Z plane at X=`x`, or at a patterned interface lying in that plane,
+Cuts the children at the YZ plane at X=`x`, or at a patterned interface lying in that plane,
 keeping the right (+X) side by default.  This is a directional wrapper for [`half_of()`](#functionmodule-half_of) with
 normal RIGHT (+X) and cut-frame origin `[x,0,0]`.  The function accepts a 2D polygon/region or a
 VNF and returns a region or VNF, respectively.  When you give a VNF you cannot give a pattern.
 The module performs a 2D operation if you give `planar=true`; the function infers dimensionality from its input.
-
-The flat cut is the Y-Z plane at X=`x`, and the normal RIGHT (+X) points into the retained side.
-In 3D the seam is a curve in the X-Y plane, extruded along Z.  The pattern X axis runs along the cut toward FWD (-Y) and the pattern Y axis points RIGHT (+X).
-With `planar=true`, or for 2D data, the cut is the line X=`x` with the same orientation: pattern X runs FWD (-Y) and pattern Y points RIGHT (+X).
-Everything about positioning the cut that is not controlled by `x` follows from the fixed origin
-`[x,0,0]`; to place a cut or pattern center elsewhere, use [`half_of()`](#functionmodule-half_of) with a point `cp`.
 
 The mask is finite: `s` controls its along-cut coverage, retained-side depth and, in 3D,
 extrusion height.  The mask is centered on the frame origin `[x,0,0]`: it spans Y and Z from -s/2 to s/2 (only Y if `planar=true`) and reaches `s` from the plane into the retained side, toward +X (toward -X when `flip=true`).  An object that lies far from Y=0 or Z=0 therefore needs a larger `s`.
@@ -661,22 +742,22 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    right_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200)
+    right_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200)
         rect([60,100]);
 
-**Example 4:** Patterned 2D cut with unconstrained repetition.
+**Example 4:** Patterned 2D cut with unconstrained repetition allows one more to fit.  A margin on the sides remains.
 
 <img align="left" alt="right\_half() Example 4" src="images/partitions/right_half_4.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    right_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200,repeat="any")
+    right_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200,repeat="any")
         rect([60,100]);
 
 **Example 5:** Specifying 7 repeats in this case creates a thin edge at the ends
 
-<img align="left" alt="right\_half() Example 5" src="images/partitions/right_half_5.png" width="320" height="240">
+<img align="left" alt="right\_half() Example 5" src="images/partitions/right_half_5.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -686,7 +767,7 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Example 6:** You can avoid the thin edge and fit 7 repeats in by specifying the repeats within the pattern and giving a pattern size smaller than your object to leave a margin
 
-<img align="left" alt="right\_half() Example 6" src="images/partitions/right_half_6.png" width="320" height="240">
+<img align="left" alt="right\_half() Example 6" src="images/partitions/right_half_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -694,9 +775,29 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     right_half(planar=true,pattern="jigsaw 7x",pattern_size=[90,8],s=200)
         rect([60,100]);
 
-**Example 7:** Two mating parts, offset for clearance and automatically spread.
+**Example 7:** A scalar `pattern_size` scales X and Y together, so the shapes get shorter as well as narrower from their original 25x25 size, preserving the aspect ratio.
 
 <img align="left" alt="right\_half() Example 7" src="images/partitions/right_half_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    right_half(planar=true,pattern="jigsaw",pattern_size=15,cut_width=95,s=200)
+        rect([60,100]);
+
+**Example 8:** `pattern_width` with the same width shrinks only X, so the shapes keep their original height of 25 and their aspect ratio changes.
+
+<img align="left" alt="right\_half() Example 8" src="images/partitions/right_half_8.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    right_half(planar=true,pattern="jigsaw",pattern_width=15,cut_width=95,s=200)
+        rect([60,100]);
+
+**Example 9:** Two mating parts, offset for clearance and automatically spread.
+
+<img align="left" alt="right\_half() Example 9" src="images/partitions/right_half_9.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -705,9 +806,20 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
         flip="both",offset=-0.15,s=200)
         cuboid([60,100,20]);
 
-**Example 8:** Place the cut through the middle of an object that is not centered on the origin by giving `x`.
+**Example 10:** Here a compound pattern is replicated in full to fill the space and we use an explicit `spread` to set the gap between the two halves.
 
-<img align="left" alt="right\_half() Example 8" src="images/partitions/right_half_8.png" width="320" height="240">
+<img align="left" alt="right\_half() Example 10" src="images/partitions/right_half_10.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    right_half(pattern=["flat 5","triangle 20x15","flat 5"],pattern_size=[20,8],cut_width=95,
+            flip="both",spread=3,s=200)
+        cuboid([60,100,20]);
+
+**Example 11:** Place the cut through the middle of an object that is not centered on the origin by giving `x`.
+
+<img align="left" alt="right\_half() Example 11" src="images/partitions/right_half_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     right_half(x=30,pattern="jigsaw",pattern_size=[20,8],
@@ -716,9 +828,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 9:** Use the function to get two regions in their original positions
+**Example 12:** Use the function to get two regions in their original positions
 
-<img align="left" alt="right\_half() Example 9" src="images/partitions/right_half_9.png" width="320" height="240">
+<img align="left" alt="right\_half() Example 12" src="images/partitions/right_half_12.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -728,9 +840,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     region(parts[0]);
     region(parts[1]);
 
-**Example 10:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
+**Example 13:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
 
-<img align="left" alt="right\_half() Example 10" src="images/partitions/right_half_10.png" width="320" height="240">
+<img align="left" alt="right\_half() Example 13" src="images/partitions/right_half_13.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -739,13 +851,23 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
                        path=arc(n=100,cp=[0,100],r=100, angle=[-120, -60]));
     right_half(pattern=cut,flip="both",s=250,spread=0,offset=-0.5,planar=true) rect([70,120]);
 
-**Example 11:** Identify the two child evaluations.
+**Example 14:** Identify the two child evaluations.
 
-<img align="left" alt="right\_half() Example 11" src="images/partitions/right_half_11.png" width="320" height="240">
+<img align="left" alt="right\_half() Example 14" src="images/partitions/right_half_14.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     right_half(pattern="jigsaw 20x8",repeat=3,flip="both",s=200)
         color($idx==0 ? "lightgreen" : "gold") cuboid([50,80,15]);
+
+<br clear="all" /><br/>
+
+**Example 15:** Using `cut_angle` to rotate the cutting mask about the cut normal.
+
+<img align="left" alt="right\_half() Example 15" src="images/partitions/right_half_15.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    right_half(pattern="jigsaw 3x 60x12",cut_angle=30,s=300)
+        cuboid([60,140,40]);
 
 <br clear="all" /><br/>
 
@@ -781,17 +903,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Description:** 
 
-Cuts the children at the X-Z plane at Y=`y`, or at a patterned interface lying in that plane,
+Cuts the children at the XZ plane at Y=`y`, or at a patterned interface lying in that plane,
 keeping the front (-Y) side by default.  This is a directional wrapper for [`half_of()`](#functionmodule-half_of) with
 normal FWD (-Y) and cut-frame origin `[0,y,0]`.  The function accepts a 2D polygon/region or a
 VNF and returns a region or VNF, respectively.  When you give a VNF you cannot give a pattern.
 The module performs a 2D operation if you give `planar=true`; the function infers dimensionality from its input.
-
-The flat cut is the X-Z plane at Y=`y`, and the normal FWD (-Y) points into the retained side.
-In 3D the seam is a curve in the X-Y plane, extruded along Z.  The pattern X axis runs along the cut toward LEFT (-X) and the pattern Y axis points FWD (-Y).
-With `planar=true`, or for 2D data, the cut is the line Y=`y` with the same orientation: pattern X runs LEFT (-X) and pattern Y points FWD (-Y).
-Everything about positioning the cut that is not controlled by `y` follows from the fixed origin
-`[0,y,0]`; to place a cut or pattern center elsewhere, use [`half_of()`](#functionmodule-half_of) with a point `cp`.
 
 The mask is finite: `s` controls its along-cut coverage, retained-side depth and, in 3D,
 extrusion height.  The mask is centered on the frame origin `[0,y,0]`: it spans X and Z from -s/2 to s/2 (only X if `planar=true`) and reaches `s` from the plane into the retained side, toward -Y (toward +Y when `flip=true`).  An object that lies far from X=0 or Z=0 therefore needs a larger `s`.
@@ -902,22 +1018,22 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    front_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200)
+    front_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200)
         rect([100,60]);
 
-**Example 4:** Patterned 2D cut with unconstrained repetition.
+**Example 4:** Patterned 2D cut with unconstrained repetition allows one more to fit.  A margin on the sides remains.
 
 <img align="left" alt="front\_half() Example 4" src="images/partitions/front_half_4.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    front_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200,repeat="any")
+    front_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200,repeat="any")
         rect([100,60]);
 
 **Example 5:** Specifying 7 repeats in this case creates a thin edge at the ends
 
-<img align="left" alt="front\_half() Example 5" src="images/partitions/front_half_5.png" width="320" height="240">
+<img align="left" alt="front\_half() Example 5" src="images/partitions/front_half_5.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -927,7 +1043,7 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Example 6:** You can avoid the thin edge and fit 7 repeats in by specifying the repeats within the pattern and giving a pattern size smaller than your object to leave a margin
 
-<img align="left" alt="front\_half() Example 6" src="images/partitions/front_half_6.png" width="320" height="240">
+<img align="left" alt="front\_half() Example 6" src="images/partitions/front_half_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -935,9 +1051,29 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     front_half(planar=true,pattern="jigsaw 7x",pattern_size=[90,8],s=200)
         rect([100,60]);
 
-**Example 7:** Two mating parts, offset for clearance and automatically spread.
+**Example 7:** A scalar `pattern_size` scales X and Y together, so the shapes get shorter as well as narrower from their original 25x25 size, preserving the aspect ratio.
 
 <img align="left" alt="front\_half() Example 7" src="images/partitions/front_half_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    front_half(planar=true,pattern="jigsaw",pattern_size=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 8:** `pattern_width` with the same width shrinks only X, so the shapes keep their original height of 25 and their aspect ratio changes.
+
+<img align="left" alt="front\_half() Example 8" src="images/partitions/front_half_8.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    front_half(planar=true,pattern="jigsaw",pattern_width=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 9:** Two mating parts, offset for clearance and automatically spread.
+
+<img align="left" alt="front\_half() Example 9" src="images/partitions/front_half_9.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     front_half(pattern="jigsaw",pattern_size=[20,8],cut_width=95,
@@ -946,9 +1082,20 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 8:** Place the cut through the middle of an object that is not centered on the origin by giving `y`.
+**Example 10:** Here a compound pattern is replicated in full to fill the space and we use an explicit `spread` to set the gap between the two halves.
 
-<img align="left" alt="front\_half() Example 8" src="images/partitions/front_half_8.png" width="320" height="240">
+<img align="left" alt="front\_half() Example 10" src="images/partitions/front_half_10.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    front_half(pattern=["flat 5","square 20x20 pinch:60","flat 5"],pattern_size=[20,8],cut_width=95,
+            flip="both",spread=4,s=200)
+        cuboid([100,60,20]);
+
+**Example 11:** Place the cut through the middle of an object that is not centered on the origin by giving `y`.
+
+<img align="left" alt="front\_half() Example 11" src="images/partitions/front_half_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     front_half(y=30,pattern="dovetail",pattern_size=[20,8],
@@ -957,9 +1104,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 9:** Use the function to get two regions in their original positions
+**Example 12:** Use the function to get two regions in their original positions
 
-<img align="left" alt="front\_half() Example 9" src="images/partitions/front_half_9.png" width="320" height="240">
+<img align="left" alt="front\_half() Example 12" src="images/partitions/front_half_12.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -969,9 +1116,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     region(parts[0]);
     region(parts[1]);
 
-**Example 10:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
+**Example 13:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
 
-<img align="left" alt="front\_half() Example 10" src="images/partitions/front_half_10.png" width="320" height="240">
+<img align="left" alt="front\_half() Example 13" src="images/partitions/front_half_13.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -980,15 +1127,25 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
                        path=arc(n=100,cp=[0,100],r=100, angle=[-120, -60]));
     front_half(pattern=cut,flip="both",s=250,spread=0,offset=-0.5,planar=true) rect([120,70]);
 
-**Example 11:** Identify the two child evaluations.
+**Example 14:** Identify the two child evaluations.
 
-<img align="left" alt="front\_half() Example 11" src="images/partitions/front_half_11.png" width="320" height="240">
+<img align="left" alt="front\_half() Example 14" src="images/partitions/front_half_14.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     front_half(pattern="jigsaw 20x8",repeat=3,flip="both",s=200)
         color($idx==0 ? "salmon" : "lightblue") cuboid([80,50,15]);
+
+**Example 15:** Using `cut_angle` to rotate the cutting mask about the cut normal.
+
+<img align="left" alt="front\_half() Example 15" src="images/partitions/front_half_15.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    front_half(pattern="jigsaw 3x 60x12",cut_angle=45,s=300)
+        cuboid([140,60,40]);
+
+<br clear="all" /><br/>
 
 ---
 
@@ -1022,17 +1179,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Description:** 
 
-Cuts the children at the X-Z plane at Y=`y`, or at a patterned interface lying in that plane,
+Cuts the children at the XZ plane at Y=`y`, or at a patterned interface lying in that plane,
 keeping the back (+Y) side by default.  This is a directional wrapper for [`half_of()`](#functionmodule-half_of) with
 normal BACK (+Y) and cut-frame origin `[0,y,0]`.  The function accepts a 2D polygon/region or a
 VNF and returns a region or VNF, respectively.  When you give a VNF you cannot give a pattern.
 The module performs a 2D operation if you give `planar=true`; the function infers dimensionality from its input.
-
-The flat cut is the X-Z plane at Y=`y`, and the normal BACK (+Y) points into the retained side.
-In 3D the seam is a curve in the X-Y plane, extruded along Z.  The pattern X axis runs along the cut toward RIGHT (+X) and the pattern Y axis points BACK (+Y).
-With `planar=true`, or for 2D data, the cut is the line Y=`y` with the same orientation: pattern X runs RIGHT (+X) and pattern Y points BACK (+Y).
-Everything about positioning the cut that is not controlled by `y` follows from the fixed origin
-`[0,y,0]`; to place a cut or pattern center elsewhere, use [`half_of()`](#functionmodule-half_of) with a point `cp`.
 
 The mask is finite: `s` controls its along-cut coverage, retained-side depth and, in 3D,
 extrusion height.  The mask is centered on the frame origin `[0,y,0]`: it spans X and Z from -s/2 to s/2 (only X if `planar=true`) and reaches `s` from the plane into the retained side, toward +Y (toward -Y when `flip=true`).  An object that lies far from X=0 or Z=0 therefore needs a larger `s`.
@@ -1143,22 +1294,22 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    back_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200)
+    back_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200)
         rect([100,60]);
 
-**Example 4:** Patterned 2D cut with unconstrained repetition.
+**Example 4:** Patterned 2D cut with unconstrained repetition allows one more to fit.  A margin on the sides remains.
 
 <img align="left" alt="back\_half() Example 4" src="images/partitions/back_half_4.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    back_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200,repeat="any")
+    back_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200,repeat="any")
         rect([100,60]);
 
 **Example 5:** Specifying 7 repeats in this case creates a thin edge at the ends
 
-<img align="left" alt="back\_half() Example 5" src="images/partitions/back_half_5.png" width="320" height="240">
+<img align="left" alt="back\_half() Example 5" src="images/partitions/back_half_5.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -1168,7 +1319,7 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Example 6:** You can avoid the thin edge and fit 7 repeats in by specifying the repeats within the pattern and giving a pattern size smaller than your object to leave a margin
 
-<img align="left" alt="back\_half() Example 6" src="images/partitions/back_half_6.png" width="320" height="240">
+<img align="left" alt="back\_half() Example 6" src="images/partitions/back_half_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -1176,9 +1327,29 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     back_half(planar=true,pattern="jigsaw 7x",pattern_size=[90,8],s=200)
         rect([100,60]);
 
-**Example 7:** Two mating parts, offset for clearance and automatically spread.
+**Example 7:** A scalar `pattern_size` scales X and Y together, so the shapes get shorter as well as narrower from their original 25x25 size, preserving the aspect ratio.
 
 <img align="left" alt="back\_half() Example 7" src="images/partitions/back_half_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    back_half(planar=true,pattern="jigsaw",pattern_size=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 8:** `pattern_width` with the same width shrinks only X, so the shapes keep their original height of 25 and their aspect ratio changes.
+
+<img align="left" alt="back\_half() Example 8" src="images/partitions/back_half_8.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    back_half(planar=true,pattern="jigsaw",pattern_width=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 9:** Two mating parts, offset for clearance and automatically spread.
+
+<img align="left" alt="back\_half() Example 9" src="images/partitions/back_half_9.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     back_half(pattern="triangle",pattern_size=[20,8],cut_width=95,
@@ -1187,9 +1358,20 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 8:** Place the cut through the middle of an object that is not centered on the origin by giving `y`.
+**Example 10:** Here a compound pattern is replicated in full to fill the space and we use an explicit `spread` to set the gap between the two halves.
 
-<img align="left" alt="back\_half() Example 8" src="images/partitions/back_half_8.png" width="320" height="240">
+<img align="left" alt="back\_half() Example 10" src="images/partitions/back_half_10.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    back_half(pattern=["flat 5","semicircle 20x10","flat 5"],pattern_size=[20,8],cut_width=95,
+            flip="both",spread=2,s=200)
+        cuboid([100,60,20]);
+
+**Example 11:** Place the cut through the middle of an object that is not centered on the origin by giving `y`.
+
+<img align="left" alt="back\_half() Example 11" src="images/partitions/back_half_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     back_half(y=30,pattern="dovetail",pattern_size=[20,8],
@@ -1198,9 +1380,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 9:** Use the function to get two regions in their original positions
+**Example 12:** Use the function to get two regions in their original positions
 
-<img align="left" alt="back\_half() Example 9" src="images/partitions/back_half_9.png" width="320" height="240">
+<img align="left" alt="back\_half() Example 12" src="images/partitions/back_half_12.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -1210,9 +1392,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     region(parts[0]);
     region(parts[1]);
 
-**Example 10:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
+**Example 13:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
 
-<img align="left" alt="back\_half() Example 10" src="images/partitions/back_half_10.png" width="320" height="240">
+<img align="left" alt="back\_half() Example 13" src="images/partitions/back_half_13.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -1221,15 +1403,25 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
                        path=arc(n=100,cp=[0,100],r=100, angle=[-120, -60]));
     back_half(pattern=cut,flip="both",s=250,spread=0,offset=-0.5,planar=true) rect([120,70]);
 
-**Example 11:** Identify the two child evaluations.
+**Example 14:** Identify the two child evaluations.
 
-<img align="left" alt="back\_half() Example 11" src="images/partitions/back_half_11.png" width="320" height="240">
+<img align="left" alt="back\_half() Example 14" src="images/partitions/back_half_14.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     back_half(pattern="jigsaw 20x8",repeat=3,flip="both",s=200)
         color($idx==0 ? "orange" : "lightblue") cuboid([80,50,15]);
+
+**Example 15:** Using `cut_angle` to rotate the cutting mask about the cut normal.
+
+<img align="left" alt="back\_half() Example 15" src="images/partitions/back_half_15.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    back_half(pattern="jigsaw 3x 60x12",cut_angle=60,s=300)
+        cuboid([140,60,40]);
+
+<br clear="all" /><br/>
 
 ---
 
@@ -1263,18 +1455,12 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Description:** 
 
-Cuts the children at the X-Y plane at Z=`z`, or at a patterned interface lying in that plane,
+Cuts the children at the XY plane at Z=`z`, or at a patterned interface lying in that plane,
 keeping the bottom (-Z; the front, -Y, side if `planar=true`) side by default.  This is a directional wrapper for [`half_of()`](#functionmodule-half_of) with
 normal DOWN (-Z) and cut-frame origin `[0,0,z]`.  The function accepts a 2D polygon/region or a
 VNF and returns a region or VNF, respectively.  When you give a VNF you cannot give a pattern.
 The module performs a 2D operation if you give `planar=true`.  The function on 2D data also requires `planar=true`;
 in 2D, `z` is a Y coordinate, as described below.
-
-The flat cut is the X-Y plane at Z=`z`, and the normal DOWN (-Z) points into the retained side.
-In 3D the seam is a curve in the X-Z plane, extruded along Y.  The pattern X axis runs along the cut toward RIGHT (+X) and the pattern Y axis points DOWN (-Z).
-With `planar=true` the cut is made as [`front_half()`](#functionmodule-front_half) would make it: `z` is the Y coordinate of the cut line, the normal is FWD (-Y), pattern X runs LEFT (-X), pattern Y points FWD (-Y), and the origin is `[0,z,0]`.
-Everything about positioning the cut that is not controlled by `z` follows from the fixed origin
-`[0,0,z]`; to place a cut or pattern center elsewhere, use [`half_of()`](#functionmodule-half_of) with a point `cp`.
 
 The mask is finite: `s` controls its along-cut coverage, retained-side depth and, in 3D,
 extrusion height.  The mask is centered on the frame origin `[0,0,z]`: in 3D it spans X and Y from -s/2 to s/2 and reaches `s` from the plane into the retained side, toward -Z (toward +Z when `flip=true`).  With `planar=true` it spans only X and reaches `s` from the line `Y=z`.  An object that lies far from X=0 or Y=0 therefore needs a larger `s`.
@@ -1385,22 +1571,22 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    bottom_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200)
+    bottom_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200)
         rect([100,60]);
 
-**Example 4:** Patterned 2D cut with unconstrained repetition.
+**Example 4:** Patterned 2D cut with unconstrained repetition allows one more to fit.  A margin on the sides remains.
 
 <img align="left" alt="bottom\_half() Example 4" src="images/partitions/bottom_half_4.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    bottom_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200,repeat="any")
+    bottom_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200,repeat="any")
         rect([100,60]);
 
 **Example 5:** Specifying 7 repeats in this case creates a thin edge at the ends
 
-<img align="left" alt="bottom\_half() Example 5" src="images/partitions/bottom_half_5.png" width="320" height="240">
+<img align="left" alt="bottom\_half() Example 5" src="images/partitions/bottom_half_5.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -1410,7 +1596,7 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Example 6:** You can avoid the thin edge and fit 7 repeats in by specifying the repeats within the pattern and giving a pattern size smaller than your object to leave a margin
 
-<img align="left" alt="bottom\_half() Example 6" src="images/partitions/bottom_half_6.png" width="320" height="240">
+<img align="left" alt="bottom\_half() Example 6" src="images/partitions/bottom_half_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -1418,9 +1604,29 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     bottom_half(planar=true,pattern="jigsaw 7x",pattern_size=[90,8],s=200)
         rect([100,60]);
 
-**Example 7:** Two mating parts, offset for clearance and automatically spread.
+**Example 7:** A scalar `pattern_size` scales X and Y together, so the shapes get shorter as well as narrower from their original 25x25 size, preserving the aspect ratio.
 
 <img align="left" alt="bottom\_half() Example 7" src="images/partitions/bottom_half_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    bottom_half(planar=true,pattern="jigsaw",pattern_size=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 8:** `pattern_width` with the same width shrinks only X, so the shapes keep their original height of 25 and their aspect ratio changes.
+
+<img align="left" alt="bottom\_half() Example 8" src="images/partitions/bottom_half_8.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    bottom_half(planar=true,pattern="jigsaw",pattern_width=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 9:** Two mating parts, offset for clearance and automatically spread.
+
+<img align="left" alt="bottom\_half() Example 9" src="images/partitions/bottom_half_9.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -1429,9 +1635,20 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
         flip="both",offset=-0.15,s=200)
         cuboid([100,60,40]);
 
-**Example 8:** Place the cut through the middle of an object that is not centered on the origin by giving `z`.
+**Example 10:** Here a compound pattern is replicated in full to fill the space and we use an explicit `spread` to set the gap between the two halves.
 
-<img align="left" alt="bottom\_half() Example 8" src="images/partitions/bottom_half_8.png" width="320" height="240">
+<img align="left" alt="bottom\_half() Example 10" src="images/partitions/bottom_half_10.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    bottom_half(pattern=["flat 5","square 20x20 pinch:70","flat 5"],pattern_size=[20,8],cut_width=95,
+            flip="both",spread=3,s=200)
+        cuboid([100,60,40]);
+
+**Example 11:** Place the cut through the middle of an object that is not centered on the origin by giving `z`.
+
+<img align="left" alt="bottom\_half() Example 11" src="images/partitions/bottom_half_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     bottom_half(z=20,pattern="jigsaw",pattern_size=[20,8],
@@ -1440,9 +1657,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 9:** Use the function to get two regions in their original positions
+**Example 12:** Use the function to get two regions in their original positions
 
-<img align="left" alt="bottom\_half() Example 9" src="images/partitions/bottom_half_9.png" width="320" height="240">
+<img align="left" alt="bottom\_half() Example 12" src="images/partitions/bottom_half_12.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -1452,9 +1669,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     region(parts[0]);
     region(parts[1]);
 
-**Example 10:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
+**Example 13:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
 
-<img align="left" alt="bottom\_half() Example 10" src="images/partitions/bottom_half_10.png" width="320" height="240">
+<img align="left" alt="bottom\_half() Example 13" src="images/partitions/bottom_half_13.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -1463,13 +1680,23 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
                        path=arc(n=100,cp=[0,100],r=100, angle=[-120, -60]));
     bottom_half(pattern=cut,flip="both",s=250,spread=0,offset=-0.5,planar=true) rect([120,70]);
 
-**Example 11:** Identify the two child evaluations.
+**Example 14:** Identify the two child evaluations.
 
-<img align="left" alt="bottom\_half() Example 11" src="images/partitions/bottom_half_11.png" width="320" height="240">
+<img align="left" alt="bottom\_half() Example 14" src="images/partitions/bottom_half_14.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     bottom_half(pattern="jigsaw 20x8",repeat=3,flip="both",s=200)
         color($idx==0 ? "lightgreen" : "gold") cuboid([80,50,30]);
+
+<br clear="all" /><br/>
+
+**Example 15:** Using `cut_angle` to rotate the cutting mask about the cut normal.
+
+<img align="left" alt="bottom\_half() Example 15" src="images/partitions/bottom_half_15.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    bottom_half(pattern="jigsaw 3x 60x12",cut_angle=30,s=300)
+        cuboid([140,60,40]);
 
 <br clear="all" /><br/>
 
@@ -1505,18 +1732,12 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Description:** 
 
-Cuts the children at the X-Y plane at Z=`z`, or at a patterned interface lying in that plane,
+Cuts the children at the XY plane at Z=`z`, or at a patterned interface lying in that plane,
 keeping the top (+Z; the back, +Y, side if `planar=true`) side by default.  This is a directional wrapper for [`half_of()`](#functionmodule-half_of) with
 normal UP (+Z) and cut-frame origin `[0,0,z]`.  The function accepts a 2D polygon/region or a
 VNF and returns a region or VNF, respectively.  When you give a VNF you cannot give a pattern.
 The module performs a 2D operation if you give `planar=true`.  The function on 2D data also requires `planar=true`;
 in 2D, `z` is a Y coordinate, as described below.
-
-The flat cut is the X-Y plane at Z=`z`, and the normal UP (+Z) points into the retained side.
-In 3D the seam is a curve in the X-Z plane, extruded along Y.  The pattern X axis runs along the cut toward LEFT (-X) and the pattern Y axis points UP (+Z).
-With `planar=true` the cut is made as [`back_half()`](#functionmodule-back_half) would make it: `z` is the Y coordinate of the cut line, the normal is BACK (+Y), pattern X runs RIGHT (+X), pattern Y points BACK (+Y), and the origin is `[0,z,0]`.
-Everything about positioning the cut that is not controlled by `z` follows from the fixed origin
-`[0,0,z]`; to place a cut or pattern center elsewhere, use [`half_of()`](#functionmodule-half_of) with a point `cp`.
 
 The mask is finite: `s` controls its along-cut coverage, retained-side depth and, in 3D,
 extrusion height.  The mask is centered on the frame origin `[0,0,z]`: in 3D it spans X and Y from -s/2 to s/2 and reaches `s` from the plane into the retained side, toward +Z (toward -Z when `flip=true`).  With `planar=true` it spans only X and reaches `s` from the line `Y=z`.  An object that lies far from X=0 or Y=0 therefore needs a larger `s`.
@@ -1627,22 +1848,22 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    top_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200)
+    top_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200)
         rect([100,60]);
 
-**Example 4:** Patterned 2D cut with unconstrained repetition.
+**Example 4:** Patterned 2D cut with unconstrained repetition allows one more to fit.  A margin on the sides remains.
 
 <img align="left" alt="top\_half() Example 4" src="images/partitions/top_half_4.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    top_half(planar=true,pattern="jigsaw",pattern_size=[28,8],cut_width=95,s=200,repeat="any")
+    top_half(planar=true,pattern="jigsaw",pattern_size=[20,8],cut_width=95,s=200,repeat="any")
         rect([100,60]);
 
 **Example 5:** Specifying 7 repeats in this case creates a thin edge at the ends
 
-<img align="left" alt="top\_half() Example 5" src="images/partitions/top_half_5.png" width="320" height="240">
+<img align="left" alt="top\_half() Example 5" src="images/partitions/top_half_5.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -1652,7 +1873,7 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 **Example 6:** You can avoid the thin edge and fit 7 repeats in by specifying the repeats within the pattern and giving a pattern size smaller than your object to leave a margin
 
-<img align="left" alt="top\_half() Example 6" src="images/partitions/top_half_6.png" width="320" height="240">
+<img align="left" alt="top\_half() Example 6" src="images/partitions/top_half_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -1660,9 +1881,29 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     top_half(planar=true,pattern="jigsaw 7x",pattern_size=[90,8],s=200)
         rect([100,60]);
 
-**Example 7:** Two mating parts, offset for clearance and automatically spread.
+**Example 7:** A scalar `pattern_size` scales X and Y together, so the shapes get shorter as well as narrower from their original 25x25 size, preserving the aspect ratio.
 
 <img align="left" alt="top\_half() Example 7" src="images/partitions/top_half_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    top_half(planar=true,pattern="jigsaw",pattern_size=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 8:** `pattern_width` with the same width shrinks only X, so the shapes keep their original height of 25 and their aspect ratio changes.
+
+<img align="left" alt="top\_half() Example 8" src="images/partitions/top_half_8.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    top_half(planar=true,pattern="jigsaw",pattern_width=15,cut_width=95,s=200)
+        rect([100,60]);
+
+**Example 9:** Two mating parts, offset for clearance and automatically spread.
+
+<img align="left" alt="top\_half() Example 9" src="images/partitions/top_half_9.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     top_half(pattern="jigsaw",pattern_size=[20,8],cut_width=95,
@@ -1671,9 +1912,20 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 8:** Place the cut through the middle of an object that is not centered on the origin by giving `z`.
+**Example 10:** Here a compound pattern is replicated in full to fill the space and we use an explicit `spread` to set the gap between the two halves.
 
-<img align="left" alt="top\_half() Example 8" src="images/partitions/top_half_8.png" width="320" height="240">
+<img align="left" alt="top\_half() Example 10" src="images/partitions/top_half_10.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    top_half(pattern=["flat 5","triangle 20x15","flat 5"],pattern_size=[20,8],cut_width=95,
+            flip="both",spread=2,s=200)
+        cuboid([100,60,40]);
+
+**Example 11:** Place the cut through the middle of an object that is not centered on the origin by giving `z`.
+
+<img align="left" alt="top\_half() Example 11" src="images/partitions/top_half_11.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     top_half(z=20,pattern="dovetail",pattern_size=[20,8],
@@ -1682,9 +1934,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 <br clear="all" /><br/>
 
-**Example 9:** Use the function to get two regions in their original positions
+**Example 12:** Use the function to get two regions in their original positions
 
-<img align="left" alt="top\_half() Example 9" src="images/partitions/top_half_9.png" width="320" height="240">
+<img align="left" alt="top\_half() Example 12" src="images/partitions/top_half_12.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -1694,9 +1946,9 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
     region(parts[0]);
     region(parts[1]);
 
-**Example 10:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
+**Example 13:** Create a cut path that follows a curve.  The length parameter controls how much of the curve is used before the horizontal flat ends appear
 
-<img align="left" alt="top\_half() Example 10" src="images/partitions/top_half_10.png" width="320" height="240">
+<img align="left" alt="top\_half() Example 13" src="images/partitions/top_half_13.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -1705,15 +1957,223 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
                        path=arc(n=100,cp=[0,100],r=100, angle=[-120, -60]));
     top_half(pattern=cut,flip="both",s=250,spread=0,offset=-0.5,planar=true) rect([120,70]);
 
-**Example 11:** Identify the two child evaluations.
+**Example 14:** Identify the two child evaluations.
 
-<img align="left" alt="top\_half() Example 11" src="images/partitions/top_half_11.png" width="320" height="240">
+<img align="left" alt="top\_half() Example 14" src="images/partitions/top_half_14.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     top_half(pattern="jigsaw 20x8",repeat=3,flip="both",s=200)
         color($idx==0 ? "orange" : "lightblue") cuboid([80,50,30]);
+
+**Example 15:** Using `cut_angle` to rotate the cutting mask about the cut normal.
+
+<img align="left" alt="top\_half() Example 15" src="images/partitions/top_half_15.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    top_half(pattern="jigsaw 3x 60x12",cut_angle=45,s=300)
+        cuboid([140,60,40]);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: half\_mask()
+
+**Synopsis:** Difference mask retaining either or both sides of a patterned cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+
+**Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking), [Attachments](Topics#attachments)
+
+**See Also:** [half\_of()](#functionmodule-half_of), [partition\_path()](#functionmodule-partition_path), [diff()](attachments.scad#module-diff), [orient()](attachments.scad#module-orient), [position()](attachments.scad#module-position)
+
+**Usage:** 3D mask
+
+- half_mask([size], [pattern=], [pattern_size=|pattern_width=], [repeat=], [cut_width=], [flip=], [offset=], [anchor=], [spin=], [orient=], [convexity=]) [ATTACHMENTS];
+
+**Usage:** 2D mask
+
+- half_mask([size], planar=true, [pattern=], [pattern_size=|pattern_width=], [repeat=], [cut_width=], [flip=], [offset=], [anchor=], [spin=]) [ATTACHMENTS];
+
+**Description:** 
+
+Creates an attachable difference mask. Subtract it to retain the side above the
+XY cut plane. The mask itself occupies the side below the patterned interface, and is extruded
+along Y.  If you use [`orient()`](attachments.scad#module-orient) to position the mask along a horizontal parent anchor direction then the slice direction will be vertical;
+if you position it along a vertical direction the slice direction will be front to back (along Y).  If you use `orient=` you may need
+to apply spin to get the desired position.  The mask CENTER will be the center of the cut plane, so normal use would
+be to center the mask on a parent object.  The `size` parameter defines a centered region that defines the extent of the mask, so it
+should be larger than your object; you can give a scalar to produce a cube whose sides are equal.  The actual mask object will occupy
+approximately half the volume.
+
+The `pattern` parameter is a pattern descriptor or list of descriptors as accepted by
+[`partition_path()`](#functionmodule-partition_path).  The basic descriptor strings are
+`"sawtooth"`, `"square"`, `"triangle"`, `"halfsine"`,
+`"semicircle"`, `"sinewave"`, `"comb"`, `"finger"`, `"dovetail"`,
+`"hammerhead"`, and `"jigsaw"`.  These can be combined with each other or
+with modifiers to change their size and shape or build up more complex
+compound patterns.  A simple example is "jigsaw 6x" creates six copies of
+the jigsaw pattern.  See [`partition_path()`](#functionmodule-partition_path) for details on the pattern specification.
+
+Pattern width means the X separation between the first and last points, not its bounding box.
+When patterns are joined they are connected end to end from their first and last points;
+no space is added for overhangs.
+A scalar `pattern_size` scales X and Y uniformly so the pattern is the specified width; `pattern_size=[w,h]` scales
+X and Y independently to the specified size.  If you set `pattern_width` then the pattern is stretched in X to the specified
+width, while Y values remain unchanged and do not scale.  The `pattern_size` and `pattern_width` options are
+mutually exclusive and operate before repetition. Scaling in X is
+about the middle point between the endpoints; scaling in Y is about Y=0.
+You will generally want your entire cut to be a little bit shorter than your object so that
+the cut geometry doesn't produce detached pieces near the boundary.  By setting one of these
+parameters you can stretch or shrink a pattern so it fits on your object.
+
+The other way to expand a pattern to fit your object is by repetition.  You can repeat
+a single unit as described above by adding a multiplier to its string.  If you give
+`cut_width` then your entire (possibly compound) pattern is repeated as many times
+as possible in the specified width.  You can use `repeat="odd"`, `"even"`
+to require that the number of copies be odd or even, which controls how the copies
+will center on your shape: in the odd case one copy will be centered and in the even case
+the two copies will meet at the center.  As usual, the size of the pattern is determined
+by its endpoint span, not its bounding box.  If you set `repeat="any"` then either case
+is permitted.  You can also give `repeat=n` to produce exactly `n` copies, in which
+case you cannot give `cut_width`.
+
+The `offset` parameter provides fitting clearance: A negative value shrinks the retained side
+away from the cut plane; a positive value expands the shape, making the fit tighter.
+The offset is calculated using a rounded 2D offset() call.
+In order to produce a mask for the mating part give `flip=true`.  Giving
+`flip="both"` produces a mask that removes the border between two cut parts assuming that offset<0.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`size`               | Scalar, 3D [X,Y,Z] coverage, or planar [X,Y] coverage. Default: 100
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`planar`             | Create a 2D difference mask keeping Y+ by default. Default: false
+`pattern`            | String, descriptor list, or open 2D pattern. Default: undef (flat cut)
+`pattern_size`       | Target endpoint width, or [endpoint width, Y span]. Default: unchanged
+`pattern_width`      | Target endpoint width without Y scaling; exclusive with pattern_size.
+`repeat`             | Exact count, or "odd", "even", "any" with cut_width. Default: 1, or "odd" with cut_width
+`cut_width`          | Available endpoint span for automatic repetition. Default: undef
+`flip`               | Keep the normal side, opposite side, or both: false, true, "both". Default: false
+`offset`             | Expansion of the retained side; negative provides clearance. Default: 0
+`anchor`             | Anchor on the centered nominal size box/rectangle. Default: CENTER
+`spin`               | Rotation about local Z before orientation. Default: 0
+`orient`             | Orient local Z+ toward this direction. Ignored in 2D. Default: UP
+`convexity`          | Preview convexity. Default: 10
+
+**Example 1:** Keep the upper part of a cuboid, with a patterned interface.
+
+<img align="left" alt="half\_mask() Example 1" src="images/partitions/half_mask.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    diff()
+        cuboid([80,50,40])
+            position(CENTER)
+                half_mask([100,70,60],pattern="jigsaw 16x6",cut_width=75,$fn=32);
+
+**Example 2:** Cut a positive-octant parent through its center, retaining its right side.
+
+<img align="left" alt="half\_mask() Example 2" src="images/partitions/half_mask_2.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    diff()
+        cuboid([80,50,40],anchor=LEFT+FWD+BOT)
+            position(CENTER)
+                orient(RIGHT)
+                    half_mask([70,60,100],pattern="dovetail 14x6",cut_width=45);
+
+**Example 3:** Orient to each side of a parent. Extrusion remains parallel to parent Z.
+
+<img align="left" alt="half\_mask() Example 3" src="images/partitions/half_mask_3.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    dirs=[FWD,RIGHT,BACK,LEFT];
+    for(i=[0:3])
+        right(110*i)
+            diff()
+                cuboid([80,60,40])
+                    position(CENTER)
+                        orient(dirs[i])
+                            half_mask([100,60,100],pattern="jigsaw 16x6",cut_width=55,$fn=24);
+
+**Example 4:** Keep the front side of a bottom-anchored cylinder.
+
+<img align="left" alt="half\_mask() Example 4" src="images/partitions/half_mask_4.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    diff()
+        cyl(h=50,d=80,anchor=BOT,$fn=64)
+            position(CENTER)
+                orient(FWD)
+                    half_mask([100,70,100],pattern="triangle 16x6",cut_width=70);
+
+**Example 5:** Use a spherical parent's anchor frame for an oblique cut.
+
+<img align="left" alt="half\_mask() Example 5" src="images/partitions/half_mask_5.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    diff()
+        spheroid(d=80,$fn=64)
+            position(CENTER)
+                orient(UP+RIGHT)
+                    half_mask([120,120,120],pattern="jigsaw 16x5",cut_width=70,$fn=32);
+
+**Example 6:** Mating pieces use the same frame, changing only flip.
+
+<img align="left" alt="half\_mask() Example 6" src="images/partitions/half_mask_6.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    for(i=[0:1])
+        right(110*i)
+            diff()
+                cuboid([80,50,40])
+                    position(CENTER)
+                        orient(BACK)
+                            half_mask([100,60,80],pattern="dovetail 20x8",cut_width=75,
+                                      flip=i==1,offset=-0.15);
+
+**Example 7:** Remove only a clearance band, leaving both pieces in their original positions.
+
+<img align="left" alt="half\_mask() Example 7" src="images/partitions/half_mask_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    diff()
+        cuboid([80,50,30])
+            position(CENTER)
+                orient(RIGHT)
+                    half_mask([80,50,110],pattern="jigsaw 12x4",cut_width=45,
+                              flip="both",offset=-0.5,$fn=32);
+
+**Example 8:** A planar mask retains the positive-Y side of the patterned interface.
+
+<img align="left" alt="half\_mask() Example 8" src="images/partitions/half_mask_8.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    diff()
+        rect([80,50])
+            position(CENTER)
+                half_mask([100,70],planar=true,pattern="sinewave 20x6",cut_width=75,
+                          offset=-0.15,$fn=32);
 
 ---
 
@@ -1755,7 +2215,7 @@ is centered in X except in the special case when `pattern=path` noted below.
 Most descriptors are strings.  The two exceptions are
 * A numeric descriptor makes a flat section of that positive length at Y=0.
 * A 2D-path descriptor is inserted directly into the path, shifted in X to align it with neighboring elements.  If you give
-  a path alone with `pattern=path` then the path is not shifted, but left in its native position.  If you give `pattern=[path]`
+  a path alone with `pattern=p` then the path is not shifted, but left in its native position.  If you give `pattern=[p]`
   then it is centered.
 
 Width of a pattern is X distance between the first and last points, NOT the bounding-box width.
@@ -1813,11 +2273,11 @@ case you cannot give `cut_width`.
 The `length` (`l`) parameter supplies a minimum total endpoint span AFTER repetition. It extends each
 end by the same amount horizontally at its own Y height.
 
-The `path` parameter specifies a path for the seam to follow instead of a simple straight line path.
+The `path` parameter specifies a path for the pattern to follow instead of a simple straight line path.
 The X coordinate of the pattern maps along your path and Y is the normal distance left of the path.
 The pattern's Y=0 line follows the path.  The mapping bends the pattern point by point rather than placing
 rigid copies.  If the path is too long for the pattern only its center is used; if the path is too short
-it is extrapolated from its edge segments.
+it is extrapolated linearly from its end segments.
 
 Sizing, `cut_width`, and `length` apply BEFORE mapping, and do not measure the final output's
 X extent or patterned arc length. The unpatterned end sections follow the route and need not
@@ -2132,7 +2592,7 @@ Explicit `repeat=0` or `pattern=[]` returns an empty path and no module geometry
 
 **Example 28:** You can use list comprehensions in constructing partition path descriptions.
 
-<img align="left" alt="partition\_path() Example 28" src="images/partitions/partition_path_28.png" width="320" height="240">
+<img align="left" alt="partition\_path() Example 28" src="images/partitions/partition_path_28.png" width="480" height="360">
 
     include <BOSL2/std.scad>
     partition_path([
