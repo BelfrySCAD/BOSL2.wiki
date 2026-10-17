@@ -844,7 +844,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ## LibFile: partitions.scad
 
-### Section: Cutting Objects
+### Section: Cutting Objects at Planes or with Jigsaw-style Cuts
 
 ><code>[half\_of](partitions.scad#functionmodule-half_of)([v], [cp], [s], [flip=], [spread=], [offset=]) CHILDREN;</code>  
 ><code>[half\_of](partitions.scad#functionmodule-half_of)([v], [cp], [s], pattern=, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [cut\_angle=], [flip=], [spread=], [offset=], [show\_frameref=], [convexity=]) CHILDREN;</code>  
@@ -892,7 +892,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[half\_mask](partitions.scad#module-half_mask)([size], planar=true, [pattern=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [flip=], [offset=], [anchor=], [spin=]) [ATTACHMENTS];</code>  
 
 
-### Section: Constructing Partition Paths and Masks
+### Section: Partition Paths
 
 ><code>p = [partition\_path](partitions.scad#functionmodule-partition_path)(pattern, [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [length=|l=], [path=], [y=], [seglen=], [segwidth=]);</code>  
 ><code>[partition\_path](partitions.scad#functionmodule-partition_path)(pattern, [width=], [pattern\_size=|pattern\_width=], [repeat=], [cut\_width=], [length=|l=], [path=], [seglen=], [segwidth=]);</code>  

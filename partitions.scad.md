@@ -1,6 +1,7 @@
 # LibFile: partitions.scad
 
-Cut objects with planes or patterned seams, or construct paths and masks for partitioning.
+Cut objects with planes or jigsaw-style patterned cuts.  Construct a cutting mask, or pattern cut paths built from
+pattern elements including jigsaw, dovetail, and hammerhead.
 
 To use, add the following lines to the beginning of your file:
 
@@ -8,37 +9,35 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
-1. [Section: Cutting Objects](#section-cutting-objects)
-    - [`half_of()`](#functionmodule-half_of) – Keeps either or both sides of a plane or patterned cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`left_half()`](#functionmodule-left_half) – Keeps the left side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`right_half()`](#functionmodule-right_half) – Keeps the right side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`front_half()`](#functionmodule-front_half) – Keeps the front side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`back_half()`](#functionmodule-back_half) – Keeps the back side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`bottom_half()`](#functionmodule-bottom_half) – Keeps the bottom side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`top_half()`](#functionmodule-top_half) – Keeps the top side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    - [`half_mask()`](#module-half_mask) – Difference mask retaining either or both sides of a patterned cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+1. [Section: Cutting Objects at Planes or with Jigsaw-style Cuts](#section-cutting-objects-at-planes-or-with-jigsaw-style-cuts)
+    - [`half_of()`](#functionmodule-half_of) – Cuts an object at an arbitrary plane, keeping the half on one side, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`left_half()`](#functionmodule-left_half) – Cuts an object at the YZ plane, keeping the left half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`right_half()`](#functionmodule-right_half) – Cuts an object at the YZ plane, keeping the right half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`front_half()`](#functionmodule-front_half) – Cuts an object at the XZ plane, keeping the front half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`back_half()`](#functionmodule-back_half) – Cuts an object at the XZ plane, keeping the back half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`bottom_half()`](#functionmodule-bottom_half) – Cuts an object at the XY plane, keeping the bottom half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`top_half()`](#functionmodule-top_half) – Cuts an object at the XY plane, keeping the top half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    - [`half_mask()`](#module-half_mask) – Mask that when subtracted, cuts the object at the XY plane, removing the bottom half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
-2. [Section: Constructing Partition Paths and Masks](#section-constructing-partition-paths-and-masks)
-    - [`partition_path()`](#functionmodule-partition_path) – Builds a patterned seam, strokes it, or fills its closed polygon. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+2. [Section: Partition Paths](#section-partition-paths)
+    - [`partition_path()`](#functionmodule-partition_path) – Compute a jigsaw style cut path from a descriptor list <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
 3. [Section: Legacy Partitioning](#section-legacy-partitioning)
     - [`partition_mask()`](#module-partition_mask) – Creates a mask to remove half an object with the remaining half suitable for reassembly. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`partition_cut_mask()`](#module-partition_cut_mask) – Creates a mask to cut an object into two subparts that can be reassembled. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`partition()`](#module-partition) – Cuts an object in two with matched joining edges, then separates the parts. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
-4. [Section: Partioning into Interlocking Pieces](#section-partioning-into-interlocking-pieces)
 
-
-## Section: Cutting Objects
+## Section: Cutting Objects at Planes or with Jigsaw-style Cuts
 
 
 ### Function/Module: half\_of()
 
-**Synopsis:** Keeps either or both sides of a plane or patterned cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+**Synopsis:** Cuts an object at an arbitrary plane, keeping the half on one side, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking)
 
-**See Also:** [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [partition\_path()](#functionmodule-partition_path)
+**See Also:** [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [half\_mask()](#module-half_mask), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** Flat 3D cut
 
@@ -244,7 +243,7 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
             flip="both",offset=-0.15,s=200)
         cuboid([100,60,20]);
 
-**Example 10:** Here a compound pattern is replicated in full to fill the space and we use an explicit `spread` to set the gap between the two halves.
+**Example 10:** Here a compound pattern is replicated in full to fill the space and we use an explicit `spread` to set the gap between the two halves.  Splitting the flat section in half and putting it on both sides of the square keeps the pattern balanced.
 
 <img align="left" alt="half\_of() Example 10" src="images/partitions/half_of_10.png" width="320" height="240">
 
@@ -323,11 +322,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 ### Function/Module: left\_half()
 
-**Synopsis:** Keeps the left side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+**Synopsis:** Cuts an object at the YZ plane, keeping the left half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking)
 
-**See Also:** [half\_of()](#functionmodule-half_of), [right\_half()](#functionmodule-right_half), [partition\_path()](#functionmodule-partition_path)
+**See Also:** [half\_of()](#functionmodule-half_of), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [half\_mask()](#module-half_mask), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** Flat 3D cut
 
@@ -599,11 +598,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 ### Function/Module: right\_half()
 
-**Synopsis:** Keeps the right side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+**Synopsis:** Cuts an object at the YZ plane, keeping the right half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking)
 
-**See Also:** [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [partition\_path()](#functionmodule-partition_path)
+**See Also:** [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [half\_mask()](#module-half_mask), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** Flat 3D cut
 
@@ -875,11 +874,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 ### Function/Module: front\_half()
 
-**Synopsis:** Keeps the front side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+**Synopsis:** Cuts an object at the XZ plane, keeping the front half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking)
 
-**See Also:** [half\_of()](#functionmodule-half_of), [back\_half()](#functionmodule-back_half), [partition\_path()](#functionmodule-partition_path)
+**See Also:** [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [half\_mask()](#module-half_mask), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** Flat 3D cut
 
@@ -1151,11 +1150,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 ### Function/Module: back\_half()
 
-**Synopsis:** Keeps the back side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+**Synopsis:** Cuts an object at the XZ plane, keeping the back half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking)
 
-**See Also:** [half\_of()](#functionmodule-half_of), [front\_half()](#functionmodule-front_half), [partition\_path()](#functionmodule-partition_path)
+**See Also:** [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [half\_mask()](#module-half_mask), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** Flat 3D cut
 
@@ -1427,11 +1426,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 ### Function/Module: bottom\_half()
 
-**Synopsis:** Keeps the bottom side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+**Synopsis:** Cuts an object at the XY plane, keeping the bottom half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking)
 
-**See Also:** [half\_of()](#functionmodule-half_of), [top\_half()](#functionmodule-top_half), [partition\_path()](#functionmodule-partition_path)
+**See Also:** [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [top\_half()](#functionmodule-top_half), [half\_mask()](#module-half_mask), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** Flat 3D cut
 
@@ -1704,11 +1703,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 ### Function/Module: top\_half()
 
-**Synopsis:** Keeps the top side, opposite side, or both sides of a cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+**Synopsis:** Cuts an object at the XY plane, keeping the top half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking)
 
-**See Also:** [half\_of()](#functionmodule-half_of), [bottom\_half()](#functionmodule-bottom_half), [partition\_path()](#functionmodule-partition_path)
+**See Also:** [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [half\_mask()](#module-half_mask), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** Flat 3D cut
 
@@ -1981,11 +1980,11 @@ where Y (green) is the normal pointing into the retained side and X (red) shows 
 
 ### Module: half\_mask()
 
-**Synopsis:** Difference mask retaining either or both sides of a patterned cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+**Synopsis:** Mask that when subtracted, cuts the object at the XY plane, removing the bottom half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking), [Attachments](Topics#attachments)
 
-**See Also:** [half\_of()](#functionmodule-half_of), [partition\_path()](#functionmodule-partition_path), [diff()](attachments.scad#module-diff), [orient()](attachments.scad#module-orient), [position()](attachments.scad#module-position)
+**See Also:** [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** 3D mask
 
@@ -2184,16 +2183,16 @@ In order to produce a mask for the mating part give `flip=true`.  Giving
 
 ---
 
-## Section: Constructing Partition Paths and Masks
+## Section: Partition Paths
 
 
 ### Function/Module: partition\_path()
 
-**Synopsis:** Builds a patterned seam, strokes it, or fills its closed polygon. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+**Synopsis:** Compute a jigsaw style cut path from a descriptor list <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking), [Paths](Topics#paths)
 
-**See Also:** [half\_of()](#functionmodule-half_of), [stroke()](drawing.scad#module-stroke)
+**See Also:** [stroke()](drawing.scad#module-stroke), [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [half\_mask()](#module-half_mask)
 
 **Usage:** Function returning an open seam or a closed polygon boundary
 
@@ -2681,7 +2680,7 @@ Explicit `repeat=0` or `pattern=[]` returns an empty path and no module geometry
 ## Section: Legacy Partitioning
 
 These legacy partitioning functions will eventually go away.  Use
-the half_of modules instead.
+[`half_mask()`](#module-half_mask), [`back_half()`](#functionmodule-back_half) and [`partition_path()`](#functionmodule-partition_path) instead.
 
 ### Module: partition\_mask()
 
@@ -2689,7 +2688,7 @@ the half_of modules instead.
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking), [Paths](Topics#paths)
 
-**See Also:** [partition\_cut\_mask()](#module-partition_cut_mask), [partition()](#module-partition), [dovetail()](joiners.scad#module-dovetail)
+**See Also:** [partition\_cut\_mask()](#module-partition_cut_mask), [partition()](#module-partition), [dovetail()](joiners.scad#module-dovetail), [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** 
 
@@ -2697,6 +2696,7 @@ the half_of modules instead.
 
 **Description:** 
 
+This module is deprecated and will be removed in the future.  Use [`half_mask()`](#module-half_mask) instead.
 Creates a mask that you can use to difference or intersect with an object to remove half of it,
 leaving behind a side designed to allow assembly of the sub-parts.
 
@@ -2842,7 +2842,7 @@ leaving behind a side designed to allow assembly of the sub-parts.
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking), [Paths](Topics#paths)
 
-**See Also:** [partition\_mask()](#module-partition_mask), [partition()](#module-partition), [dovetail()](joiners.scad#module-dovetail)
+**See Also:** [partition\_mask()](#module-partition_mask), [partition()](#module-partition), [dovetail()](joiners.scad#module-dovetail), [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** 
 
@@ -2850,6 +2850,7 @@ leaving behind a side designed to allow assembly of the sub-parts.
 
 **Description:** 
 
+This function is deprecated and will be removed in the future.  Use [`partition_path()`](#functionmodule-partition_path) instead.
 Creates a mask that you can use to difference with an object to cut it into two sub-parts that can be assembled.
 The `$slop` value is important to get the proper fit and should probably be smaller than 0.2.  The examples below
 use larger values to make the mask easier to see.
@@ -2985,7 +2986,7 @@ use larger values to make the mask easier to see.
 
 **Topics:** [Partitions](Topics#partitions), [Masking](Topics#masking), [Paths](Topics#paths)
 
-**See Also:** [partition\_cut\_mask()](#module-partition_cut_mask), [partition\_mask()](#module-partition_mask), [dovetail()](joiners.scad#module-dovetail)
+**See Also:** [partition\_cut\_mask()](#module-partition_cut_mask), [partition\_mask()](#module-partition_mask), [dovetail()](joiners.scad#module-dovetail), [half\_of()](#functionmodule-half_of), [left\_half()](#functionmodule-left_half), [right\_half()](#functionmodule-right_half), [front\_half()](#functionmodule-front_half), [back\_half()](#functionmodule-back_half), [bottom\_half()](#functionmodule-bottom_half), [top\_half()](#functionmodule-top_half), [partition\_path()](#functionmodule-partition_path)
 
 **Usage:** 
 
@@ -2993,6 +2994,7 @@ use larger values to make the mask easier to see.
 
 **Description:** 
 
+This module is deprecated and will be removed in the future.  Use [`back_half()`](#functionmodule-back_half) instead.
 Partitions an object into two parts, spread apart a small distance, with matched joining edges.
 If you only need one side of the partition you can use `$idx` in the children.
 
@@ -3136,7 +3138,4 @@ If you only need one side of the partition you can use `$idx` in the children.
       if ($idx==0) cylinder(h=50, d=80, center=false);
 
 ---
-
-## Section: Partioning into Interlocking Pieces
-
 
