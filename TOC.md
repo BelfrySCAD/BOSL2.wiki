@@ -1592,6 +1592,8 @@ Modular open-framed trusses and joiners.
 ## 40. [gears.scad](gears.scad)
 
 Gears, racks, worms, and worm gears.  
+- [Parameter order and migration](gears.scad#section-parameter-order-and-migration)  
+    
 - [Quick Introduction to Gears](gears.scad#section-quick-introduction-to-gears)  
     - [Involute Spur Gears](gears.scad#subsection-involute-spur-gears)
     - [Corrected Gears and Profile Shifting](gears.scad#subsection-corrected-gears-and-profile-shifting)
@@ -1616,7 +1618,7 @@ Gears, racks, worms, and worm gears.
     - [`bevel_gear()`](gears.scad#functionmodule-bevel_gear) Func/Mod – Creates a straight, zerol, or spiral bevel gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`worm()`](gears.scad#functionmodule-worm) Func/Mod – Creates a worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`enveloping_worm()`](gears.scad#functionmodule-enveloping_worm) Func/Mod – Creates a double-enveloping worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-    - [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Creates a worm gear that will mate with a worm. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Generates a cylindrical worm wheel with a minimum blunt tip width. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     
 - [Gear Assemblies](gears.scad#section-gear-assemblies)  
     - [`planetary_gears()`](gears.scad#function-planetary_gears) Func – Calculate teeth counts and angles for planetary gear assembly with specified ratio.
@@ -1629,8 +1631,9 @@ Gears, racks, worms, and worm gears.
     - [`outer_radius()`](gears.scad#function-outer_radius) Func – Returns the outer radius for a gear.
     - [`root_radius()`](gears.scad#function-root_radius) Func – Returns the radius of the roots of the teeth
     - [`bevel_pitch_angle()`](gears.scad#function-bevel_pitch_angle) Func – Returns the pitch cone angle for a bevel gear.
-    - [`worm_gear_thickness()`](gears.scad#function-worm_gear_thickness) Func – Returns the thickness for a worm gear.
-    - [`worm_dist()`](gears.scad#function-worm_dist) Func – Returns the distance between a worm and a worm gear
+    - [`worm_gear_dist()`](gears.scad#function-worm_gear_dist) Func – Returns the assembly center distance for a cylindrical worm wheel.
+    - [`worm_dist()`](gears.scad#function-worm_dist) Func – Returns worm center distance with optional spacing backlash.
+    - [`worm_gear_thickness()`](gears.scad#function-worm_gear_thickness) Func – Returns the exact axial thickness selected for a worm wheel.
     - [`gear_dist()`](gears.scad#function-gear_dist) Func – Returns the distance between two gear centers for spur gears or parallel axis helical gears.
     - [`gear_dist_skew()`](gears.scad#function-gear_dist_skew) Func – Returns the distance between two helical gear centers with skew axes.
     - [`gear_skew_angle()`](gears.scad#function-gear_skew_angle) Func – Returns corrected skew angle between two profile shifted helical gears.

@@ -10,7 +10,9 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
-1. [Section: Quick Introduction to Gears](#section-quick-introduction-to-gears)
+1. [Section: Parameter order and migration](#section-parameter-order-and-migration)
+
+2. [Section: Quick Introduction to Gears](#section-quick-introduction-to-gears)
     1. [Subsection: Involute Spur Gears](#subsection-involute-spur-gears)
     2. [Subsection: Corrected Gears and Profile Shifting](#subsection-corrected-gears-and-profile-shifting)
     3. [Subsection: Helical Gears](#subsection-helical-gears)
@@ -21,9 +23,9 @@ To use, add the following lines to the beginning of your file:
     8. [Subsection: Crown Gears (Face Gears)](#subsection-crown-gears-face-gears)
     
 
-2. [Section: Backlash (Fitting Real Gears Together)](#section-backlash-fitting-real-gears-together)
+3. [Section: Backlash (Fitting Real Gears Together)](#section-backlash-fitting-real-gears-together)
 
-3. [Section: Gears](#section-gears)
+4. [Section: Gears](#section-gears)
     - [`spur_gear()`](#functionmodule-spur_gear) – Creates a spur gear, helical gear, or internal ring gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`spur_gear2d()`](#functionmodule-spur_gear2d) – Creates a 2D spur gear or internal ring gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
     - [`ring_gear()`](#module-ring_gear) – Creates a 3D ring gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -34,12 +36,12 @@ To use, add the following lines to the beginning of your file:
     - [`bevel_gear()`](#functionmodule-bevel_gear) – Creates a straight, zerol, or spiral bevel gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`worm()`](#functionmodule-worm) – Creates a worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`enveloping_worm()`](#functionmodule-enveloping_worm) – Creates a double-enveloping worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-    - [`worm_gear()`](#functionmodule-worm_gear) – Creates a worm gear that will mate with a worm. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`worm_gear()`](#functionmodule-worm_gear) – Generates a cylindrical worm wheel with a minimum blunt tip width. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 
-4. [Section: Gear Assemblies](#section-gear-assemblies)
+5. [Section: Gear Assemblies](#section-gear-assemblies)
     - [`planetary_gears()`](#function-planetary_gears) – Calculate teeth counts and angles for planetary gear assembly with specified ratio.
 
-5. [Section: Computing Gear Dimensions](#section-computing-gear-dimensions)
+6. [Section: Computing Gear Dimensions](#section-computing-gear-dimensions)
     - [`circular_pitch()`](#function-circular_pitch) – Returns tooth density expressed as "circular pitch".
     - [`diametral_pitch()`](#function-diametral_pitch) – Returns tooth density expressed as "diametral pitch".
     - [`module_value()`](#function-module_value) – Returns tooth density expressed as "module"
@@ -47,8 +49,9 @@ To use, add the following lines to the beginning of your file:
     - [`outer_radius()`](#function-outer_radius) – Returns the outer radius for a gear.
     - [`root_radius()`](#function-root_radius) – Returns the radius of the roots of the teeth
     - [`bevel_pitch_angle()`](#function-bevel_pitch_angle) – Returns the pitch cone angle for a bevel gear.
-    - [`worm_gear_thickness()`](#function-worm_gear_thickness) – Returns the thickness for a worm gear.
-    - [`worm_dist()`](#function-worm_dist) – Returns the distance between a worm and a worm gear
+    - [`worm_gear_dist()`](#function-worm_gear_dist) – Returns the assembly center distance for a cylindrical worm wheel.
+    - [`worm_dist()`](#function-worm_dist) – Returns worm center distance with optional spacing backlash.
+    - [`worm_gear_thickness()`](#function-worm_gear_thickness) – Returns the exact axial thickness selected for a worm wheel.
     - [`gear_dist()`](#function-gear_dist) – Returns the distance between two gear centers for spur gears or parallel axis helical gears.
     - [`gear_dist_skew()`](#function-gear_dist_skew) – Returns the distance between two helical gear centers with skew axes.
     - [`gear_skew_angle()`](#function-gear_skew_angle) – Returns corrected skew angle between two profile shifted helical gears.
@@ -57,6 +60,20 @@ To use, add the following lines to the beginning of your file:
     - [`gear_shorten()`](#function-gear_shorten) – Returns the tip shortening parameter for profile shifted parallel axis gears.
     - [`gear_shorten_skew()`](#function-gear_shorten_skew) – Returns the tip shortening parameter for profile shifted skew axis helical gears.
 
+
+## Section: Parameter order and migration
+
+Legacy invocation of many gear modules and functions has the form
+`spur_gear(circ_pitch, teeth, thickness, ...)`
+The gears parameter order is migrating to a unified calling convention
+where the size **must** be given as a named parameter:
+`mod=`, `circ_pitch=`, or `diam_pitch=`.  You can still give the size first,
+so an invocation with 3 positional parameters becomes `spur_gear(circ_pitch=10, 47, 15)`.
+If you want to use inheritance, use all named arguments:
+`spur_gear(teeth=20, thickness=10)`. Fully named call will always work correctly.
+An old style call such as `spur_gear(5,20,10)` still means circ_pitch 5, 20 teeth and
+thickness 10, and emits a deprecation message.  The legacy support is temporary and
+will be removed in July 2027.
 
 ## Section: Quick Introduction to Gears
 
@@ -85,9 +102,9 @@ details of gears, consult the references below, which are the ones that we consu
 ## Subsection: Involute Spur Gears
 
 
-**Figure 1.1.1:** Involute Spur Gear
+**Figure 2.1.1:** Involute Spur Gear
 
-<img align="left" alt="Involute Spur Gears Figure 1.1.1" src="images/gears/figure_1_1_1.png" width="480" height="360">
+<img align="left" alt="Involute Spur Gears Figure 2.1.1" src="images/gears/figure_2_1_1.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -95,9 +112,9 @@ details of gears, consult the references below, which are the ones that we consu
 The term "involute" refers to the shape of the teeth:  the curves of the teeth are involutes of circles,
 which are curves that optimize gear performance.
 
-**Figure 1.1.2:** The three marked circles are key references on gear teeth.  The pitch circle, which is roughly in the middle of the teeth, is the reference used to define the pitch of teeth on the gear.  The pressure angle is the angle the tooth makes with the pitch circle.  In this example, the pressure angle is 20 degrees as shown by the red lines.
+**Figure 2.1.2:** The three marked circles are key references on gear teeth.  The pitch circle, which is roughly in the middle of the teeth, is the reference used to define the pitch of teeth on the gear.  The pressure angle is the angle the tooth makes with the pitch circle.  In this example, the pressure angle is 20 degrees as shown by the red lines.
 
-<img align="left" alt="Involute Spur Gears Figure 1.1.2" src="images/gears/figure_1_1_2.png" width="480" height="360">
+<img align="left" alt="Involute Spur Gears Figure 2.1.2" src="images/gears/figure_2_1_2.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -130,9 +147,9 @@ gears with a small number of teeth, but it also increases gear wear and meshing 
 increase the force that tries to push the gears apart, and hence the load on the gear axles.  The current standard pressure
 angle is 20 degrees.  It replaces an old 14.5 degree standard.
 
-**Figure 1.1.3:** Teeth of the same size with different pressure angles.  The industry standard is 20°.
+**Figure 2.1.3:** Teeth of the same size with different pressure angles.  The industry standard is 20°.
 
-<img align="left" alt="Involute Spur Gears Figure 1.1.3" src="images/gears/figure_1_1_3.png" width="480" height="360">
+<img align="left" alt="Involute Spur Gears Figure 2.1.3" src="images/gears/figure_2_1_3.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -140,9 +157,9 @@ angle is 20 degrees.  It replaces an old 14.5 degree standard.
 In order for the gear teeth to fit together, and to allow space for lubricant, the valleys of the teeth
 are made deeper by the `clearance` distance.  This defaults to `module/4`.
 
-**Figure 1.1.4:** The clearance is extra space at the tooth valley that separates the tooth tip (in green) from the tooth valley below it.
+**Figure 2.1.4:** The clearance is extra space at the tooth valley that separates the tooth tip (in green) from the tooth valley below it.
 
-<img align="left" alt="Involute Spur Gears Figure 1.1.4" src="images/gears/figure_1_1_4.png" width="480" height="360">
+<img align="left" alt="Involute Spur Gears Figure 2.1.4" src="images/gears/figure_2_1_4.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -154,9 +171,9 @@ as noted above, are 14.5, 20, or sometimes 25 degrees, but in some cases, larger
 may be useful.  These large pressure angles can give rise to self-intersecting gear geometry even
 with a zero clearance.  To get a valid model, such gears need a **negative** clearance value.
 
-**Figure 1.1.5:** This gear has a 55 degree pressure angle. If you don't specify clearance, the message tells you it clipped at -2.2.  Here we have used -2.3 to avoid a sharp corner in the valleys between teeth.
+**Figure 2.1.5:** This gear has a 55 degree pressure angle. If you don't specify clearance, the message tells you it clipped at -2.2.  Here we have used -2.3 to avoid a sharp corner in the valleys between teeth.
 
-<img align="left" alt="Involute Spur Gears Figure 1.1.5" src="images/gears/figure_1_1_5.png" width="320" height="240">
+<img align="left" alt="Involute Spur Gears Figure 2.1.5" src="images/gears/figure_2_1_5.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -165,9 +182,9 @@ Another clearance requirement can present a serious problem when the number of t
 teeth may interfere with each other.  This may require undercutting the gear teeth to create space, which weakens the teeth.
 Is is best to avoid gears with very small numbers of teeth when possible.
 
-**Figure 1.1.6:** The green gear with only five teeth has a severe undercut, which weakens its teeth.  This undercut is necessary to avoid interference with the teeth from the other gear during rotation.  Note that the yellow rack tooth is deep into the undercut space.
+**Figure 2.1.6:** The green gear with only five teeth has a severe undercut, which weakens its teeth.  This undercut is necessary to avoid interference with the teeth from the other gear during rotation.  Note that the yellow rack tooth is deep into the undercut space.
 
-<img align="left" alt="Involute Spur Gears Figure 1.1.6" src="images/gears/figure_1_1_6.png" width="480" height="360">
+<img align="left" alt="Involute Spur Gears Figure 2.1.6" src="images/gears/figure_2_1_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -184,9 +201,9 @@ can also be used to fine tune the spacing between gears.  When the gear has many
 be able to bring the gears slightly closer together, while still avoiding undercutting.
 Profile shifting also changes the effective pressure angle of the gear engagement.
 
-**Figure 1.2.1:** The green gear is a 7 tooth gear without profile shifting.  Its teeth are narrow and weak at their base.  In yellow is the same gear, profile shifted.  It has much stronger teeth.  The profile shifted gear also has a larger root circle radius and longer teeth.
+**Figure 2.2.1:** The green gear is a 7 tooth gear without profile shifting.  Its teeth are narrow and weak at their base.  In yellow is the same gear, profile shifted.  It has much stronger teeth.  The profile shifted gear also has a larger root circle radius and longer teeth.
 
-<img align="left" alt="Corrected Gears and Profile Shifting Figure 1.2.1" src="images/gears/figure_1_2_1.png" width="480" height="360">
+<img align="left" alt="Corrected Gears and Profile Shifting Figure 2.2.1" src="images/gears/figure_2_2_1.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -197,9 +214,9 @@ By default, the gear modules produce corrected gears.  You can override this by 
 yourself.  A small undercut may be acceptable, for example: a rule of thumb indicates that gears as small as 14
 teeth are OK with a 20 degree pressure angle, because the undercut is too small to weaken the teeth significantly.
 
-**Figure 1.2.2:** Basic five tooth gear form on the left.  Corrected gear with profile shifting on the right.  The profile shifted teeth lack the weak undercut section.  The axis of the corrected gear is shifted away from the mating rack.
+**Figure 2.2.2:** Basic five tooth gear form on the left.  Corrected gear with profile shifting on the right.  The profile shifted teeth lack the weak undercut section.  The axis of the corrected gear is shifted away from the mating rack.
 
-<img align="left" alt="Corrected Gears and Profile Shifting Figure 1.2.2" src="images/gears/figure_1_2_2.png" width="480" height="360">
+<img align="left" alt="Corrected Gears and Profile Shifting Figure 2.2.2" src="images/gears/figure_2_2_2.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -211,15 +228,15 @@ profile shifts, you can probably ignore this adjustment, but with more extreme p
 You can compute the shortening parameter using [`gear_shorten()`](#function-gear_shorten).  The actual shortening distance is obtained
 by scaling the shortening factor by the gear's module.
 
-**Figure 1.2.3:** With large profile shifts the teeth need to be shortened or they don't have clearance in the valleys of the teeth in the meshing gear.
+**Figure 2.2.3:** With large profile shifts the teeth need to be shortened or they don't have clearance in the valleys of the teeth in the meshing gear.
 
-<img align="left" alt="Corrected Gears and Profile Shifting Figure 1.2.3" src="images/gears/figure_1_2_3.png" width="640" height="480">
+<img align="left" alt="Corrected Gears and Profile Shifting Figure 2.2.3" src="images/gears/figure_2_2_3.png" width="640" height="480">
 
 <br clear="all" />
 
-**Figure 1.2.4:** Applying the correct shortening factor restores the clearance to its set value.
+**Figure 2.2.4:** Applying the correct shortening factor restores the clearance to its set value.
 
-<img align="left" alt="Corrected Gears and Profile Shifting Figure 1.2.4" src="images/gears/figure_1_2_4.png" width="640" height="480">
+<img align="left" alt="Corrected Gears and Profile Shifting Figure 2.2.4" src="images/gears/figure_2_2_4.png" width="640" height="480">
 
 <br clear="all" />
 
@@ -230,9 +247,9 @@ following a slanted, helical path.  The angled teeth engage more gradually than 
 and quietly.  A disadvantage of helical gears is that they have thrust along the axis of the gear that must be
 accomodated.  Helical gears also have more sliding friction between the meshing teeth compared to spur gears.
 
-**Figure 1.3.1:** A Helical Gear
+**Figure 2.3.1:** A Helical Gear
 
-<img align="left" alt="Helical Gears Figure 1.3.1" src="images/gears/figure_1_3_1.png" width="480" height="360">
+<img align="left" alt="Helical Gears Figure 2.3.1" src="images/gears/figure_2_3_1.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -242,9 +259,9 @@ the helical angles must be opposite each other, so a gear with a helical angle o
 that has an angle of −35.  The industry convention refers to these as left-handed and right handed.  In
 this library, positive helical angles produce a left handed gear and negative angles produce a right handed gear.
 
-**Figure 1.3.2:** Left and right handed helical gears at 35 degrees.
+**Figure 2.3.2:** Left and right handed helical gears at 35 degrees.
 
-<img align="left" alt="Helical Gears Figure 1.3.2" src="images/gears/figure_1_3_2.png" width="480" height="360">
+<img align="left" alt="Helical Gears Figure 2.3.2" src="images/gears/figure_2_3_2.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -258,9 +275,9 @@ The effective pressure angle of helical gears is larger than the nominal pressur
 to avoid undercutting without having to use profile shifting, so smaller tooth count gears can be more effective
 using the helical form.
 
-**Figure 1.3.3:** Meshing compatible helical gears
+**Figure 2.3.3:** Meshing compatible helical gears
 
-<img align="left" alt="Helical Gears Figure 1.3.3" src="images/gears/figure_1_3_3.png" width="480" height="360">
+<img align="left" alt="Helical Gears Figure 2.3.3" src="images/gears/figure_2_3_3.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -273,9 +290,9 @@ gears, a small adjustment in the angle is needed, so profile shifted gears won't
 The calculation for gear spacing is different for skew axis gears than for parallel gears, so you do this using [`gear_dist_skew()`](#function-gear_dist_skew),
 and if you use profile shifting, then you can compute the angle using [`gear_skew_angle()`](#function-gear_skew_angle).
 
-**Figure 1.3.4:** Two helical gears meshing with axes at a 45 degree angle
+**Figure 2.3.4:** Two helical gears meshing with axes at a 45 degree angle
 
-<img align="left" alt="Helical Gears Figure 1.3.4" src="images/gears/figure_1_3_4.png" width="480" height="360">
+<img align="left" alt="Helical Gears Figure 2.3.4" src="images/gears/figure_2_3_4.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -285,9 +302,9 @@ The herringbone gear is made from two stacked helical gears with opposite angles
 of axial forces that afflict helical gears by having one section that slopes to the
 right and another that slopes to the left.  Herringbone gears also have the advantage of being self-aligning.
 
-**Figure 1.4.1:** A herringbone gear
+**Figure 2.4.1:** A herringbone gear
 
-<img align="left" alt="Herringbone Gears Figure 1.4.1" src="images/gears/figure_1_4_1.png" width="480" height="360">
+<img align="left" alt="Herringbone Gears Figure 2.4.1" src="images/gears/figure_2_4_1.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -296,9 +313,9 @@ right and another that slopes to the left.  Herringbone gears also have the adva
 A ring gear (or internal gear) is a gear where the teeth are on the inside of a circle.  Such gears must be mated
 to a regular (external) gear, which rotates around the inside.
 
-**Figure 1.5.1:** A interior or ring gear (yellow) with a mating spur gear (blue)
+**Figure 2.5.1:** A interior or ring gear (yellow) with a mating spur gear (blue)
 
-<img align="left" alt="Ring Gears (Internal Gears) Figure 1.5.1" src="images/gears/figure_1_5_1.png" width="480" height="360">
+<img align="left" alt="Ring Gears (Internal Gears) Figure 2.5.1" src="images/gears/figure_2_5_1.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -310,15 +327,15 @@ teeth is small or the teeth counts of the ring gear and spur gear are too close 
 have few enough teeth so that the teeth don't interfere on the other side of the ring.  Very small spur gears can interfere
 on the tips of the ring gear's teeth.
 
-**Figure 1.5.2:** The red regions show interference between the two gears: the 18 tooth spur gear does not fit inside the 20 tooth ring gear.
+**Figure 2.5.2:** The red regions show interference between the two gears: the 18 tooth spur gear does not fit inside the 20 tooth ring gear.
 
-<img align="left" alt="Ring Gears (Internal Gears) Figure 1.5.2" src="images/gears/figure_1_5_2.png" width="480" height="360">
+<img align="left" alt="Ring Gears (Internal Gears) Figure 2.5.2" src="images/gears/figure_2_5_2.png" width="480" height="360">
 
 <br clear="all" />
 
-**Figure 1.5.3:** Interference at teeth tips, shown in red, with a 5 tooth and 19 tooth gear.
+**Figure 2.5.3:** Interference at teeth tips, shown in red, with a 5 tooth and 19 tooth gear.
 
-<img align="left" alt="Ring Gears (Internal Gears) Figure 1.5.3" src="images/gears/figure_1_5_3.png" width="640" height="480">
+<img align="left" alt="Ring Gears (Internal Gears) Figure 2.5.3" src="images/gears/figure_2_5_3.png" width="640" height="480">
 
 <br clear="all" />
 
@@ -328,21 +345,21 @@ that the profile shift of the ring gear must be at least as big as the profile s
 to ensure that this condition holds, you may need to use [`auto_profile_shift()`](#function-auto_profile_shift) to find the profile shift that is
 automatically applied to the spur gear you want to use.
 
-**Figure 1.5.4:** Ring gear without profile shifting doesn't have room for the fat profile shifted teeth of the 5-tooth spur gear, with overlaps shown in red.
+**Figure 2.5.4:** Ring gear without profile shifting doesn't have room for the fat profile shifted teeth of the 5-tooth spur gear, with overlaps shown in red.
 
-<img align="left" alt="Ring Gears (Internal Gears) Figure 1.5.4" src="images/gears/figure_1_5_4.png" width="480" height="360">
-
-<br clear="all" />
-
-**Figure 1.5.5:** When the ring gear is profile shifted to match the spur gear, then the gears mesh without interference.
-
-<img align="left" alt="Ring Gears (Internal Gears) Figure 1.5.5" src="images/gears/figure_1_5_5.png" width="480" height="360">
+<img align="left" alt="Ring Gears (Internal Gears) Figure 2.5.4" src="images/gears/figure_2_5_4.png" width="480" height="360">
 
 <br clear="all" />
 
-**Figure 1.5.6:** A helical ring gear (yellow) mating with the compatible spur gear (blue)
+**Figure 2.5.5:** When the ring gear is profile shifted to match the spur gear, then the gears mesh without interference.
 
-<img align="left" alt="Ring Gears (Internal Gears) Figure 1.5.6" src="images/gears/figure_1_5_6.png" width="480" height="360">
+<img align="left" alt="Ring Gears (Internal Gears) Figure 2.5.5" src="images/gears/figure_2_5_5.png" width="480" height="360">
+
+<br clear="all" />
+
+**Figure 2.5.6:** A helical ring gear (yellow) mating with the compatible spur gear (blue)
+
+<img align="left" alt="Ring Gears (Internal Gears) Figure 2.5.6" src="images/gears/figure_2_5_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -355,9 +372,9 @@ in fact, the worm can be regarded as a type of helical gear at a very extreme an
 around the gear.  The worm mates with the "worm gear" which is also called the "worm wheel".  The worm gear
 resembles a helical gear at a very slight angle.
 
-**Figure 1.6.1:** Worm drive assembly, with worm on the left and worm gear (worm wheel) on the right.  When the worm turns, its screwing action drives the worm gear.
+**Figure 2.6.1:** Worm drive assembly, with worm on the left and worm gear (worm wheel) on the right.  When the worm turns, its screwing action drives the worm gear.
 
-<img align="left" alt="Worm Drive Figure 1.6.1" src="images/gears/figure_1_6_1.png" width="480" height="360">
+<img align="left" alt="Worm Drive Figure 2.6.1" src="images/gears/figure_2_6_1.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -370,9 +387,9 @@ It is possible to design the worm to follow the curved shape of its mated gear, 
 in an enveloping (also called "globoid") worm.  This type of worm makes better contact with
 the worm gear, but is less often used due to manufacturing complexity and consequent expense.
 
-**Figure 1.6.2:** The enveloping (globoid) worm appears on the left in green.  Its sides curve so several teeth can mate with the worm gear, and it requires a complex tooth form.  A cylindrical worm appears on the right in blue.  Note its straight sides.
+**Figure 2.6.2:** The enveloping (globoid) worm appears on the left in green.  Its sides curve so several teeth can mate with the worm gear, and it requires a complex tooth form.  A cylindrical worm appears on the right in blue.  Note its straight sides.
 
-<img align="left" alt="Worm Drive Figure 1.6.2" src="images/gears/figure_1_6_2.png" width="640" height="480">
+<img align="left" alt="Worm Drive Figure 2.6.2" src="images/gears/figure_2_6_2.png" width="640" height="480">
 
 <br clear="all" />
 
@@ -413,21 +430,21 @@ but with a zero angle.  These share advantages of straight teeth and spiral teet
 straight teeth but they lack the axial thrust of spiral gears, and they can operate in both directions.
 They are also reportedly stronger than either spiral or bevel gears.
 
-**Figure 1.7.1:** Straight tooth bevel gear with 45 degree angled teeth.  To get a gear like this you must specify a spiral angle of zero and a cutter radius of zero.  This gear would mate with a copy of itself and would change direction of rotation without changing the rotation rate.
+**Figure 2.7.1:** Straight tooth bevel gear with 45 degree angled teeth.  To get a gear like this you must specify a spiral angle of zero and a cutter radius of zero.  This gear would mate with a copy of itself and would change direction of rotation without changing the rotation rate.
 
-<img align="left" alt="Bevel Gears Figure 1.7.1" src="images/gears/figure_1_7_1.png" width="480" height="360">
-
-<br clear="all" />
-
-**Figure 1.7.2:** Straight tooth bevel gear with 45 degree angled teeth.  A gear like this has a positive spiral angle, which determines how sloped the teeth are and a positive cutter radius, which determines how curved the teeth are.
-
-<img align="left" alt="Bevel Gears Figure 1.7.2" src="images/gears/figure_1_7_2.png" width="480" height="360">
+<img align="left" alt="Bevel Gears Figure 2.7.1" src="images/gears/figure_2_7_1.png" width="480" height="360">
 
 <br clear="all" />
 
-**Figure 1.7.3:** Zerol tooth bevel gear with 45 degree angled teeth.  A gear like this has a spiral angle of zero, but a positive cutter radius, which determines how curved the teeth are.
+**Figure 2.7.2:** Straight tooth bevel gear with 45 degree angled teeth.  A gear like this has a positive spiral angle, which determines how sloped the teeth are and a positive cutter radius, which determines how curved the teeth are.
 
-<img align="left" alt="Bevel Gears Figure 1.7.3" src="images/gears/figure_1_7_3.png" width="480" height="360">
+<img align="left" alt="Bevel Gears Figure 2.7.2" src="images/gears/figure_2_7_2.png" width="480" height="360">
+
+<br clear="all" />
+
+**Figure 2.7.3:** Zerol tooth bevel gear with 45 degree angled teeth.  A gear like this has a spiral angle of zero, but a positive cutter radius, which determines how curved the teeth are.
+
+<img align="left" alt="Bevel Gears Figure 2.7.3" src="images/gears/figure_2_7_3.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -443,15 +460,15 @@ It is most common to design bevel gears so operate with their shafts at 90 degre
 this is not required, and you can design pairs of bevel gears for any desired shaft angle.
 Note, however, that some shaft angles may result in extreme bevel gear configurations.
 
-**Figure 1.7.4:** Two zerol bevel gears mated with shafts at 90 degrees.
+**Figure 2.7.4:** Two zerol bevel gears mated with shafts at 90 degrees.
 
-<img align="left" alt="Bevel Gears Figure 1.7.4" src="images/gears/figure_1_7_4.png" width="480" height="360">
+<img align="left" alt="Bevel Gears Figure 2.7.4" src="images/gears/figure_2_7_4.png" width="480" height="360">
 
 <br clear="all" />
 
-**Figure 1.7.5:** Two zerol bevel gears mated with shafts at a 115.38 deg angle.  This is a planar bevel gear.  The axes intersect on the pitch base of the yellow gear.  If the blue gear is tipped slightly more its shaft will intersect the shaft of the yellow gear underneath that gear's pitch base, indicating an impossible angle for a normal bevel gear at this pair of teeth counts.
+**Figure 2.7.5:** Two zerol bevel gears mated with shafts at a 115.38 deg angle.  This is a planar bevel gear.  The axes intersect on the pitch base of the yellow gear.  If the blue gear is tipped slightly more its shaft will intersect the shaft of the yellow gear underneath that gear's pitch base, indicating an impossible angle for a normal bevel gear at this pair of teeth counts.
 
-<img align="left" alt="Bevel Gears Figure 1.7.5" src="images/gears/figure_1_7_5.png" width="480" height="360">
+<img align="left" alt="Bevel Gears Figure 2.7.5" src="images/gears/figure_2_7_5.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -464,9 +481,9 @@ mate at a 90 degree angle because if it did, its cone could not meet the center 
 If you request a larger shaft angle, the teeth of the bevel gear will tilt inward, producing an internal bevel gear.
 Gears with this design are rarely used.  The mate of an interior gear is always an exterior gear.
 
-**Figure 1.7.6:** Internal bevel gear (yellow) mated to an external bevel gear (blue) to achieve a 135 degree shaft angle.
+**Figure 2.7.6:** Internal bevel gear (yellow) mated to an external bevel gear (blue) to achieve a 135 degree shaft angle.
 
-<img align="left" alt="Bevel Gears Figure 1.7.6" src="images/gears/figure_1_7_6.png" width="480" height="360">
+<img align="left" alt="Bevel Gears Figure 2.7.6" src="images/gears/figure_2_7_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -477,9 +494,9 @@ the gear resembles a crown.  This type of gear is not the same as a bevel gear w
 to another bevel gear.  A crown gear mates to a spur gear at a ninety degree angle.  A feature of the crown gear assembly
 is that the spur gear can shift along its axis without affecting the mesh.
 
-**Figure 1.8.1:** A Crown or Face gear with its mating spur gear in blue.
+**Figure 2.8.1:** A Crown or Face gear with its mating spur gear in blue.
 
-<img align="left" alt="Crown Gears (Face Gears) Figure 1.8.1" src="images/gears/figure_1_8_1.png" width="480" height="360">
+<img align="left" alt="Crown Gears (Face Gears) Figure 2.8.1" src="images/gears/figure_2_8_1.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -511,21 +528,21 @@ backlash to both gears then the total backlash in the system is the combined amo
 Usually it is best to apply backlash symmetrically to both gears, but if one gear is very small it may
 be better to place the backlash entirely on the larger gear to avoid weakening the teeth of the small gear.
 
-**Figure 2.1:** Backlash narrows the teeth by the specified length along the pitch circle.  Below the ideal gear appears in the lighter color and the darker color shows the same gear with a very large backlash, which appears with half of the backlash on either side of the tooth.
+**Figure 3.1:** Backlash narrows the teeth by the specified length along the pitch circle.  Below the ideal gear appears in the lighter color and the darker color shows the same gear with a very large backlash, which appears with half of the backlash on either side of the tooth.
 
-<img align="left" alt="Backlash (Fitting Real Gears Together) Figure 2.1" src="images/gears/figure_2_1.png" width="640" height="480">
-
-<br clear="all" />
-
-**Figure 2.2:** Here two gears appear together with a more reasonable backlash applied to both gears. Again the lighter color shows the ideal gears and the darker shade shows the gear with backlash.  In this example, backlash is present on both of the meshing gears, so the total backlash of the system is the combined backlash from both gears.
-
-<img align="left" alt="Backlash (Fitting Real Gears Together) Figure 2.2" src="images/gears/figure_2_2.png" width="480" height="360">
+<img align="left" alt="Backlash (Fitting Real Gears Together) Figure 3.1" src="images/gears/figure_3_1.png" width="640" height="480">
 
 <br clear="all" />
 
-**Figure 2.3:** Here the same gears as in the previous figure appear with backlash applied using the `backlash` parameter to [`gear_dist()`](#function-gear\_dist) to shift them apart.  The original ideal gears are in the lighter shade and the darker colored gears have been separated to create the backlash.
+**Figure 3.2:** Here two gears appear together with a more reasonable backlash applied to both gears. Again the lighter color shows the ideal gears and the darker shade shows the gear with backlash.  In this example, backlash is present on both of the meshing gears, so the total backlash of the system is the combined backlash from both gears.
 
-<img align="left" alt="Backlash (Fitting Real Gears Together) Figure 2.3" src="images/gears/figure_2_3.png" width="480" height="360">
+<img align="left" alt="Backlash (Fitting Real Gears Together) Figure 3.2" src="images/gears/figure_3_2.png" width="480" height="360">
+
+<br clear="all" />
+
+**Figure 3.3:** Here the same gears as in the previous figure appear with backlash applied using the `backlash` parameter to [`gear_dist()`](#function-gear\_dist) to shift them apart.  The original ideal gears are in the lighter shade and the darker colored gears have been separated to create the backlash.
+
+<img align="left" alt="Backlash (Fitting Real Gears Together) Figure 3.3" src="images/gears/figure_3_3.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -540,22 +557,21 @@ be better to place the backlash entirely on the larger gear to avoid weakening t
 
 **See Also:** [rack()](#functionmodule-rack), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear)
 
-**Usage:** As a Module
-
-- spur_gear(circ_pitch, teeth, [thickness], [helical=], [pressure_angle=], [profile_shift=], [backlash=], [shaft_diam=], [hide=], [clearance=], [slices=], [internal=], [herringbone=]) [ATTACHMENTS];
-- spur_gear(mod=|diam_pitch=, teeth=, [thickness=], ...) [ATTACHMENTS];
-
 **Usage:** As a Function
 
-- vnf = spur_gear(circ_pitch, teeth, [thickness], ...);
-- vnf = spur_gear(mod=|diam_pitch=, teeth=, [thickness=], ...);
+- vnf = spur_gear(mod=|circ_pitch=|diam_pitch=, teeth, [thickness], [helical=], [herringbone=], [pressure_angle=], [profile_shift=], [shorten=], [backlash=], [shaft_diam=], [hide=], [gear_spin=], [clearance=], [slices=], [internal=], [$gear_steps=], [atype=], [anchor=], [spin=], [orient=], [interior=]);
+
+**Usage:** As a Module
+
+- spur_gear(mod=|circ_pitch=|diam_pitch=, teeth, [thickness], [helical=], [herringbone=], [pressure_angle=], [profile_shift=], [shorten=], [backlash=], [shaft_diam=], [hide=], [gear_spin=], [clearance=], [slices=], [internal=], [$gear_steps=], [atype=], [anchor=], [spin=], [orient=], [interior=]) [ATTACHMENTS];
 
 **Description:** 
 
 Creates a involute spur gear, helical gear, herringbone gear, or a mask for an internal ring gear.
 For more information about gears, see [A Quick Introduction to Gears](gears.scad#section-a-quick-introduction-to-gears).
-You must specify the teeth size using either `mod=`, `circ_pitch=` or `diam_pitch=`, and you
-must give the number of teeth of the gear.   Spur gears have straight teeth and
+Give the number of teeth. Specify size with `mod=`, `circ_pitch=` or
+`diam_pitch=`, or inherit it from the parent; the fallback circular pitch is 5.
+Spur gears have straight teeth and
 mesh together on parallel shafts without creating any axial thrust.  The teeth engage suddenly across their
 entire width, creating stress and noise.  Helical gears have angled teeth and engage more gradually, so they
 run more smoothly and quietly, however they do produce thrust along the gear axis.  This can be
@@ -596,13 +612,13 @@ use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `teeth`              | Total number of teeth around the entire perimeter
 `thickness`          | Thickness of gear.  Default: 10
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `helical`            | Teeth spiral around the gear at this angle, positive for left handed, negative for right handed.  Default: 0
 `herringbone`        | If true, and helical is set, creates a herringbone gear.  Default: False
@@ -612,7 +628,7 @@ use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
 `shaft_diam`         | Diameter of the hole in the center.  Default: 0 (no shaft hole)
 `hide`               | Number of teeth to delete to make this only a fraction of a circle.  Default: 0
-`gear_spin`          | Rotate gear and children around the gear center, regardless of how gear is anchored.  Default: 0
+`gear_spin`          | Rotate the tooth geometry about the gear center before anchoring; attached children are not rotated.  Default: 0
 `clearance`          | Clearance gap at the bottom of the inter-tooth valleys.  Default: mod/4
 `slices`             | Number of vertical layers to divide gear into.  Useful for refining gears with `helical`.
 `internal`           | If true, create a mask for difference()ing from something else.
@@ -621,6 +637,7 @@ use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+`interior`           | Deprecated alias for internal.
 
 **Side Effects:** 
 
@@ -690,12 +707,12 @@ tip | anchor on the tip circle
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     circ_pitch=5; teeth=7; thick=10; shaft=5; strokewidth=0.2;
-    pr = pitch_radius(circ_pitch, teeth);
+    pr = pitch_radius(circ_pitch=circ_pitch, teeth=teeth);
     left(10) {
         profile_shift = 0;
-        d = gear_dist(circ_pitch=circ_pitch,teeth,0,profile_shift1=profile_shift);
-        back(d) spur_gear(circ_pitch, teeth, thick, shaft, profile_shift=profile_shift);
-        rack(circ_pitch, teeth=3, thickness=thick, orient=BACK);
+        d = gear_dist(circ_pitch=circ_pitch,teeth1=teeth,teeth2=0,profile_shift1=profile_shift);
+        back(d) spur_gear(circ_pitch=circ_pitch, teeth=teeth, thickness=thick, shaft_diam=shaft, profile_shift=profile_shift);
+        rack(circ_pitch=circ_pitch, teeth=3, thickness=thick, orient=BACK);
         color("black") up(thick/2) linear_extrude(height=0.1) {
             back(d) dashed_stroke(circle(r=pr), width=strokewidth, closed=true);
             dashed_stroke([[-7.5,0],[7.5,0]], width=strokewidth);
@@ -703,9 +720,9 @@ tip | anchor on the tip circle
     }
     right(10) {
         profile_shift = 0.59;
-        d = gear_dist(circ_pitch=circ_pitch,teeth,0,profile_shift1=profile_shift);
-        back(d) spur_gear(circ_pitch, teeth, thick, shaft, profile_shift=profile_shift);
-        rack(circ_pitch, teeth=3, thickness=thick, orient=BACK);
+        d = gear_dist(circ_pitch=circ_pitch,teeth1=teeth,teeth2=0,profile_shift1=profile_shift);
+        back(d) spur_gear(circ_pitch=circ_pitch, teeth=teeth, thickness=thick, shaft_diam=shaft, profile_shift=profile_shift);
+        rack(circ_pitch=circ_pitch, teeth=3, thickness=thick, orient=BACK);
         color("black") up(thick/2) linear_extrude(height=0.1) {
             back(d)
                 dashed_stroke(circle(r=pr), width=strokewidth, closed=true);
@@ -739,12 +756,12 @@ tip | anchor on the tip circle
     a2 = -$t * 360 / n2 + 180/n2;
     a3 = -$t * 360 / n3 - 3*90/n3;
     a4 = -$t * 360 / n4 - 3.5*180/n4;
-    color("#f77")              zrot(a1) spur_gear(circ_pitch,n1,thickness,hole);
-    color("#7f7") back(d12)  zrot(a2) spur_gear(circ_pitch,n2,thickness,hole);
-    color("#77f") right(d13) zrot(a3) spur_gear(circ_pitch,n3,thickness,hole);
-    color("#fc7") left(d14)  zrot(a4) spur_gear(circ_pitch,n4,thickness,hole,hide=n4-3);
+    color("#f77")              zrot(a1) spur_gear(circ_pitch=circ_pitch,teeth=n1,thickness=thickness,shaft_diam=hole);
+    color("#7f7") back(d12)  zrot(a2) spur_gear(circ_pitch=circ_pitch,teeth=n2,thickness=thickness,shaft_diam=hole);
+    color("#77f") right(d13) zrot(a3) spur_gear(circ_pitch=circ_pitch,teeth=n3,thickness=thickness,shaft_diam=hole);
+    color("#fc7") left(d14)  zrot(a4) spur_gear(circ_pitch=circ_pitch,teeth=n4,thickness=thickness,shaft_diam=hole,hide=n4-3);
     color("#ccc") fwd(d1r) right(circ_pitch*$t)
-        rack(pitch=circ_pitch,teeth=n5,thickness=thickness,width=rack_base,anchor=CENTER,orient=BACK);
+        rack(circ_pitch=circ_pitch,teeth=n5,thickness=thickness,width=rack_base,anchor=CENTER,orient=BACK);
 
 **Example 7:** Helical gears meshing with non-parallel shafts
 
@@ -761,7 +778,7 @@ tip | anchor on the tip circle
        teeth1=n, teeth2=n,
        helical1=ang1, helical2=ang2);
     left(dist/2) spur_gear(
-           circ_pitch, teeth=n, thickness=10,
+           circ_pitch=circ_pitch, teeth=n, thickness=10,
            shaft_diam=5, helical=ang1, slices=12,
            gear_spin=-90
        );
@@ -786,7 +803,7 @@ tip | anchor on the tip circle
     $fn=128;
     rteeth=56; pteeth=16; cteeth=24;
     circ_pitch=5; thick=10; pa=20;
-    gd = gear_dist(circ_pitch=circ_pitch, cteeth, pteeth);
+    gd = gear_dist(circ_pitch=circ_pitch, teeth1=cteeth, teeth2=pteeth);
     ring_gear(
         circ_pitch=circ_pitch,
         teeth=rteeth,
@@ -823,22 +840,20 @@ tip | anchor on the tip circle
 
 **See Also:** [rack()](#functionmodule-rack), [spur\_gear()](#functionmodule-spur_gear), [bevel\_gear()](#functionmodule-bevel_gear)
 
-**Usage:** As Module
+**Usage:** As a Function
 
-- spur_gear2d(circ_pitch, teeth, [pressure_angle=], [profile_shift=], [shorten=], [hide=], [shaft_diam=], [clearance=], [backlash=], [internal=]) [ATTACHMENTS];
-- spur_gear2d(mod=|diam_pitch=, teeth=, [pressure_angle=], [profile_shift=], [shorten=], [hide=], [shaft_diam=], [clearance=], [backlash=], [internal=]) [ATTACHMENTS];
+- rgn = spur_gear2d(mod=|circ_pitch=|diam_pitch=, teeth, [pressure_angle=], [profile_shift=], [shorten=], [backlash=], [helical=], [hide=], [gear_spin=], [clearance=], [internal=], [$gear_steps=], [shaft_diam=], [atype=], [anchor=], [spin=], [interior=]);
 
-**Usage:** As Function
+**Usage:** As a Module
 
-- rgn = spur_gear2d(circ_pitch, teeth, [pressure_angle=], [profile_shift=], [shorten=], [hide=], [shaft_diam=], [clearance=], [backlash=], [internal=]);
-- rgn = spur_gear2d(mod=, teeth=, [pressure_angle=], [profile_shift=], [shorten=], [hide=], [shaft_diam=], [clearance=], [backlash=], [internal=]);
+- spur_gear2d(mod=|circ_pitch=|diam_pitch=, teeth, [pressure_angle=], [profile_shift=], [shorten=], [backlash=], [helical=], [hide=], [gear_spin=], [clearance=], [internal=], [$gear_steps=], [shaft_diam=], [atype=], [anchor=], [spin=], [interior=]) [ATTACHMENTS];
 
 **Description:** 
 
 Creates a 2D involute spur gear, or a mask for an internal ring gear.
 For more information about gears, see [A Quick Introduction to Gears](gears.scad#section-a-quick-introduction-to-gears).
-You must specify the teeth size using either `mod=`, `circ_pitch=` or `diam_pitch=`, and you
-must give the number of teeth.
+Give the number of teeth. Specify tooth size with `mod=`, `circ_pitch=` or
+`diam_pitch=`, or inherit it from the parent; the fallback circular pitch is 5.
 
 The module creates the gear in centered on the origin, with one tooth centered on the positive Y axis.
 In order for two gears to mesh they must have the same tooth size and `pressure_angle`
@@ -865,12 +880,12 @@ use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `teeth`              | Total number of teeth around the spur gear.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `pressure_angle`     | Controls how straight or bulged the tooth sides are. In degrees.
 `profile_shift`      | Profile shift factor x.  Default: "auto"
@@ -878,7 +893,7 @@ use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
 `helical`            | Adjust teeth form (stretch out the teeth) to give the cross section of a gear with this helical angle.  Default: 0
 `hide`               | Number of teeth to delete to make this only a fraction of a circle
-`gear_spin`          | Rotate gear and children around the gear center, regardless of how gear is anchored.  Default: 0
+`gear_spin`          | Rotate the tooth geometry about the gear center before anchoring; attached children are not rotated.  Default: 0
 `clearance`          | Gap between top of a tooth on one gear and bottom of valley on a meshing gear.  Default: mod/4
 `internal`           | If true, create a mask for difference()ing from something else.
 `$gear_steps`        | Number of points to sample gear profile.  Default: 16
@@ -886,6 +901,7 @@ use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 `atype`              | Set to "root", "tip" or "pitch" to determine anchoring circle.  Default: "pitch"
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
+`interior`           | Deprecated alias for internal.
 
 **Side Effects:** 
 
@@ -960,17 +976,17 @@ tip | anchor on the tip circle
     circ_pitch=5; teeth=7; shaft=5; strokewidth=0.2;
     module the_gear(profile_shift=0) {
         $fn=72;
-        pr = pitch_radius(circ_pitch,teeth);
-        mr = gear_dist(circ_pitch=circ_pitch,teeth,profile_shift1=profile_shift,teeth2=0);
+        pr = pitch_radius(circ_pitch=circ_pitch,teeth=teeth);
+        mr = gear_dist(circ_pitch=circ_pitch,teeth1=teeth,profile_shift1=profile_shift,teeth2=0);
         back(mr) {
-            spur_gear2d(circ_pitch, teeth, shaft_diam=shaft, profile_shift=profile_shift);
+            spur_gear2d(circ_pitch=circ_pitch, teeth=teeth, shaft_diam=shaft, profile_shift=profile_shift);
             up(0.1) color("black")
                 dashed_stroke(circle(r=pr), width=strokewidth, closed=true);
         }
     }
     module the_rack() {
         $fn=72;
-        rack2d(circ_pitch, teeth=3);
+        rack2d(circ_pitch=circ_pitch, teeth=3);
         up(0.1) color("black")
             dashed_stroke([[-7.5,0],[7.5,0]], width=strokewidth);
     }
@@ -981,11 +997,13 @@ tip | anchor on the tip circle
 
 <img align="left" alt="spur\_gear2d() Example 7" src="images/gears/spur_gear2d_7.png" width="320" height="240">
 
+<br clear="all" />
+
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     rteeth=56; pteeth=16; cteeth=24;
     circ_pitch=5; pa=20;
-    gd = gear_dist(circ_pitch=circ_pitch, cteeth,pteeth);
+    gd = gear_dist(circ_pitch=circ_pitch, teeth1=cteeth,teeth2=pteeth);
     ring_gear2d(
         circ_pitch=circ_pitch,
         teeth=rteeth,
@@ -1005,8 +1023,6 @@ tip | anchor on the tip circle
             circ_pitch=circ_pitch,
             teeth=cteeth,
             pressure_angle=pa);
-
-<br clear="all" /><br/>
 
 **Example 8:** Called as a Function
 
@@ -1029,11 +1045,9 @@ tip | anchor on the tip circle
 
 **See Also:** [rack()](#functionmodule-rack), [ring\_gear2d()](#module-ring_gear2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear)
 
-**Usage:** 
+**Usage:** As a Module
 
-- ring_gear(circ_pitch, teeth, thickness, [backing|od=|or=|width=], [pressure_angle=], [helical=], [herringbone=], [profile_shift=], [clearance=], [backlash=]) [ATTACHMENTS];
-- ring_gear(mod=, teeth=, thickness=, [backing=|od=|or=|width=], [pressure_angle=], [helical=], [herringbone=], [profile_shift=], [clearance=], [backlash=]) [ATTACHMENTS];
-- ring_gear(diam_pitch=, teeth=, thickness=, [backing=|od=|or=|width=], [pressure_angle=], [helical=], [herringbone=], [profile_shift=], [clearance=], [backlash=]) [ATTACHMENTS];
+- ring_gear(mod=|circ_pitch=|diam_pitch=, teeth, [thickness], [backing], [$gear_steps=], [od=], [or=], [width=], [pressure_angle=], [helical=], [herringbone=], [profile_shift=], [clearance=], [backlash=], [anchor=], [spin=], [orient=], [atype=], [gear_spin=], [slices=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1048,13 +1062,16 @@ The gear spacing is given by [`gear_dist()`](#function-gear_dist).
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `teeth`              | Total number of teeth around the spur gear.
 `thickness`          | Thickness of ring gear
 `backing`            | The width of the ring gear backing.  Default: height of teeth
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`mod`                | The module of the gear (pitch diameter / teeth)
+`$gear_steps`        | Number of points to sample gear profile.  Default: 16
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `od`                 | outer diameter of the ring
 `or`                 | outer radius of the ring
 `width`              | width of the ring, measuring from tips of teeth to outside of ring.
@@ -1064,12 +1081,12 @@ The gear spacing is given by [`gear_dist()`](#function-gear_dist).
 `profile_shift`      | Profile shift factor x for tooth profile.  Default: 0
 `clearance`          | Gap between top of a tooth on one gear and bottom of valley on a meshing gear (in millimeters)
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
-`mod`                | The module of the gear (pitch diameter / teeth)
-`$gear_steps`        | Number of points to sample gear profile.  Default: 16
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+`atype`              | Anchoring radius: "pitch" or "outside". Default: "pitch"
+`gear_spin`          | Rotate tooth geometry about the gear center before anchoring; does not rotate attached children. Default: 0
+`slices`             | Axial slices used by the extrusion; calculated from twist when omitted or undef.
 
 **Example 1:** 
 
@@ -1141,11 +1158,9 @@ The gear spacing is given by [`gear_dist()`](#function-gear_dist).
 
 **See Also:** [rack()](#functionmodule-rack), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear)
 
-**Usage:** 
+**Usage:** As a Module
 
-- ring_gear2d(circ_pitch, teeth, [backing|od=|or=|width=], [pressure_angle=], [helical=], [profile_shift=], [clearance=], [backlash=]) [ATTACHMENTS];
-- ring_gear2d(mod=, teeth=, [backing=|od=|or=|width=], [pressure_angle=], [helical=], [profile_shift=], [clearance=], [backlash=]) [ATTACHMENTS];
-- ring_gear2d(diam_pitch=, teeth=, [backing=|od=|or=|width=], [pressure_angle=], [helical=], [profile_shift=], [clearance=], [backlash=]) [ATTACHMENTS];
+- ring_gear2d(mod=|circ_pitch=|diam_pitch=, teeth, [backing], [$gear_steps=], [od=], [or=], [width=], [helical=], [pressure_angle=], [profile_shift=], [clearance=], [backlash=], [anchor=], [spin=], [atype=], [gear_spin=], [shorten=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1160,12 +1175,15 @@ The gear spacing is given by [`gear_dist()`](#function-gear_dist).
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `teeth`              | Total number of teeth around the spur gear.
 `backing`            | The width of the ring gear backing.  Default: height of teeth
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`mod`                | The module of the gear (pitch diameter / teeth)
+`$gear_steps`        | Number of points to sample gear profile.  Default: 16
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `od`                 | outer diameter of the ring
 `or`                 | outer radius of the ring
 `width`              | width of the ring, measuring from tips of teeth to outside of ring.
@@ -1174,11 +1192,11 @@ The gear spacing is given by [`gear_dist()`](#function-gear_dist).
 `profile_shift`      | Profile shift factor x for tooth profile.  Default: 0
 `clearance`          | Gap between top of a tooth on one gear and bottom of valley on a meshing gear (in millimeters)
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
-`mod`                | The module of the gear (pitch diameter / teeth)
-`$gear_steps`        | Number of points to sample gear profile.  Default: 16
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
+`atype`              | Anchoring radius: "pitch" or "outside". Default: "pitch"
+`gear_spin`          | Rotate tooth geometry about the gear center before anchoring; does not rotate attached children. Default: 0
+`shorten`            | Shorten tips by this factor times the module. Default: 0
 
 **Anchor Types:** 
 
@@ -1196,7 +1214,7 @@ outside | outside edge of the gear
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     circ_pitch=5; teeth1=50; teeth2=18;
-    dist = gear_dist(circ_pitch=circ_pitch, teeth1, teeth2, internal1=true);
+    dist = gear_dist(circ_pitch=circ_pitch, teeth1=teeth1, teeth2=teeth2, internal1=true);
     ring_gear2d(circ_pitch=circ_pitch, teeth=teeth1);
     color("lightblue")back(dist)
       spur_gear2d(circ_pitch=circ_pitch, teeth=teeth2);
@@ -1230,18 +1248,16 @@ outside | outside edge of the gear
 
 **Usage:** As a Module
 
-- rack(pitch, teeth, thickness, [backing|bottom=|width=], [helical=], [herringbone=], [profile_shift=], [pressure_angle=], [backlash=], [clearance=]) [ATTACHMENTS];
-- rack(mod=, teeth=, thickness=, [backing=|bottom=|width=], [helical=], [herringbone=], [profile_shift=], [pressure_angle=], [backlash=], [clearance=]) [ATTACHMENTS];
+- rack(pitch=|mod=|circ_pitch=|diam_pitch=, teeth, [thickness], [backing], [bottom=], [width=], [helical=], [herringbone=], [profile_shift=], [pressure_angle=], [backlash=], [clearance=], [anchor=], [spin=], [orient=], [gear_travel=]) [ATTACHMENTS];
 
 **Usage:** As a Function
 
-- vnf = rack(pitch, teeth, thickness, [backing|bottom=|width=], [helical=], [herringbone=], [profile_shift=], [pressure_angle=], [backlash=], [clearance=]);
-- vnf = rack(mod=, teeth=, thickness=, [backing=|bottom=|width=], [helical=], [herringbone=], [profile_shift=], [pressure_angle=], [backlash=], [clearance=]);
+- vnf = rack(pitch=|mod=|circ_pitch=|diam_pitch=, teeth, [thickness], [backing], [bottom=], [width=], [helical=], [herringbone=], [profile_shift=], [pressure_angle=], [backlash=], [clearance=], [anchor=], [spin=], [orient=], [gear_travel=]);
 
 **Description:** 
 
 This is used to create a 3D rack, which is a linear bar with teeth that a gear can roll along.
-A rack can mesh with any gear that has the same `pitch` and `pressure_angle`.  A helical rack meshes with a gear with the opposite
+A rack can mesh with any gear that has the same `circ_pitch` and `pressure_angle`.  A helical rack meshes with a gear with the opposite
 helical angle.
 When called as a function, returns a 3D [VNF](vnf.scad) for the rack.
 When called as a module, creates a 3D rack shape.
@@ -1259,17 +1275,18 @@ the bottom of the backing.  Note that for helical racks the corner anchors still
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`pitch`              | The pitch, or distance between teeth centers along the rack. Matches up with circular pitch on a spur gear.  Default: 5
-`teeth`              | Total number of teeth along the rack.  Default: 20
-`thickness`          | Thickness of rack.  Default: 5
+`teeth`              | Total number of teeth along the rack. Required.
+`thickness`          | Thickness of rack. Inherits from the parent when omitted or undef; fallback: 10
 `backing`            | Distance from bottom of rack to the roots of the rack's teeth.  (Alternative to bottom or width.)  Default: height of rack teeth
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`bottom`             | Distance from rack's pitch line (the x-axis) to the bottom of the rack.  (Alternative to backing or width)
-`width`              | Distance from base of rack to tips of teeth (alternative to bottom and backing).
 `mod`                | The module of the gear (pitch diameter / teeth)
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
+`pitch`              | Normal tooth pitch, perpendicular to the tooth lines. Exact synonym for circ_pitch. Inherits when no size is specified; fallback: 5
+`circ_pitch`         | Synonym for pitch. Spacing along the rack is pitch/cos(helical). Specify only one of pitch, circ_pitch, mod, and diam_pitch.
+`bottom`             | Distance from rack's pitch line (the x-axis) to the bottom of the rack.  (Alternative to backing or width)
+`width`              | Distance from base of rack to tips of teeth (alternative to bottom and backing).
 `helical`            | The angle of the rack teeth away from perpendicular to the rack length.  Used to match helical spur gear pinions.  Default: 0
 `herringbone`        | If true, and helical is set, creates a herringbone rack.
 `profile_shift`      | Profile shift factor x.  Default: 0
@@ -1279,6 +1296,7 @@ the bottom of the backing.  Note that for helical racks the corner anchors still
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+`gear_travel`        | Translate the rack along its length without moving its anchors or children. Default: 0
 
 **Named Anchors:** 
 
@@ -1296,7 +1314,7 @@ Anchor Name | Position
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    rack(pitch=5, teeth=10, thickness=5);
+    rack(pitch=5, 10, 5);
 
 <br clear="all" /><br/>
 
@@ -1304,11 +1322,11 @@ Anchor Name | Position
 
 <img align="left" alt="rack() Example 2" src="images/gears/rack_2.png" width="320" height="240">
 
+<br clear="all" />
+
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    rack(pitch=5, teeth=10, thickness=5, backing=5, helical=30);
-
-<br clear="all" /><br/>
+    rack(circ_pitch=5, teeth=10, thickness=5, backing=5, helical=30);
 
 **Example 3:** Metric Rack, oriented BACK to align with a gear in default orientation.  With profile shifting set to zero the gears mesh at their pitch circles.
 
@@ -1331,31 +1349,31 @@ Anchor Name | Position
     include <BOSL2/gears.scad>
     zrot(-90)rack(mod=2, teeth=6, thickness=5, bottom=5, pressure_angle=14.5,orient=BACK);
     color("red")
-     right(gear_dist(mod=2,0,12,pressure_angle=14.5))
+     right(gear_dist(mod=2,teeth1=0,teeth2=12,pressure_angle=14.5))
        spur_gear(mod=2, teeth=12, thickness=5, pressure_angle=14.5);
 
 **Example 5:** Rack and Pinion with helical teeth
 
 <img align="left" alt="rack() Example 5" src="images/gears/rack_5.png" width="320" height="240">
 
+<br clear="all" />
+
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     teeth1 = 16; teeth2 = 16;
     pitch = 5; thick = 5; helical = 30;
-    pr = pitch_radius(pitch, teeth2, helical=helical);
+    pr = pitch_radius(circ_pitch=pitch, teeth=teeth2, helical=helical);
     pos = 3*(1-2*abs($t-1/2))-1.5;
     right(pr*2*PI/teeth2*pos)
-        rack(pitch, teeth1, thickness=thick, helical=helical);
+        rack(circ_pitch=pitch, teeth=teeth1, thickness=thick, helical=helical);
     up(pr)
         spur_gear(
-            pitch, teeth2,
+            circ_pitch=pitch, teeth=teeth2,
             thickness = thick,
             helical = -helical,
             shaft_diam = 5,
             orient = BACK,
             gear_spin = 180-pos*360/teeth2);
-
-<br clear="all" /><br/>
 
 **Example 6:** Skew axis helical gear and rack engagement.
 
@@ -1366,7 +1384,7 @@ Anchor Name | Position
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     mod=5; teeth=8; helical1=17.5; helical2=22.5;
-    d = gear_dist_skew(mod=mod, teeth, 0, helical1,helical2);
+    d = gear_dist_skew(mod=mod, teeth1=teeth, teeth2=0, helical1=helical1,helical2=helical2);
     rack(mod=mod, teeth=5, thickness=30, helical=helical2, orient=FWD);
     color("lightblue")
       yrot(-helical1-helical2) fwd(d)
@@ -1382,20 +1400,18 @@ Anchor Name | Position
 
 **See Also:** [rack()](#functionmodule-rack), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear)
 
-**Usage:** As a Module
-
-- rack2d(pitch, teeth, [backing|bottom=|width=], [helical=], [profile_shift=], [rounding=], [gear_travel=], [pressure_angle=], [backlash=], [clearance=]) [ATTACHMENTS];
-- rack2d(mod=, teeth=, [backing=|bottom=|width=], [helical=], [profile_shift=], [rounding=], [gear_travel=], [pressure_angle=], [backlash=], [clearance=]) [ATTACHMENTS];
-
 **Usage:** As a Function
 
-- path = rack2d(pitch, teeth, [backing|bottom=|width=], [helical=], [profile_shift=], [rounding=], [gear_travel=], [pressure_angle=], [backlash=], [clearance=]);
-- path = rack2d(mod=, teeth=, [backing=|bottom=|width=], [helical=], [profile_shift=], [rounding=], [gear_travel=], [pressure_angle=], [backlash=], [clearance=]);
+- path = rack2d(pitch=|mod=|circ_pitch=|diam_pitch=, teeth, [backing], [bottom=], [width=], [helical=], [pressure_angle=], [profile_shift=], [backlash=], [clearance=], [gear_travel=], [rounding=], [anchor=], [spin=]);
+
+**Usage:** As a Module
+
+- rack2d(pitch=|mod=|circ_pitch=|diam_pitch=, teeth, [backing], [bottom=], [width=], [helical=], [pressure_angle=], [profile_shift=], [backlash=], [clearance=], [gear_travel=], [rounding=], [anchor=], [spin=]) [ATTACHMENTS];
 
 **Description:** 
 
 Create a 2D rack, a linear bar with teeth that a gear can roll along.
-A rack can mesh with any spur gear or helical gear that has the same `pitch` and `pressure_angle`.
+A rack can mesh with any spur gear or helical gear that has the same `circ_pitch` and `pressure_angle`.
 When called as a function, returns a 2D path for the outline of the rack.
 When called as a module, creates a 2D rack shape.
 
@@ -1410,16 +1426,17 @@ anchor refers to the front of the backing.  You can use named anchors to access 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`pitch`              | The pitch, or distance between teeth centers along the rack. Matches up with circular pitch on a spur gear.  Default: 5
 `teeth`              | Total number of teeth along the rack
 `backing`            | Distance from bottom of rack to the roots of the rack's teeth.  (Alternative to bottom or width.)  Default: height of rack teeth
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`bottom`             | Distance from rack's pitch line (the x-axis) to the bottom of the rack.  (Alternative to backing or width)
-`width`              | Distance from base of rack to tips of teeth (alternative to bottom and backing).
 `mod`                | The module of the gear (pitch diameter / teeth)
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
+`pitch`              | Normal tooth pitch, perpendicular to the tooth lines. Exact synonym for circ_pitch. Inherits when no size is specified; fallback: 5
+`circ_pitch`         | Synonym for pitch. Spacing along the rack is pitch/cos(helical). Specify only one of pitch, circ_pitch, mod, and diam_pitch.
+`bottom`             | Distance from rack's pitch line (the x-axis) to the bottom of the rack.  (Alternative to backing or width)
+`width`              | Distance from base of rack to tips of teeth (alternative to bottom and backing).
 `helical`            | The angle of the rack teeth away from perpendicular to the rack length.  Stretches out the tooth shapes.  Used to match helical spur gear pinions.  Default: 0
 `pressure_angle`     | Controls how straight or bulged the tooth sides are. In degrees.
 `profile_shift`      | Profile shift factor x for tooth shape.  Default: 0
@@ -1444,7 +1461,7 @@ Anchor Name | Position
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    rack2d(pitch=5, teeth=10);
+    rack2d(pitch=5, 10);
 
 <br clear="all" /><br/>
 
@@ -1454,7 +1471,7 @@ Anchor Name | Position
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    path = rack2d(pitch=8, teeth=8, pressure_angle=25);
+    path = rack2d(circ_pitch=8, teeth=8, pressure_angle=25);
     polygon(path);
 
 <br clear="all" /><br/>
@@ -1469,22 +1486,13 @@ Anchor Name | Position
 
 **See Also:** [rack()](#functionmodule-rack), [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_pitch\_angle()](#function-bevel_pitch_angle), [bevel\_gear()](#functionmodule-bevel_gear)
 
-**Usage:** As a Module
-
-- crown_gear(circ_pitch, teeth, backing, face_width, [pressure_angle=], [clearance=], [backlash=], [profile_shift=], [slices=]);
-- crown_gear(diam_pitch=, teeth=, backing=, face_width=, [pressure_angle=], [clearance=], [backlash=], [profile_shift=], [slices=]);
-- crown_gear(mod=, teeth=, backing=, face_width=, [pressure_angle=], [clearance=], [backlash=], [profile_shift=], [slices=]);
-
 **Usage:** As a Function
 
-- vnf = crown_gear(circ_pitch, teeth, backing, face_width, [pressure_angle=], [clearance=], [backlash=], [profile_shift=], [slices=]);
-- vnf = crown_gear(diam_pitch=, teeth=, backing=, face_width=, [pressure_angle=], [clearance=], [backlash=], [profile_shift=], [slices=]);
-- vnf = crown_gear(mod=, teeth=, backing=, face_width=, [pressure_angle=], [clearance=], [backlash=], [profile_shift=], [slices=]);
+- vnf = crown_gear(mod=|circ_pitch=|diam_pitch=, teeth, [backing], [face_width], [bottom=], [thickness=], [pressure_angle=], [clearance=], [backlash=], [profile_shift=], [slices=], [anchor=], [spin=], [orient=], [gear_spin=]);
 
-**Usage:** Alternative base dimensions
+**Usage:** As a Module
 
-- crown_gear(circ_pitch, teeth, bottom=|thickness=, [face_width=], [profile_shift=], ...) [ATTACHMENTS];
-- vnf = crown_gear(circ_pitch, teeth, bottom=|thickness=, [face_width=], [profile_shift=], ...);
+- crown_gear(mod=|circ_pitch=|diam_pitch=, teeth, [backing], [face_width], [bottom=], [thickness=], [pressure_angle=], [clearance=], [backlash=], [profile_shift=], [slices=], [anchor=], [spin=], [orient=], [gear_spin=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1501,26 +1509,26 @@ radius of the teeth is `face_width=` more than that.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
-`teeth`              | Total number of teeth around the entire perimeter.  Default: 20
+`teeth`              | Total number of teeth around the entire perimeter. Required.
 `backing`            | Distance from base of crown gear to roots of teeth (alternative to bottom and thickness).
-`face_width`         | Width of the toothed surface, from inside radius to outside.  Default: 5
+`face_width`         | Width of the toothed surface, from inside radius to outside.  Default: 10
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `bottom`             | Distance from crown's pitch plane (Z=0) to the bottom of the crown gear.  (Alternative to backing or thickness)
 `thickness`          | Distance from base of crown gear to tips of teeth (alternative to bottom and backing).
-`pitch_angle`        | Angle of beveled gear face.  Default: 45
-`pressure_angle`     | Controls how straight or bulged the tooth sides are. In degrees. Default: 20
+`pressure_angle`     | Normal pressure angle in degrees. Omitted or undef inherits from the parent, otherwise defaults to 20
 `clearance`          | Clearance gap at the bottom of the inter-tooth valleys.  Default: module/4
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
 `profile_shift`      | Profile shift factor x. Default: 0
-`slices`             | Number of vertical layers to divide gear into.  Useful for refining gears with `spiral`.  Default: 1
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
-`mod`                | The module of the gear (pitch diameter / teeth)
+`slices`             | Number of radial samples across the toothed face. Must be an integer >= 2. Default: 10
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+`gear_spin`          | Rotate tooth geometry about the gear center before anchoring; does not rotate children. Default: 0
 
 **Example 1:** 
 
@@ -1562,13 +1570,13 @@ radius of the teeth is `face_width=` more than that.
 
 **See Also:** [rack()](#functionmodule-rack), [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_pitch\_angle()](#function-bevel_pitch_angle)
 
-**Usage:** As a Module
-
-- bevel_gear(mod=|diam_pitch=|circ_pitch=, teeth, mate_teeth, [shaft_angle], [shaft_diam=], [face_width=], [spiral=], [cutter_radius=], [right_handed=], [pressure_angle=], [backing=|thickness=|bottom=], [cone_backing=], [backlash=], [slices=], [gear_spin=], ...) [ATTACHMENTS];
-
 **Usage:** As a Function
 
-- vnf = bevel_gear(mod=|diam_pitch=|circ_pitch=, teeth, mate_teeth, [shaft_angle], [face_width=], [spiral=], [cutter_radius=], [right_handed=], [pressure_angle=], [backing=|thickness=|bottom=], [cone_backing=], [backlash=], [slices=], [gear_spin=], ...);
+- vnf = bevel_gear(mod=|circ_pitch=|diam_pitch=, teeth, mate_teeth, [shaft_angle], [backing=], [bottom=], [thickness=], [cone_backing=], [face_width=], [pressure_angle=], [clearance=], [backlash=], [spiral=], [cutter_radius=], [right_handed=], [slices=], [gear_spin=], [anchor=], [spin=], [orient=]);
+
+**Usage:** As a Module
+
+- bevel_gear(mod=|circ_pitch=|diam_pitch=, teeth, mate_teeth, [shaft_angle], [backing=], [bottom=], [thickness=], [cone_backing=], [face_width=], [shaft_diam=], [pressure_angle=], [clearance=], [backlash=], [spiral=], [cutter_radius=], [right_handed=], [slices=], [gear_spin=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1611,8 +1619,8 @@ requires cylindrical backing.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `mod`                | The module of the gear (pitch diameter / teeth)
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `backing`            | Distance from bottom of bevel gear to bottom corner of teeth (Alternative to bottom or thickness).  Default: 0 if the gear is thick enough (see above)
 `bottom`             | Distance from bevel gear's pitch base to the bottom of the bevel gear.  (Alternative to backing or thickness)
 `thickness`          | Thickness of bevel gear at the center, where there are no teeth.  (Alternative to backing or bottom).
@@ -1625,8 +1633,8 @@ requires cylindrical backing.
 `spiral`             | The base angle for spiral teeth.  If zero the teeth will be zerol or straight.  Default: 35
 `cutter_radius`      | Radius of spiral arc for teeth.  If 0, then gear will have straight teeth.  Default: face_width/2/cos(spiral)
 `right_handed`       | If true, the gear returned will have a right-handed teeth.  Default: false
-`slices`             | Number of vertical layers to divide gear into.  Useful for refining gears with `spiral`.  Default: 1
-`gear_spin`          | Rotate gear and children around the gear center, regardless of how gear is anchored.  Default: 0
+`slices`             | Number of vertical layers to divide gear into.  Useful for refining gears with `spiral`.  Default: 5
+`gear_spin`          | Rotate the tooth geometry about the gear center before anchoring; attached children are not rotated.  Default: 0
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: "pitchbase"
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
@@ -1679,14 +1687,14 @@ Anchor Name | Position
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     t1 = 14; t2 = 28; circ_pitch=5;
-    color("lightblue")back(pitch_radius(circ_pitch, t2)) {
+    color("lightblue")back(pitch_radius(circ_pitch=circ_pitch, teeth=t2)) {
       yrot($t*360/t1)
       bevel_gear(
         circ_pitch=circ_pitch, teeth=t1, mate_teeth=t2, shaft_diam=5,
         slices=12, orient=FWD
       );
     }
-    down(pitch_radius(circ_pitch, t1)) {
+    down(pitch_radius(circ_pitch=circ_pitch, teeth=t1)) {
       zrot($t*360/t2)
       bevel_gear(
         circ_pitch=circ_pitch, teeth=t2, mate_teeth=t1, right_handed=true,
@@ -1727,11 +1735,11 @@ Anchor Name | Position
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     ang=65;
-    bevel_gear(mod=3,35,15,ang,spiral=0,backing=5,anchor="apex")
+    bevel_gear(mod=3,teeth=35,mate_teeth=15,shaft_angle=ang,spiral=0,backing=5,anchor="apex")
       cyl(h=48,d=3,$fn=16,anchor=BOT);
     color("lightblue")
     xrot(ang)
-      bevel_gear(mod=3,15,35,ang,spiral=0,right_handed=true,anchor="apex")
+      bevel_gear(mod=3,teeth=15,mate_teeth=35,shaft_angle=ang,spiral=0,right_handed=true,anchor="apex")
         cyl(h=65,d=3,$fn=16,anchor=BOT);
 
 **Example 6:** Non-right angled bevel gear pair positioned in a frame, with holes cut in the frame for the shafts.  When rotating a gear to its appropriate angle, you must rotate around an axis tangent to the gear's pitch base, **not** the gear center.  This is accomplished by shifting the gear by its pitch radius before applying the rotation.
@@ -1770,11 +1778,11 @@ Anchor Name | Position
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     ang=135;
-    bevel_gear(mod=3,35,15,ang);
+    bevel_gear(mod=3,teeth=35,mate_teeth=15,shaft_angle=ang);
     color("lightblue")
       back(pitch_radius(mod=3,teeth=35)+pitch_radius(mod=3,teeth=15))
       xrot(ang,cp=[0,-pitch_radius(mod=3,teeth=15),0])
-          bevel_gear(mod=3,15,35,ang,right_handed=true);
+          bevel_gear(mod=3,teeth=15,mate_teeth=35,shaft_angle=ang,right_handed=true);
 
 ---
 
@@ -1786,15 +1794,13 @@ Anchor Name | Position
 
 **See Also:** [worm\_gear()](#functionmodule-worm_gear), [rack()](#functionmodule-rack), [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_pitch\_angle()](#function-bevel_pitch_angle), [bevel\_gear()](#functionmodule-bevel_gear)
 
-**Usage:** As a Module
-
-- worm(circ_pitch, d, l, [starts=], [left_handed=], [pressure_angle=], [backlash=], [clearance=]);
-- worm(mod=, d=, l=, [starts=], [left_handed=], [pressure_angle=], [backlash=], [clearance=]);
-
 **Usage:** As a Function
 
-- vnf = worm(circ_pitch, d, l, [starts=], [left_handed=], [pressure_angle=], [backlash=], [clearance=]);
-- vnf = worm(mod=, d=, l=, [starts=], [left_handed=], [pressure_angle=], [backlash=], [clearance=]);
+- vnf = worm(mod=|circ_pitch=|diam_pitch=, [d], [l], [starts], [left_handed], [pressure_angle], [backlash], [clearance], [anchor], [spin], [orient], [gear_spin=]);
+
+**Usage:** As a Module
+
+- worm(mod=|circ_pitch=|diam_pitch=, [d], [l], [starts], [left_handed], [pressure_angle], [backlash], [clearance], [anchor], [spin], [orient], [gear_spin=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1804,19 +1810,23 @@ Creates a worm shape that can be matched to a worm gear.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
-`d`                  | The diameter of the worm.  Default: 30
+`d`                  | The pitch diameter of the worm.  Default: 15
 `l`                  | The length of the worm.  Default: 100
 `starts`             | The number of lead starts.  Default: 1
 `left_handed`        | If true, the gear returned will have a left-handed spiral.  Default: false
 `pressure_angle`     | Controls how straight or bulged the tooth sides are. In degrees. Default: 20
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
 `clearance`          | Clearance gap at the bottom of the inter-tooth valleys.  Default: module/4
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
-`mod`                | The module of the gear (pitch diameter / teeth)
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
+`gear_spin`          | Rotate the worm thread about its axis before anchoring; does not rotate children. Default: 0
 
 **Example 1:** 
 
@@ -1869,17 +1879,13 @@ Creates a worm shape that can be matched to a worm gear.
 
 **See Also:** [worm()](#functionmodule-worm), [worm\_gear()](#functionmodule-worm_gear), [rack()](#functionmodule-rack), [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_pitch\_angle()](#function-bevel_pitch_angle), [bevel\_gear()](#functionmodule-bevel_gear)
 
-**Usage:** As a Module
-
-- enveloping_worm(circ_pitch, mate_teeth, d, [left_handed=], [starts=], [arc=], [pressure_angle=]);
-- enveloping_worm(mod=, mate_teeth=, d=, [left_handed=], [starts=], [arc=], [pressure_angle=]);
-- enveloping_worm(diam_pitch=, mate_teeth=, d=, [left_handed=], [starts=], [arc=], [pressure_angle=]);
-
 **Usage:** As a Function
 
-- vnf = enveloping_worm(circ_pitch, mate_teeth, d, [left_handed=], [starts=], [arc=], [pressure_angle=]);
-- vnf = enveloping_worm(mod=, mate_teeth=, d=, [left_handed=], [starts=], [arc=], [pressure_angle=]);
-- vnf = enveloping_worm(diam_pitch=, mate_teeth=, d=, [left_handed=], [starts=], [arc=], [pressure_angle=]);
+- vnf = enveloping_worm(mod=|circ_pitch=|diam_pitch=, mate_teeth, d, [left_handed], [starts=], [arc=], [pressure_angle=], [anchor=], [spin=], [orient=], [gear_spin=], [rounding=], [taper=]);
+
+**Usage:** As a Module
+
+- enveloping_worm(mod=|circ_pitch=|diam_pitch=, mate_teeth, d, [left_handed], [starts=], [arc=], [pressure_angle=], [anchor=], [spin=], [orient=], [gear_spin=], [rounding=], [taper=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1889,21 +1895,24 @@ Creates a double-enveloping worm shape that can be matched to a worm gear.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
 `mate_teeth`         | The number of teeth in the mated worm gear.
 `d`                  | The pitch diameter of the worm at its middle.
 `left_handed`        | If true, the gear returned will have a left-handed spiral.  Default: false
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `starts`             | The number of lead starts.  Default: 1
 `arc`                | Arc angle of the mated worm gear to envelop.  Default: `2 * pressure_angle`
 `pressure_angle`     | Controls how straight or bulged the tooth sides are. In degrees. Default: 20
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
-`mod`                | The module of the gear (pitch diameter / teeth)
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+`gear_spin`          | Rotate worm geometry about its axis before anchoring. Default: 0
+`rounding`           | Round the generating rack profile corners. Default: true
+`taper`              | Taper the thread near the ends of the enveloping arc. Default: true
 
 **Example 1:** 
 
@@ -1950,50 +1959,67 @@ Creates a double-enveloping worm shape that can be matched to a worm gear.
 
 ### Function/Module: worm\_gear()
 
-**Synopsis:** Creates a worm gear that will mate with a worm. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+**Synopsis:** Generates a cylindrical worm wheel with a minimum blunt tip width. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [worm()](#functionmodule-worm), [rack()](#functionmodule-rack), [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_pitch\_angle()](#function-bevel_pitch_angle), [bevel\_gear()](#functionmodule-bevel_gear)
-
-**Usage:** As a Module
-
-- worm_gear(circ_pitch, teeth, worm_diam, [worm_starts=], [worm_arc=], [crowning=], [left_handed=], [pressure_angle=], [backlash=], [clearance=], [profile_shift=], [slices=], [shaft_diam=]) [ATTACHMENTS];
-- worm_gear(mod=, teeth=, worm_diam=, [worm_starts=], [worm_arc=], [crowning=], [left_handed=], [pressure_angle=], [backlash=], [clearance=], [profile_shift=], [slices=], [shaft_diam=]) [ATTACHMENTS];
+**See Also:** [worm()](#functionmodule-worm), [worm\_gear\_dist()](#function-worm_gear_dist), [worm\_gear\_thickness()](#function-worm_gear_thickness)
 
 **Usage:** As a Function
 
-- vnf = worm_gear(circ_pitch, teeth, worm_diam, [worm_starts=], [worm_arc=], [crowning=], [left_handed=], [pressure_angle=], [backlash=], [clearance=], [profile_shift=], [slices=]);
-- vnf = worm_gear(mod=, teeth=, worm_diam=, [worm_starts=], [worm_arc=], [crowning=], [left_handed=], [pressure_angle=], [backlash=], [clearance=], [profile_shift=], [slices=]);
+- vnf = worm_gear(mod=|circ_pitch=|diam_pitch=, teeth, worm_diam, [worm_starts], [worm_arc], [crowning], [left_handed], [pressure_angle], [backlash], [clearance], [profile_shift], [slices], [gear_spin], [thickness=], [min_tip=], [face_chamfer=], [anchor=], [spin=], [orient=], [get_thickness=]);
+
+**Usage:** As a Module
+
+- worm_gear(mod=|circ_pitch=|diam_pitch=, teeth, worm_diam, [worm_starts], [worm_arc], [crowning], [left_handed], [pressure_angle], [backlash], [clearance], [profile_shift], [slices], [shaft_diam], [gear_spin], [thickness=], [min_tip=], [face_chamfer=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
-Creates a worm gear to match with a worm.
+Generates an enveloping worm gear (also called a worm wheel) that matches to a worm.
+You can specify the thickness or the angle that the worm gear wraps around the worm.
+A general rule of thumb for thickness is to stay below half the worm diameter.
+
+The `min_tip` parameter measures the widths of the teeth tops.  The teeth
+will be shortened to ensure that they have at least this specified width
+on the top and do not come to sharp points.
+The prevent sharp edges around the ring of the worm gear you can
+use `face_chamfer`.
+
+To correctly position the worm gear relative to the worm use [`worm_gear_dist()`](#function-worm_gear_dist) with the same pitch,
+teeth, worm diameter, starts, pressure angle and profile shift.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
-`teeth`              | Total number of teeth along the rack.  Default: 30
-`worm_diam`          | The pitch diameter of the worm gear to match to.  Default: 30
-`worm_starts`        | The number of lead starts on the worm gear to match to.  Default: 1
-`worm_arc`           | The arc of the worm to mate with, in degrees. Default: 45 degrees
-`crowning`           | The amount to oversize the virtual hobbing cutter used to make the teeth, to add a slight crowning to the teeth to make them fit the work easier.  Default: 0.1
-`left_handed`        | If true, the gear returned will have a left-handed spiral.  Default: false
-`pressure_angle`     | Controls how straight or bulged the tooth sides are. In degrees. Default: 20
-`backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
-`clearance`          | Clearance gap at the bottom of the inter-tooth valleys.  Default: module/4
-`profile_shift`      | Profile shift factor x.  Default: "auto"
-`slices`             | The number of vertical slices to refine the curve of the worm throat.  Default: 10
-`shaft_diam`         | Diameter of the central shaft hole. Module only. Default: 0 (no hole)
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
-`mod`                | The module of the gear (pitch diameter / teeth)
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
-`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
-`orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+`teeth`              | Number of wheel teeth; integer greater than 7.
+`worm_diam`          | Worm pitch diameter.
+`worm_starts`        | Number of worm starts. Default: 1
+`worm_arc`           | Alternative width specification in (0,90] degrees. Default: 45 when neither width option is supplied.
+`crowning`           | Extra relief per flank, measured as wheel pitch-circle arc length; quadratic from zero at the middle to this value at each axial face. Default: 0.1
+`left_handed`        | Use a left-handed worm. Default: false
+`pressure_angle`     | Normal pressure angle. Default: 20
+`backlash`           | Tooth thinning measured along the wheel pitch circle; the generating distance is unchanged. Default: 0
+`clearance`          | Extra depth generated by extending the cutter tip. Default: module/4
+`profile_shift`      | Wheel profile-shift coefficient. Default: "auto"
+`slices`             | Width intervals, rounded up to an even number. Default: 10
+`shaft_diam`         | Axial shaft hole; module only. Default: 0
+`gear_spin`          | Tooth phase in degrees. Default: 0
 
-**Example 1:** Right-Handed
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mod`                | Normal module.
+`circ_pitch`         | Normal circular pitch. Default: 5
+`diam_pitch`         | Normal diametral pitch, teeth per inch.
+`thickness`          | Exact axial wheel thickness, mutually exclusive with worm_arc.
+`min_tip`            | Minimum 3D crest-edge separation in model length units; must be positive. Default: 0.4*module
+`face_chamfer`       | Equal setback length in a radial-axial section of the already shortened rim; makes conical trims at both faces. Preserves thickness. Default: 0
+`anchor`             | Attachment anchor. Default: CENTER
+`spin`               | Rotation after anchoring. Default: 0
+`orient`             | Direction of the wheel axis. Default: UP
+`get_thickness`      | Return the selected axial thickness instead of the VNF. Function only. Default: false
+
+**Example 1:** Explicit axial thickness and minimum tip width
 
 <img align="left" alt="worm\_gear() Example 1" src="images/gears/worm_gear.png" width="320" height="240">
 
@@ -2001,93 +2027,8 @@ Creates a worm gear to match with a worm.
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    worm_gear(circ_pitch=5, teeth=36, worm_diam=30, worm_starts=1);
-
-**Example 2:** Left-Handed
-
-<img align="left" alt="worm\_gear() Example 2" src="images/gears/worm_gear_2.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    worm_gear(circ_pitch=5, teeth=36, worm_diam=30, worm_starts=1, left_handed=true);
-
-**Example 3:** Multiple Starts
-
-<img align="left" alt="worm\_gear() Example 3" src="images/gears/worm_gear_3.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    worm_gear(circ_pitch=5, teeth=36, worm_diam=30, worm_starts=4);
-
-**Example 4:** Metric Worm Gear
-
-<img align="left" alt="worm\_gear() Example 4" src="images/gears/worm_gear_4.png" width="320" height="240">
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    worm_gear(mod=2, teeth=32, worm_diam=30, worm_starts=1);
-
-<br clear="all" /><br/>
-
-**Example 5:** Meshing Worm and Gear
-
-<img align="left" alt="worm\_gear() Example 5" src="images/gears/worm_gear_5.png" width="320" height="240">
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    $fn=36;
-    circ_pitch = 5; starts = 4;
-    worm_diam = 30; worm_length = 50;
-    gear_teeth=36;
-    right(worm_diam/2)
-      yrot($t*360/starts)
-        worm(
-           d=worm_diam,
-           l=worm_length,
-           circ_pitch=circ_pitch,
-           starts=starts,
-           orient=BACK);
-    left(pitch_radius(circ_pitch, gear_teeth))
-      zrot(-$t*360/gear_teeth)
-        worm_gear(
-           circ_pitch=circ_pitch,
-           teeth=gear_teeth,
-           worm_diam=worm_diam,
-           worm_starts=starts);
-
-<br clear="all" /><br/>
-
-**Example 6:** Meshing Worm and Gear Metricly
-
-<img align="left" alt="worm\_gear() Example 6" src="images/gears/worm_gear_6.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    $fn = 72;
-    modulus = 2; starts = 3;
-    worm_diam = 30; worm_length = 50;
-    gear_teeth=36;
-    right(worm_diam/2)
-        worm(d=worm_diam, l=worm_length, mod=modulus, starts=starts, orient=BACK);
-    left(pitch_radius(mod=modulus, teeth=gear_teeth))
-        worm_gear(mod=modulus, teeth=gear_teeth, worm_diam=worm_diam, worm_starts=starts);
-
-**Example 7:** Called as Function
-
-<img align="left" alt="worm\_gear() Example 7" src="images/gears/worm_gear_7.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    vnf = worm_gear(circ_pitch=8, teeth=30, worm_diam=30, worm_starts=1);
-    vnf_polyhedron(vnf);
+    worm_gear(mod=3,teeth=75,worm_diam=44,worm_starts=4,
+              thickness=24,min_tip=1.2,profile_shift=0,crowning=0,slices=24);
 
 ---
 
@@ -2098,9 +2039,9 @@ Creates a worm gear to match with a worm.
 
 **Synopsis:** Calculate teeth counts and angles for planetary gear assembly with specified ratio.
 
-**Usage:** 
+**Usage:** As a Function
 
-- gear_data = planetary_gears(mod=|circ_pitch=|diam_pitch=, n, max_teeth, ring_carrier=|carrier_ring=|sun_carrier=|carrier_sun=|sun_ring=|ring_sun=, [helical=], [gear_spin=]);
+- gear_data = planetary_gears(mod=|circ_pitch=|diam_pitch=, n, max_teeth, ring_carrier=|carrier_ring=|sun_carrier=|carrier_sun=|ring_sun=|sun_ring=, [helical=], [gear_spin=]);
 
 **Description:** 
 
@@ -2149,8 +2090,8 @@ use `scale()` on gears; change their size by scaling the module or one of the ot
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `mod`                | The module of the gear, pitch diameter divided by tooth count.
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `circ_pitch`         | distance between teeth centers around the pitch circle.
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `ring_carrier`       | set ring/carrier transmission ratio to this value in a ring driven system, must be between 1 and 2
 `carrier_ring`       | set carrier/ring transmission ratio to this value in a carrier driven system, must be between 1/2 and 1
 `sun_carrier`        | set sun/carrier transmission ratio to this value in a sun driven system, must be larger than 2
@@ -2230,11 +2171,9 @@ their centers separated by the sum of their pitch_radius.
 
 **See Also:** [spur\_gear()](#functionmodule-spur_gear), [diametral\_pitch()](#function-diametral_pitch), [module\_value()](#function-module_value)
 
-**Usage:** 
+**Usage:** As a Function
 
-- circ_pitch = circular_pitch(circ_pitch);
-- circ_pitch = circular_pitch(mod=);
-- circ_pitch = circular_pitch(diam_pitch=);
+- cp = circular_pitch(mod=|circ_pitch=|diam_pitch=);
 
 **Description:** 
 
@@ -2247,11 +2186,8 @@ on inches and returns its value in millimeters.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
-
-<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
--------------------- | ------------
 `mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 
 **Example 1:** 
@@ -2265,8 +2201,8 @@ on inches and returns its value in millimeters.
     $fn=144;
     teeth=20;
     circ_pitch = circular_pitch(diam_pitch=8);
-    pr = pitch_radius(circ_pitch, teeth);
-    stroke(spur_gear2d(circ_pitch, teeth), width=0.1);
+    pr = pitch_radius(circ_pitch=circ_pitch, teeth=teeth);
+    stroke(spur_gear2d(circ_pitch=circ_pitch, teeth=teeth), width=0.1);
     color("cyan")
         dashed_stroke(circle(r=pr), width=0.1);
     color("black") {
@@ -2297,11 +2233,9 @@ on inches and returns its value in millimeters.
 
 **See Also:** [spur\_gear()](#functionmodule-spur_gear), [circular\_pitch()](#function-circular_pitch), [module\_value()](#function-module_value)
 
-**Usage:** 
+**Usage:** As a Function
 
-- dp = diametral_pitch(circ_pitch);
-- dp = diametral_pitch(mod=);
-- dp = diametral_pitch(diam_pitch=);
+- dp = diametral_pitch(mod=|circ_pitch=|diam_pitch=);
 
 **Description:** 
 
@@ -2313,11 +2247,8 @@ diametral pitch of 20 teeth/inch.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
-
-<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
--------------------- | ------------
 `mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 
 **Example 1:** 
@@ -2340,11 +2271,9 @@ diametral pitch of 20 teeth/inch.
 
 **See Also:** [spur\_gear()](#functionmodule-spur_gear), [diametral\_pitch()](#function-diametral_pitch), [circular\_pitch()](#function-circular_pitch)
 
-**Usage:** 
+**Usage:** As a Function
 
-- mod = module_value(circ_pitch);
-- mod = module_value(mod=);
-- mod = module_value(diam_pitch=);
+- m = module_value(mod=|circ_pitch=|diam_pitch=);
 
 **Description:** 
 
@@ -2358,11 +2287,8 @@ the module is returned in millimeters.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
-
-<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
--------------------- | ------------
 `mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 
 **Example 1:** 
@@ -2385,10 +2311,9 @@ the module is returned in millimeters.
 
 **See Also:** [spur\_gear()](#functionmodule-spur_gear), [diametral\_pitch()](#function-diametral_pitch), [circular\_pitch()](#function-circular_pitch), [module\_value()](#function-module_value), [outer\_radius()](#function-outer_radius)
 
-**Usage:** 
+**Usage:** As a Function
 
-- pr = pitch_radius(circ_pitch, teeth, [helical]);
-- pr = pitch_radius(mod=, teeth=, [helical=]);
+- pr = pitch_radius(mod=|circ_pitch=|diam_pitch=, teeth, [helical]);
 
 **Description:** 
 
@@ -2399,13 +2324,13 @@ by the sum of the two gear's pitch radii.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `teeth`              | The number of teeth on the gear.
 `helical`            | The helical angle (from vertical) of the teeth on the gear.  Default: 0
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 
 **Example 1:** 
@@ -2430,8 +2355,8 @@ by the sum of the two gear's pitch radii.
     include <BOSL2/gears.scad>
     $fn=144;
     teeth=17; circ_pitch = 5;
-    pr = pitch_radius(circ_pitch, teeth);
-    stroke(spur_gear2d(circ_pitch, teeth), width=0.2);
+    pr = pitch_radius(circ_pitch=circ_pitch, teeth=teeth);
+    stroke(spur_gear2d(circ_pitch=circ_pitch, teeth=teeth), width=0.2);
     color("blue") dashed_stroke(circle(r=pr), width=0.2);
     color("black") {
         stroke([[0,0],polar_to_xy(pr,45)],
@@ -2451,11 +2376,9 @@ by the sum of the two gear's pitch radii.
 
 **See Also:** [spur\_gear()](#functionmodule-spur_gear), [diametral\_pitch()](#function-diametral_pitch), [circular\_pitch()](#function-circular_pitch), [module\_value()](#function-module_value), [pitch\_radius()](#function-pitch_radius)
 
-**Usage:** 
+**Usage:** As a Function
 
-- or = outer_radius(circ_pitch, teeth, [helical=], [clearance=], [internal=], [profile_shift=], [shorten=]);
-- or = outer_radius(mod=, teeth=, [helical=], [clearance=], [internal=], [profile_shift=], [shorten=]);
-- or = outer_radius(diam_pitch=, teeth=, [helical=], [clearance=], [internal=], [profile_shift=], [shorten=]);
+- r = outer_radius(mod=|circ_pitch=|diam_pitch=, teeth, [clearance=], [profile_shift=], [pressure_angle=], [helical=], [shorten=], [internal=]);
 
 **Description:** 
 
@@ -2468,19 +2391,19 @@ will fit exactly in the cylinder except in two cases:
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `teeth`              | The number of teeth on the gear.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `clearance`          | If given, sets the clearance between meshing teeth.  Default: module/4
 `profile_shift`      | Profile shift factor x.  Default: "auto"
 `pressure_angle`     | Pressure angle.  Default: 20
 `helical`            | The helical angle (from vertical) of the teeth on the gear.  Default: 0
 `shorten`            | Shortening factor, needed to maintain clearance with profile shifting.  Default: 0
 `internal`           | If true, calculate for an internal gear.
-`mod`                | The module of the gear (pitch diameter / teeth)
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 
 **Example 1:** 
 
@@ -2503,8 +2426,8 @@ will fit exactly in the cylinder except in two cases:
     include <BOSL2/gears.scad>
     $fn=144;
     teeth=17; circ_pitch = 5;
-    or = outer_radius(circ_pitch, teeth);
-    stroke(spur_gear2d(circ_pitch, teeth), width=0.2);
+    or = outer_radius(circ_pitch=circ_pitch, teeth=teeth);
+    stroke(spur_gear2d(circ_pitch=circ_pitch, teeth=teeth), width=0.2);
     color("blue") dashed_stroke(circle(r=or), width=0.2);
     color("black") {
         stroke([[0,0],polar_to_xy(or,45)],
@@ -2524,9 +2447,9 @@ will fit exactly in the cylinder except in two cases:
 
 **See Also:** [spur\_gear()](#functionmodule-spur_gear), [diametral\_pitch()](#function-diametral_pitch), [circular\_pitch()](#function-circular_pitch), [module\_value()](#function-module_value), [pitch\_radius()](#function-pitch_radius), [outer\_radius()](#function-outer_radius)
 
-**Usage:** 
+**Usage:** As a Function
 
-- rr = root_radius(mod=|circ_pitch=|diam_pitch=, teeth, [helical], [pressure_angle=], [clearance=], [internal=], [profile_shift=], [backlash=]);
+- rr = root_radius(mod=|circ_pitch=|diam_pitch=, teeth, [helical], [profile_shift=], [pressure_angle=], [clearance=], [backlash=], [internal=]);
 
 **Description:** 
 
@@ -2546,12 +2469,12 @@ gear teeth, `backlash` has no effect on the radius.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `mod`                | The module of the gear (pitch diameter / teeth)
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `profile_shift`      | Profile shift factor x.  Default: "auto"
 `pressure_angle`     | Pressure angle.  Default: 20
 `clearance`          | If given, sets the clearance between meshing teeth.  Default: module/4
-`backlash`           | Add extra space to produce a total of 2*backlash between the two gears.
+`backlash`           | Tooth-thinning backlash of the gear whose root is measured; use the same value as in the gear constructor. Default: 0
 `internal`           | If true, calculate for an internal gear.
 
 **Example 1:** A partial gear with its circle added to complete it.
@@ -2562,7 +2485,7 @@ gear teeth, `backlash` has no effect on the radius.
     include <BOSL2/gears.scad>
     teeth=5;
     mod=5;
-    rr = root_radius(mod=mod, teeth);
+    rr = root_radius(mod=mod, teeth=teeth);
     spur_gear2d(mod=mod, teeth=teeth, hide=floor(teeth/2));
     circle(r=rr, $fn=64);
 
@@ -2578,9 +2501,9 @@ gear teeth, `backlash` has no effect on the radius.
 
 **See Also:** [bevel\_gear()](#functionmodule-bevel_gear), [pitch\_radius()](#function-pitch_radius), [outer\_radius()](#function-outer_radius)
 
-**Usage:** 
+**Usage:** As a Function
 
-- ang = bevel_pitch_angle(teeth, mate_teeth, [drive_angle=]);
+- ang = bevel_pitch_angle(teeth, mate_teeth, [drive_angle]);
 
 **Description:** 
 
@@ -2619,123 +2542,134 @@ matched to another bevel gear with a (possibly different) number of teeth.
         stroke(arc(r=3, angle=[270,270+pang]),width=0.2);
     }
     #bevel_gear(
-        pitch=5, teeth=t1, mate_teeth=t2,
+        circ_pitch=5, teeth=t1, mate_teeth=t2,
         spiral=0, cutter_radius=1000,
         slices=12, anchor="apex", orient=BACK
     );
 
 ---
 
-### Function: worm\_gear\_thickness()
+### Function: worm\_gear\_dist()
 
-**Synopsis:** Returns the thickness for a worm gear.
+**Synopsis:** Returns the assembly center distance for a cylindrical worm wheel.
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [worm()](#functionmodule-worm), [worm\_gear()](#functionmodule-worm_gear), [pitch\_radius()](#function-pitch_radius), [outer\_radius()](#function-outer_radius)
+**See Also:** [worm()](#functionmodule-worm), [worm\_gear()](#functionmodule-worm_gear), [worm\_gear\_thickness()](#function-worm_gear_thickness), [worm\_dist()](#function-worm_dist)
 
-**Usage:** 
+**Usage:** As a Function
 
-- thick = worm_gear_thickness(circ_pitch, teeth, worm_diam, [worm_arc=], [crowning=], [clearance=], [pressure_angle=]);
-- thick = worm_gear_thickness(mod=, teeth=, worm_diam=, [worm_arc=], [crowning=], [clearance=], [pressure_angle=]);
+- a = worm_gear_dist(mod=|circ_pitch=|diam_pitch=, teeth, worm_diam, [worm_starts], [profile_shift], [pressure_angle], [backlash=]);
 
 **Description:** 
 
-Calculate the thickness of the worm gear.
+Returns worm_diam/2 + module*teeth/(2*cos(beta)) + module*profile_shift,
+where beta=asin(module*worm_starts/worm_diam). Automatic profile shift and
+pitch/pressure-angle inheritance are resolved exactly as in worm_gear().
+Positive backlash INCREASES the assembly distance instead of thinning teeth.
+It adds backlash*cos(beta)/tan(pressure_angle), the center-plane relation
+for total wheel pitch-circle backlash 2*backlash. No existing tooth-thinning
+value is needed. Use this OR tooth thinning for the same requested play.
+Across a wide worm wheel, this does not guarantee uniform clearance or the
+original full-width contact pattern at the increased assembly distance.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.  Default: 5
-`teeth`              | Total number of teeth along the rack.  Default: 30
-`worm_diam`          | The pitch diameter of the worm gear to match to.  Default: 30
+`teeth`              | Number of wheel teeth.
+`worm_diam`          | Worm pitch diameter.
+`worm_starts`        | Number of worm starts. Default: 1
+`profile_shift`      | Wheel profile-shift coefficient. Default: "auto"
+`pressure_angle`     | Normal pressure angle. Default: 20
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`worm_arc`           | The arc of the worm to mate with, in degrees. Default: 45 degrees
-`pressure_angle`     | Pressure angle in degrees.  Controls how straight or bulged the tooth sides are.  Default: 20º
-`crowning`           | The amount to oversize the virtual hobbing cutter used to make the teeth, to add a slight crowning to the teeth to make them fit the work easier.  Default: 0.1
-`clearance`          | Clearance gap at the bottom of the inter-tooth valleys.  Default: module/4
-`mod`                | The module of the gear (pitch diameter / teeth)
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
-
-**Example 1:** 
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    thick = worm_gear_thickness(circ_pitch=5, teeth=36, worm_diam=30);
-    thick = worm_gear_thickness(mod=2, teeth=28, worm_diam=25);
-
-<br clear="all" /><br/>
-
-**Example 2:** 
-
-<img align="left" alt="worm\_gear\_thickness() Example 2" src="images/gears/worm_gear_thickness_2.png" width="320" height="240">
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    circ_pitch = 5;
-    teeth = 17;
-    worm_diam = 30;
-    worm_starts = 2;
-    worm_arc = 40;
-    y = worm_gear_thickness(
-        circ_pitch=circ_pitch,
-        teeth=teeth,
-        worm_diam=worm_diam,
-        worm_arc=worm_arc
-    );
-    #worm_gear(
-        circ_pitch=circ_pitch,
-        teeth=teeth,
-        worm_diam=worm_diam,
-        worm_arc=worm_arc,
-        worm_starts=worm_starts,
-        orient=BACK
-    );
-    color("black") {
-        ycopies(y) stroke([[-25,0],[25,0]], width=0.5);
-        stroke([[-20,-y/2],[-20,y/2]],width=0.5,endcaps="arrow");
-    }
-
-<br clear="all" /><br/>
+`mod`                | Normal module.
+`circ_pitch`         | Normal circular pitch. Default: 5
+`diam_pitch`         | Normal diametral pitch, teeth per inch.
+`backlash`           | Increase spacing for total nominal wheel backlash 2*backlash. Default: 0
 
 ---
 
 ### Function: worm\_dist()
 
-**Synopsis:** Returns the distance between a worm and a worm gear
+**Synopsis:** Returns worm center distance with optional spacing backlash.
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [worm()](#functionmodule-worm), [worm\_gear()](#functionmodule-worm_gear), [pitch\_radius()](#function-pitch_radius), [outer\_radius()](#function-outer_radius)
+**See Also:** [worm\_gear\_dist()](#function-worm_gear_dist), [worm\_gear()](#functionmodule-worm_gear)
 
-**Usage:** 
+**Usage:** As a Function
 
-- dist = worm_dist(mod=|diam_pitch=|circ_pitch=, d, starts, teeth, [profile_shift], [pressure_angle=], [backlash=]);
+- a = worm_dist(mod=|circ_pitch=|diam_pitch=, d, starts, teeth, [profile_shift], [pressure_angle=], [backlash=]);
 
 **Description:** 
 
-Calculate the distance between the centers of a worm and its mating worm gear, taking account
-possible profile shifting of the worm gear.
+Alternate spelling for worm_gear_dist(), with d/starts/teeth positional order.
+Size, pressure angle, and profile shift resolve exactly as in worm_gear_dist().
+Omitted or undef profile_shift selects "auto"; pass 0 to disable shifting.
+Backlash increases spacing for total nominal wheel backlash 2*backlash;
+it does not describe or query thinning already applied to the teeth.
+With profile_shift=0, zero-backlash distance is finite at pressure_angle=0; positive
+spacing backlash at that angle raises an assertion.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`d`                  | diameter of worm
-`starts`             | number of starts of worm
-`teeth`              | number of teeth on worm gear
-`profile_shift`      | profile shift of worm gear
+`d`                  | Worm pitch diameter.
+`starts`             | Number of starts.
+`teeth`              | Number of wheel teeth.
+`profile_shift`      | Wheel profile shift. Default: "auto"
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`mod`                | The module of the gear (pitch diameter / teeth)
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
-`pressure_angle`     | The pressure angle of the gear.
-`backlash`           | Add extra space to produce a total of 2*backlash between the two gears.
+`mod`                | Normal module.
+`circ_pitch`         | Normal circular pitch.
+`diam_pitch`         | Normal diametral pitch.
+`pressure_angle`     | Normal pressure angle. Default: 20
+`backlash`           | Increase spacing for total nominal wheel backlash 2*backlash. Default: 0
+
+---
+
+### Function: worm\_gear\_thickness()
+
+**Synopsis:** Returns the exact axial thickness selected for a worm wheel.
+
+**Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
+
+**See Also:** [worm\_gear()](#functionmodule-worm_gear), [worm\_gear\_dist()](#function-worm_gear_dist)
+
+**Usage:** As a Function
+
+- h = worm_gear_thickness(mod=|circ_pitch=|diam_pitch=, teeth, worm_diam, [worm_arc], [pressure_angle], [crowning], [clearance], [worm_starts=], [profile_shift=], [thickness=]);
+
+**Description:** 
+
+Resolves thickness or worm_arc in exactly the same way as worm_gear().
+The result is independent of crowning and min_tip. This is a dimension
+query, not a check that teeth can satisfy a requested min_tip.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`teeth`              | Number of wheel teeth (used to resolve automatic profile shift).
+`worm_diam`          | Worm pitch diameter.
+`worm_arc`           | Width angle; mutually exclusive with thickness. Default: 45 when neither is given.
+`pressure_angle`     | Normal pressure angle. Default: 20
+`crowning`           | Retained for compatibility; does not affect thickness. Default: 0.1
+`clearance`          | Extra cutter-tip height. Default: module/4
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mod`                | Normal module.
+`circ_pitch`         | Normal circular pitch. Default: 5
+`diam_pitch`         | Normal diametral pitch, teeth per inch.
+`worm_starts`        | Number of starts. Default: 1
+`profile_shift`      | Wheel profile-shift coefficient. Default: "auto"
+`thickness`          | Explicit axial thickness.
 
 ---
 
@@ -2747,9 +2681,9 @@ possible profile shifting of the worm gear.
 
 **See Also:** [worm()](#functionmodule-worm), [worm\_gear()](#functionmodule-worm_gear), [pitch\_radius()](#function-pitch_radius), [outer\_radius()](#function-outer_radius)
 
-**Usage:** 
+**Usage:** As a Function
 
-- dist = gear_dist(mod=|diam_pitch=|circ_pitch=, teeth1, teeth2, [helical], [profile_shift1], [profile_shift2], [pressure_angle=], [backlash=], [internal1=], [internal2=]);
+- a = gear_dist(mod=|circ_pitch=|diam_pitch=, teeth1, teeth2, [helical], [profile_shift1], [profile_shift2], [internal1=], [internal2=], [pressure_angle=], [backlash=]);
 
 **Description:** 
 
@@ -2771,14 +2705,14 @@ two gear mesh system.  This is equivalent to giving the same backlash argument t
 `teeth1`             | Total number of teeth in the first gear.  If given 0, we assume this is a rack or worm.
 `teeth2`             | Total number of teeth in the second gear.  If given 0, we assume this is a rack or worm.
 `helical`            | The value of the helical angle (from vertical) of the teeth on the two gears (either sign).  Default: 0
-`profile_shift1`     | Profile shift factor x for the first gear.  Default: 0
-`profile_shift2`     | Profile shift factor x for the second gear.  Default: 0
+`profile_shift1`     | Profile shift factor x for the first gear.  Default: "auto"
+`profile_shift2`     | Profile shift factor x for the second gear.  Default: "auto"
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `mod`                | The module of the gear (pitch diameter / teeth)
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `internal1`          | first gear is an internal (ring) gear.  Default: false
 `internal2`          | second gear is an internal (ring) gear.  Default: false
 `pressure_angle`     | The pressure angle of the gear.
@@ -2793,9 +2727,9 @@ two gear mesh system.  This is equivalent to giving the same backlash argument t
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     circ_pitch=5; teeth1=7; teeth2=24;
-    d = gear_dist(circ_pitch=circ_pitch, teeth1, teeth2);
-    spur_gear2d(circ_pitch, teeth1, gear_spin=-90);
-    right(d) spur_gear2d(circ_pitch, teeth2, gear_spin=90-180/teeth2);
+    d = gear_dist(circ_pitch=circ_pitch, teeth1=teeth1, teeth2=teeth2);
+    spur_gear2d(circ_pitch=circ_pitch, teeth=teeth1, gear_spin=-90);
+    right(d) spur_gear2d(circ_pitch=circ_pitch, teeth=teeth2, gear_spin=90-180/teeth2);
 
 **Example 2:** Helical gears (with auto profile shifting on one of the gears)
 
@@ -2806,9 +2740,9 @@ two gear mesh system.  This is equivalent to giving the same backlash argument t
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     circ_pitch=5; teeth1=7; teeth2=24; helical=37;
-    d = gear_dist(circ_pitch=circ_pitch, teeth1, teeth2, helical);
-    spur_gear(circ_pitch, teeth1, helical=helical, gear_spin=-90,slices=15);
-    right(d) spur_gear(circ_pitch, teeth2, helical=-helical, gear_spin=-90-180/teeth2,slices=9);
+    d = gear_dist(circ_pitch=circ_pitch, teeth1=teeth1, teeth2=teeth2, helical=helical);
+    spur_gear(circ_pitch=circ_pitch, teeth=teeth1, helical=helical, gear_spin=-90,slices=15);
+    right(d) spur_gear(circ_pitch=circ_pitch, teeth=teeth2, helical=-helical, gear_spin=-90-180/teeth2,slices=9);
 
 **Example 3:** Disable Auto Profile Shifting on the smaller gear
 
@@ -2819,9 +2753,9 @@ two gear mesh system.  This is equivalent to giving the same backlash argument t
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     circ_pitch=5; teeth1=7; teeth2=24;
-    d = gear_dist(circ_pitch=circ_pitch, teeth1, teeth2, profile_shift1=0);
-    spur_gear2d(circ_pitch, teeth1, profile_shift=0, gear_spin=-90);
-    right(d) spur_gear2d(circ_pitch, teeth2, gear_spin=90-180/teeth2);
+    d = gear_dist(circ_pitch=circ_pitch, teeth1=teeth1, teeth2=teeth2, profile_shift1=0);
+    spur_gear2d(circ_pitch=circ_pitch, teeth=teeth1, profile_shift=0, gear_spin=-90);
+    right(d) spur_gear2d(circ_pitch=circ_pitch, teeth=teeth2, gear_spin=90-180/teeth2);
 
 **Example 4:** Manual Profile Shifting
 
@@ -2832,9 +2766,9 @@ two gear mesh system.  This is equivalent to giving the same backlash argument t
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     circ_pitch=5; teeth1=7; teeth2=24; ps1 = 0.5; ps2 = -0.2;
-    d = gear_dist(circ_pitch=circ_pitch, teeth1, teeth2, profile_shift1=ps1, profile_shift2=ps2);
-    spur_gear2d(circ_pitch, teeth1, profile_shift=ps1, gear_spin=-90);
-    right(d) spur_gear2d(circ_pitch, teeth2, profile_shift=ps2, gear_spin=90-180/teeth2);
+    d = gear_dist(circ_pitch=circ_pitch, teeth1=teeth1, teeth2=teeth2, profile_shift1=ps1, profile_shift2=ps2);
+    spur_gear2d(circ_pitch=circ_pitch, teeth=teeth1, profile_shift=ps1, gear_spin=-90);
+    right(d) spur_gear2d(circ_pitch=circ_pitch, teeth=teeth2, profile_shift=ps2, gear_spin=90-180/teeth2);
 
 **Example 5:** Profile shifted gear and a rack
 
@@ -2845,7 +2779,7 @@ two gear mesh system.  This is equivalent to giving the same backlash argument t
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     mod=3; teeth=8;
-    d = gear_dist(mod=mod, teeth, 0);
+    d = gear_dist(mod=mod, teeth1=teeth, teeth2=0);
     rack2d(mod=mod, teeth=5, bottom=9);
     back(d) spur_gear2d(mod=mod, teeth=teeth, gear_spin=180/teeth);
 
@@ -2858,7 +2792,7 @@ two gear mesh system.  This is equivalent to giving the same backlash argument t
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     mod=3; teeth=8; helical=29;
-    d = gear_dist(mod=mod, teeth, 0, helical);
+    d = gear_dist(mod=mod, teeth1=teeth, teeth2=0, helical=helical);
     rack(mod=mod, teeth=5, helical=helical, orient=FWD);
     color("lightblue")
       fwd(d) spur_gear(mod=mod, teeth=teeth, helical=-helical, gear_spin=180/teeth);
@@ -2873,17 +2807,17 @@ two gear mesh system.  This is equivalent to giving the same backlash argument t
 
 **See Also:** [gear\_dist()](#function-gear_dist), [worm()](#functionmodule-worm), [worm\_gear()](#functionmodule-worm_gear), [pitch\_radius()](#function-pitch_radius), [outer\_radius()](#function-outer_radius)
 
-**Usage:** 
+**Usage:** As a Function
 
-
-**Usage:** 
-
-- dist = gear_dist_skew(mod=|diam_pitch=|circ_pitch=, teeth1, teeth2, helical1, helical2, [profile_shift1], [profile_shift2], [pressure_angle=], [backlash=]);
+- a = gear_dist_skew(mod=|circ_pitch=|diam_pitch=, teeth1, teeth2, helical1, helical2, [profile_shift1], [profile_shift2], [pressure_angle=], [backlash=]);
 
 **Description:** 
 
 Calculate the distance between two helical gears that mesh with non-parallel axes, taking into account
 profile shift and the helical angles.
+For a rack pair (one zero tooth count), backlash is measured at the finite
+pinion's pitch circle. The spacing increment is backlash*cos(pinion_helical)/tan(pressure_angle).
+The nonzero/nonzero skew-pair backlash adjustment remains a reference approximation.
 
 **Arguments:** 
 
@@ -2898,9 +2832,9 @@ profile shift and the helical angles.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `mod`                | The module of the gear (pitch diameter / teeth)
 `circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `pressure_angle`     | The pressure angle of the gear.
 `backlash`           | Add extra space to produce a total of 2*backlash between the two gears.
 
@@ -2913,9 +2847,9 @@ profile shift and the helical angles.
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     circ_pitch=5; teeth1=15; teeth2=24; ha1=45; ha2=30; thick=10;
-    d = gear_dist_skew(circ_pitch=circ_pitch, teeth1, teeth2, helical1=ha1, helical2=ha2);
-    left(d/2) spur_gear(circ_pitch, teeth1, helical=ha1, thickness=thick, gear_spin=-90);
-    right(d/2) xrot(ha1+ha2) spur_gear(circ_pitch, teeth2, helical=ha2, thickness=thick, gear_spin=90-180/teeth2);
+    d = gear_dist_skew(circ_pitch=circ_pitch, teeth1=teeth1, teeth2=teeth2, helical1=ha1, helical2=ha2);
+    left(d/2) spur_gear(circ_pitch=circ_pitch, teeth=teeth1, helical=ha1, thickness=thick, gear_spin=-90);
+    right(d/2) xrot(ha1+ha2) spur_gear(circ_pitch=circ_pitch, teeth=teeth2, helical=ha2, thickness=thick, gear_spin=90-180/teeth2);
 
 ---
 
@@ -2923,7 +2857,7 @@ profile shift and the helical angles.
 
 **Synopsis:** Returns corrected skew angle between two profile shifted helical gears.
 
-**Usage:** 
+**Usage:** As a Function
 
 - ang = gear_skew_angle(teeth1, teeth2, helical1, helical2, [profile_shift1], [profile_shift2], [pressure_angle=]);
 
@@ -2957,12 +2891,12 @@ correction to the skew angle is needed for proper meshing.
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     circ_pitch=5; teeth1=12; teeth2=7; ha1=25; ha2=30; thick=10;
-    d = gear_dist_skew(circ_pitch=circ_pitch, teeth1, teeth2, ha1, ha2);
-    ang = gear_skew_angle(teeth1, teeth2, helical1=ha1, helical2=ha2);  // Returns 57.7
+    d = gear_dist_skew(circ_pitch=circ_pitch, teeth1=teeth1, teeth2=teeth2, helical1=ha1, helical2=ha2);
+    ang = gear_skew_angle(teeth1=teeth1, teeth2=teeth2, helical1=ha1, helical2=ha2);  // Returns 57.7
     left(d/2)
-      spur_gear(circ_pitch, teeth1, helical=ha1, thickness=thick, gear_spin=-90);
+      spur_gear(circ_pitch=circ_pitch, teeth=teeth1, helical=ha1, thickness=thick, gear_spin=-90);
     right(d/2) color("lightblue")
-      xrot(ang) spur_gear(circ_pitch, teeth2, helical=ha2, thickness=thick, gear_spin=90-180/teeth2);
+      xrot(ang) spur_gear(circ_pitch=circ_pitch, teeth=teeth2, helical=ha2, thickness=thick, gear_spin=90-180/teeth2);
 
 ---
 
@@ -2970,9 +2904,9 @@ correction to the skew angle is needed for proper meshing.
 
 **Synopsis:** Returns total profile shift needed to achieve a desired spacing between two gears
 
-**Usage:** 
+**Usage:** As a Function
 
-- total_shift = get_profile_shift(mod=|diam_pitch=|circ_pitch=, desired, teeth1, teeth2, [helical], [pressure_angle=], [internal1=], [internal2=]);
+- shift = get_profile_shift(mod=|circ_pitch=|diam_pitch=, desired, teeth1, teeth2, [helical], [internal1=], [internal2=], [pressure_angle=]);
 
 **Description:** 
 
@@ -2997,11 +2931,11 @@ that is not a valid configuration.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`mod`                | The module of the gear (pitch diameter / teeth)
+`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
+`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `internal1`          | first gear is a ring gear with internal teeth.  Default: false
 `internal2`          | second gear is a ring gear with internal teeth.  Default: false
-`mod`                | The module of the gear (pitch diameter / teeth)
-`diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
-`circ_pitch`         | The circular pitch, the distance between teeth centers around the pitch circle.
 `pressure_angle`     | normal pressure angle of gear teeth.  Default: 20
 
 **Example 1:** For a pair of module 4 gears with 19, and 37 teeth, the separation without profile shifting is 112.  Suppose we want it instead to be 115.  A positive profile shift, split evenly between the gears, achieves the goal, as shown by the red rectangle, with width 115.
@@ -3016,11 +2950,11 @@ that is not a valid configuration.
     teeth2=19;
     mod=4;
     desired=115;
-    pshift = get_profile_shift(desired,teeth1,teeth2,mod=mod);  // Returns 0.82
+    pshift = get_profile_shift(desired=desired,teeth1=teeth1,teeth2=teeth2,mod=mod);  // Returns 0.82
     ps1 = pshift/2;
     ps2 = pshift/2;
-    shorten=gear_shorten(teeth1,teeth2,0,ps1,ps2);       // Returns 0.07
-    d = gear_dist(mod=mod, teeth1,teeth2,0,ps1,ps2);
+    shorten=gear_shorten(teeth1=teeth1,teeth2=teeth2,helical=0,profile_shift1=ps1,profile_shift2=ps2);       // Returns 0.07
+    d = gear_dist(mod=mod, teeth1=teeth1,teeth2=teeth2,helical=0,profile_shift1=ps1,profile_shift2=ps2);
     spur_gear2d(mod=mod,teeth=teeth1,profile_shift=ps1,shorten=shorten,gear_spin=-90,shaft_diam=5);
     right(d)
       spur_gear2d(mod=mod,teeth=teeth2,profile_shift=ps2,shorten=shorten,gear_spin=-90,shaft_diam=5);
@@ -3038,11 +2972,11 @@ that is not a valid configuration.
     teeth2=19;
     mod=4;
     desired=110;
-    pshift = get_profile_shift(desired,teeth1,teeth2,mod=mod);  // Returns -0.46
+    pshift = get_profile_shift(desired=desired,teeth1=teeth1,teeth2=teeth2,mod=mod);  // Returns -0.46
     ps1 = 0.8*pshift;
     ps2 = 0.2*pshift;
-    shorten=gear_shorten(teeth1,teeth2,0,ps1,ps2);  // Returns 0.04
-    d = gear_dist(mod=mod, teeth1,teeth2,0,ps1,ps2);
+    shorten=gear_shorten(teeth1=teeth1,teeth2=teeth2,helical=0,profile_shift1=ps1,profile_shift2=ps2);  // Returns 0.04
+    d = gear_dist(mod=mod, teeth1=teeth1,teeth2=teeth2,helical=0,profile_shift1=ps1,profile_shift2=ps2);
     spur_gear2d(mod=mod,teeth=teeth1,profile_shift=ps1,shorten=shorten,gear_spin=-90,shaft_diam=5);
     right(d)
       spur_gear2d(mod=mod,teeth=teeth2,profile_shift=ps2,shorten=shorten,gear_spin=-90,shaft_diam=5);
@@ -3060,7 +2994,7 @@ that is not a valid configuration.
     teeth_spur = 25;
     mod = 2;
     desired = 34;
-    ps = get_profile_shift(desired, teeth1=teeth_ring, internal1=true,  // Returns 1.2
+    ps = get_profile_shift(desired=desired, teeth1=teeth_ring, internal1=true,  // Returns 1.2
                                     teeth2=teeth_spur, mod=mod);
     ps_spur = -0.4;       // The biggest negative profile shift that looks reasonable
     ps_ring = ps+ps_spur; // Must have ps_ring - ps_spur = ps
@@ -3081,11 +3015,9 @@ that is not a valid configuration.
 
 **See Also:** [worm()](#functionmodule-worm), [worm\_gear()](#functionmodule-worm_gear), [pitch\_radius()](#function-pitch_radius), [outer\_radius()](#function-outer_radius)
 
-**Usage:** 
+**Usage:** As a Function
 
-- x = auto_profile_shift(teeth, [pressure_angle], [helical], [profile_shift=]);
-- x = auto_profile_shift(teeth, [pressure_angle], [helical], get_min=);
-- x = auto_profile_shift(teeth, min_teeth=);
+- x = auto_profile_shift(teeth, [pressure_angle], [helical], [min_teeth=], [get_min=], [profile_shift=]);
 
 **Description:** 
 
@@ -3117,7 +3049,7 @@ be given a negative profile shift without undercutting.
 
 **Synopsis:** Returns the tip shortening parameter for profile shifted parallel axis gears.
 
-**Usage:** 
+**Usage:** As a Function
 
 - shorten = gear_shorten(teeth1, teeth2, [helical], [profile_shift1], [profile_shift2], [pressure_angle=]);
 
@@ -3156,7 +3088,7 @@ which shortening factor to use.  The shortening factor is independent of the siz
     mod=4;
     ps1 = 0.75;
     ps2 = 0.75;
-    d = gear_dist(mod=mod, teeth1,teeth2,0,ps1,ps2);
+    d = gear_dist(mod=mod, teeth1=teeth1,teeth2=teeth2,helical=0,profile_shift1=ps1,profile_shift2=ps2);
     color("lightblue")
       spur_gear2d(mod=mod,teeth=teeth1,profile_shift=ps1,gear_spin=-90);
     right(d)
@@ -3175,8 +3107,8 @@ which shortening factor to use.  The shortening factor is independent of the siz
     mod=4;
     ps1 = 0.75;
     ps2 = 0.75;
-    d = gear_dist(mod=mod, teeth1,teeth2,0,ps1,ps2);
-    shorten=gear_shorten(teeth1,teeth2,0,ps1,ps2);
+    d = gear_dist(mod=mod, teeth1=teeth1,teeth2=teeth2,helical=0,profile_shift1=ps1,profile_shift2=ps2);
+    shorten=gear_shorten(teeth1=teeth1,teeth2=teeth2,helical=0,profile_shift1=ps1,profile_shift2=ps2);
     color("lightblue")
       spur_gear2d(mod=mod,teeth=teeth1,profile_shift=ps1,shorten=shorten,gear_spin=-90);
     right(d)
@@ -3188,7 +3120,7 @@ which shortening factor to use.  The shortening factor is independent of the siz
 
 **Synopsis:** Returns the tip shortening parameter for profile shifted skew axis helical gears.
 
-**Usage:** 
+**Usage:** As a Function
 
 - shorten = gear_shorten_skew(teeth1, teeth2, helical1, helical2, [profile_shift1], [profile_shift2], [pressure_angle=]);
 
@@ -3198,7 +3130,7 @@ Compute the gear tip shortening factor for skew axis helical gears that have pro
 gears in a pair and when applied, will results in teeth that meet the specified clearance distance.
 Generally if you don't apply it the teeth clearance will be decreased due to the profile shifting.
 Because it operates pairwise, if a gear mates with more than one other gear, you may have to decide
-which shortening factor to use.  The shortening factor is independent of the size of the teeth.
+which shortening factor to use. The factor is independent of tooth size and is zero for a rack pair.
 
 **Arguments:** 
 
@@ -3207,7 +3139,7 @@ which shortening factor to use.  The shortening factor is independent of the siz
 `teeth1`             | Total number of teeth in the first gear.  If given 0, we assume this is a rack or worm.
 `teeth2`             | Total number of teeth in the second gear.  If given 0, we assume this is a rack or worm.
 `helical1`           | The helical angle (from vertical) of the teeth on the first gear.
-`helical1`           | The helical angle (from vertical) of the teeth on the second gear.
+`helical2`           | The helical angle (from vertical) of the teeth on the second gear.
 `profile_shift1`     | Profile shift factor x for the first gear.  Default: "auto"
 `profile_shift2`     | Profile shift factor x for the second gear.  Default: "auto"
 

@@ -1002,9 +1002,10 @@ An index of Functions, Modules, and Constants by name.
 - [`while()`](fnliterals.scad#function-while) Func – While a `cond` function returns true, iteratively calls a work function, returning the final result.
 - [`wire_bundle()`](wiring.scad#module-wire_bundle) Mod – Creates a wire bundle for a given number of wires. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`worm()`](gears.scad#functionmodule-worm) Func/Mod – Creates a worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-- [`worm_dist()`](gears.scad#function-worm_dist) Func – Returns the distance between a worm and a worm gear
-- [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Creates a worm gear that will mate with a worm. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-- [`worm_gear_thickness()`](gears.scad#function-worm_gear_thickness) Func – Returns the thickness for a worm gear.
+- [`worm_dist()`](gears.scad#function-worm_dist) Func – Returns worm center distance with optional spacing backlash.
+- [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Generates a cylindrical worm wheel with a minimum blunt tip width. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+- [`worm_gear_dist()`](gears.scad#function-worm_gear_dist) Func – Returns the assembly center distance for a cylindrical worm wheel.
+- [`worm_gear_thickness()`](gears.scad#function-worm_gear_thickness) Func – Returns the exact axial thickness selected for a worm wheel.
 
 ## X
 

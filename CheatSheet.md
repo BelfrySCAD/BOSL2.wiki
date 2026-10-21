@@ -216,7 +216,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Visualizing Anchors
 
-><code>PARENT() [show\_anchors](attachments.scad#module-show_anchors)([s], [std=], [custom=]);</code>  
+><code>PARENT() [show\_anchors](attachments.scad#module-show_anchors)([s], [std=], [custom=], [show\_labels=]);</code>  
 
 ><code>[anchor\_arrow](attachments.scad#module-anchor_arrow)([s], [color], [flag], [anchor=], [orient=], [spin=]) [ATTACHMENTS];</code>  
 
@@ -2825,107 +2825,74 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Gears
 
-><code>[spur\_gear](gears.scad#functionmodule-spur_gear)(circ\_pitch, teeth, [thickness], [helical=], [pressure\_angle=], [profile\_shift=], [backlash=], [shaft\_diam=], [hide=], [clearance=], [slices=], [internal=], [herringbone=]) [ATTACHMENTS];</code>  
-><code>[spur\_gear](gears.scad#functionmodule-spur_gear)(mod=|diam\_pitch=, teeth=, [thickness=], ...) [ATTACHMENTS];</code>  
-><code>vnf = [spur\_gear](gears.scad#functionmodule-spur_gear)(circ\_pitch, teeth, [thickness], ...);</code>  
-><code>vnf = [spur\_gear](gears.scad#functionmodule-spur_gear)(mod=|diam\_pitch=, teeth=, [thickness=], ...);</code>  
+><code>vnf = [spur\_gear](gears.scad#functionmodule-spur_gear)(mod=|circ\_pitch=|diam\_pitch=, teeth, [thickness], [helical=], [herringbone=], [pressure\_angle=], [profile\_shift=], [shorten=], [backlash=], [shaft\_diam=], [hide=], [gear\_spin=], [clearance=], [slices=], [internal=], [$gear\_steps=], [atype=], [anchor=], [spin=], [orient=], [interior=]);</code>  
+><code>[spur\_gear](gears.scad#functionmodule-spur_gear)(mod=|circ\_pitch=|diam\_pitch=, teeth, [thickness], [helical=], [herringbone=], [pressure\_angle=], [profile\_shift=], [shorten=], [backlash=], [shaft\_diam=], [hide=], [gear\_spin=], [clearance=], [slices=], [internal=], [$gear\_steps=], [atype=], [anchor=], [spin=], [orient=], [interior=]) [ATTACHMENTS];</code>  
 
-><code>[spur\_gear2d](gears.scad#functionmodule-spur_gear2d)(circ\_pitch, teeth, [pressure\_angle=], [profile\_shift=], [shorten=], [hide=], [shaft\_diam=], [clearance=], [backlash=], [internal=]) [ATTACHMENTS];</code>  
-><code>[spur\_gear2d](gears.scad#functionmodule-spur_gear2d)(mod=|diam\_pitch=, teeth=, [pressure\_angle=], [profile\_shift=], [shorten=], [hide=], [shaft\_diam=], [clearance=], [backlash=], [internal=]) [ATTACHMENTS];</code>  
-><code>rgn = [spur\_gear2d](gears.scad#functionmodule-spur_gear2d)(circ\_pitch, teeth, [pressure\_angle=], [profile\_shift=], [shorten=], [hide=], [shaft\_diam=], [clearance=], [backlash=], [internal=]);</code>  
-><code>rgn = [spur\_gear2d](gears.scad#functionmodule-spur_gear2d)(mod=, teeth=, [pressure\_angle=], [profile\_shift=], [shorten=], [hide=], [shaft\_diam=], [clearance=], [backlash=], [internal=]);</code>  
+><code>rgn = [spur\_gear2d](gears.scad#functionmodule-spur_gear2d)(mod=|circ\_pitch=|diam\_pitch=, teeth, [pressure\_angle=], [profile\_shift=], [shorten=], [backlash=], [helical=], [hide=], [gear\_spin=], [clearance=], [internal=], [$gear\_steps=], [shaft\_diam=], [atype=], [anchor=], [spin=], [interior=]);</code>  
+><code>[spur\_gear2d](gears.scad#functionmodule-spur_gear2d)(mod=|circ\_pitch=|diam\_pitch=, teeth, [pressure\_angle=], [profile\_shift=], [shorten=], [backlash=], [helical=], [hide=], [gear\_spin=], [clearance=], [internal=], [$gear\_steps=], [shaft\_diam=], [atype=], [anchor=], [spin=], [interior=]) [ATTACHMENTS];</code>  
 
-><code>[ring\_gear](gears.scad#module-ring_gear)(circ\_pitch, teeth, thickness, [backing|od=|or=|width=], [pressure\_angle=], [helical=], [herringbone=], [profile\_shift=], [clearance=], [backlash=]) [ATTACHMENTS];</code>  
-><code>[ring\_gear](gears.scad#module-ring_gear)(mod=, teeth=, thickness=, [backing=|od=|or=|width=], [pressure\_angle=], [helical=], [herringbone=], [profile\_shift=], [clearance=], [backlash=]) [ATTACHMENTS];</code>  
-><code>[ring\_gear](gears.scad#module-ring_gear)(diam\_pitch=, teeth=, thickness=, [backing=|od=|or=|width=], [pressure\_angle=], [helical=], [herringbone=], [profile\_shift=], [clearance=], [backlash=]) [ATTACHMENTS];</code>  
+><code>[ring\_gear](gears.scad#module-ring_gear)(mod=|circ\_pitch=|diam\_pitch=, teeth, [thickness], [backing], [$gear\_steps=], [od=], [or=], [width=], [pressure\_angle=], [helical=], [herringbone=], [profile\_shift=], [clearance=], [backlash=], [anchor=], [spin=], [orient=], [atype=], [gear\_spin=], [slices=]) [ATTACHMENTS];</code>  
 
-><code>[ring\_gear2d](gears.scad#module-ring_gear2d)(circ\_pitch, teeth, [backing|od=|or=|width=], [pressure\_angle=], [helical=], [profile\_shift=], [clearance=], [backlash=]) [ATTACHMENTS];</code>  
-><code>[ring\_gear2d](gears.scad#module-ring_gear2d)(mod=, teeth=, [backing=|od=|or=|width=], [pressure\_angle=], [helical=], [profile\_shift=], [clearance=], [backlash=]) [ATTACHMENTS];</code>  
-><code>[ring\_gear2d](gears.scad#module-ring_gear2d)(diam\_pitch=, teeth=, [backing=|od=|or=|width=], [pressure\_angle=], [helical=], [profile\_shift=], [clearance=], [backlash=]) [ATTACHMENTS];</code>  
+><code>[ring\_gear2d](gears.scad#module-ring_gear2d)(mod=|circ\_pitch=|diam\_pitch=, teeth, [backing], [$gear\_steps=], [od=], [or=], [width=], [helical=], [pressure\_angle=], [profile\_shift=], [clearance=], [backlash=], [anchor=], [spin=], [atype=], [gear\_spin=], [shorten=]) [ATTACHMENTS];</code>  
 
-><code>[rack](gears.scad#functionmodule-rack)(pitch, teeth, thickness, [backing|bottom=|width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
-><code>[rack](gears.scad#functionmodule-rack)(mod=, teeth=, thickness=, [backing=|bottom=|width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
-><code>vnf = [rack](gears.scad#functionmodule-rack)(pitch, teeth, thickness, [backing|bottom=|width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
-><code>vnf = [rack](gears.scad#functionmodule-rack)(mod=, teeth=, thickness=, [backing=|bottom=|width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
+><code>[rack](gears.scad#functionmodule-rack)(pitch=|mod=|circ\_pitch=|diam\_pitch=, teeth, [thickness], [backing], [bottom=], [width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=], [anchor=], [spin=], [orient=], [gear\_travel=]) [ATTACHMENTS];</code>  
+><code>vnf = [rack](gears.scad#functionmodule-rack)(pitch=|mod=|circ\_pitch=|diam\_pitch=, teeth, [thickness], [backing], [bottom=], [width=], [helical=], [herringbone=], [profile\_shift=], [pressure\_angle=], [backlash=], [clearance=], [anchor=], [spin=], [orient=], [gear\_travel=]);</code>  
 
-><code>[rack2d](gears.scad#functionmodule-rack2d)(pitch, teeth, [backing|bottom=|width=], [helical=], [profile\_shift=], [rounding=], [gear\_travel=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
-><code>[rack2d](gears.scad#functionmodule-rack2d)(mod=, teeth=, [backing=|bottom=|width=], [helical=], [profile\_shift=], [rounding=], [gear\_travel=], [pressure\_angle=], [backlash=], [clearance=]) [ATTACHMENTS];</code>  
-><code>path = [rack2d](gears.scad#functionmodule-rack2d)(pitch, teeth, [backing|bottom=|width=], [helical=], [profile\_shift=], [rounding=], [gear\_travel=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
-><code>path = [rack2d](gears.scad#functionmodule-rack2d)(mod=, teeth=, [backing=|bottom=|width=], [helical=], [profile\_shift=], [rounding=], [gear\_travel=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
+><code>path = [rack2d](gears.scad#functionmodule-rack2d)(pitch=|mod=|circ\_pitch=|diam\_pitch=, teeth, [backing], [bottom=], [width=], [helical=], [pressure\_angle=], [profile\_shift=], [backlash=], [clearance=], [gear\_travel=], [rounding=], [anchor=], [spin=]);</code>  
+><code>[rack2d](gears.scad#functionmodule-rack2d)(pitch=|mod=|circ\_pitch=|diam\_pitch=, teeth, [backing], [bottom=], [width=], [helical=], [pressure\_angle=], [profile\_shift=], [backlash=], [clearance=], [gear\_travel=], [rounding=], [anchor=], [spin=]) [ATTACHMENTS];</code>  
 
-><code>[crown\_gear](gears.scad#functionmodule-crown_gear)(circ\_pitch, teeth, backing, face\_width, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
-><code>[crown\_gear](gears.scad#functionmodule-crown_gear)(diam\_pitch=, teeth=, backing=, face\_width=, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
-><code>[crown\_gear](gears.scad#functionmodule-crown_gear)(mod=, teeth=, backing=, face\_width=, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
-><code>vnf = [crown\_gear](gears.scad#functionmodule-crown_gear)(circ\_pitch, teeth, backing, face\_width, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
-><code>vnf = [crown\_gear](gears.scad#functionmodule-crown_gear)(diam\_pitch=, teeth=, backing=, face\_width=, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
-><code>vnf = [crown\_gear](gears.scad#functionmodule-crown_gear)(mod=, teeth=, backing=, face\_width=, [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=]);</code>  
-><code>[crown\_gear](gears.scad#functionmodule-crown_gear)(circ\_pitch, teeth, bottom=|thickness=, [face\_width=], [profile\_shift=], ...) [ATTACHMENTS];</code>  
-><code>vnf = [crown\_gear](gears.scad#functionmodule-crown_gear)(circ\_pitch, teeth, bottom=|thickness=, [face\_width=], [profile\_shift=], ...);</code>  
+><code>vnf = [crown\_gear](gears.scad#functionmodule-crown_gear)(mod=|circ\_pitch=|diam\_pitch=, teeth, [backing], [face\_width], [bottom=], [thickness=], [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=], [anchor=], [spin=], [orient=], [gear\_spin=]);</code>  
+><code>[crown\_gear](gears.scad#functionmodule-crown_gear)(mod=|circ\_pitch=|diam\_pitch=, teeth, [backing], [face\_width], [bottom=], [thickness=], [pressure\_angle=], [clearance=], [backlash=], [profile\_shift=], [slices=], [anchor=], [spin=], [orient=], [gear\_spin=]) [ATTACHMENTS];</code>  
 
-><code>[bevel\_gear](gears.scad#functionmodule-bevel_gear)(mod=|diam\_pitch=|circ\_pitch=, teeth, mate\_teeth, [shaft\_angle], [shaft\_diam=], [face\_width=], [spiral=], [cutter\_radius=], [right\_handed=], [pressure\_angle=], [backing=|thickness=|bottom=], [cone\_backing=], [backlash=], [slices=], [gear\_spin=], ...) [ATTACHMENTS];</code>  
-><code>vnf = [bevel\_gear](gears.scad#functionmodule-bevel_gear)(mod=|diam\_pitch=|circ\_pitch=, teeth, mate\_teeth, [shaft\_angle], [face\_width=], [spiral=], [cutter\_radius=], [right\_handed=], [pressure\_angle=], [backing=|thickness=|bottom=], [cone\_backing=], [backlash=], [slices=], [gear\_spin=], ...);</code>  
+><code>vnf = [bevel\_gear](gears.scad#functionmodule-bevel_gear)(mod=|circ\_pitch=|diam\_pitch=, teeth, mate\_teeth, [shaft\_angle], [backing=], [bottom=], [thickness=], [cone\_backing=], [face\_width=], [pressure\_angle=], [clearance=], [backlash=], [spiral=], [cutter\_radius=], [right\_handed=], [slices=], [gear\_spin=], [anchor=], [spin=], [orient=]);</code>  
+><code>[bevel\_gear](gears.scad#functionmodule-bevel_gear)(mod=|circ\_pitch=|diam\_pitch=, teeth, mate\_teeth, [shaft\_angle], [backing=], [bottom=], [thickness=], [cone\_backing=], [face\_width=], [shaft\_diam=], [pressure\_angle=], [clearance=], [backlash=], [spiral=], [cutter\_radius=], [right\_handed=], [slices=], [gear\_spin=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
-><code>[worm](gears.scad#functionmodule-worm)(circ\_pitch, d, l, [starts=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
-><code>[worm](gears.scad#functionmodule-worm)(mod=, d=, l=, [starts=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
-><code>vnf = [worm](gears.scad#functionmodule-worm)(circ\_pitch, d, l, [starts=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
-><code>vnf = [worm](gears.scad#functionmodule-worm)(mod=, d=, l=, [starts=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=]);</code>  
+><code>vnf = [worm](gears.scad#functionmodule-worm)(mod=|circ\_pitch=|diam\_pitch=, [d], [l], [starts], [left\_handed], [pressure\_angle], [backlash], [clearance], [anchor], [spin], [orient], [gear\_spin=]);</code>  
+><code>[worm](gears.scad#functionmodule-worm)(mod=|circ\_pitch=|diam\_pitch=, [d], [l], [starts], [left\_handed], [pressure\_angle], [backlash], [clearance], [anchor], [spin], [orient], [gear\_spin=]) [ATTACHMENTS];</code>  
 
-><code>[enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(circ\_pitch, mate\_teeth, d, [left\_handed=], [starts=], [arc=], [pressure\_angle=]);</code>  
-><code>[enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(mod=, mate\_teeth=, d=, [left\_handed=], [starts=], [arc=], [pressure\_angle=]);</code>  
-><code>[enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(diam\_pitch=, mate\_teeth=, d=, [left\_handed=], [starts=], [arc=], [pressure\_angle=]);</code>  
-><code>vnf = [enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(circ\_pitch, mate\_teeth, d, [left\_handed=], [starts=], [arc=], [pressure\_angle=]);</code>  
-><code>vnf = [enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(mod=, mate\_teeth=, d=, [left\_handed=], [starts=], [arc=], [pressure\_angle=]);</code>  
-><code>vnf = [enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(diam\_pitch=, mate\_teeth=, d=, [left\_handed=], [starts=], [arc=], [pressure\_angle=]);</code>  
+><code>vnf = [enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(mod=|circ\_pitch=|diam\_pitch=, mate\_teeth, d, [left\_handed], [starts=], [arc=], [pressure\_angle=], [anchor=], [spin=], [orient=], [gear\_spin=], [rounding=], [taper=]);</code>  
+><code>[enveloping\_worm](gears.scad#functionmodule-enveloping_worm)(mod=|circ\_pitch=|diam\_pitch=, mate\_teeth, d, [left\_handed], [starts=], [arc=], [pressure\_angle=], [anchor=], [spin=], [orient=], [gear\_spin=], [rounding=], [taper=]) [ATTACHMENTS];</code>  
 
-><code>[worm\_gear](gears.scad#functionmodule-worm_gear)(circ\_pitch, teeth, worm\_diam, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [profile\_shift=], [slices=], [shaft\_diam=]) [ATTACHMENTS];</code>  
-><code>[worm\_gear](gears.scad#functionmodule-worm_gear)(mod=, teeth=, worm\_diam=, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [profile\_shift=], [slices=], [shaft\_diam=]) [ATTACHMENTS];</code>  
-><code>vnf = [worm\_gear](gears.scad#functionmodule-worm_gear)(circ\_pitch, teeth, worm\_diam, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [profile\_shift=], [slices=]);</code>  
-><code>vnf = [worm\_gear](gears.scad#functionmodule-worm_gear)(mod=, teeth=, worm\_diam=, [worm\_starts=], [worm\_arc=], [crowning=], [left\_handed=], [pressure\_angle=], [backlash=], [clearance=], [profile\_shift=], [slices=]);</code>  
+><code>vnf = [worm\_gear](gears.scad#functionmodule-worm_gear)(mod=|circ\_pitch=|diam\_pitch=, teeth, worm\_diam, [worm\_starts], [worm\_arc], [crowning], [left\_handed], [pressure\_angle], [backlash], [clearance], [profile\_shift], [slices], [gear\_spin], [thickness=], [min\_tip=], [face\_chamfer=], [anchor=], [spin=], [orient=], [get\_thickness=]);</code>  
+><code>[worm\_gear](gears.scad#functionmodule-worm_gear)(mod=|circ\_pitch=|diam\_pitch=, teeth, worm\_diam, [worm\_starts], [worm\_arc], [crowning], [left\_handed], [pressure\_angle], [backlash], [clearance], [profile\_shift], [slices], [shaft\_diam], [gear\_spin], [thickness=], [min\_tip=], [face\_chamfer=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 
 
 ### Section: Gear Assemblies
 
-><code>gear\_data = [planetary\_gears](gears.scad#function-planetary_gears)(mod=|circ\_pitch=|diam\_pitch=, n, max\_teeth, ring\_carrier=|carrier\_ring=|sun\_carrier=|carrier\_sun=|sun\_ring=|ring\_sun=, [helical=], [gear\_spin=]);</code>  
+><code>gear\_data = [planetary\_gears](gears.scad#function-planetary_gears)(mod=|circ\_pitch=|diam\_pitch=, n, max\_teeth, ring\_carrier=|carrier\_ring=|sun\_carrier=|carrier\_sun=|ring\_sun=|sun\_ring=, [helical=], [gear\_spin=]);</code>  
 
 
 ### Section: Computing Gear Dimensions
 
-><code>circ\_pitch = [circular\_pitch](gears.scad#function-circular_pitch)(circ\_pitch);</code>  &nbsp; &nbsp; <code>circ\_pitch = [circular\_pitch](gears.scad#function-circular_pitch)(mod=);</code>  
-><code>circ\_pitch = [circular\_pitch](gears.scad#function-circular_pitch)(diam\_pitch=);</code>  
+><code>cp = [circular\_pitch](gears.scad#function-circular_pitch)(mod=|circ\_pitch=|diam\_pitch=);</code>  
 
-><code>dp = [diametral\_pitch](gears.scad#function-diametral_pitch)(circ\_pitch);</code>  &nbsp; &nbsp; <code>dp = [diametral\_pitch](gears.scad#function-diametral_pitch)(mod=);</code>  
-><code>dp = [diametral\_pitch](gears.scad#function-diametral_pitch)(diam\_pitch=);</code>  
+><code>dp = [diametral\_pitch](gears.scad#function-diametral_pitch)(mod=|circ\_pitch=|diam\_pitch=);</code>  
 
-><code>mod = [module\_value](gears.scad#function-module_value)(circ\_pitch);</code>  &nbsp; &nbsp; <code>mod = [module\_value](gears.scad#function-module_value)(mod=);</code>  
-><code>mod = [module\_value](gears.scad#function-module_value)(diam\_pitch=);</code>  
+><code>m = [module\_value](gears.scad#function-module_value)(mod=|circ\_pitch=|diam\_pitch=);</code>  
 
-><code>pr = [pitch\_radius](gears.scad#function-pitch_radius)(circ\_pitch, teeth, [helical]);</code>  
-><code>pr = [pitch\_radius](gears.scad#function-pitch_radius)(mod=, teeth=, [helical=]);</code>  
+><code>pr = [pitch\_radius](gears.scad#function-pitch_radius)(mod=|circ\_pitch=|diam\_pitch=, teeth, [helical]);</code>  
 
-><code>or = [outer\_radius](gears.scad#function-outer_radius)(circ\_pitch, teeth, [helical=], [clearance=], [internal=], [profile\_shift=], [shorten=]);</code>  
-><code>or = [outer\_radius](gears.scad#function-outer_radius)(mod=, teeth=, [helical=], [clearance=], [internal=], [profile\_shift=], [shorten=]);</code>  
-><code>or = [outer\_radius](gears.scad#function-outer_radius)(diam\_pitch=, teeth=, [helical=], [clearance=], [internal=], [profile\_shift=], [shorten=]);</code>  
+><code>r = [outer\_radius](gears.scad#function-outer_radius)(mod=|circ\_pitch=|diam\_pitch=, teeth, [clearance=], [profile\_shift=], [pressure\_angle=], [helical=], [shorten=], [internal=]);</code>  
 
-><code>rr = [root\_radius](gears.scad#function-root_radius)(mod=|circ\_pitch=|diam\_pitch=, teeth, [helical], [pressure\_angle=], [clearance=], [internal=], [profile\_shift=], [backlash=]);</code>  
+><code>rr = [root\_radius](gears.scad#function-root_radius)(mod=|circ\_pitch=|diam\_pitch=, teeth, [helical], [profile\_shift=], [pressure\_angle=], [clearance=], [backlash=], [internal=]);</code>  
 
-><code>ang = [bevel\_pitch\_angle](gears.scad#function-bevel_pitch_angle)(teeth, mate\_teeth, [drive\_angle=]);</code>  
+><code>ang = [bevel\_pitch\_angle](gears.scad#function-bevel_pitch_angle)(teeth, mate\_teeth, [drive\_angle]);</code>  
 
-><code>thick = [worm\_gear\_thickness](gears.scad#function-worm_gear_thickness)(circ\_pitch, teeth, worm\_diam, [worm\_arc=], [crowning=], [clearance=], [pressure\_angle=]);</code>  
-><code>thick = [worm\_gear\_thickness](gears.scad#function-worm_gear_thickness)(mod=, teeth=, worm\_diam=, [worm\_arc=], [crowning=], [clearance=], [pressure\_angle=]);</code>  
+><code>a = [worm\_gear\_dist](gears.scad#function-worm_gear_dist)(mod=|circ\_pitch=|diam\_pitch=, teeth, worm\_diam, [worm\_starts], [profile\_shift], [pressure\_angle], [backlash=]);</code>  
 
-><code>dist = [worm\_dist](gears.scad#function-worm_dist)(mod=|diam\_pitch=|circ\_pitch=, d, starts, teeth, [profile\_shift], [pressure\_angle=], [backlash=]);</code>  
+><code>a = [worm\_dist](gears.scad#function-worm_dist)(mod=|circ\_pitch=|diam\_pitch=, d, starts, teeth, [profile\_shift], [pressure\_angle=], [backlash=]);</code>  
 
-><code>dist = [gear\_dist](gears.scad#function-gear_dist)(mod=|diam\_pitch=|circ\_pitch=, teeth1, teeth2, [helical], [profile\_shift1], [profile\_shift2], [pressure\_angle=], [backlash=], [internal1=], [internal2=]);</code>  
+><code>h = [worm\_gear\_thickness](gears.scad#function-worm_gear_thickness)(mod=|circ\_pitch=|diam\_pitch=, teeth, worm\_diam, [worm\_arc], [pressure\_angle], [crowning], [clearance], [worm\_starts=], [profile\_shift=], [thickness=]);</code>  
 
-><code>dist = [gear\_dist\_skew](gears.scad#function-gear_dist_skew)(mod=|diam\_pitch=|circ\_pitch=, teeth1, teeth2, helical1, helical2, [profile\_shift1], [profile\_shift2], [pressure\_angle=], [backlash=]);</code>  
+><code>a = [gear\_dist](gears.scad#function-gear_dist)(mod=|circ\_pitch=|diam\_pitch=, teeth1, teeth2, [helical], [profile\_shift1], [profile\_shift2], [internal1=], [internal2=], [pressure\_angle=], [backlash=]);</code>  
+
+><code>a = [gear\_dist\_skew](gears.scad#function-gear_dist_skew)(mod=|circ\_pitch=|diam\_pitch=, teeth1, teeth2, helical1, helical2, [profile\_shift1], [profile\_shift2], [pressure\_angle=], [backlash=]);</code>  
 
 ><code>ang = [gear\_skew\_angle](gears.scad#function-gear_skew_angle)(teeth1, teeth2, helical1, helical2, [profile\_shift1], [profile\_shift2], [pressure\_angle=]);</code>  
 
-><code>total\_shift = [get\_profile\_shift](gears.scad#function-get_profile_shift)(mod=|diam\_pitch=|circ\_pitch=, desired, teeth1, teeth2, [helical], [pressure\_angle=], [internal1=], [internal2=]);</code>  
+><code>shift = [get\_profile\_shift](gears.scad#function-get_profile_shift)(mod=|circ\_pitch=|diam\_pitch=, desired, teeth1, teeth2, [helical], [internal1=], [internal2=], [pressure\_angle=]);</code>  
 
-><code>x = [auto\_profile\_shift](gears.scad#function-auto_profile_shift)(teeth, [pressure\_angle], [helical], [profile\_shift=]);</code>  
-><code>x = [auto\_profile\_shift](gears.scad#function-auto_profile_shift)(teeth, [pressure\_angle], [helical], get\_min=);</code>  
-><code>x = [auto\_profile\_shift](gears.scad#function-auto_profile_shift)(teeth, min\_teeth=);</code>  
+><code>x = [auto\_profile\_shift](gears.scad#function-auto_profile_shift)(teeth, [pressure\_angle], [helical], [min\_teeth=], [get\_min=], [profile\_shift=]);</code>  
 
 ><code>shorten = [gear\_shorten](gears.scad#function-gear_shorten)(teeth1, teeth2, [helical], [profile\_shift1], [profile\_shift2], [pressure\_angle=]);</code>  
 
