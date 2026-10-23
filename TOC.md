@@ -1592,9 +1592,9 @@ Modular open-framed trusses and joiners.
 ## 40. [gears.scad](gears.scad)
 
 Gears, racks, worms, and worm gears.  
-- [Argument conventions](gears.scad#section-argument-conventions)  
-    
 - [Parameter order and migration](gears.scad#section-parameter-order-and-migration)  
+    
+- [Legacy Gear Parameters and Migration](gears.scad#section-legacy-gear-parameters-and-migration)  
     
 - [Quick Introduction to Gears](gears.scad#section-quick-introduction-to-gears)  
     - [Involute Spur Gears](gears.scad#subsection-involute-spur-gears)

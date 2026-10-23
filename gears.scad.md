@@ -10,9 +10,9 @@ To use, add the following lines to the beginning of your file:
 
 ## File Contents
 
-1. [Section: Argument conventions](#section-argument-conventions)
+1. [Section: Parameter order and migration](#section-parameter-order-and-migration)
 
-2. [Section: Parameter order and migration](#section-parameter-order-and-migration)
+2. [Section: Legacy Gear Parameters and Migration](#section-legacy-gear-parameters-and-migration)
 
 3. [Section: Quick Introduction to Gears](#section-quick-introduction-to-gears)
     1. [Subsection: Involute Spur Gears](#subsection-involute-spur-gears)
@@ -65,44 +65,23 @@ To use, add the following lines to the beginning of your file:
     - [`gear_shorten_skew()`](#function-gear_shorten_skew) – Returns the tip shortening parameter for profile shifted skew axis helical gears.
 
 
-## Section: Argument conventions
-
-Arguments before the --- separator may be positional; those after it must
-be named. A private _named guard marks this boundary in the declarations.
-Use only one explicit tooth-size measure: mod=, circ_pitch=, or diam_pitch=.
-rack() and rack2d() also accept pitch= as an exact synonym for circ_pitch=;
-only one of the four size measures may be defined. Other routines do not
-accept named pitch=. Omitted optional parameters and explicit undef use the
-same default/inheritance resolution.
-Constructors with inheritance use an explicit size first, otherwise the
-parent's size, otherwise an error. Dimensional helpers without
-inheritance require an explicit size as shown in their Usage lines.
-For worm lengths, l, length, h, height, and worm_length are aliases on the
-worm constructors; only l is positional in worm(). The globoid wheel takes
-worm_length only, to distinguish the mating worm length from its own thickness.
-Both worm constructors accept d or worm_diam and starts or worm_starts.
-Omitted or undef aliases do not count as supplied; specify only one.
-Worm families use left_handed=false by default (right-handed). Only
-bevel_gear() also accepts the historical right_handed spelling; specify
-one handedness argument there, not both. Its left-handed default is unchanged.
-Signed helical controls on spur/ring/rack APIs are unchanged.
-
 ## Section: Parameter order and migration
 
-Only Arguments listed before the --- separator are positional; all later
-arguments must be named. Usage marks named arguments with an equals sign.
-Size is always named in new calls. During migration, specify a size for
-a new positional call: `spur_gear(mod=2,20,10)`. To inherit size, name
-dimensions: `spur_gear(teeth=20,thickness=10)`.
-Old positional circular pitch is accepted with a deprecation message.
-Worm APIs preserve only that leading size spelling; subsequent dimensions
-use the current order (d,l for worm; teeth,worm_diam,thickness for worm_gear).
-Former positional starts, handedness and other options must now be named.
-An initial undef pitch placeholder also selects the old order. For racks,
-named pitch= selects the new order just like circ_pitch=, without a warning.
-Other routines do not accept named pitch=. Positionals past the documented
-prefix are not preserved. Do not combine a non-undef positional pitch with another size.
-Delete GEAR_API_COMPAT blocks with tools/remove_compat.py for the final API.
+
+## Section: Legacy Gear Parameters and Migration
+
+Legacy invocation of many gear modules and functions has the form
+`spur_gear(circ_pitch, teeth, thickness, ...)`
+The gears parameter order is migrating to a unified calling convention
+where the size **must** be given as a named parameter:
+`mod=`, `circ_pitch=`, or `diam_pitch=`.  You can still give the size first,
+so an invocation with 3 positional parameters becomes `spur_gear(circ_pitch=10, 47, 15)`.
+Gear parameters can be inherited from parent gears.  If you want to use inheritance, use all named arguments:
+`spur_gear(teeth=20, thickness=10)`. Fully named call will always work correctly.
+An old style call such as `spur_gear(5,20,10)` still means circ_pitch 5, 20 teeth and
+thickness 10, and emits a deprecation message.  The legacy default gear size, which is no longer supported, was
+`circ_pitch=5`.  The legacy support is temporary and will be removed in July 2027 with the
+final migration.
 
 ## Section: Quick Introduction to Gears
 
@@ -154,7 +133,8 @@ The circular pitch can be computed as
 `PI*d/teeth` where `d` is the diameter of the pitch circle and `teeth` is the number of teeth on the gear.
 This simply divides up the pitch circle into the specified number of teeth.  However, the customary
 way to specify metric gears is using the module, ratio of the diameter of the gear to the number of teeth: `m=d/teeth`.
-The module is hence the circular pitch divided by a factor of π.  A third way to specify gear sizes is the diametral pitch,
+The module is hence the circular pitch divided by a factor of π.  A third way, and the most common for Imperial gears,
+is to give the size using the diametral pitch,
 which is the number of teeth that fit on a gear with a diameter of one inch, or π times the number of teeth per inch.
 Note that for the module or circular pitch, larger values make larger teeth,
 but for the diametral pitch, the opposite is true.  Throughout this library, module and circular pitch
@@ -304,14 +284,14 @@ The effective pressure angle of helical gears is larger than the nominal pressur
 to avoid undercutting without having to use profile shifting, so smaller tooth count gears can be more effective
 using the helical form.
 
-**Figure 3.3.3:** Meshing compatible helical gears
+**Figure 3.3.3:** Meshing compatible (coplanar) helical gears
 
 <img align="left" alt="Helical Gears Figure 3.3.3" src="images/gears/figure_3_3_3.png" width="480" height="360">
 
 <br clear="all" />
 
 
-Helical gears can mesh in a second manner that is different from spur gears: they can turn on skew, or crossed axes.  These are also
+Helical gears can mesh in a second manner that is different from spur gears: they can rotate on skew, or crossed axes.  These are also
 sometimes called "screw gears".  The general requirement for two non-profile-shifted helical gears to mesh is that the angle
 between the gears' axes must equal the sum of the helical angles of the two gears, thus for parallel axes, the helical
 angles must sum to zero.  If helical gears are profile shifted, then in addition to adjusting the distance between the
@@ -394,10 +374,12 @@ automatically applied to the spur gear you want to use.
 
 ## Subsection: Worm Drive
 
-A worm drive connects perpendicular, offset shafts. The screw-shaped [`worm()`](#module-worm)
-meshes with the enveloping wheel made by [`worm_gear()`](#functionmodule-worm_gear). In this pair, the
-wheel wraps partway around a cylindrical worm. The speed reduction is the
-wheel tooth count divided by the number of worm starts.
+A worm drive is a gear system for connecting perpendicular offset shafts.  They offer higher load capacity compared to
+crossed helical gears.  The assembly is driven by the "worm", which is a gear that resembles a screw.
+Like a screw, it can have one, or several starts.  These starts correspond to teeth on a helical gear;
+in fact, the worm can be regarded as a type of helical gear at a very extreme angle, where the teeth wrap
+around the gear.  The worm mates with the "worm gear" which is also called the "worm wheel".  The worm gear
+superficially resembles a helical gear at a very slight angle, but it has a very different tooth form.
 
 In a double-enveloping pair, [`globoid_worm()`](#functionmodule-globoid_worm) has an hourglass shape that wraps
 around [`globoid_worm_gear()`](#functionmodule-globoid_worm_gear), while the wheel also wraps around the worm.
@@ -413,42 +395,42 @@ middle plane. Leave the wheel at the origin and put the worm at `back(a)` with
 `orient=RIGHT`. Use [`worm_dist()`](#function-worm_dist) for `a` in a cylindrical pair or
 [`globoid_worm_dist()`](#function-globoid_worm_dist) for a globoid pair. No initial tooth-phase rotation is needed.
 
-**Figure 3.6.1:** A cylindrical worm and its enveloping wheel at zero phase.
+**Figure 3.6.1:** Worm drive assembly, with worm on the left and worm gear (worm wheel) on the right.  When the worm turns, its screwing action drives the worm gear.
 
 <img align="left" alt="Worm Drive Figure 3.6.1" src="images/gears/figure_3_6_1.png" width="480" height="360">
 
 <br clear="all" />
 
 
-Match tooth size, start count, `pressure_angle`, and `left_handed`. For a
-globoid pair, match `worm_length` and `clearance` as well. `worm_length` means
-the working thread length, not a shaft extension. Changing that length
-requires updating the globoid wheel too. Its own size is set by `thickness`.
+A close look at the worm gear reveals that it differs significantly from a helical or spur gear.
+This gear is an "enveloping" gear, which is designed to follow the curved profile of the worm,
+resulting in much better contact between the teeth of the worm and the teeth of the worm gear.
+The worm shown above is a cylindrical worm, which is the most common type.
+It is possible to design the worm with an hourglass shape so it follows the curved shape of its mated gear, resulting
+in an enveloping worm.  This configuration, where both gears envelope each other is called double enveloping
+or "globoid".  This type of worm gear drive makes better contact between the gears
+but is less often used due to manufacturing complexity and consequent expense.
 
-**Figure 3.6.2:** A double-enveloping pair with the ordinary minimum tip width.
+**Figure 3.6.2:** The enveloping (globoid) worm appears on the left in green.  Its sides curve so several teeth can mate with the worm gear, and it requires a complex tooth form.  A cylindrical worm appears on the right in blue.  Note its straight sides.
 
 <img align="left" alt="Worm Drive Figure 3.6.2" src="images/gears/figure_3_6_2.png" width="640" height="480">
 
 <br clear="all" />
 
 
-For animation in this reference pose, the wheel's `gear_spin` is
-`(left_handed ? -1 : 1)*starts/teeth` times the worm's `gear_spin`. There is
-no added initial phase. A rigid transform of the complete pair preserves
-this mesh; moving one part to the opposite side is a different arrangement.
+As usual, a proper mesh requires that the pressure angles match
+and the teeth of the worm and worm gear are the same size.
+Additionally the worm gear must be constructed to match the
+diameter of the worm and the number of starts on the worm.  The
+number of starts on the worm changes the angle at of the teeth on
+the worm, and hence requires a change to the angle of teeth on
+the worm gear.
 
-**Figure 3.6.3:** A moving cylindrical pair in the reference pose.
-
-<img align="left" alt="Worm Drive Figure 3.6.3" src="images/gears/figure_3_6_3.png" width="480" height="360">
-
-<br clear="all" />
-
-
-The cylindrical wheel supports automatic profile shifting. Pass the same
-`profile_shift` and `pressure_angle` to [`worm_dist()`](#function-worm_dist) as to [`worm_gear()`](#functionmodule-worm_gear).
-Positive `backlash` can thin teeth or increase the axis spacing; do not apply
-both methods for the same requested play. Globoid backlash is applied to its
-wheel; [`globoid_worm_dist()`](#function-globoid_worm_dist) gives nominal spacing only.
+For globoid pairs the worm gear must know the length of the worm
+in order to ensure that the teeth don't interfere anywhere along its length, and
+the worm needs to know the diameter of the worm gear, which it computes from the tooth count.
+Because the gear pairs are designed together, you cannot use a globoid worm with a regular worm
+gear, even though the two worm gears look similar.
 
 ## Subsection: Bevel Gears
 
@@ -1867,6 +1849,12 @@ For an hourglass worm and a double-enveloping pair, use [`globoid_worm()`](#func
 
 Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you don't give a tooth
 size, it is inherited from the parent gear if available; otherwise, an error is displayed.
+At large `pressure_angle`, adjacent thread flanks can meet before the nominal
+root depth, leaving a V-shaped valley instead of a flat root land. This is
+allowed; [`worm_root_radius()`](#function-worm_root_radius) returns the resulting root radius. The
+nominal `clearance` depth may not be reached. The full-height thread must
+still have a nonzero crest; the error reports the limit when it does not.
+
 The worm and wheel must have matching tooth size, start count, `pressure_angle`,
 and `left_handed`. On this worm, `d` and `worm_diam` are aliases, as are `starts`
 and `worm_starts`. Specify only one spelling of each quantity. The worm's length
@@ -1888,8 +1876,8 @@ meshes with zero backlash, so inspect the assembled pair before printing.
 `lead_in` makes each thread lower and narrower toward the root near both
 ends, avoiding the thin partial threads left by a flat cut. It is measured
 around the outside of the worm, not along its axis. A single rounded taper
-shape is used. A small bare-core region at the ends is normal. Zero
-retains flat-cut ends. A longer lead-in removes more working contact, so
+shape is used. The default lead-in is one full tooth depth. A small bare-core
+region at the ends is normal. Zero retains flat-cut ends. A longer lead-in removes more working contact, so
 keep the worm long enough for the wheel. The overall length, spacing, and
 zero-phase convention are unchanged. The core's end edges are not rounded.
 This is an attachable module; there is no function/VNF form.
@@ -1905,7 +1893,7 @@ This is an attachable module; there is no function/VNF form.
 -------------------- | ------------
 `worm_diam`          | Alias of d. Specify only one diameter spelling.
 `worm_starts`        | Alias of starts. Specify only one start-count spelling.
-`lead_in`            | Length of the rounded thread taper at each end, measured around the outside of the worm. Zero leaves flat-cut ends. Default: 0
+`lead_in`            | Length of the rounded thread taper at each end, measured around the outside of the worm. Zero leaves flat-cut ends. Default: 2*module+clearance (one full tooth depth)
 `starts`             | The number of lead starts.  Default: 1
 `left_handed`        | If true, select the left-handed form. Default: false (right-handed).
 `pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
@@ -1953,9 +1941,19 @@ This is an attachable module; there is no function/VNF form.
     include <BOSL2/gears.scad>
     worm(circ_pitch=8, d=30, l=50, starts=3, left_handed=true, $fn=72);
 
-**Example 4:** Rounded thread ends, without a bevel.
+**Example 4:** High-pressure-angle worm with V-shaped root valleys.
 
 <img align="left" alt="worm() Example 4" src="images/gears/worm_4.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    worm(mod=2,d=24,l=35,starts=1,pressure_angle=35,$fn=96);
+
+<br clear="all" /><br/>
+
+**Example 5:** Rounded thread ends, without a bevel.
+
+<img align="left" alt="worm() Example 5" src="images/gears/worm_5.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
@@ -2018,6 +2016,11 @@ center spacing, but do not apply both for the same requested play. Increase
 `slices` and `$gear_steps` for smoother teeth and a closer mesh approximation;
 finer meshes take longer to generate. The function returns a VNF; the module
 creates an attachable solid and can add a `shaft_diam` hole.
+At large `pressure_angle`, the extended cutter reaches a point before the
+requested root-clearance depth. The wheel uses that shallower root instead
+of an inverted cutter tip. Its actual clearance can then be smaller than
+`clearance`. This does not change the center spacing or the working flanks.
+
 
 **Arguments:** 
 
@@ -2094,11 +2097,11 @@ creates an attachable solid and can add a `shaft_diam` hole.
 
 **Usage:** Function
 
-- vnf = globoid_worm([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [starts=|worm_starts=], worm_length=|l=|length=|h=|height=, [pressure_angle=], [clearance=], [mesh_tol=], [min_tip=], [left_handed=], [gear_spin=], [anchor=], [spin=], [orient=], [d=], [lead_in=]);
+- vnf = globoid_worm([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [starts=|worm_starts=], worm_length=|l=|length=|h=|height=, [pressure_angle=], [clearance=], [mesh_tol=], [rounding=], [min_tip=], [left_handed=], [gear_spin=], [anchor=], [spin=], [orient=], [d=], [lead_in=]);
 
 **Usage:** Module
 
-- globoid_worm([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [starts=|worm_starts=], worm_length=|l=|length=|h=|height=, [pressure_angle=], [clearance=], [mesh_tol=], [min_tip=], [left_handed=], [gear_spin=], [shaft_diam=], [anchor=], [spin=], [orient=], [d=], [lead_in=]) [ATTACHMENTS];
+- globoid_worm([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [starts=|worm_starts=], worm_length=|l=|length=|h=|height=, [pressure_angle=], [clearance=], [mesh_tol=], [rounding=], [min_tip=], [left_handed=], [gear_spin=], [shaft_diam=], [anchor=], [spin=], [orient=], [d=], [lead_in=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2139,15 +2142,26 @@ and wheel may use different values. It is an approximate mesh-quality control,
 not a manufacturing tolerance or a guarantee of no overlap. `$fn` controls the
 shaft hole, not the working tooth surfaces. Set backlash on the matching wheel.
 
-`min_tip` sets the minimum width across the full-height tooth tips. An error
+`min_tip` sets the minimum retained width across the full-height tooth tips, after rounding. An error
 is reported if the nominal tooth shape cannot keep that width. It does not
 round the ordinary corners at the thread ends.
+
+Optional `rounding` eases the crest shoulders and root corners without changing
+the main working flanks. It is a maximum setback in each cross-section, not a
+constant 3D fillet radius. Root easing is limited to half the available clearance
+region and is disabled when `clearance=0`. Large settings are limited by local
+tooth dimensions; a worm whose rounded crest cannot retain `min_tip` reports an error.
+The two parts may use different rounding settings. This operation is not a
+general edge roundover and does not round the axial end faces or shaft holes.
 
 Each thread ends as a complete, blunt section before the flat axial face.
 With `lead_in=0`, it stops abruptly in a plane perpendicular to that face,
 rather than leaving a thin partial turn. Ordinary corners remain unrounded.
-A positive `lead_in` gradually lowers the thread into its curved root near
-both ends. This is a height-only transition; the sideways taper is not used.
+A positive `lead_in` gradually lowers and visibly narrows the thread near
+both ends, easing the entry corners without changing its full-height interior.
+The crest narrows smoothly toward half its full-height width as it disappears
+into the root. This target refers to the original crest, not the wider root.
+The default is one nominal tooth depth, `2*module+clearance`.
 `lead_in` is measured around the worm near its ends, not along its axis.
 The curved core continues to the requested end planes, so a small exposed
 core region is normal. Thread ends remove some potential end contact but do
@@ -2170,11 +2184,12 @@ add a `shaft_diam` hole. Shaft extensions are separate modeling operations.
 `mod`                | Normal module; mutually exclusive with the other size measures.
 `circ_pitch`         | Normal circular pitch; specify only one tooth-size measure.
 `diam_pitch`         | Normal diametral pitch, teeth per inch.
-`lead_in`            | Length of the height-only transition at each thread end, measured around the worm. Zero gives an abrupt blunt cutoff. Default: 0
+`lead_in`            | Length of the rounded thread transition at each end, measured around the worm. Zero gives an abrupt blunt cutoff. Default: 2*module+clearance
 `starts`             | Number of starts. Default: 1
 `worm_length`        | Required full working thread length; l, length, h, and height are aliases. Supply the same length to the mating wheel. Shaft extensions are separate.
 `pressure_angle`     | Normal pressure angle in degrees. Default: inherited from the parent gear if available, 20 otherwise.
 `clearance`          | Radial tooth-root allowance. Default: module/4
+`rounding`           | Maximum corner setback in a meridian or wheel section. Eases crests and fills roots only within the available clearance. Not a constant 3D fillet radius. Default: 0
 `mesh_tol`           | Approximate surface-detail tolerance in model units. Smaller values give finer meshes. Default: module/100
 `min_tip`            | Minimum width across the tooth tips; see Description. Default: 0.4*module
 `left_handed`        | If true, select the left-handed form. Default: false (right-handed).
@@ -2230,7 +2245,7 @@ add a `shaft_diam` hole. Shaft extensions are separate modeling operations.
 
 <br clear="all" /><br/>
 
-**Example 5:** A gradual lead-in on a five-start worm.
+**Example 5:** A longer rounded lead-in on a five-start worm.
 
 <img align="left" alt="globoid\_worm() Example 5" src="images/gears/globoid_worm_5.png" width="320" height="240">
 
@@ -2240,9 +2255,30 @@ add a `shaft_diam` hole. Shaft extensions are separate modeling operations.
 
 <br clear="all" /><br/>
 
-**Example 6:** Called as a function.
+**Example 6:** Abrupt ends on the left and the default rounded lead-in on the right.
 
-<img align="left" alt="globoid\_worm() Example 6" src="images/gears/globoid_worm_6.png" width="320" height="240">
+<img align="left" alt="globoid\_worm() Example 6" src="images/gears/globoid_worm_6.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    for (i=[0:1]) right(40*i)
+        globoid_worm(mod=2,55,24,starts=1,worm_length=35,lead_in=i==0?0:undef);
+
+**Example 7:** Stronger entry taper with optional crest and root easing.
+
+<img align="left" alt="globoid\_worm() Example 7" src="images/gears/globoid_worm_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    globoid_worm(mod=2, 55, 24, starts=5, worm_length=35, lead_in=6, rounding=0.2);
+
+**Example 8:** Called as a function.
+
+<img align="left" alt="globoid\_worm() Example 8" src="images/gears/globoid_worm_8.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -2264,11 +2300,11 @@ add a `shaft_diam` hole. Shaft extensions are separate modeling operations.
 
 **Usage:** Function
 
-- vnf = globoid_worm_gear([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [thickness], [worm_starts=], worm_length=, [pressure_angle=], [clearance=], [backlash=], [min_tip=], [mesh_tol=], [search_steps=], [left_handed=], [gear_spin=], [anchor=], [spin=], [orient=]);
+- vnf = globoid_worm_gear([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [thickness], [worm_starts=], worm_length=, [pressure_angle=], [clearance=], [backlash=], [min_tip=], [mesh_tol=], [rounding=], [search_steps=], [left_handed=], [gear_spin=], [anchor=], [spin=], [orient=]);
 
 **Usage:** Module
 
-- globoid_worm_gear([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [thickness], [worm_starts=], worm_length=, [pressure_angle=], [clearance=], [backlash=], [min_tip=], [mesh_tol=], [search_steps=], [left_handed=], [gear_spin=], [shaft_diam=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
+- globoid_worm_gear([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [thickness], [worm_starts=], worm_length=, [pressure_angle=], [clearance=], [backlash=], [min_tip=], [mesh_tol=], [rounding=], [search_steps=], [left_handed=], [gear_spin=], [shaft_diam=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2297,6 +2333,14 @@ the teeth are shortened to leave this minimum width across their tips; the reque
 throat shape. Reducing `min_tip` permits sharper tips, as the wide-wheel example
 below shows. Near-zero values are useful for inspecting the geometry, not as a
 printing recommendation. This parameter does not round corners or rate tooth strength.
+
+Optional `rounding` eases the crest shoulders and root corners in each wheel
+section. It is a maximum setback, not a constant 3D fillet radius. Crest easing
+removes material; the final remaining crest is still checked against `min_tip`,
+so a rounded wheel may need shorter teeth. Root easing adds material only within
+half the available tip-clearance band, outside the nominal mating worm. It is
+disabled when `clearance=0`. The worm and wheel need not use matching rounding.
+Axial-face edges and the shaft hole are not rounded.
 
 The wheel is centered on the origin with its axis along Z and one tooth centered
 on +Y. Place the worm with `back(a)` and `orient=RIGHT`, using [`globoid_worm_dist()`](#function-globoid_worm_dist)
@@ -2334,6 +2378,7 @@ of double-enveloping gearing.
 `clearance`          | Root clearance shared with the mating worm. Default: module/4
 `backlash`           | Total wheel pitch-circle tooth-space widening, NOT an axis-distance correction. Default: 0
 `min_tip`            | Minimum width across the tooth tips; see Description. Default: 0.4*module
+`rounding`           | Maximum corner setback in a meridian or wheel section. Eases crests and fills roots only within the available clearance. Not a constant 3D fillet radius. Default: 0
 `mesh_tol`           | Approximate surface-detail tolerance in model units. Smaller values give finer meshes. Default: module/100
 `search_steps`       | Accuracy of the tooth-shape calculation; normally leave at the default. Default: 16
 `left_handed`        | If true, select the left-handed form. Default: false (right-handed).
@@ -2358,9 +2403,19 @@ of double-enveloping gearing.
     color("gold") back(a) globoid_worm(mod=m, N, d,
         worm_starts=s, worm_length=L, orient=RIGHT);
 
-**Example 2:** A globoid wheel made as a VNF.
+**Example 2:** A wheel with eased crest and root corners; the remaining tips stay blunt.
 
 <img align="left" alt="globoid\_worm\_gear() Example 2" src="images/gears/globoid_worm_gear_2.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    globoid_worm_gear(mod=2, 55, 24, 16, worm_starts=5, worm_length=35, rounding=0.2);
+
+**Example 3:** A globoid wheel made as a VNF.
+
+<img align="left" alt="globoid\_worm\_gear() Example 3" src="images/gears/globoid_worm_gear_3.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -2369,9 +2424,9 @@ of double-enveloping gearing.
     vnf = globoid_worm_gear(mod=2, 55, 24, 16, worm_starts=5, worm_length=35);
     vnf_polyhedron(vnf);
 
-**Example 3:** The wide wheel on the right has min\_tip near zero, allowing sharp, pointed tips. The left wheel uses the normal 0.8 tip width. Do not use the tiny minimum merely to make a printed part look more enveloping.
+**Example 4:** The wide wheel on the right has min\_tip near zero, allowing sharp, pointed tips. The left wheel uses the normal 0.8 tip width. Do not use the tiny minimum merely to make a printed part look more enveloping.
 
-<img align="left" alt="globoid\_worm\_gear() Example 3" src="images/gears/globoid_worm_gear_3.png" width="640" height="480">
+<img align="left" alt="globoid\_worm\_gear() Example 4" src="images/gears/globoid_worm_gear_4.png" width="640" height="480">
 
 <br clear="all" />
 
@@ -2910,13 +2965,16 @@ matched to another bevel gear with a (possibly different) number of teeth.
 
 **Usage:** 
 
-- r = worm_root_radius([mod=|circ_pitch=|diam_pitch=], d, [clearance=], [worm_diam=]);
+- r = worm_root_radius([mod=|circ_pitch=|diam_pitch=], d, [clearance=], [worm_diam=], [pressure_angle=], [backlash=], [starts=|worm_starts=]);
 
 **Description:** 
 
-Returns the nominal radius below the threads of [`worm()`](#module-worm). It is constant
-along a cylindrical worm. Use the same pitch diameter, tooth size, and
-`clearance` as the worm. `worm_diam` is an alias of `d`.
+Returns the actual radius below the full-height threads of [`worm()`](#module-worm). It is
+constant along a cylindrical worm. Use the same pitch diameter, tooth size,
+`clearance`, `pressure_angle`, `backlash`, and start count as the worm.
+`worm_diam` is an alias of `d`; `worm_starts` is an alias of `starts`.
+At high pressure angles, adjacent flanks can meet above the nominal root
+depth. The result accounts for that shallower, V-shaped valley.
 
 Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you don't give a tooth
 size, it is inherited from the parent gear if available; otherwise, an error is displayed.
@@ -2925,7 +2983,7 @@ To add a shaft, use a cylinder with a radius slightly smaller than this
 value and overlap it with the worm. The difference leaves room for faceting
 and manufacturing tolerances. This is a geometric root radius, not a shaft
 strength recommendation or the largest shaft that could clear a mating wheel.
-It is independent of the worm's start count, `lead_in`, and handedness.
+`lead_in` and handedness do not change this full-height root radius.
 
 **Arguments:** 
 
@@ -2940,6 +2998,10 @@ It is independent of the worm's start count, `lead_in`, and handedness.
 `diam_pitch`         | Normal diametral pitch, teeth per inch.
 `clearance`          | Radial clearance below the threads. Default: module/4
 `worm_diam`          | Alias of d. Specify only one diameter spelling.
+`pressure_angle`     | Normal pressure angle in degrees. Default: inherited from the parent gear if available, 20 otherwise.
+`backlash`           | Axial tooth thinning, as supplied to worm(). Default: 0
+`starts`             | Number of worm starts. Default: 1
+`worm_starts`        | Alias of starts. Specify only one start-count spelling.
 
 **Example 1:** An almost root-sized shaft through a cylindrical worm.
 
@@ -2966,7 +3028,7 @@ It is independent of the worm's start count, `lead_in`, and handedness.
 
 **Usage:** 
 
-- r = globoid_worm_root_radius([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [z=], [worm_starts=|starts=], [clearance=], [d=]);
+- r = globoid_worm_root_radius([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [z=], [worm_starts=|starts=], [clearance=], [d=], [worm_length=|l=|length=|h=|height=]);
 
 **Description:** 
 
@@ -2979,11 +3041,14 @@ as the worm. `d` and `starts` are aliases of `worm_diam` and `worm_starts`.
 Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you don't give a tooth
 size, it is inherited from the parent gear if available; otherwise, an error is displayed.
 
-Use the default `z=0` for a shaft that passes through the worm. For an
-end-only extension, evaluate at `z=worm_length/2-overlap`, the inner edge of
-the short overlap into the worm, and subtract a small radial margin. Do not
-extend that larger end shaft through the narrow throat. Choose `z` inside
-the intended working length; this helper does not take or select `worm_length`.
+Give `worm_length` (or `l`, `length`, `h`, or `height`) to query the radius
+at either end face. To query a different section, supply `z` explicitly;
+`z=0` gives the minimum radius for a through-shaft or bore. With neither
+a length nor `z`, the result is the minimum radius, as before.
+
+For an end-only shaft overlapping into the worm, use `z=worm_length/2-overlap`
+and subtract a small radial margin. Do not extend the larger end shaft through
+the narrow throat. When a length is supplied, `z` must be within that length.
 
 This is a geometric root radius, not a guaranteed maximum shaft size or a
 strength recommendation. Leave a margin for faceting and manufacturing.
@@ -3001,7 +3066,12 @@ strength recommendation. Leave a margin for faceting and manufacturing.
 `mod`                | Normal module; specify only one tooth-size measure.
 `circ_pitch`         | Normal circular pitch.
 `diam_pitch`         | Normal diametral pitch, teeth per inch.
-`z`                  | Local axial position measured from the worm's center. Default: 0
+`z`                  | Local axial position measured from the worm's center. Default: half the supplied worm_length, or 0 when no length is supplied.
+`worm_length`        | Working worm length; selects an end-face query when z is omitted. Optional if z is given or the minimum radius is wanted.
+`l`                  | Alias of worm_length. Specify only one length spelling.
+`length`             | Alias of worm_length. Specify only one length spelling.
+`h`                  | Alias of worm_length. Specify only one length spelling.
+`height`             | Alias of worm_length. Specify only one length spelling.
 `worm_starts`        | Number of starts on the worm. Default: 1
 `starts`             | Alias of worm_starts. Specify only one start-count spelling.
 `clearance`          | Radial clearance below the threads. Default: module/4
@@ -3014,7 +3084,7 @@ strength recommendation. Leave a margin for faceting and manufacturing.
     m=2; N=55; d=24; s=5; L=35; c=m/4;
     overlap=0.2; extension=20;
     shaft_r=globoid_worm_root_radius(mod=m,N,d,worm_starts=s,
-                                    clearance=c,z=L/2-overlap)-0.1;
+                                    clearance=c,worm_length=L,z=L/2-overlap)-0.1;
     union() {
         globoid_worm(mod=m,N,d,starts=s,worm_length=L,clearance=c,lead_in=6);
         for(side=[-1,1])
@@ -3036,7 +3106,7 @@ strength recommendation. Leave a margin for faceting and manufacturing.
 
 **Usage:** As a Function
 
-- value = worm_dist([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [worm_starts=], [profile_shift=], [pressure_angle=], [backlash=]);
+- value = worm_dist([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [worm_starts=|starts=], [profile_shift=], [pressure_angle=], [backlash=], [d=]);
 
 **Description:** 
 
@@ -3044,6 +3114,9 @@ Returns the center spacing between a cylindrical [`worm()`](#module-worm) and it
 [`worm_gear()`](#functionmodule-worm_gear). Use the same tooth size, `teeth`, `worm_diam`, `worm_starts`,
 `pressure_angle`, and `profile_shift` as the wheel. The default automatic
 profile shift must agree with the wheel's setting.
+
+`d` and `starts` are aliases of `worm_diam` and `worm_starts`; specify only
+one spelling of each. Named calls using the older spellings remain supported.
 
 Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you don't give a tooth
 size, it is inherited from the parent gear if available; otherwise, an error is displayed.
@@ -3061,6 +3134,8 @@ pair, use [`globoid_worm_dist()`](#function-globoid_worm_dist) instead.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `worm_starts`        | Number of worm starts. Default: 1
+`starts`             | Alias of worm_starts. Specify only one start-count spelling.
+`d`                  | Alias of worm_diam. Specify only one diameter spelling.
 `profile_shift`      | Wheel profile-shift coefficient. Default: "auto"
 `pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
 `mod`                | Normal module.
@@ -3080,7 +3155,7 @@ pair, use [`globoid_worm_dist()`](#function-globoid_worm_dist) instead.
 
 **Usage:** 
 
-- value = globoid_worm_dist([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [worm_starts=]);
+- value = globoid_worm_dist([mod=|circ_pitch=|diam_pitch=], teeth, worm_diam, [worm_starts=|starts=], [d=]);
 
 **Description:** 
 
@@ -3089,6 +3164,9 @@ Use the same tooth size, `teeth`, `worm_diam`, and `worm_starts` as the wheel.
 The spacing is independent of `worm_length` and `pressure_angle`. Backlash is
 set on the wheel, not by increasing this distance. For a cylindrical pair,
 use [`worm_dist()`](#function-worm_dist) instead.
+
+`d` and `starts` are aliases of `worm_diam` and `worm_starts`; specify only
+one spelling of each. Named calls using the older spellings remain supported.
 
 Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you don't give a tooth
 size, it is inherited from the parent gear if available; otherwise, an error is displayed.
@@ -3106,6 +3184,8 @@ size, it is inherited from the parent gear if available; otherwise, an error is 
 `circ_pitch`         | Normal circular pitch; specify only one tooth-size measure.
 `diam_pitch`         | Normal diametral pitch, teeth per inch.
 `worm_starts`        | Number of starts. Default: 1
+`starts`             | Alias of worm_starts. Specify only one start-count spelling.
+`d`                  | Alias of worm_diam. Specify only one diameter spelling.
 
 ---
 
