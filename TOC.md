@@ -1617,9 +1617,9 @@ Gears, racks, worms, and worm gears.
     - [`crown_gear()`](gears.scad#functionmodule-crown_gear) Func/Mod – Creates a crown gear that can mesh with a spur gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`bevel_gear()`](gears.scad#functionmodule-bevel_gear) Func/Mod – Creates a straight, zerol, or spiral bevel gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`worm()`](gears.scad#module-worm) Mod – Creates a cylindrical worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Generates an enveloping wheel for a cylindrical worm, with blunt tooth tips. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-    - [`globoid_worm()`](gears.scad#functionmodule-globoid_worm) Func/Mod – Creates an hourglass-shaped worm for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-    - [`globoid_worm_gear()`](gears.scad#functionmodule-globoid_worm_gear) Func/Mod – Creates an enveloping wheel for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Generates an enveloping worm gear for a cylindrical worm <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`globoid_worm()`](gears.scad#functionmodule-globoid_worm) Func/Mod – Creates an enveloping hourglass-shaped worm for a double-enveloping worm drive pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`globoid_worm_gear()`](gears.scad#functionmodule-globoid_worm_gear) Func/Mod – Creates an enveloping worm gear for a double-enveloping worm drive pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     
 - [Gear Assemblies](gears.scad#section-gear-assemblies)  
     - [`planetary_gears()`](gears.scad#function-planetary_gears) Func – Calculate teeth counts and angles for planetary gear assembly with specified ratio.
@@ -1632,10 +1632,6 @@ Gears, racks, worms, and worm gears.
     - [`outer_radius()`](gears.scad#function-outer_radius) Func – Returns the outer radius for a gear.
     - [`root_radius()`](gears.scad#function-root_radius) Func – Returns the radius of the roots of the teeth
     - [`bevel_pitch_angle()`](gears.scad#function-bevel_pitch_angle) Func – Returns the pitch cone angle for a bevel gear.
-    - [`worm_root_radius()`](gears.scad#function-worm_root_radius) Func – Returns the radius below a cylindrical worm's thread roots.
-    - [`globoid_worm_root_radius()`](gears.scad#function-globoid_worm_root_radius) Func – Returns the radius below a globoid worm's threads at an axial position.
-    - [`worm_dist()`](gears.scad#function-worm_dist) Func – Center spacing between a cylindrical worm and its worm gear.
-    - [`globoid_worm_dist()`](gears.scad#function-globoid_worm_dist) Func – Center spacing between a globoid worm and its worm gear.
     - [`gear_dist()`](gears.scad#function-gear_dist) Func – Returns the distance between two gear centers for spur gears or parallel axis helical gears.
     - [`gear_dist_skew()`](gears.scad#function-gear_dist_skew) Func – Returns the distance between two helical gear centers with skew axes.
     - [`gear_skew_angle()`](gears.scad#function-gear_skew_angle) Func – Returns corrected skew angle between two profile shifted helical gears.
@@ -1643,6 +1639,10 @@ Gears, racks, worms, and worm gears.
     - [`auto_profile_shift()`](gears.scad#function-auto_profile_shift) Func – Returns the recommended profile shift for a gear.
     - [`gear_shorten()`](gears.scad#function-gear_shorten) Func – Returns the tip shortening parameter for profile shifted parallel axis gears.
     - [`gear_shorten_skew()`](gears.scad#function-gear_shorten_skew) Func – Returns the tip shortening parameter for profile shifted skew axis helical gears.
+    - [`worm_dist()`](gears.scad#function-worm_dist) Func – Returns the center spacing between a cylindrical worm and its worm gear.
+    - [`globoid_worm_dist()`](gears.scad#function-globoid_worm_dist) Func – Returns the center spacing between a globoid worm and its worm gear.
+    - [`worm_root_radius()`](gears.scad#function-worm_root_radius) Func – Returns the root radius of a cylindrical worm.
+    - [`globoid_worm_root_radius()`](gears.scad#function-globoid_worm_root_radius) Func – Returns the root radius of a globoid worm at an axial position.
     
 
 ## 41. [hinges.scad](hinges.scad)
