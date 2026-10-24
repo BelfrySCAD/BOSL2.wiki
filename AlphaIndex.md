@@ -385,7 +385,7 @@ An index of Functions, Modules, and Constants by name.
 - [`get_slop()`](constants.scad#function-get_slop) Func – Returns the $slop value.
 - [`ghost()`](color.scad#module-ghost) Mod – Sets % modifier for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`ghost_this()`](color.scad#module-ghost_this) Mod – Apply % modifier to children at a single level. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`globoid_worm()`](gears.scad#functionmodule-globoid_worm) Func/Mod – Creates an hourglass worm for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+- [`globoid_worm()`](gears.scad#functionmodule-globoid_worm) Func/Mod – Creates an hourglass-shaped worm for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`globoid_worm_dist()`](gears.scad#function-globoid_worm_dist) Func – Center spacing between a globoid worm and its worm gear.
 - [`globoid_worm_gear()`](gears.scad#functionmodule-globoid_worm_gear) Func/Mod – Creates an enveloping wheel for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`globoid_worm_root_radius()`](gears.scad#function-globoid_worm_root_radius) Func – Returns the radius below a globoid worm's threads at an axial position.
@@ -1004,7 +1004,7 @@ An index of Functions, Modules, and Constants by name.
 - [`wedge()`](shapes3d.scad#functionmodule-wedge) Func/Mod – Creates a 3d triangular wedge. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`while()`](fnliterals.scad#function-while) Func – While a `cond` function returns true, iteratively calls a work function, returning the final result.
 - [`wire_bundle()`](wiring.scad#module-wire_bundle) Mod – Creates a wire bundle for a given number of wires. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`worm()`](gears.scad#module-worm) Mod – Creates a cylindrical worm for an enveloping worm wheel. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`worm()`](gears.scad#module-worm) Mod – Creates a cylindrical worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`worm_dist()`](gears.scad#function-worm_dist) Func – Center spacing between a cylindrical worm and its worm gear.
 - [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Generates an enveloping wheel for a cylindrical worm, with blunt tooth tips. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`worm_root_radius()`](gears.scad#function-worm_root_radius) Func – Returns the radius below a cylindrical worm's thread roots.

@@ -815,7 +815,7 @@ An index of topics, with related functions, modules, and constants.
 - [`diametral_pitch()`](gears.scad#function-diametral_pitch) Func – Returns tooth density expressed as "diametral pitch".
 - [`gear_dist()`](gears.scad#function-gear_dist) Func – Returns the distance between two gear centers for spur gears or parallel axis helical gears.
 - [`gear_dist_skew()`](gears.scad#function-gear_dist_skew) Func – Returns the distance between two helical gear centers with skew axes.
-- [`globoid_worm()`](gears.scad#functionmodule-globoid_worm) Func/Mod – Creates an hourglass worm for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+- [`globoid_worm()`](gears.scad#functionmodule-globoid_worm) Func/Mod – Creates an hourglass-shaped worm for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`globoid_worm_dist()`](gears.scad#function-globoid_worm_dist) Func – Center spacing between a globoid worm and its worm gear.
 - [`globoid_worm_gear()`](gears.scad#functionmodule-globoid_worm_gear) Func/Mod – Creates an enveloping wheel for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`globoid_worm_root_radius()`](gears.scad#function-globoid_worm_root_radius) Func – Returns the radius below a globoid worm's threads at an axial position.
@@ -829,7 +829,7 @@ An index of topics, with related functions, modules, and constants.
 - [`root_radius()`](gears.scad#function-root_radius) Func – Returns the radius of the roots of the teeth
 - [`spur_gear()`](gears.scad#functionmodule-spur_gear) Func/Mod – Creates a spur gear, helical gear, or internal ring gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`spur_gear2d()`](gears.scad#functionmodule-spur_gear2d) Func/Mod – Creates a 2D spur gear or internal ring gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-- [`worm()`](gears.scad#module-worm) Mod – Creates a cylindrical worm for an enveloping worm wheel. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`worm()`](gears.scad#module-worm) Mod – Creates a cylindrical worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`worm_dist()`](gears.scad#function-worm_dist) Func – Center spacing between a cylindrical worm and its worm gear.
 - [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Generates an enveloping wheel for a cylindrical worm, with blunt tooth tips. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`worm_root_radius()`](gears.scad#function-worm_root_radius) Func – Returns the radius below a cylindrical worm's thread roots.
@@ -1497,7 +1497,7 @@ An index of topics, with related functions, modules, and constants.
 - [`dovetail()`](joiners.scad#module-dovetail) Mod – Creates a possibly tapered dovetail shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`gear_dist()`](gears.scad#function-gear_dist) Func – Returns the distance between two gear centers for spur gears or parallel axis helical gears.
 - [`gear_dist_skew()`](gears.scad#function-gear_dist_skew) Func – Returns the distance between two helical gear centers with skew axes.
-- [`globoid_worm()`](gears.scad#functionmodule-globoid_worm) Func/Mod – Creates an hourglass worm for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+- [`globoid_worm()`](gears.scad#functionmodule-globoid_worm) Func/Mod – Creates an hourglass-shaped worm for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`globoid_worm_dist()`](gears.scad#function-globoid_worm_dist) Func – Center spacing between a globoid worm and its worm gear.
 - [`globoid_worm_gear()`](gears.scad#functionmodule-globoid_worm_gear) Func/Mod – Creates an enveloping wheel for a double-enveloping gear pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`globoid_worm_root_radius()`](gears.scad#function-globoid_worm_root_radius) Func – Returns the radius below a globoid worm's threads at an axial position.
@@ -1539,7 +1539,7 @@ An index of topics, with related functions, modules, and constants.
 - [`snap_socket()`](hinges.scad#module-snap_socket) Mod – Creates a snap-lock socket shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`spur_gear()`](gears.scad#functionmodule-spur_gear) Func/Mod – Creates a spur gear, helical gear, or internal ring gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`spur_gear2d()`](gears.scad#functionmodule-spur_gear2d) Func/Mod – Creates a 2D spur gear or internal ring gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-- [`worm()`](gears.scad#module-worm) Mod – Creates a cylindrical worm for an enveloping worm wheel. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`worm()`](gears.scad#module-worm) Mod – Creates a cylindrical worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`worm_dist()`](gears.scad#function-worm_dist) Func – Center spacing between a cylindrical worm and its worm gear.
 - [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Generates an enveloping wheel for a cylindrical worm, with blunt tooth tips. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`worm_root_radius()`](gears.scad#function-worm_root_radius) Func – Returns the radius below a cylindrical worm's thread roots.
