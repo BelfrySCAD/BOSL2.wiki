@@ -1860,7 +1860,7 @@ clearance at the bottom of the teeth valleys with a default of `mod/4`.  For ver
 valleys may rise and shrink the clearance below the requested value, or you may need
 to specify extra clearance to create a valid gear.
 
-The `$fn`/`$fa`/`$fs` parameters control the faceting of the gear with a minimum of 36 segments round to
+The `$fn`/`$fa`/`$fs` parameters control the faceting of the gear with a minimum of 36 segments, rounded to
 a multiple of `starts`.
 
 The worm has tapered thread ends by default, with `lead_in` equal to one nominal tooth depth: `2*module+clearance`.
@@ -1954,7 +1954,7 @@ You can set `lead_in` to zero to disable the taper, or choose a different length
 
 **Example 7:** Worm mated to a worm gear; note the matching parameters
 
-<img align="left" alt="worm() Example 7" src="images/gears/worm_7.png" width="320" height="240">
+<img align="left" alt="worm() Example 7" src="images/gears/worm_7.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -1962,7 +1962,8 @@ You can set `lead_in` to zero to disable the taper, or choose a different length
     include <BOSL2/gears.scad>
     $fn=64;
     sep = worm_dist(mod=2, worm_diam=30, teeth=25);
-    worm_gear(mod=2, teeth=25, worm_diam=30, worm_starts=3);
+    color("lightblue")
+      worm_gear(mod=2, teeth=25, worm_diam=30, worm_starts=3);
     back(sep)
       worm(mod=2, l=50, worm_diam=30, worm_starts=3, orient=RIGHT);
 
@@ -2099,7 +2100,7 @@ shaft hole.
 
 **Example 5:** Worm mated to a worm gear; note the matching parameters
 
-<img align="left" alt="worm\_gear() Example 5" src="images/gears/worm_gear_5.png" width="320" height="240">
+<img align="left" alt="worm\_gear() Example 5" src="images/gears/worm_gear_5.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -2107,7 +2108,8 @@ shaft hole.
     include <BOSL2/gears.scad>
     $fn=64;
     sep = worm_dist(mod=2, worm_diam=30, teeth=25);
-    worm_gear(mod=2, teeth=25, worm_diam=30, worm_starts=3);
+    color("lightblue")
+      worm_gear(mod=2, teeth=25, worm_diam=30, worm_starts=3);
     back(sep)
       worm(mod=2, l=50, worm_diam=30, worm_starts=3, orient=RIGHT);
 
@@ -2229,11 +2231,12 @@ The `lead_in` value sets the length of the taper, or you can set it to zero to g
 
 <img align="left" alt="globoid\_worm() Example 3" src="images/gears/globoid_worm_3.png" width="320" height="240">
 
-<br clear="all" />
-
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    globoid_worm(mod=2,teeth=55,d=24,worm_length=45,left_handed=true);
+    globoid_worm(mod=2,teeth=55,d=24,worm_length=45,
+                 left_handed=true);
+
+<br clear="all" /><br/>
 
 **Example 4:** Worm with no lead in.
 
@@ -2259,18 +2262,19 @@ The `lead_in` value sets the length of the taper, or you can set it to zero to g
 
 <img align="left" alt="globoid\_worm() Example 6" src="images/gears/globoid_worm_6.png" width="320" height="240">
 
-<br clear="all" />
-
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    rad = globoid_worm_root_radius(mod=2, d=30, teeth=44, length=50);
+    rad = globoid_worm_root_radius(mod=2, d=30,
+                                   teeth=44, length=50);
     globoid_worm(mod=2, d=30, l=50, teeth=44)
        attach(TOP,BOT)
          cyl(r=rad, h=25);
 
+<br clear="all" /><br/>
+
 **Example 7:** Mating to a globoid worm gear
 
-<img align="left" alt="globoid\_worm() Example 7" src="images/gears/globoid_worm_7.png" width="320" height="240">
+<img align="left" alt="globoid\_worm() Example 7" src="images/gears/globoid_worm_7.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -2281,7 +2285,8 @@ The `lead_in` value sets the length of the taper, or you can set it to zero to g
     teeth = 45;
     length = 40;
     sep = globoid_worm_dist(mod=mod, worm_diam=diam, teeth=teeth);
-    globoid_worm_gear(mod=2,teeth=teeth,worm_diam=diam,worm_length=length);
+    color("lightblue")
+      globoid_worm_gear(mod=2,teeth=teeth,worm_diam=diam,worm_length=length);
     back(sep)
       globoid_worm(mod=2,teeth=teeth,worm_diam=diam,worm_length=length,orient=RIGHT);
 
@@ -2313,18 +2318,6 @@ The `lead_in` value sets the length of the taper, or you can set it to zero to g
                  pressure_angle=[45,5]);
 
 <br clear="all" /><br/>
-
-**Example 10:** Reversing the angle pair exchanges the shallow and steep flanks.
-
-<img align="left" alt="globoid\_worm() Example 10" src="images/gears/globoid_worm_10.png" width="640" height="480">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    for(i=[0:1]) right(42*i)
-        globoid_worm(mod=2,24,35,mate_teeth=55,starts=5,
-                     pressure_angle=i==0?[45,5]:[5,45],rounding=.2);
 
 ---
 
@@ -2487,7 +2480,7 @@ to specify extra clearance to create a valid gear.
 
 **Example 6:** Mating to a globoid worm
 
-<img align="left" alt="globoid\_worm\_gear() Example 6" src="images/gears/globoid_worm_gear_6.png" width="320" height="240">
+<img align="left" alt="globoid\_worm\_gear() Example 6" src="images/gears/globoid_worm_gear_6.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -2498,7 +2491,8 @@ to specify extra clearance to create a valid gear.
     teeth = 45;
     length = 40;
     sep = globoid_worm_dist(mod=mod, worm_diam=diam, teeth=teeth);
-    globoid_worm_gear(mod=2,teeth=teeth,worm_diam=diam,worm_length=length);
+    color("lightblue")
+      globoid_worm_gear(mod=2,teeth=teeth,worm_diam=diam,worm_length=length);
     back(sep)
       globoid_worm(mod=2,teeth=teeth,worm_diam=diam,worm_length=length,orient=RIGHT);
 
