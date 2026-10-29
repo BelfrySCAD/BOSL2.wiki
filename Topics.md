@@ -165,6 +165,7 @@ An index of topics, with related functions, modules, and constants.
 - [`anchor_arrow()`](attachments.scad#module-anchor_arrow) Mod – Shows a 3d anchor orientation arrow. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`anchor_arrow2d()`](attachments.scad#module-anchor_arrow2d) Mod – Shows a 2d anchor orientation arrow. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`attach()`](attachments.scad#module-attach) Mod – Attaches children to a parent object at an anchor point and with anchor orientation. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`attach_gear()`](gears.scad#module-attach_gear) Mod – Positions a gear as a child of another gear with proper tooth mesh
 - [`attach_geom()`](attachments.scad#function-attach_geom) Func – Returns the internal geometry description of an attachable object.
 - [`attachable()`](attachments.scad#module-attachable) Mod – Manages the anchoring, spin, orientation, and attachments for an object.
 - [`change_anchors()`](attachments.scad#module-change_anchors) Mod – Changes the named anchors inherited from the parent
@@ -807,6 +808,7 @@ An index of topics, with related functions, modules, and constants.
 
 ### Gears
 
+- [`attach_gear()`](gears.scad#module-attach_gear) Mod – Positions a gear as a child of another gear with proper tooth mesh
 - [`auto_profile_shift()`](gears.scad#function-auto_profile_shift) Func – Returns the recommended profile shift for a gear.
 - [`bevel_gear()`](gears.scad#functionmodule-bevel_gear) Func/Mod – Creates a straight, zerol, or spiral bevel gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`bevel_pitch_angle()`](gears.scad#function-bevel_pitch_angle) Func – Returns the pitch cone angle for a bevel gear.

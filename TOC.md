@@ -1624,6 +1624,9 @@ Gears, racks, worms, and worm gears.
 - [Gear Assemblies](gears.scad#section-gear-assemblies)  
     - [`planetary_gears()`](gears.scad#function-planetary_gears) Func – Calculate teeth counts and angles for planetary gear assembly with specified ratio.
     
+- [Gear Attachment](gears.scad#section-gear-attachment)  
+    - [`attach_gear()`](gears.scad#module-attach_gear) Mod – Positions a gear as a child of another gear with proper tooth mesh
+    
 - [Computing Gear Dimensions](gears.scad#section-computing-gear-dimensions)  
     - [`circular_pitch()`](gears.scad#function-circular_pitch) Func – Returns tooth density expressed as "circular pitch".
     - [`diametral_pitch()`](gears.scad#function-diametral_pitch) Func – Returns tooth density expressed as "diametral pitch".

@@ -60,6 +60,7 @@ An index of Functions, Modules, and Constants by name.
 - [`associate_vertices()`](skin.scad#function-associate_vertices) Func – Create vertex association to control how [`skin()`](#functionmodule-skin) links vertices. <sup title="Can return a list of Paths.">[<abbr>PathList</abbr>]</sup>
 - [`atanh()`](math.scad#function-atanh) Func – Returns the hyperbolic arc-tangent of the given value.
 - [`attach()`](attachments.scad#module-attach) Mod – Attaches children to a parent object at an anchor point and with anchor orientation. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
+- [`attach_gear()`](gears.scad#module-attach_gear) Mod – Positions a gear as a child of another gear with proper tooth mesh
 - [`attach_geom()`](attachments.scad#function-attach_geom) Func – Returns the internal geometry description of an attachable object.
 - [`attach_part()`](attachments.scad#module-attach_part) Mod – Select a named attachable part for subsequent attachment operations
 - [`attach_prism()`](rounding.scad#module-attach_prism) Mod – Attach a filleted prism with optional rounded end <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>

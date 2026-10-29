@@ -42,7 +42,10 @@ To use, add the following lines to the beginning of your file:
 5. [Section: Gear Assemblies](#section-gear-assemblies)
     - [`planetary_gears()`](#function-planetary_gears) – Calculate teeth counts and angles for planetary gear assembly with specified ratio.
 
-6. [Section: Computing Gear Dimensions](#section-computing-gear-dimensions)
+6. [Section: Gear Attachment](#section-gear-attachment)
+    - [`attach_gear()`](#module-attach_gear) – Positions a gear as a child of another gear with proper tooth mesh
+
+7. [Section: Computing Gear Dimensions](#section-computing-gear-dimensions)
     - [`circular_pitch()`](#function-circular_pitch) – Returns tooth density expressed as "circular pitch".
     - [`diametral_pitch()`](#function-diametral_pitch) – Returns tooth density expressed as "diametral pitch".
     - [`module_value()`](#function-module_value) – Returns tooth density expressed as "module"
@@ -569,7 +572,7 @@ be better to place the backlash entirely on the larger gear to avoid weakening t
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [rack()](#functionmodule-rack), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear)
+**See Also:** [rack()](#functionmodule-rack), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** As a Function
 
@@ -624,6 +627,12 @@ computed using [`gear_dist_skew()`](#function-gear_dist_skew).
 To create space for gears to mesh in practice you will need to set a positive value for backlash, or
 use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 
+You can position gears directly using [`gear_dist()`](#function-gear_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
+When using [`attach_gear()`](#module-attach_gear) only TOP, BOTTOM and CENTER anchors are permitted and they
+control the alignment of the gear to its parent, aligning to the same anchor on the parent.
+So for example, a TOP anchor will line up the two top faces of the parent and child.
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
@@ -636,27 +645,37 @@ use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 `mod`                | The module of the gear (pitch diameter / teeth)
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `circ_pitch`         | Normal circular pitch.
-`helical`            | Teeth spiral around the gear at this angle, positive for left handed, negative for right handed. Inherits when omitted or undef; fallback: 0.
-`herringbone`        | If true, and helical is set, creates a herringbone gear.  Default: False
-`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
+`helical`            | Teeth spiral around the gear at this angle, positive for left handed, negative for right handed. Inherits to mate with parent when omitted.  Default: 0
+`herringbone`        | If true, and helical is set, creates a herringbone gear.  Default: inherited from the parent gear if available, false otherwise.
+`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted. Default: 20.
 `profile_shift`      | Profile shift factor x.  Default: "auto"
 `shorten`            | Shorten gear tips by the module times this value.  Needed for large profile shifted gears.  Default: 0
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
 `shaft_diam`         | Diameter of the central hole. Default: 0 (no hole).
 `hide`               | Number of teeth to omit for a partial gear. Default: 0.
-`gear_spin`          | Rotate the tooth geometry about the gear center before anchoring; attached children are not rotated.  Default: 0
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
 `clearance`          | Clearance gap at the bottom of the inter-tooth valleys.  Default: mod/4
 `slices`             | Number of axial extrusion intervals. Calculated from twist and curve resolution when omitted or undef.
 `internal`           | If true, create an internal-tooth mask. Default: false.
 `$gear_steps`        | Number of points to sample gear profile.  Default: 16
 `atype`              | Set to "root", "tip" or "pitch" to determine anchoring circle.  Default: "pitch"
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | For a child of [`attach_gear()`](#module-attach_gear) specify TOP, BOT or CENTER to align gear to parent.  Otherwise translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 `interior`           | Deprecated alias for internal.
 
 **Side Effects:** 
 
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 - If internal is true then the default tag is "remove"
 
 **Anchor Types:** 
@@ -854,7 +873,7 @@ tip | anchor on the tip circle
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [rack()](#functionmodule-rack), [spur\_gear()](#functionmodule-spur_gear), [bevel\_gear()](#functionmodule-bevel_gear)
+**See Also:** [rack()](#functionmodule-rack), [spur\_gear()](#functionmodule-spur_gear), [bevel\_gear()](#functionmodule-bevel_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** As a Function
 
@@ -894,6 +913,9 @@ which you can compute using [`gear_shorten()`](#function-gear_shorten).
 To create space for gears to mesh in practice you will need to set a positive value for backlash, or
 use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 
+You can position gears directly using [`gear_dist()`](#function-gear_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
@@ -905,24 +927,34 @@ use the `backlash` argument to [`gear_dist()`](#function-gear_dist).
 `mod`                | The module of the gear (pitch diameter / teeth)
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `circ_pitch`         | Normal circular pitch.
-`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
+`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted. Default: 20.
 `profile_shift`      | Profile shift factor x.  Default: "auto"
 `shorten`            | Shorten gear tips by the module times this value.  Needed for large profile shifted gears.  Default: 0
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
-`helical`            | Adjust teeth form (stretch out the teeth) to give the cross section of a gear with this helical angle. Inherits when omitted or undef; fallback: 0.
+`helical`            | Cross-section of teeth spiraling at this angle, positive for left handed, negative for right handed. Inherits to mate with parent when omitted.  Default: 0
 `hide`               | Number of teeth to omit for a partial gear. Default: 0.
-`gear_spin`          | Rotate the tooth geometry about the gear center before anchoring; attached children are not rotated.  Default: 0
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
 `clearance`          | Gap between top of a tooth on one gear and bottom of valley on a meshing gear.  Default: mod/4
 `internal`           | If true, create an internal-tooth mask. Default: false.
 `$gear_steps`        | Number of points to sample gear profile.  Default: 16
 `shaft_diam`         | Diameter of the central hole. Default: 0 (no hole).
 `atype`              | Set to "root", "tip" or "pitch" to determine anchoring circle.  Default: "pitch"
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | For a child of [`attach_gear()`](#module-attach_gear) must be CENTER.  Otherwise translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `interior`           | Deprecated alias for internal.
 
 **Side Effects:** 
 
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 - If internal is true then the default tag is "remove"
 
 **Anchor Types:** 
@@ -1061,7 +1093,7 @@ tip | anchor on the tip circle
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [rack()](#functionmodule-rack), [ring\_gear2d()](#module-ring_gear2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear)
+**See Also:** [rack()](#functionmodule-rack), [ring\_gear2d()](#module-ring_gear2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** As a Module
 
@@ -1080,6 +1112,12 @@ The ring gear's `profile_shift` defaults to zero, even when the mating spur gear
 You may need to use [`auto_profile_shift()`](#function-auto_profile_shift) to find the the profile shift of a mating spur gear if it has a small number of teeth
 and you use the default "auto" profile shift.  The gear spacing is given by [`gear_dist()`](#function-gear_dist).
 
+You can position gears directly using [`gear_dist()`](#function-gear_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
+When using [`attach_gear()`](#module-attach_gear) only TOP, BOTTOM and CENTER anchors are permitted and they
+control the alignment of the gear to its parent, aligning to the same anchor on the parent.
+So for example, a TOP anchor will line up the two top faces of the parent and child.
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
@@ -1096,19 +1134,32 @@ and you use the default "auto" profile shift.  The gear spacing is given by [`ge
 `od`                 | outer diameter of the ring
 `or`                 | outer radius of the ring
 `width`              | width of the ring, measuring from tips of teeth to outside of ring.
-`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
-`helical`            | The angle of the rack teeth away from perpendicular to the gear axis of rotation.  Stretches out the tooth shapes.  Used to match helical spur gear pinions. Inherits when omitted or undef; fallback: 0.
-`herringbone`        | Make a herringbone gear when true and helical is nonzero. Default: false.
+`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted. Default: 20.
+`helical`            | Teeth spiral around the gear at this angle, positive for left handed, negative for right handed. Inherits to mate with parent when omitted.  Default: 0
+`herringbone`        | Make a herringbone gear when true and helical is nonzero. Default: inherited from the parent gear if available, false otherwise.
 `profile_shift`      | Profile shift factor x for tooth profile.  Must be at least as big as profile shift of the mating gear.  Default: 0
 `clearance`          | Tooth-root clearance. Default: module/4.
 `backlash`           | Tooth-thinning backlash at the pitch circle. Default: 0.
 `$gear_steps`        | Number of points to sample gear profile.  Default: 16
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | For a child of [`attach_gear()`](#module-attach_gear) specify TOP, BOT or CENTER to align gear to parent.  Otherwise translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 `atype`              | Anchoring radius: "pitch" or "outside". Default: "pitch"
-`gear_spin`          | Rotate tooth geometry about the gear center before anchoring; does not rotate attached children. Default: 0
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
 `slices`             | Axial slices used by the extrusion; calculated from twist when omitted or undef.
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 
 **Example 1:** 
 
@@ -1178,7 +1229,7 @@ and you use the default "auto" profile shift.  The gear spacing is given by [`ge
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [rack()](#functionmodule-rack), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear)
+**See Also:** [rack()](#functionmodule-rack), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** As a Module
 
@@ -1197,6 +1248,9 @@ The ring gear's `profile_shift` defaults to zero, even when the mating spur gear
 You may need to use [`auto_profile_shift()`](#function-auto_profile_shift) to find the the profile shift of a mating spur gear if it has a small number of teeth
 and you use the default "auto" profile shift.  The gear spacing is given by [`gear_dist()`](#function-gear_dist).
 
+You can position gears directly using [`gear_dist()`](#function-gear_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
@@ -1212,17 +1266,30 @@ and you use the default "auto" profile shift.  The gear spacing is given by [`ge
 `od`                 | outer diameter of the ring
 `or`                 | outer radius of the ring
 `width`              | width of the ring, measuring from tips of teeth to outside of ring.
-`helical`            | The angle of the rack teeth away from perpendicular to the gear axis of rotation.  Stretches out the tooth shapes.  Used to match helical spur gear pinions. Inherits when omitted or undef; fallback: 0.
-`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
+`helical`            | Cross-section of teeth spiraling at this angle, positive for left handed, negative for right handed. Inherits to mate with parent when omitted.  Default: 0
+`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted. Default: 20.
 `profile_shift`      | Profile shift factor x for tooth profile.  Must be at least as big as profile shift of the mating gear.  Default: 0
 `clearance`          | Tooth-root clearance. Default: module/4.
 `backlash`           | Tooth-thinning backlash at the pitch circle. Default: 0.
 `$gear_steps`        | Number of points to sample gear profile.  Default: 16
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | For a child of [`attach_gear()`](#module-attach_gear) must be CENTER.  Otherwise translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `atype`              | Anchoring radius: "pitch" or "outside". Default: "pitch"
-`gear_spin`          | Rotate tooth geometry about the gear center before anchoring; does not rotate attached children. Default: 0
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
 `shorten`            | Shorten tips by this factor times the module. Default: 0
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 
 **Anchor Types:** 
 
@@ -1270,7 +1337,7 @@ outside | outside edge of the gear
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear)
+**See Also:** [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** As a Module
 
@@ -1302,6 +1369,14 @@ its teeth pointed UP, so to mesh with gears in the XY plane, use `orient=BACK` o
 The pitch line of the rack is aligned with the x axis, the TOP anchors are at the tips of the teeth and the BOTTOM anchors at
 the bottom of the backing.  Note that for helical racks the corner anchors still point at 45° angles.
 
+You can position gears directly using [`gear_dist()`](#function-gear_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
+When using [`attach_gear()`](#module-attach_gear) only the FWD, BACK and CENTER anchors align the rack
+with the TOP, BOTTOM and CENTER of the parent respectively.  For consistency with other
+gears you can also use TOP and BOTTOM instead of FWD and BACK.
+You can also add LEFT or RIGHT components to your anchor to select which end of the RACK
+aligns with the parent gear.
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
@@ -1317,16 +1392,32 @@ the bottom of the backing.  Note that for helical racks the corner anchors still
 `pitch`              / `circ_pitch`         | Tooth pitch perpendicular to the tooth lines.
 `bottom`             | Distance from rack's pitch line (the x-axis) to the bottom of the rack.  (Alternative to backing or width)
 `width`              | Distance from base of rack to tips of teeth (alternative to bottom and backing).
-`helical`            | The angle of the rack teeth away from perpendicular to the rack length.  Used to match helical spur gear pinions. Inherits when omitted or undef; fallback: 0.
-`herringbone`        | Make a herringbone rack when true and helical is nonzero. Default: false.
+`helical`            | Angle of the rack teeth away from perpendicular to its length. Inherits to mate with parent when omitted.  Default: 0
+`herringbone`        | Make a herringbone rack when true and helical is nonzero. Default: inherited from the parent gear if available, false otherwise.
 `profile_shift`      | Profile shift factor x.  Default: 0
-`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
+`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted. Default: 20.
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
 `clearance`          | Clearance gap at the bottom of the inter-tooth valleys.  Default: module/4
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | As a child of [`attach_gear()`](#module-attach_gear) specifies face and end alignment of the rack to the parent.  Otherweise translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
 `gear_travel`        | Translate the rack along its length without moving its anchors or children. Default: 0
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
+- `$parent_gear_travel` is set to mechanical rack displacement in model units, excluding tooth-only offsets. Zero for rotary gears.
+- `$parent_gear_travel_phase` is set to rack displacement from its initial placement, including local `gear_travel`, in model units. Zero for rotary gears.
+- `$parent_gear_travel_ratio` is set to signed linear gain: model units/input degree for rotational input, or output model units/input model unit for travel input.
 
 **Named Anchors:** 
 
@@ -1428,7 +1519,7 @@ Anchor Name | Position
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [rack()](#functionmodule-rack), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear)
+**See Also:** [rack()](#functionmodule-rack), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_gear()](#functionmodule-bevel_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** As a Function
 
@@ -1457,6 +1548,11 @@ bottom point of the rack, which is the distance from the pitch line to the botto
 The rack appears with its pitch line on top of the x axis.  The BACK anchor refers to the tips of the teeth and the FRONT
 anchor refers to the front of the backing.  You can use named anchors to access the roots of the teeth.
 
+You can position gears directly using [`gear_dist()`](#function-gear_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
+When using [`attach_gear()`](#module-attach_gear) the only anchors permitted are LEFT, CENTER and RIGHT, which
+control which end of the rack aligns to the parent gear.
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
@@ -1471,15 +1567,31 @@ anchor refers to the front of the backing.  You can use named anchors to access 
 `pitch`              / `circ_pitch`         | Tooth pitch perpendicular to the tooth lines.
 `bottom`             | Distance from rack's pitch line (the x-axis) to the bottom of the rack.  (Alternative to backing or width)
 `width`              | Distance from base of rack to tips of teeth (alternative to bottom and backing).
-`helical`            | The angle of the rack teeth away from perpendicular to the rack length.  Stretches out the tooth shapes.  Used to match helical spur gear pinions. Inherits when omitted or undef; fallback: 0.
-`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
+`helical`            | Angle of the rack teeth away from perpendicular to its length. Inherits to mate with parent when omitted.  Default: 0
+`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted. Default: 20.
 `profile_shift`      | Profile shift factor x for tooth shape.  Default: 0
 `backlash`           | Tooth-thinning backlash along the rack pitch line. Default: 0.
 `clearance`          | Tooth-root clearance. Default: module/4.
 `gear_travel`        | The distance the rack should be moved by linearly.  Default: 0
 `rounding`           | If true, rack tips and valleys are slightly rounded.  Default: true
-`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`anchor`             | As a child of [`attach_gear()`](#module-attach_gear) used LEFT, RIGHT or CENTER to specify end alignment.  Otherwise translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
+- `$parent_gear_travel` is set to mechanical rack displacement in model units, excluding tooth-only offsets. Zero for rotary gears.
+- `$parent_gear_travel_phase` is set to rack displacement from its initial placement, including local `gear_travel`, in model units. Zero for rotary gears.
+- `$parent_gear_travel_ratio` is set to signed linear gain: model units/input degree for rotational input, or output model units/input model unit for travel input.
 
 **Named Anchors:** 
 
@@ -1518,7 +1630,7 @@ Anchor Name | Position
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [rack()](#functionmodule-rack), [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_pitch\_angle()](#function-bevel_pitch_angle), [bevel\_gear()](#functionmodule-bevel_gear)
+**See Also:** [rack()](#functionmodule-rack), [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_pitch\_angle()](#function-bevel_pitch_angle), [bevel\_gear()](#functionmodule-bevel_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** As a Function
 
@@ -1542,13 +1654,18 @@ centered on the positive Y axis.  The crown gear will have the pitch circle of t
 The inner radius of the crown teeth can be calculated with the `pitch_radius()` function, and the outer
 radius of the teeth is `face_width=` more than that.
 
+You can position gears directly using [`gear_dist()`](#function-gear_dist) (treating the crown as a rack), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
+
+Automatic crown attachment supports straight external spur mates, not helical teeth.
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `teeth`              | Total number of teeth around the entire perimeter. Required.
 `backing`            | Distance from the bottom to the tooth roots; alternative to bottom or thickness. If none is given, the backing equals the full tooth height.
-`face_width`         | Width of the toothed surface, from inside radius to outside.  Default: 10
+`face_width`         | Width of the toothed surface, from inside radius to outside. Default: inherited from thickness of spur parent if available, 10 otherwise.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -1557,7 +1674,7 @@ radius of the teeth is `face_width=` more than that.
 `circ_pitch`         | Normal circular pitch.
 `bottom`             | Distance from crown's pitch plane (Z=0) to the bottom of the crown gear.  (Alternative to backing or thickness)
 `thickness`          | Distance from base of crown gear to tips of teeth (alternative to bottom and backing).
-`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
+`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted. Default: 20.
 `clearance`          | Clearance gap at the bottom of the inter-tooth valleys.  Default: module/4
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
 `profile_shift`      | Profile shift factor x. Default: 0
@@ -1565,7 +1682,20 @@ radius of the teeth is `face_width=` more than that.
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
-`gear_spin`          | Rotate tooth geometry about the gear center before anchoring; does not rotate children. Default: 0
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 
 **Example 1:** 
 
@@ -1605,7 +1735,7 @@ radius of the teeth is `face_width=` more than that.
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [rack()](#functionmodule-rack), [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_pitch\_angle()](#function-bevel_pitch_angle)
+**See Also:** [rack()](#functionmodule-rack), [rack2d()](#functionmodule-rack2d), [spur\_gear()](#functionmodule-spur_gear), [spur\_gear2d()](#functionmodule-spur_gear2d), [bevel\_pitch\_angle()](#function-bevel_pitch_angle), [attach\_gear()](#module-attach_gear)
 
 **Usage:** As a Function
 
@@ -1648,13 +1778,18 @@ You can change this using the `backing`, `thickness` or `bottom` parameters.  Th
 a conical shape, extended the sloped edges of the teeth.  You can set `cone_backing=false` if your application
 requires cylindrical backing.
 
+You can position bevel gears directly by aligning their pitch-cone apexes, but it may be easier
+to use [`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
+A bevel gear child inherits a mating design: teeth and mate_teeth are exchanged, handedness
+is flipped, and shaft angle, face width, spiral, and cutter settings are shared.
+
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`teeth`              | Number of teeth on the gear
-`mate_teeth`         | Number of teeth on the gear that will mate to this gear
-`shaft_angle`        / `drive_angle`        | Angle between the shafts of the two gears.  Default: 90
+`teeth`              | Number of teeth on this gear. When omitted, inherits mate_teeth from a bevel parent.
+`mate_teeth`         | Design tooth count of the matching gear. When omitted, inherits teeth from a bevel parent.
+`shaft_angle`        / `drive_angle`        | Angle between the shafts of the two gears. Default: inherited from a bevel parent if available, 90 otherwise.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -1665,20 +1800,33 @@ requires cylindrical backing.
 `bottom`             | Distance from bevel gear's pitch base to the bottom of the bevel gear.  (Alternative to backing or thickness)
 `thickness`          | Thickness of bevel gear at the center, where there are no teeth.  (Alternative to backing or bottom).
 `cone_backing`       | If true backing extends conical shape of the gear; otherwise backing is an attached cylinder.  Default: true
-`face_width`         | Width of teeth. Inherits parent gear thickness when omitted or undef; fallback: the smaller of one third the cone distance and 10*module.
+`face_width`         | Width of teeth along the cone. Inherits face_width from a bevel parent, otherwise parent thickness when available. Default: the smaller of one third the cone distance and 10*module.
 `shaft_diam`         | Diameter of the hole in the center, or zero for no hole.  (Module only.)  Default: 0
-`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
+`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted. Default: 20.
 `clearance`          | Clearance gap at the bottom of the inter-tooth valleys.  Default: module/4
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
-`spiral`             | The base angle for spiral teeth.  If zero the teeth will be zerol or straight.  Default: 35
-`cutter_radius`      | Radius of the spiral arc. Zero selects the straight-tooth approximation. Default: 2*face_width/cos(spiral).
-`right_handed`       | Select right-hand teeth when true. Inverse alias of left_handed; specify only one. With neither specified, the default is left-handed.
+`spiral`             | The base angle for spiral teeth. If zero the teeth will be zerol or straight. Default: inherited from a bevel parent if available, 35 otherwise.
+`cutter_radius`      | Radius of the spiral arc. Zero selects the straight-tooth approximation. Default: inherited from a bevel parent if available, 2*face_width/cos(spiral) otherwise.
+`right_handed`       | Select right-hand teeth when true, or left handed when false.  Default: reverse the parent's handedness, or left-handed if no parent bevel gear exists.
+`left_handed`        | Select left-hand teeth when true and right-hand teeth when false. Default: reverse the parent's handedness, or left-handed if no parent bevel gear exists.
 `slices`             | Number of vertical layers to divide gear into.  Useful for refining gears with `spiral`.  Default: 5
-`gear_spin`          | Rotate the tooth geometry about the gear center before anchoring; attached children are not rotated.  Default: 0
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: "pitchbase"
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
-`left_handed`        | Select left-hand teeth when true and right-hand teeth when false. Inverse alias of right_handed; specify only one. With neither specified, the historical left-handed default is retained.
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 
 **Named Anchors:** 
 
@@ -1833,7 +1981,7 @@ Anchor Name | Position
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [worm\_gear()](#functionmodule-worm_gear), [worm\_dist()](#function-worm_dist), [worm\_root\_radius()](#function-worm_root_radius), [globoid\_worm()](#functionmodule-globoid_worm), [globoid\_worm\_gear()](#functionmodule-globoid_worm_gear)
+**See Also:** [worm\_gear()](#functionmodule-worm_gear), [worm\_dist()](#function-worm_dist), [worm\_root\_radius()](#function-worm_root_radius), [globoid\_worm()](#functionmodule-globoid_worm), [globoid\_worm\_gear()](#functionmodule-globoid_worm_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** 
 
@@ -1855,16 +2003,20 @@ of the gear.  You can calculate this using [`worm_root_radius()`](#function-worm
 
 To create space for gears to mesh in practice you will need to set a positive value for backlash, or
 use the `backlash` argument to [`worm_dist()`](#function-worm_dist) (but not both).  Low `$fn` values can create
-more interference with small or zero backlash.  The `clearance=` parameter specifies
-clearance at the bottom of the teeth valleys with a default of `mod/4`.  For very large pressure angles the
-valleys may rise and shrink the clearance below the requested value, or you may need
-to specify extra clearance to create a valid gear.
+more interference with small or zero backlash.
+`clearance` requests extra root depth below the mating wheel's tooth tips.
+At high pressure angles, adjacent thread flanks can meet before the requested depth,
+leaving a shallower valley. Increasing clearance cannot deepen that valley once the flanks
+meet; reduce the pressure angle or revise the tooth proportions instead.
 
 The `$fn`/`$fa`/`$fs` parameters control the faceting of the gear with a minimum of 36 segments, rounded to
 a multiple of `starts`.
 
 The worm has tapered thread ends by default, with `lead_in` equal to one nominal tooth depth: `2*module+clearance`.
 You can set `lead_in` to zero to disable the taper, or choose a different length of lead in.
+
+You can position gears directly using [`worm_dist()`](#function-worm_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
 
 **Arguments:** 
 
@@ -1878,16 +2030,29 @@ You can set `lead_in` to zero to disable the taper, or choose a different length
 `mod`                | The module of the gear (pitch diameter / teeth)
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `circ_pitch`         | Normal circular pitch.
-`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted or undef; fallback: 20.
+`pressure_angle`     | Normal pressure angle in degrees. Inherits from the parent when omitted. Default: 20.
 `starts`             / `worm_starts`        | Number of lead starts.  Default: 1
 `left_handed`        | If true, spiral in the left handed direction. Default: false (right-handed).
 `backlash`           | Gap between two meshing teeth.  Default: 0
-`clearance`          | Clearance gap at the bottom of the tooth valleys.  Default: module/4
+`clearance`          | Nominal extra thread-root depth; can be reduced by converging flanks at high pressure angles. Inherits from a cylindrical worm-family parent when omitted. Default: module/4
 `lead_in`            | Length of the thread taper at the ends, or zero for flat-cut ends.  Default: 2*module+clearance (tooth depth)
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
-`gear_spin`          | Rotate the worm this many degrees around its axis; does not rotate children.  Default: 0
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 
 **Example 1:** 
 
@@ -1975,15 +2140,15 @@ You can set `lead_in` to zero to disable the taper, or choose a different length
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [worm()](#module-worm), [worm\_dist()](#function-worm_dist), [worm\_root\_radius()](#function-worm_root_radius), [globoid\_worm()](#functionmodule-globoid_worm), [globoid\_worm\_gear()](#functionmodule-globoid_worm_gear)
+**See Also:** [worm()](#module-worm), [worm\_dist()](#function-worm_dist), [worm\_root\_radius()](#function-worm_root_radius), [globoid\_worm()](#functionmodule-globoid_worm), [globoid\_worm\_gear()](#functionmodule-globoid_worm_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** As a Function
 
-- vnf = worm_gear([mod=|circ_pitch=|diam_pitch=], teeth, [thickness], worm_diam=, [worm_starts=], [crowning=], [left_handed=], [pressure_angle=], [backlash=], [clearance=], [profile_shift=], [slices=], [gear_spin=], [min_tip=], [chamfer=], [anchor=], [spin=], [orient=]);
+- vnf = worm_gear([mod=|circ_pitch=|diam_pitch=], teeth, [thickness], worm_diam=, [worm_starts=], [crowning=], [left_handed=], [pressure_angle=], [backlash=], [clearance=], [profile_shift=], [slices=], [search_steps=], [gear_spin=], [min_tip=], [chamfer=], [anchor=], [spin=], [orient=]);
 
 **Usage:** As a Module
 
-- worm_gear([mod=|circ_pitch=|diam_pitch=], teeth, [thickness], worm_diam=, [worm_starts=], [crowning=], [left_handed=], [pressure_angle=], [backlash=], [clearance=], [profile_shift=], [slices=], [shaft_diam=], [gear_spin=], [min_tip=], [chamfer=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
+- worm_gear([mod=|circ_pitch=|diam_pitch=], teeth, [thickness], worm_diam=, [worm_starts=], [crowning=], [left_handed=], [pressure_angle=], [backlash=], [clearance=], [profile_shift=], [slices=], [search_steps=], [shaft_diam=], [gear_spin=], [min_tip=], [chamfer=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2016,26 +2181,31 @@ The `chamfer=` parameter trims the outer rims with a simple bevel, with
 the specified amount of setback along the gear face and the outside.
 
 To create space for gears to mesh in practice you will need to set a positive value for backlash, or
-use the `backlash=` argument to [`gear_dist()`](#function-gear_dist) (but not both).  The `clearance` parameter specifies
-clearance at the bottom of the teeth valleys with a default of `mod/4`.  For very large pressure angles the
-valleys may rise and shrink the clearance below the requested value, or you may need
-to specify extra clearance to create a valid gear.
+use the `backlash=` argument to [`worm_dist()`](#function-worm_dist) (but not both).
+The `clearance` parameter requests extra wheel-root depth below the worm's tooth tips, independently of
+the root depth on the worm itself.
+At high pressure angles the achievable root depth can be limited by converging tooth-space
+flanks. Increasing clearance then need not deepen the roots. The remaining allowance can
+vary across the wheel, especially with backlash or crowning; it is not a uniform minimum gap.
 
-The mesh sampling of the worm gear is governed by `slices` (axial samples) and `$gear_steps` (radial sampling);
-`$worm_gear_search_steps` and `$worm_gear_search_iters` refine
-the numerical envelope calculation.  The usual `$fn`, `$fa`, and `$fs` parameters affect only the cylidrical
-shaft hole.
+The mesh sampling of the worm gear is governed by `slices` (axial samples) and `$gear_steps` (radial sampling).
+During the calculation the generating motion is divided into `search_steps` intervals to check for limits.
+Increasing it may find limits that were missed by a smaller value.  To improve visible faceting increase `slices` and
+`$gear_steps` first and only if a contact defect persists, try doubling `search_steps`.
+
+You can position gears directly using [`worm_dist()`](#function-worm_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `teeth`              | Number of wheel teeth; integer greater than 7.
-`worm_diam`          | Mated worm pitch diameter.
-`thickness`          | Full axial wheel thickness. Default: worm_diam/2.
+`thickness`          | Full axial wheel thickness. Default: inherited physical face width if available, worm_diam/2 otherwise. Worm length and 2D thickness are not inherited as face width.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`worm_diam`          | Mated worm pitch diameter. Inherited from a parent worm when available.
 `mod`                | Normal module.
 `diam_pitch`         | Normal diametral pitch, teeth per inch.
 `circ_pitch`         | Normal circular pitch.
@@ -2045,15 +2215,29 @@ shaft hole.
 `left_handed`        | If true, select the left-handed form. Default: false (right-handed).
 `crowning`           | Extra relief per flank, measured as wheel pitch-circle arc length; quadratic from zero at the middle to this value at each axial face. Default: 0.1
 `backlash`           | Tooth thinning measured along the wheel pitch circle; the generating distance is unchanged. Default: 0
-`clearance`          | Extra clearance below the mating worm tooth tips. Default: module/4
+`clearance`          | Nominal extra wheel-root depth below the worm tips; can be limited at high pressure angles. Inherits from a cylindrical worm-family parent when omitted. Default: module/4
 `slices`             | Number of slices used to construct the gear, rounded up to an even number. Default: 10
 `shaft_diam`         | Axial shaft hole; module only. Default: 0
-`gear_spin`          | Rotate the gear this many degrees around its axis; does not rotate children.  Default: 0
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
 `min_tip`            | Minimum width across a tooth tip in model length units; must be positive. Default: 0.4*module
 `chamfer`            | Amount to trim outer rims of the teeth. Default: 0
+`search_steps`       | Sampling intervals for locating generating-envelope limits, integer at least 8.  Increase only when checking numerical convergence. Default: 24
 `anchor`             | Attachment anchor. Default: CENTER
 `spin`               | Rotation after anchoring. Default: 0
 `orient`             | Direction of the wheel axis. Default: UP
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 
 **Example 1:** 
 
@@ -2121,15 +2305,15 @@ shaft hole.
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [globoid\_worm\_gear()](#functionmodule-globoid_worm_gear), [globoid\_worm\_dist()](#function-globoid_worm_dist), [globoid\_worm\_root\_radius()](#function-globoid_worm_root_radius), [worm()](#module-worm), [worm\_gear()](#functionmodule-worm_gear)
+**See Also:** [globoid\_worm\_gear()](#functionmodule-globoid_worm_gear), [globoid\_worm\_dist()](#function-globoid_worm_dist), [globoid\_worm\_root\_radius()](#function-globoid_worm_root_radius), [worm()](#module-worm), [worm\_gear()](#functionmodule-worm_gear), [attach\_gear()](#module-attach_gear)
 
 **Usage:** Function
 
-- vnf = globoid_worm([mod=|circ_pitch=|diam_pitch=], d|worm_diam=, l|length=|h=|height=|worm_length=, teeth=|mate_teeth=, [starts=|worm_starts=], [pressure_angle=], [clearance=], [mesh_tol=], [rounding=], [min_tip=], [left_handed=], [gear_spin=], [anchor=], [spin=], [orient=], [lead_in=]);
+- vnf = globoid_worm([mod=|circ_pitch=|diam_pitch=], d|worm_diam=, l|length=|h=|height=|worm_length=, teeth=|mate_teeth=, [starts=|worm_starts=], [pressure_angle=], [clearance=], [mesh_tol=], [rounding=], [left_handed=], [gear_spin=], [anchor=], [spin=], [orient=], [lead_in=]);
 
 **Usage:** Module
 
-- globoid_worm([mod=|circ_pitch=|diam_pitch=], d|worm_diam=, l|length=|h=|height=|worm_length=, teeth=|mate_teeth=, [starts=|worm_starts=], [pressure_angle=], [clearance=], [mesh_tol=], [rounding=], [min_tip=], [left_handed=], [lead_in=], [gear_spin=], [shaft_diam=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
+- globoid_worm([mod=|circ_pitch=|diam_pitch=], d|worm_diam=, l|length=|h=|height=|worm_length=, teeth=|mate_teeth=, [starts=|worm_starts=], [pressure_angle=], [clearance=], [mesh_tol=], [rounding=], [left_handed=], [lead_in=], [gear_spin=], [shaft_diam=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2167,18 +2351,20 @@ value to control how coarse or fine the mesh is, with smaller valuels giving a f
 The `$fn`, `$fs` and `$fa` parameters only controls the segments on the shaft hole.
 
 The `clearance=` parameter specifies
-clearance at the bottom of the teeth valleys with a default of `mod/4`.  For very large pressure angles the
-valleys may rise and shrink the clearance below the requested value, or result in an invalid gear.
-You must increase `clearance` (or reduce your pressure angle) in this case.
+the nominal extra root-depth allowance, measured radially at the worm's
+throat. Use the same clearance on both members for matched geometry.
+High pressure angles or excessive clearance can leave too little tooth-tip or root space.
+Follow numerica limits given in the error message.
 
-The `min_tip` parameter specifies the minimum width of the gear teeth to prevent them from
-coming to a sharp point; it truncates the teet as required to achieve the specified width.
 Optional `rounding` eases the crest shoulders and root corners and specifies
 the maximum amount of rounding.  Root easing is
 limited to the available clearance region and is disabled when `clearance=0`.
 
 The threads end with a taper whose default is one nominal tooth depth: `2*module+clearance`.
 The `lead_in` value sets the length of the taper, or you can set it to zero to get abrupt thread termination.
+
+You can position gears directly using [`globoid_worm_dist()`](#function-globoid_worm_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
 
 **Arguments:** 
 
@@ -2195,17 +2381,29 @@ The `lead_in` value sets the length of the taper, or you can set it to zero to g
 `teeth`              / `mate_teeth`         | Number of teeth on the mating wheel, at least 12. Both are named-only aliases.
 `starts`             / `worm_starts`        | Number of worm starts. Default: 1
 `pressure_angle`     | Normal pressure angle, or [pa_bot, pa_top] pair. Default: inherited from the parent gear if available, 20 otherwise.
-`clearance`          | Radial tooth-root allowance. Default: module/4
+`clearance`          | Nominal extra root depth at the throat. Use the same value on the mate. Inherits from a globoid parent when omitted. Default: module/4
 `rounding`           | Maximum corner setback in a meridian or wheel section. Eases crests and fills roots up to this value within the available clearance. Default: 0
-`min_tip`            | Minimum width across the tooth tips. Default: 0.4*module
 `mesh_tol`           | Approximate surface-detail tolerance. Smaller values give finer meshes. Default: module/100
 `left_handed`        | If true, select the left-handed form. Default: false (right-handed).
 `shaft_diam`         | Through bore. Module only. Default: 0
 `lead_in`            | Length of the thread taper at each end, or zero for an abrupt cutoff.  Default: one tooth depth (`2*module+clearance`)
-`gear_spin`          | Rotation about the worm axis before anchoring; does not rotate children. Default: 0
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 
 **Example 1:** A single-start globoid worm.
 
@@ -2327,7 +2525,7 @@ The `lead_in` value sets the length of the taper, or you can set it to zero to g
 
 **Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
 
-**See Also:** [globoid\_worm()](#functionmodule-globoid_worm), [globoid\_worm\_dist()](#function-globoid_worm_dist), [worm()](#module-worm), [worm\_gear()](#functionmodule-worm_gear), [worm\_dist()](#function-worm_dist)
+**See Also:** [globoid\_worm()](#functionmodule-globoid_worm), [globoid\_worm\_dist()](#function-globoid_worm_dist), [worm()](#module-worm), [worm\_gear()](#functionmodule-worm_gear), [worm\_dist()](#function-worm_dist), [attach\_gear()](#module-attach_gear)
 
 **Usage:** Function
 
@@ -2389,18 +2587,26 @@ To create space for gears to mesh in practice you will need to set a positive va
 which creates extra space between the teeth.  Globoid gear pairs must have backlash applied
 on the worm gear.  You cannot apply it to the worm, nor create backlash by adjusting the spacing
 between the gears.  Lower mesh quality may result in more interference between parts when backlash is zero
-or very small.  The `clearance` parameter specifies
-clearance at the bottom of the teeth valleys with a default of `mod/4`.  For very large pressure angles the
-valleys may rise and shrink the clearance below the requested value, or you may need
-to specify extra clearance to create a valid gear.
+or very small.
+The `clearance` parameter specifies the nominal extra root-depth allowance for the matched globoid pair.
+Give both members the same value.
+Profiles with collapsed generating tips or root spaces are rejected; follow the numerical error guidance.
 
+The `mesh_tol=` parameter, which defaults to module/100, controls surface sampling. The computation divides
+the generating motion into `search_steps=` intervals
+that are used to locate candidate contact limits. Smaller `mesh_tol` smooths
+facets, so increase this to produce a finer mesh.  If interference between mating gears persists,
+then try doubling `search_steps`.
+
+You can position gears directly using [`globoid_worm_dist()`](#function-globoid_worm_dist), but it may be easier to use
+[`attach_gear()`](#module-attach_gear), which positions the gears and aligns the teeth automatically.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `teeth`              | Number of wheel teeth. Required; integer >= 12.
-`thickness`          | Full axial wheel thickness. Default: worm_diam/2
+`thickness`          | Full axial wheel thickness. Default: inherited physical face width if available, worm_diam/2 otherwise. Worm length and 2D thickness are not inherited as face width.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
@@ -2411,20 +2617,33 @@ to specify extra clearance to create a valid gear.
 `worm_length`        | Length of mating worm.  Must match length given to [`globoid_worm()`](#functionmodule-globoid_worm)
 `worm_starts`        | Number of starts. Default: 1
 `pressure_angle`     | Normal pressure angle, or [pa_bot, pa_top] pair. Default: inherited from the parent gear if available, 20 otherwise.
-`clearance`          | Root clearance. Default: module/4
+`clearance`          | Nominal extra root allowance for the matched pair. Use the same value on the worm. Inherits from a globoid parent when omitted. Default: module/4
 `backlash`           | Gap between two meshing teeth, in the direction along the circumference of the pitch circle.  Default: 0
 `min_tip`            | Minimum width across the tooth tips. Default: 0.4*module
 `rounding`           | Eases crests and fills roots only within the available clearance up to this maximum. Default: 0
 `chamfer`            | Amount to trim outer rims of the teeth. Default: 0
-`crowning`           | Extra relief per flank, measured as wheel pitch-circle arc length; quadratic from zero at the middle to this value at each axial face. Default: 0.1
+`crowning`           | Extra relief per flank, measured as wheel pitch-circle arc length; quadratic from zero at the middle to this value at each axial face. Default: 0
 `mesh_tol`           | Approximate surface-detail tolerance in model units. Smaller values give finer meshes. Default: module/100
-`search_steps`       | Accuracy of the tooth-shape calculation; normally leave at the default. Default: 16
 `left_handed`        | If true, select the left-handed form. Default: false (right-handed).
-`gear_spin`          | Tooth phase about the wheel axis. Default: 0; tooth centered on +Y at z=0.
+`gear_spin`          | Rotates the gear around its center by the given number of degrees, propagating rotation through [`attach_gear()`](#module-attach_gear). Does not affect children created without [`attach_gear()`](#module-attach_gear). Default: 0
 `shaft_diam`         | Through bore. Module only. Default: 0
+`search_steps`       | Number of sampling intervals used to locate candidate contact limits in the generating motion; integer at least 8. Increase only when checking numerical convergence.  Default: 16
 `anchor`             | BOSL2 cylinder anchor using pitch radius and full thickness. Default: CENTER
 `spin`               | Rotation after anchoring. Default: 0
 `orient`             | Wheel axis direction. Default: UP
+
+**Side Effects:** 
+
+- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- Sets internal variables for gear-parameter inheritance.
+- `$parent_gear_rotation` is set to mechanical angular displacement in unwrapped degrees, excluding fixed tooth phase. Zero for racks and tilted carried frames.
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_ratio` is set to signed angular gain: output degrees/input degree for rotational input, or degrees/model unit for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_contact_dir` is set to the nominal incoming engagement direction in the current child frame.
+- `$parent_gear_contact_angle` is set to the angle of the incoming engagement direction.
+- `$parent_gear_locs` is set to the root-to-current list of gear reference locations in the current child frame.
+- `$parent_gear_axes` is set to the corresponding shaft directions, with undef for racks.
 
 **Example 1:** 
 
@@ -2647,6 +2866,366 @@ use `scale()` on gears; change their size by scaling the module or one of the ot
     spur_gear(mod=mod, teeth=gear_data[0][1], profile_shift=gear_data[0][2], helical=helical, gear_spin=gear_data[0][3]);  //sun
     color("red")move_copies(gear_data[2][4])
         spur_gear(mod=mod, teeth=gear_data[2][1], profile_shift=gear_data[2][2], helical=-helical, gear_spin=gear_data[2][3][$idx]);
+
+---
+
+## Section: Gear Attachment
+
+
+### Module: attach\_gear()
+
+**Synopsis:** Positions a gear as a child of another gear with proper tooth mesh
+
+**Topics:** [Gears](Topics#gears), [Attachments](Topics#attachments)
+
+**See Also:** [spur\_gear()](#functionmodule-spur_gear), [ring\_gear()](#module-ring_gear), [rack()](#functionmodule-rack), [crown\_gear()](#functionmodule-crown_gear), [bevel\_gear()](#functionmodule-bevel_gear), [worm\_gear()](#functionmodule-worm_gear), [globoid\_worm\_gear()](#functionmodule-globoid_worm_gear)
+
+**Usage:** Angular placement
+
+- attach_gear([angle], [dir=], [shift=], [rack_inset=], [crown_pos=]) CHILD_GEAR;
+
+**Usage:** Pinions along a rack
+
+- attach_gear([pos=], [shift=]) CHILD_PINION;
+
+**Description:** 
+
+Places a child gear relative to a parent, properly meshed so the parent can propagate motion to the child.
+The child gear must be compatible with the parent, which will happen automatically if you
+allow its parameters to inherit from the parent as described above.
+
+You specify the location of the child gear on the parent in one of two ways.  You can
+give the `angle` parameter, which is measured counterclockwise from X+ in the parent's
+frame of reference.  If you provide a list of angles then a copy of the child gear will be placed
+at each angle.  Alternatively give `dir=`, a direction vector lying in the XY plane or a list
+of direction vectors.  The children will appear in the directions of the listed vectors.
+The vector magnitude is ignored.  For attaching a pinion along a rack give `pos=` instead, which
+gives the position of the child relative to the centerpoint of the rack.
+
+When meshing spur gears if you do not give `helical` then it is chosen to create a parallel
+axis configuration, but if you give the helical value for the child, the appropriate skew
+axis configuration is produced.
+
+The thickness of gears inherits but if you create gears with differing thickness they
+will align on their centers by default.  You can give `anchor=TOP` or `anchor=BOT` to
+align the child at the top or bottom face respectively (side faces for racks).  For racks, whose native position
+is different you can also give FWD or BACK to align the rack front or back side with the top or bottom of the pinion.
+For more control over positioning you can use the `shift=` parameter, which adjusts the position of the child
+spur gear or rack perpendicular to the gear's face.  This adjustment is relative to the alignment
+you specify using the gear's anchor parameter.  For helical gears, shifting the gear also
+requires adjusting its rotation for proper tooth mesh, so you cannot make this adjustment with
+a direct translation in those cases.  Herringbone gears require center alignment.
+
+When a rack is the parent the `pos=` parameter determines the location of its child spur gear.
+When the rack is the child, however, another mechanism is needed.  By default the rack
+appears as near as possible to its midpoint while correctly engaging the teeth.
+If you add LEFT or RIGHT to its anchor then that causes it to appear at the right or left
+end instead, and in this case, `rack_inset=` controls the number of teeth inward to shift
+from the very end.
+
+Worm gear pairs inherit the shared worm diameter, worm starts, pressure angle and for
+globoids, the teeth counts and working length.  They can be nested in either order and
+the child is automatically rotated 90 degrees to create the proper mesh.  The child
+cannot have any anchor but CENTER.
+
+A crown gear parent uses `angle` to choose the pinion location around its toothed ring.
+The pinion is positioned with its top pointed radially outward.  With a spur gear parent
+and a crown child, `crown_pos=DOWN` or `UP` selects whether the crown center extends
+down toward the spur gear's Z- axis or UP towards Z+.  Crown gears require mating spur
+gears with zero helical angle.  A pinion child inherits its thickness from
+the crown face; a child crown inherits its face width from the pinion's thickness.
+The spur gear is always centered on the face width of the crown gear.
+
+Bevel gears inherit tooth counts, shaft_angle, face_width, spiral, and cutter_radius,
+and take opposite handedness by default.  Baking, bore and body thickness do not propagate.
+The `angle` parameter to `attach_gear()` selects the position where the gears mate;
+the `drive_angle` and `shaft_angle` parameters specify the angle between the shafts of
+the two bevel gears.  A bevel child accepts CENTER,
+"pitchbase", or "apex" anchors. Automatic pairing currently supports external pitch cones below
+90 degrees on both parts, including non-right-angle shafts; use manual placement for
+internal-like bevels or a 90-degree pitch cone. Matching face_width, spiral, and cutter_radius
+are required. Body backing and bore dimensions may differ.
+
+Motion of the top level parent provided by `gear_spin` (or for racks, `gear_travel`) propagates
+through the entire gear chain automatically.  You can animate the entire assembly by simply
+changing the top level parameter.  If a gear in the chain meets a previous gear, it is your
+responsibility to ensure that it meshes correctly; no check for this can be performed.
+If you apply `gear_spin` to any child the spin applies on top of the above positioning,
+which will lead to an incorrect mesh if your spin is not an even multiple of a tooth angle.
+
+When you provide multiple angles or directions the `$idx` variable indexes them in the
+order you give them, and `$ang` anso provides the angle, or for racks, `$pos` provides
+the position.
+
+The `$parent_gear_contact_dir` and `$parent_gear_contact_angle`
+variables give the direction and angle to the point of contact
+to the parent from the point of reference of the child (this will change as the child rotates).
+
+You can also extract the gear ratio.  For a rotational input, `$parent_gear_ratio` is the
+(output angle)/(input angle) and `$parent_travel_ratio` is (output distance)/(input angle).
+For a travel input, `$parent_gear_ratio` is (output angle)/(input distance) and
+`$parent_travel_ratio` is (output distance)/(input distance).  The angles are measured
+in degrees and the distances in model units.  A rack has zero angular gain and a rotating
+gear has zero travel distance.  When the direction reverses the ratio will be negative.
+
+For placing gear shafts or shaft holes with automatically generated gears, you can use
+`$parent_gear_locs` and `$parent_gear_axes`.  The first one contains the locations of
+the gear centers in the gear chain, starting at the root gear and working up to the current gear.
+For racks it gives the pitch line center.  Ths second gives the direction of the gear rotational axes
+for each gear in the same order, or undef for racks.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`angle`              | Placement angle in degrees, or a list of angles. Default: 0 for a non-rack parent when dir is omitted.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`dir`                | One 2D/3D direction vector, or a list of direction vectors, in the parent's stationary XY plane. Alternative to angle.
+`pos`                | Exact pinion mounting position along a parent rack's local X axis, or a list of positions. Default: 0 for a rack parent.
+`shift`              | Additional signed distance moving the child along the parent shaft for parallel 3D spur/ring pairs, or along the pinion shaft for either order of a 3D rack/pinion pair. Applied after face alignment. Default: 0
+`rack_inset`         | Nonnegative integer pitch count added inward from the most extreme mesh-compatible position at a child rack placed with LEFT or RIGHT. Default: 1
+`crown_pos`          | UP or DOWN in the spur parent's shaft frame, selecting where a child crown extends. Only for spur parent with crown child. Default: DOWN
+
+**Side Effects:** 
+
+- `$idx` is set to the zero-based placement index for each child copy.
+- `$ang` is set to the resolved placement angle, or undef for a rack parent.
+- `$pos` is set to the along-rack mounting position, or undef for a non-rack parent.
+- Sets internal variables requesting mating placement and gear inheritance.
+- `$parent_gear_rotation` is set to the angular displacement of the gear.  Zero for racks.
+- `$parent_gear_travel` is set to travel displacemtn in model units. Zero for rotary gears.
+- `$parent_gear_ratio` is set to signed angular gain: (output degrees)/(input degree) for rotational input, or (output degrees)/(input travel) for travel input.
+- `$parent_gear_travel_ratio` is set to signed linear gain: (output travel)/(input degree) for rotational input, or (output travel)/(input travel) for travel input.
+- `$parent_gear_input` is set to "rotation" (input in degrees) or "travel" (input in model units).
+- `$parent_gear_phase` is set to tooth orientation in degrees, including motion, meshing alignment, and local `gear_spin`, in the stationary local shaft frame.
+- `$parent_gear_travel_phase` is set to rack displacement from its initial placement, including local `gear_travel`, in model units. Zero for rotary gears.
+- `$parent_gear_contact_dir` is set to the nominal engagement direction to the parent gear in the current frame
+- `$parent_gear_contact_angle` is set to the angle to the nominal engagement point on the parent gear in the current frame.
+- `$parent_gear_locs` is set to a list of the gear centers coordinates (pitch line origins for racks), with the root gear first and the current gear last.
+- `$parent_gear_axes` is set to a list of the gear rotational axes (undef for racks), with the root gear first and the current gear last.
+
+**Example 1:** Three inherited-size spur mates.
+
+<img align="left" alt="attach\_gear() Example 1" src="images/gears/attach_gear.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    spur_gear2d(mod=2,teeth=24,gear_spin=360*$t)
+      attach_gear([0,120,240])
+        spur_gear2d(teeth=16+5*$idx);
+
+<br clear="all" /><br/>
+
+**Example 2:** Attach a rack to a spur gear, starting at the left edge of the rack (relative to the rack, so it looks like the right below)
+
+<img align="left" alt="attach\_gear() Example 2" src="images/gears/attach_gear_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    spur_gear2d(mod=2,teeth=14,gear_spin=-90*$t)
+      attach_gear(90,rack_inset=2)
+        rack2d(teeth=30,anchor=LEFT);
+
+<br clear="all" /><br/>
+
+**Example 3:** A rack drives two stationary-axis pinions.
+
+<img align="left" alt="attach\_gear() Example 3" src="images/gears/attach_gear_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    rack2d(mod=2,teeth=40,gear_travel=30*$t)
+        attach_gear(pos=[-35,35])
+          spur_gear2d(teeth=24);
+
+<br clear="all" /><br/>
+
+**Example 4:** A matched bevel child inherits its pair definition.
+
+<img align="left" alt="attach\_gear() Example 4" src="images/gears/attach_gear_4.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    bevel_gear(mod=2,teeth=20,mate_teeth=30,face_width=6,gear_spin=360*$t)
+        attach_gear(90) bevel_gear();
+
+**Example 5:** A crown child extending toward the spur's positive shaft end.
+
+<img align="left" alt="attach\_gear() Example 5" src="images/gears/attach_gear_5.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    spur_gear(mod=2,teeth=20,thickness=6,gear_spin=360*$t)
+        attach_gear(90,crown_pos=UP) crown_gear(teeth=40);
+
+<br clear="all" /><br/>
+
+**Example 6:** Place a helical child 4 units below the top of its parent
+
+<img align="left" alt="attach\_gear() Example 6" src="images/gears/attach_gear_6.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=64;
+    spur_gear(mod=2,teeth=24,thickness=28,helical=25,backlash=.1,slices=24)
+        attach_gear(25,shift=-4)
+            recolor("lightblue") spur_gear(teeth=36,thickness=14,anchor=TOP,backlash=.1,slices=36);
+
+**Example 7:** A two-level compound train changes tooth size on the common shaft before driving its next mate.
+
+<img align="left" alt="attach\_gear() Example 7" src="images/gears/attach_gear_7.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=64;
+    spur_gear(mod=2,teeth=24,thickness=6,gear_spin=360*$t,shaft_diam=4)
+        attach_gear(0)
+            recolor("lightblue") spur_gear(teeth=36,shaft_diam=4)
+                attach(TOP,BOT)
+                    recolor("orange") spur_gear(mod=1,teeth=20,thickness=5,shaft_diam=4)
+                        attach_gear(90)
+                            recolor("gold") spur_gear(teeth=40,shaft_diam=4);
+
+**Example 8:** A crossed-helical input drives a coaxial cylindrical worm and a second compound spur stage.
+
+<img align="left" alt="attach\_gear() Example 8" src="images/gears/attach_gear_8.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48; $gear_steps=12;
+    spur_gear(mod=1,teeth=24,thickness=8,helical=20,profile_shift=0,
+              gear_spin=90*sin(360*$t),backlash=.1,slices=24)
+        attach_gear(0)
+            recolor("lightblue") spur_gear(teeth=36,helical=30,profile_shift=0,backlash=.1,slices=32)
+                attach(TOP,BOT)
+                    recolor("gold") worm(mod=1,d=14,l=30,starts=3)
+                        attach_gear(dir=FRONT)
+                            recolor("orange") worm_gear(teeth=30,thickness=6,backlash=.1,slices=8)
+                                attach(TOP,BOT)
+                                    recolor("lightgreen") spur_gear(mod=1,teeth=20,thickness=4,helical=0)
+                                        attach_gear(-90)
+                                            recolor("pink") spur_gear(teeth=40)
+                                               echo($parent_gear_ratio);   // Prints 0.03333333
+
+**Example 9:** An asymmetric globoid stage followed by a two-level helical output with axial clearance.
+
+<img align="left" alt="attach\_gear() Example 9" src="images/gears/attach_gear_9.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;
+    globoid_worm(mod=2,d=24,l=35,mate_teeth=55,starts=5,pressure_angle=[45,5],
+                 rounding=.2,mesh_tol=.08,gear_spin=90*sin(360*$t))
+        attach_gear(dir=FRONT)
+            recolor("lightblue") globoid_worm_gear(thickness=12,backlash=.15,rounding=.2,mesh_tol=.08)
+                attach(TOP,BOT)
+                    // The compound is a new tooth family: give its scalar pressure angle explicitly.
+                    recolor("orange") spur_gear(mod=1,teeth=24,thickness=6,pressure_angle=20,
+                                             helical=20,profile_shift=0,backlash=.1,slices=20)
+                        attach_gear(0,shift=3)
+                            recolor("gold") spur_gear(teeth=36,helical=-20,profile_shift=0,backlash=.1,slices=24);
+
+**Example 10:** A pinion rolling along a fixed rack: cancel out the rack travel from the completed assembly.
+
+<img align="left" alt="attach\_gear() Example 10" src="images/gears/attach_gear_10.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    travel=30*sin(360*$t);
+    left(travel)
+        rack2d(mod=1.5,teeth=32,gear_travel=travel)
+            attach_gear(pos=0)
+                recolor("lightblue") spur_gear2d(teeth=20,profile_shift=0) {
+                    // Ordinary children of this automatically driven pinion follow its rotation.
+                    color("red") right(6) circle(d=3,$fn=16);
+                }
+
+**Example 11:** A pinion rolling around a fixed spur: counter-rotate the full chain, not a transform between its gears.
+
+<img align="left" alt="attach\_gear() Example 11" src="images/gears/attach_gear_11.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    q=360*$t;
+    zrot(-q)
+        spur_gear2d(mod=1.5,teeth=36,profile_shift=0,gear_spin=q) {
+            color("black") zrot(q) right(8) circle(d=3,$fn=16);
+            attach_gear(0)
+                recolor("lightblue") spur_gear2d(teeth=18,profile_shift=0) {
+                    color("red") right(5) circle(d=2.5,$fn=16);
+                }
+        }
+
+**Example 12:** Planetary gear with fixed carrier, built from ring inward.  Helical angle is handled automatically.
+
+<img align="left" alt="attach\_gear() Example 12" src="images/gears/attach_gear_12.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    mod=1;
+    helical=25;
+    spin = 360/27*$t;
+    gear_data = planetary_gears(mod=mod, n=4, max_teeth=82, sun_ring=3, helical=helical);
+    ring_gear(mod=mod, teeth=gear_data[1][1], profile_shift=gear_data[1][2], helical=helical, gear_spin=spin, backing=2)
+      attach_gear(gear_data[2][5])
+        spur_gear(teeth=gear_data[2][1], profile_shift=gear_data[2][2])
+          if ($idx==0)
+            attach_gear(180)
+              spur_gear(teeth=gear_data[0][1], profile_shift=gear_data[0][2]);
+
+**Example 13:** Planetary gear with fixed sun: build from the sun to the ring and counter-rotate the whole assembly to zero out the sun's rotation
+
+<img align="left" alt="attach\_gear() Example 13" src="images/gears/attach_gear_13.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    gear_data = planetary_gears(mod=1, n=3, max_teeth=28, ring_carrier=1.341);
+    spin = 360*$t/3;
+    zrot(-spin)
+    spur_gear2d(mod=1, teeth=gear_data[0][1], profile_shift=gear_data[0][2],gear_spin=spin)   //sun
+      attach_gear(gear_data[2][5])
+        spur_gear2d(teeth=gear_data[2][1],profile_shift=gear_data[2][2])
+          if($idx==0)
+            attach_gear(180)ring_gear2d(teeth=gear_data[1][1], profile_shift=gear_data[1][2],backing=2);
+
+**Example 14:** Planetary gear with fixed ring: build from the ring inward and counter-rotate to zero out the ring's rotation.
+
+<img align="left" alt="attach\_gear() Example 14" src="images/gears/attach_gear_14.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    mod=1;
+    gear_data = planetary_gears(mod=mod, n=5, max_teeth=70, sun_carrier=3.6);
+    spin=360/5*$t;
+    zrot(-spin)
+    ring_gear2d(mod=mod, teeth=gear_data[1][1], profile_shift=gear_data[1][2], gear_spin=spin, backing=2)
+      attach_gear(gear_data[2][5])
+        spur_gear2d(teeth=gear_data[2][1], profile_shift=gear_data[2][2])
+          if ($idx==0)
+            attach_gear(180)
+              spur_gear2d(teeth=gear_data[0][1], profile_shift=gear_data[0][2]);
 
 ---
 
@@ -3629,7 +4208,7 @@ size, it is inherited from the parent gear if available; otherwise, an error is 
 `mod`                | Normal module; specify only one tooth-size measure.
 `diam_pitch`         | Normal diametral pitch, teeth per inch.
 `circ_pitch`         | Normal circular pitch.
-`clearance`          | Radial clearance below the threads. Default: module/4
+`clearance`          | Requested extra thread-root depth, as supplied to [`worm()`](#module-worm); the returned radius accounts for converging flanks. Default: module/4
 `pressure_angle`     | Normal pressure angle in degrees. Default: inherited from the parent gear if available, 20 otherwise.
 `backlash`           | Gap between two meshing teeth, as supplied to [`worm()`](#module-worm). Default: 0
 `starts`             / `worm_starts`        | Number of worm starts. Default: 1
@@ -3686,7 +4265,7 @@ Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch` or inherit it from
 `z`                  | Local axial position measured from the worm's center. Default: half the supplied worm_length, or 0 when no length is supplied.
 `worm_length`        / `l`                  / `length`             / `h`                  / `height`             | Working worm length; selects an end-face query when z is omitted. Optional if z is given or the minimum radius is wanted.
 `worm_starts`        / `starts`             | Number of starts on the worm. Default: 1
-`clearance`          | Clearance below the threads. Default: module/4
+`clearance`          | Nominal extra root-depth allowance at the throat, as supplied to [`globoid_worm()`](#functionmodule-globoid_worm). Default: module/4
 
 **Example 1:** Add end shafts to a globoid worm
 
