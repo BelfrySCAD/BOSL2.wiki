@@ -1,7 +1,15 @@
 # LibFile: gears.scad
 
-Spur Gears, Bevel Gears, Racks, Cylindrical and Globoid Worm Gears.
-Inspired by code by Leemon Baird, 2011, Leemon@Leemon.com
+Provides involute spur gears, ring gears crown face gears and racks, with the option to
+create helical and herringbone forms.  Provides octoid bevel gears and enveloping and
+globoid (double enveloping) worm drives; the globoid worm can be constructed with asymmetric
+teeth for easier printing.
+
+The [`attach_gear()`](#module-attach_gear) module lets you assemble and then automatically drive
+a meshing gear chain without having to manually fiddle with gear spacing or teeth alignment for
+the proper mesh.
+
+Originally inspired by code by Leemon Baird, 2011, Leemon@Leemon.com.
 
 To use, add the following lines to the beginning of your file:
 
@@ -397,7 +405,7 @@ in an enveloping worm.  This configuration, where both gears envelope each other
 or "globoid".  This type of worm gear drive makes better contact between the gears
 but is less often used due to manufacturing complexity and consequent expense.
 
-**Figure 2.6.2:** The enveloping (globoid) worm appears on the left in green.  Its sides curve so several teeth can mate with the worm gear, and it requires a complex tooth form.  A cylindrical worm appears on the right in blue.  Note its straight sides.
+**Figure 2.6.2:** The cylindrical worm appears on the left in blue; it has straight sides.  The globoid (enveloping) worm appears on the right in green.  Its sides curve around its worm gear so that several teeth can mate with the worm gear, which requires a more complex tooth form.
 
 <img align="left" alt="Worm Drive Figure 2.6.2" src="images/gears/figure_2_6_2.png" width="640" height="480">
 
@@ -3807,8 +3815,8 @@ gear teeth, `backlash` has no effect on the radius.
 
 **Description:** 
 
-Returns the correct pitch cone angle for a bevel gear with a given number of teeth, that is
-matched to another bevel gear with a (possibly different) number of teeth.
+Returns the pitch cone angle for a bevel gear with a given number of teeth, designed
+for a mate with a possibly different tooth count, and with the specified shaft angle between the gears.
 
 **Arguments:** 
 
@@ -3828,19 +3836,17 @@ matched to another bevel gear with a (possibly different) number of teeth.
 
 **Example 2:** 
 
-<img align="left" alt="bevel\_pitch\_angle() Example 2" src="images/gears/bevel_pitch_angle_2.png" width="320" height="240">
+<img align="left" alt="bevel\_pitch\_angle() Example 2" src="images/gears/bevel_pitch_angle_2.png" width="480" height="360">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     t1 = 13; t2 = 19; pitch=5;
-    pang = bevel_pitch_angle(teeth=t1, mate_teeth=t2, drive_angle=90);
-    color("black") {
-        zrot_copies([0,pang])
-            stroke([[0,0,0], [0,-20,0]],width=0.2);
-        stroke(arc(r=3, angle=[270,270+pang]),width=0.2);
-    }
+    pang = bevel_pitch_angle(teeth=t1, mate_teeth=t2);
+    zrot_copies([0,pang])
+       stroke([[0,0,0], [0,-20,0]],width=0.3,color="black");
+    stroke(arc(n=10,r=3, angle=[270,270+pang]),width=0.3);
     #bevel_gear(
         circ_pitch=5, teeth=t1, mate_teeth=t2,
         spiral=0, cutter_radius=1000,
@@ -4040,7 +4046,7 @@ The nonzero/nonzero skew-pair backlash adjustment remains a reference approximat
 
 **Description:** 
 
-Compute the correct skew angle between the axes of two profile shifted helical gears.  When profile shifting is zero, or when one of
+Compute the corrected skew angle between the axes of two profile shifted helical gears.  When profile shifting is zero, or when one of
 the gears is a rack, this angle is simply the sum of the helical angles of the two gears.  But with profile shifted gears, a small
 correction to the skew angle is needed for proper meshing.
 
@@ -4444,6 +4450,8 @@ size, it is inherited from the parent gear if available; otherwise, an error is 
 
 **Example 1:** Shaft through a cylindrical worm.
 
+<img align="left" alt="worm\_root\_radius() Example 1" src="images/gears/worm_root_radius.png" width="320" height="240">
+
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     m=2; d=24; L=35;
@@ -4478,7 +4486,6 @@ radius at the end of the worm.
 
 Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch` or inherit it from a parent gear.
 
-
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
@@ -4498,6 +4505,10 @@ Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch` or inherit it from
 
 **Example 1:** Add end shafts to a globoid worm
 
+<img align="left" alt="globoid\_worm\_root\_radius() Example 1" src="images/gears/globoid_worm_root_radius.png" width="320" height="240">
+
+<br clear="all" />
+
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     m=2; N=55; d=24; s=5; L=35;
@@ -4507,9 +4518,11 @@ Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch` or inherit it from
       attach([BOT,TOP],BOT)
         cyl(r=shaft_r,l=extension,$fn=96);
 
-<br clear="all" /><br/>
-
 **Example 2:** Create a hole in the globoid worm with a safe wall thickness at the center (z=0)
+
+<img align="left" alt="globoid\_worm\_root\_radius() Example 2" src="images/gears/globoid_worm_root_radius_2.png" width="320" height="240">
+
+<br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
@@ -4520,8 +4533,6 @@ Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch` or inherit it from
       globoid_worm(mod=m,d,L,teeth=N,starts=s);
       cyl(r=shaft_r,l=2*L,$fn=96);
     }
-
-<br clear="all" /><br/>
 
 ---
 
