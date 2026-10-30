@@ -375,6 +375,8 @@ An index of Functions, Modules, and Constants by name.
 - [`gear_shorten()`](gears.scad#function-gear_shorten) Func – Returns the tip shortening parameter for profile shifted parallel axis gears.
 - [`gear_shorten_skew()`](gears.scad#function-gear_shorten_skew) Func – Returns the tip shortening parameter for profile shifted skew axis helical gears.
 - [`gear_skew_angle()`](gears.scad#function-gear_skew_angle) Func – Returns corrected skew angle between two profile shifted helical gears.
+- [`gear_spin()`](gears.scad#module-gear_spin) Mod – Drives a rotary gear chain by an angle.
+- [`gear_travel()`](gears.scad#module-gear_travel) Mod – Drives a rack chain by a linear displacement.
 - [`generic_airplane()`](attachments.scad#module-generic_airplane) Mod – Shows a generic airplane shape, useful for viewing orientations. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`generic_bottle_cap()`](bottlecaps.scad#module-generic_bottle_cap) Mod – Creates a generic cap for a bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`generic_bottle_neck()`](bottlecaps.scad#module-generic_bottle_neck) Mod – Creates a generic neck for a bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>

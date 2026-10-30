@@ -2869,6 +2869,10 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>[attach\_gear](gears.scad#module-attach_gear)([angle], [dir=], [shift=], [rack\_inset=], [crown\_pos=]) CHILD\_GEAR;</code>  
 ><code>[attach\_gear](gears.scad#module-attach_gear)([pos=], [shift=]) CHILD\_PINION;</code>  
 
+><code>[gear\_spin](gears.scad#module-gear_spin)(angle) gear\_1() attach\_gear() gear\_2() ...</code>  
+
+><code>[gear\_travel](gears.scad#module-gear_travel)(distance) rack() attach\_gear() gear() ...</code>  
+
 
 ### Section: Computing Gear Dimensions
 

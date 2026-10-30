@@ -1626,6 +1626,8 @@ Gears, racks, worms, and worm gears.
     
 - [Gear Attachment](gears.scad#section-gear-attachment)  
     - [`attach_gear()`](gears.scad#module-attach_gear) Mod – Positions a gear as a child of another gear with proper tooth mesh
+    - [`gear_spin()`](gears.scad#module-gear_spin) Mod – Drives a rotary gear chain by an angle.
+    - [`gear_travel()`](gears.scad#module-gear_travel) Mod – Drives a rack chain by a linear displacement.
     
 - [Computing Gear Dimensions](gears.scad#section-computing-gear-dimensions)  
     - [`circular_pitch()`](gears.scad#function-circular_pitch) Func – Returns tooth density expressed as "circular pitch".
