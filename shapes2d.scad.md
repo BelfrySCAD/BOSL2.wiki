@@ -2503,6 +2503,102 @@ Anchor Name | Position
 When called as a module, creates a 2D squircle with the specified squareness.
 When called as a function, returns a 2D path for a squircle.
 
+A [squircle](https://en.wikipedia.org/wiki/Squircle) is a shape intermediate between a square/rectangle and a
+circle/ellipse. Squircles are sometimes used to make dinner plates (more area for the same radius as a circle), keyboard
+buttons, and smartphone icons. Old CRT television screens also resembled elongated squircles.
+
+Multiple definitions exist for the squircle. We support three versions: the Fernandez-Guasti squircle, the superellipse
+(see [`supershape()`](#functionmodule-supershape) Example 3, also known as the Lamé upper squircle), and a squircle constructed from Bezier curves.
+They are visually almost indistinguishable, with the superellipse having slightly rounder "corners" than FG at the same
+corner radius, and the Bezier version having slightly sharper corners. These squircles have different, unintuitive methods
+for controlling how square or circular the shape is. The `squareness` parameter determines the shape, specifying the
+corner position linearly, with 0 giving the circle and 1 giving the square. For the FG and superellipse squircles,
+vertices are positioned to be more dense near the corners to preserve smoothness at low values of `$fn`.
+
+For the "superellipse" style, the special case where the superellipse exponent is 4 results in a squircle with corners at
+the geometric mean between radial points on the circle and square, corresponding to squareness=0.456786.
+
+For the "bezier" style with `squareness=0`, the ideal circular arc corner is closely approximated by Bezier curves.
+Unlike the other styles, when the `size` parameter defines a rectangle, the bezier style retains the the corner
+proportions for the short side of the corner rather than stretching the entire corner.
+
+By design, the squircle segments generated are neither constant-length nor constant-angle spacing. The number of
+segments is $fn rounded to the nearest multiple of 4, and the length of each segment is dependent on its proximity
+to the corner, with the segments at the corner being the shortest.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`size`               | Same as the `size` parameter in `square()`, can be a single number or a vector `[xsize,ysize]`.
+`squareness`         | Value between 0 and 1. Controls the shape, setting the location of a squircle "corner" at the specified interpolated position between a circle and a square. When `squareness=0` the shape is a circle, and when `squareness=1` the shape is a square. Default: 0.5
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`style`              | method for generating a squircle, "fg" for Fernández-Guasti, "superellipse" for superellipse, or "bezier" for Bezier. Default: "fg"
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
+`atype`              | anchor type, "box" for bounding box corners and sides, "perim" for the squircle corners. Default: "box"
+`$fn`                | Number of points. The special variables `$fs` and `$fa` are ignored. If set, `$fn` must be 12 or greater, and is rounded to the nearest multiple of 4. Points are generated so they are more dense around sharper curves. Default if not set: 48
+
+**Example 1:** 
+
+<img align="left" alt="squircle() Example 1" src="images/shapes2d/squircle.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    squircle(size=50, squareness=0.4);
+
+<br clear="all" /><br/>
+
+**Example 2:** 
+
+<img align="left" alt="squircle() Example 2" src="images/shapes2d/squircle_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    squircle([80,60], 0.7, $fn=64);
+
+<br clear="all" /><br/>
+
+**Example 3:** Corner differences between the three squircle styles for squareness=0.5. Style "superellipse" is pink, "fg" is gold, "bezier" is blue.
+
+<img align="left" alt="squircle() Example 3" src="images/shapes2d/squircle_3.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    color("pink") squircle(size=50, style="superellipse", squareness=0.5, $fn=256);
+    color("yellow") up(1) squircle(size=50, style="fg", squareness=0.5, $fn=256);
+    color("lightblue") up(2) squircle(size=50, style="bezier", squareness=0.5, $fn=256);
+
+**Example 4:** Ten increments of squareness parameter for a superellipse squircle
+
+<img align="left" alt="squircle() Example 4" src="images/shapes2d/squircle_4.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    color("green") for(sq=[0:0.1:1])
+        stroke(squircle(100, sq, style="superellipse", $fn=96), closed=true, width=0.5);
+
+**Example 5:** Standard vector anchors are based on the bounding box
+
+<img align="left" alt="squircle() Example 5" src="images/shapes2d/squircle_5.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    squircle(50, 0.6) show_anchors();
+
+<br clear="all" /><br/>
+
+**Example 6:** Perimeter anchors, anchoring at bottom left and spinning 20°
+
+<img align="left" alt="squircle() Example 6" src="images/shapes2d/squircle_6.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    squircle([60,40], 0.5, anchor=(BOTTOM+LEFT), atype="perim", spin=20)
+        show_anchors();
+
 ---
 
 ### Function/Module: keyhole()

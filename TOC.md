@@ -1646,8 +1646,14 @@ Gears, racks, worms, and worm gears.
     - [`gear_shorten_skew()`](gears.scad#function-gear_shorten_skew) Func – Returns the tip shortening parameter for profile shifted skew axis helical gears.
     - [`worm_dist()`](gears.scad#function-worm_dist) Func – Returns the center spacing between a cylindrical worm and its worm gear.
     - [`globoid_worm_dist()`](gears.scad#function-globoid_worm_dist) Func – Returns the center spacing between a globoid worm and its worm gear.
+    - [`worm_outer_radius()`](gears.scad#function-worm_outer_radius) Func – Returns the nominal outside radius of a cylindrical worm.
     - [`worm_root_radius()`](gears.scad#function-worm_root_radius) Func – Returns the root radius of a cylindrical worm.
+    - [`globoid_worm_max_length()`](gears.scad#function-globoid_worm_max_length) Func – Returns the maximum supported globoid worm working length.
     - [`globoid_worm_root_radius()`](gears.scad#function-globoid_worm_root_radius) Func – Returns the root radius of a globoid worm at an axial position.
+    - [`globoid_worm_outer_radius()`](gears.scad#function-globoid_worm_outer_radius) Func – Returns the nominal outer radius of a globoid worm at an axial position.
+    - [`worm_gear_radius_bound()`](gears.scad#function-worm_gear_radius_bound) Func – Returns an upper bound on the outside radius of a cylindrical worm gear.
+    - [`globoid_worm_gear_radius_bound()`](gears.scad#function-globoid_worm_gear_radius_bound) Func – Returns an upper bound on the outside radius of a globoid worm gear.
+    - [`$backlash`](gears.scad#constant-backlash) Const – Sets the default tooth-thinning allowance for gear constructors.
     
 
 ## 41. [hinges.scad](hinges.scad)

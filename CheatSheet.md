@@ -2861,7 +2861,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Gear Assemblies
 
-><code>value = [planetary\_gears](gears.scad#function-planetary_gears)(mod=|circ\_pitch=|diam\_pitch=, n, max\_teeth, [ring\_carrier=], [carrier\_ring=], [sun\_carrier=], [carrier\_sun=], [ring\_sun=], [sun\_ring=], [helical=], [gear\_spin=]);</code>  
+><code>value = [planetary\_gears](gears.scad#function-planetary_gears)(mod=|circ\_pitch=|diam\_pitch=, n, max\_teeth, [uniform=], [ring\_carrier=], [carrier\_ring=], [sun\_carrier=], [carrier\_sun=], [ring\_sun=], [sun\_ring=], [helical=], [gear\_spin=]);</code>  
 
 
 ### Section: Gear Attachment
@@ -2876,6 +2876,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ### Section: Computing Gear Dimensions
 
+Constants: [`$backlash`](gears.scad#constant-backlash)
 ><code>value = [circular\_pitch](gears.scad#function-circular_pitch)(mod=|circ\_pitch=|diam\_pitch=);</code>  
 
 ><code>value = [diametral\_pitch](gears.scad#function-diametral_pitch)(mod=|circ\_pitch=|diam\_pitch=);</code>  
@@ -2908,9 +2909,19 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>value = [globoid\_worm\_dist](gears.scad#function-globoid_worm_dist)([mod=|circ\_pitch=|diam\_pitch=], teeth, worm\_diam|d=, [worm\_starts=|starts=]);</code>  
 
+><code>r = [worm\_outer\_radius](gears.scad#function-worm_outer_radius)([mod=|circ\_pitch=|diam\_pitch=], [d|worm\_diam=]);</code>  
+
 ><code>r = [worm\_root\_radius](gears.scad#function-worm_root_radius)([mod=|circ\_pitch=|diam\_pitch=], d|worm\_diam=, [clearance=], [pressure\_angle=], [backlash=], [starts=|worm\_starts=]);</code>  
 
+><code>length = [globoid\_worm\_max\_length](gears.scad#function-globoid_worm_max_length)([mod=|circ\_pitch=|diam\_pitch=], teeth, worm\_diam|d=, [worm\_starts=|starts=], [clearance=]);</code>  
+
 ><code>r = [globoid\_worm\_root\_radius](gears.scad#function-globoid_worm_root_radius)([mod=|circ\_pitch=|diam\_pitch=], teeth, worm\_diam|d=, [worm\_length=|l=|length=|h=|height=], [z=], [worm\_starts=|starts=], [clearance=]);</code>  
+
+><code>r = [globoid\_worm\_outer\_radius](gears.scad#function-globoid_worm_outer_radius)([mod=|circ\_pitch=|diam\_pitch=], teeth, worm\_diam|d=, [worm\_length=|l=|length=|h=|height=], [z=], [worm\_starts=|starts=], [clearance=]);</code>  
+
+><code>r = [worm\_gear\_radius\_bound](gears.scad#function-worm_gear_radius_bound)([mod=|circ\_pitch=|diam\_pitch=], teeth, [thickness], worm\_diam=|d=, [worm\_starts=|starts=], [pressure\_angle=], [profile\_shift=]);</code>  
+
+><code>r = [globoid\_worm\_gear\_radius\_bound](gears.scad#function-globoid_worm_gear_radius_bound)([mod=|circ\_pitch=|diam\_pitch=], teeth, [thickness], worm\_diam=|d=, [worm\_length=|l=|length=|h=|height=], [worm\_starts=|starts=], [clearance=]);</code>  
 
 
 ## LibFile: hinges.scad
