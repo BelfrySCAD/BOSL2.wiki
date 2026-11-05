@@ -2990,6 +2990,7 @@ Takes a 3D mask shape, and attaches it to the given edges of a cuboid parent, wi
 differenced away.  The mask shape should be vertically oriented (Z-aligned) with the back-right
 quadrant (X+Y+) shaped to be diffed away from the edge of parent attachable shape.  If no tag is set
 then `edge_mask` sets the tag for children to "remove" so that it works with the default [`diff()`](attachments.scad#module-diff) tag.
+Other parent geometries, including tapered or shifted prismoids, are not supported.
 For details on specifying the edges to mask see [Specifying Edges](attachments.scad#subsection-specifying-edges).
 For a step-by-step explanation of masking attachments, see the [Attachments Tutorial](Tutorial-Attachment-Edge-Profiling).
 
@@ -3011,7 +3012,8 @@ For a step-by-step explanation of masking attachments, see the [Attachments Tuto
 - Tags the children with "remove" (and hence sets `$tag`) if no tag is already set.
 - `$idx` is set to the index number of each edge.
 - `$attach_anchor` is set for each edge given, to the `[ANCHOR, POSITION, ORIENT, SPIN]` information for that anchor.
-- `$parent_size` is set to the size of the parent object.
+- `$edge_angle` is set to the inner angle of the current edge.
+- `$edge_length` is set to the length of the current edge.
 
 **Example 1:** 
 
