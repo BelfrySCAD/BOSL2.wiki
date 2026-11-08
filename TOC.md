@@ -1603,6 +1603,7 @@ Gears, racks, worms, and worm gears.
     - [Worm Drive](gears.scad#subsection-worm-drive)
     - [Bevel Gears](gears.scad#subsection-bevel-gears)
     - [Crown Gears (Face Gears)](gears.scad#subsection-crown-gears-face-gears)
+    - [Worm Face Drive](gears.scad#subsection-worm-face-drive)
 
     
 - [Backlash (Fitting Real Gears Together)](gears.scad#section-backlash-fitting-real-gears-together)  
@@ -1616,22 +1617,24 @@ Gears, racks, worms, and worm gears.
     - [`rack2d()`](gears.scad#functionmodule-rack2d) Func/Mod – Creates a 2D gear rack. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`crown_gear()`](gears.scad#functionmodule-crown_gear) Func/Mod – Creates a crown gear that can mesh with a spur gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`bevel_gear()`](gears.scad#functionmodule-bevel_gear) Func/Mod – Creates a straight, zerol, or spiral bevel gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-    - [`worm()`](gears.scad#module-worm) Mod – Creates a cylindrical worm that will mate with a worm gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`worm()`](gears.scad#module-worm) Mod – Creates a cylindrical worm that will mate with a worm gear or worm face gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`worm_gear()`](gears.scad#functionmodule-worm_gear) Func/Mod – Generates an enveloping worm gear for a cylindrical worm <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`worm_face_gear()`](gears.scad#functionmodule-worm_face_gear) Func/Mod – Creates a face gear that meshes with a cylindrical worm with a shaft offset. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`globoid_worm()`](gears.scad#functionmodule-globoid_worm) Func/Mod – Creates an enveloping hourglass-shaped worm for a double-enveloping worm drive pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`globoid_worm_gear()`](gears.scad#functionmodule-globoid_worm_gear) Func/Mod – Creates an enveloping worm gear for a double-enveloping worm drive pair. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     
 - [Gear Assemblies](gears.scad#section-gear-assemblies)  
-    - [`planetary_gears()`](gears.scad#function-planetary_gears) Func – Calculate teeth counts and angles for planetary gear assembly with specified ratio.
+    - [`planetary_gears()`](gears.scad#function-planetary_gears) Func – Calculate teeth counts and angles for planetary gear assembly with specified transmission ratio.
+    - [`stepped_planetary()`](gears.scad#function-stepped_planetary) Func – Calculate the tooth counts and angles for a stepped planet gear assembly with a specified transmission ratio.
     
 - [Gear Attachment](gears.scad#section-gear-attachment)  
     - [`attach_gear()`](gears.scad#module-attach_gear) Mod – Positions a gear as a child of another gear with proper tooth mesh
     - [`gear_spin()`](gears.scad#module-gear_spin) Mod – Drives a rotary gear chain by an angle.
-    - [`gear_travel()`](gears.scad#module-gear_travel) Mod – Drives a rack chain by a linear displacement.
+    - [`gear_travel()`](gears.scad#module-gear_travel) Mod – Drives a rack driven gear chain by a linear displacement.
     
 - [Computing Gear Dimensions](gears.scad#section-computing-gear-dimensions)  
-    - [`circular_pitch()`](gears.scad#function-circular_pitch) Func – Returns tooth density expressed as "circular pitch".
-    - [`diametral_pitch()`](gears.scad#function-diametral_pitch) Func – Returns tooth density expressed as "diametral pitch".
+    - [`circular_pitch()`](gears.scad#function-circular_pitch) Func – Returns tooth size expressed as "circular pitch".
+    - [`diametral_pitch()`](gears.scad#function-diametral_pitch) Func – Returns tooth size expressed as "diametral pitch".
     - [`module_value()`](gears.scad#function-module_value) Func – Returns tooth density expressed as "module"
     - [`pitch_radius()`](gears.scad#function-pitch_radius) Func – Returns the pitch radius for a gear.
     - [`outer_radius()`](gears.scad#function-outer_radius) Func – Returns the outer radius for a gear.
@@ -1648,11 +1651,17 @@ Gears, racks, worms, and worm gears.
     - [`globoid_worm_dist()`](gears.scad#function-globoid_worm_dist) Func – Returns the center spacing between a globoid worm and its worm gear.
     - [`worm_outer_radius()`](gears.scad#function-worm_outer_radius) Func – Returns the nominal outside radius of a cylindrical worm.
     - [`worm_root_radius()`](gears.scad#function-worm_root_radius) Func – Returns the root radius of a cylindrical worm.
-    - [`globoid_worm_max_length()`](gears.scad#function-globoid_worm_max_length) Func – Returns the maximum supported globoid worm working length.
+    - [`globoid_worm_max_length()`](gears.scad#function-globoid_worm_max_length) Func – Returns the maximum supported globoid worm length.
     - [`globoid_worm_root_radius()`](gears.scad#function-globoid_worm_root_radius) Func – Returns the root radius of a globoid worm at an axial position.
     - [`globoid_worm_outer_radius()`](gears.scad#function-globoid_worm_outer_radius) Func – Returns the nominal outer radius of a globoid worm at an axial position.
     - [`worm_gear_radius_bound()`](gears.scad#function-worm_gear_radius_bound) Func – Returns an upper bound on the outside radius of a cylindrical worm gear.
     - [`globoid_worm_gear_radius_bound()`](gears.scad#function-globoid_worm_gear_radius_bound) Func – Returns an upper bound on the outside radius of a globoid worm gear.
+    - [`globoid_worm_pressure_angle_limit()`](gears.scad#function-globoid_worm_pressure_angle_limit) Func – Returns the permitted pressure-angle limit with the other flank fixed.
+    - [`worm_face_dist()`](gears.scad#function-worm_face_dist) Func – Returns the vertical distance between a worm face gear and a worm.
+    - [`worm_face_gear_info()`](gears.scad#function-worm_face_gear_info) Func – Resolves the dimensions and manual placement of a worm face drive.
+    - [`worm_face_gear_radius_bound()`](gears.scad#function-worm_face_gear_radius_bound) Func – Returns the outside radius of a worm face gear.
+    - [`worm_face_gear_worm_pos()`](gears.scad#function-worm_face_gear_worm_pos) Func – Returns the worm center for manual worm-face placement.
+    - [`worm_face_gear_worm_spin()`](gears.scad#function-worm_face_gear_worm_spin) Func – Returns the worm tooth phase for manual worm-face placement.
     - [`$backlash`](gears.scad#constant-backlash) Const – Sets the default tooth-thinning allowance for gear constructors.
     
 
