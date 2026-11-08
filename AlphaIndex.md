@@ -116,7 +116,7 @@ An index of Functions, Modules, and Constants by name.
 - [`bosl_version()`](version.scad#function-bosl_version) Func – Returns the BOSL2 version as a list.
 - [`bosl_version_num()`](version.scad#function-bosl_version_num) Func – Returns the BOSL2 version as a float.
 - [`bosl_version_str()`](version.scad#function-bosl_version_str) Func – Returns the BOSL2 version as a string.
-- [`BOTTOM`](constants.scad#constant-bottom) Const – The down-wards (Z-) direction vector constant `[0,0,-1]`.
+- [`BOT`](constants.scad#constant-bottom) Const – The down-wards (Z-) direction vector constant `[0,0,-1]`.
 - [`bottle_adapter_cap_to_cap()`](bottlecaps.scad#module-bottle_adapter_cap_to_cap) Mod – Creates a generic adaptor between a cap and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_neck_to_cap()`](bottlecaps.scad#module-bottle_adapter_neck_to_cap) Mod – Creates a generic adapter between a neck and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_neck_to_neck()`](bottlecaps.scad#module-bottle_adapter_neck_to_neck) Mod – Creates a generic adaptor between a neck and a neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -140,7 +140,7 @@ An index of Functions, Modules, and Constants by name.
 - [`catenary()`](drawing.scad#functionmodule-catenary) Func/Mod – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`ccw_polygon()`](geometry.scad#function-ccw_polygon) Func – Return counter-clockwise version of a polygon.
 - [`CENTER`](constants.scad#constant-center) Const – The center vector constant `[0,0,0]`.
-- [`CENTER`](constants.scad#constant-center) Const – The center vector constant `[0,0,0]`.
+- [`CENTRE`](constants.scad#constant-center) Const – The center vector constant `[0,0,0]`.
 - [`centroid()`](geometry.scad#function-centroid) Func – Compute centroid of a 2d or 3d polygon or a VNF.
 - [`chain_hull()`](miscellaneous.scad#module-chain_hull) Mod – Performs the union of hull operations between consecutive pairs of children. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`chamfer_corner_mask()`](masks.scad#module-chamfer_corner_mask) Mod – Creates a shape to chamfer a 90° corner. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -178,7 +178,7 @@ An index of Functions, Modules, and Constants by name.
 - [`cosh()`](math.scad#function-cosh) Func – Returns the hyperbolic cosine of the given value.
 - [`count()`](math.scad#function-count) Func – Creates a list of incrementing numbers.
 - [`crown_gear()`](gears.scad#functionmodule-crown_gear) Func/Mod – Creates a crown gear that can mesh with a spur gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-- [`CENTER`](constants.scad#constant-center) Const – The center vector constant `[0,0,0]`.
+- [`CTR`](constants.scad#constant-center) Const – The center vector constant `[0,0,0]`.
 - [`cube()`](shapes3d.scad#functionmodule-cube) Func/Mod – Creates a cube with anchors for attaching children. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
 - [`cubetruss()`](cubetruss.scad#module-cubetruss) Mod – Creates a multi-cube straight cubetruss shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`cubetruss_clip()`](cubetruss.scad#module-cubetruss_clip) Mod – Creates a clip for the end of a cubetruss to snap-lock it to another cubetruss. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -231,7 +231,7 @@ An index of Functions, Modules, and Constants by name.
 - [`difference()`](regions.scad#functionmodule-difference) Func/Mod – Performs a Boolean difference operation. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`distribute()`](distributors.scad#module-distribute) Mod – Distributes each child, individually, out along an arbitrary line. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`dovetail()`](joiners.scad#module-dovetail) Mod – Creates a possibly tapered dovetail shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-- [`BOTTOM`](constants.scad#constant-bottom) Const – The down-wards (Z-) direction vector constant `[0,0,-1]`.
+- [`DOWN`](constants.scad#constant-bottom) Const – The down-wards (Z-) direction vector constant `[0,0,-1]`.
 - [`down()`](transforms.scad#functionmodule-down) Func/Mod – Translates children downward (Z-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`downcase()`](strings.scad#function-downcase) Func – Lowercases all characters in a string.
 
@@ -353,14 +353,14 @@ An index of Functions, Modules, and Constants by name.
 - [`format_fixed()`](strings.scad#function-format_fixed) Func – Formats a float into a string with a fixed number of decimal places.
 - [`format_float()`](strings.scad#function-format_float) Func – Formats a float into a string with a given number of significant digits.
 - [`format_int()`](strings.scad#function-format_int) Func – Formats an integer into a string, with possible leading zeros.
-- [`FRONT`](constants.scad#constant-front) Const – The front-wards (Y-) direction vector constant `[0,-1,0]`.
+- [`FORWARD`](constants.scad#constant-front) Const – The front-wards (Y-) direction vector constant `[0,-1,0]`.
 - [`frame_map()`](transforms.scad#functionmodule-frame_map) Func/Mod – Rotates and possibly skews children from one frame of reference to another. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`frame_ref()`](attachments.scad#module-frame_ref) Mod – Shows axis orientation arrows. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`FRONT`](constants.scad#constant-front) Const – The front-wards (Y-) direction vector constant `[0,-1,0]`.
 - [`front_half()`](partitions.scad#functionmodule-front_half) Func/Mod – Cuts an object at the XZ plane, keeping the front half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`full_flatten()`](lists.scad#function-full_flatten) Func – Recursively flattens nested sublists into a single list of non-list values.
 - [`furthest_point()`](vectors.scad#function-furthest_point) Func – Finds the furthest point in a list of points.
-- [`FRONT`](constants.scad#constant-front) Const – The front-wards (Y-) direction vector constant `[0,-1,0]`.
+- [`FWD`](constants.scad#constant-front) Const – The front-wards (Y-) direction vector constant `[0,-1,0]`.
 - [`fwd()`](transforms.scad#functionmodule-fwd) Func/Mod – Translates children forward (Y-). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 
 ## G
@@ -459,10 +459,10 @@ An index of Functions, Modules, and Constants by name.
 - [`is_func()`](utility.scad#function-is_func) Func – Returns true if the argument is a function literal.
 - [`is_hexdigit()`](strings.scad#function-is_hexdigit) Func – Returns true if all characters in the string are hexidecimal digits.
 - [`is_homogeneous()`](lists.scad#function-is_homogeneous) Func – Returns true if all members of a list are of the same type.
-- [`is_homogeneous()`](lists.scad#function-is_homogeneous) Func – Returns true if all members of a list are of the same type.
+- [`is_homogenous()`](lists.scad#function-is_homogeneous) Func – Returns true if all members of a list are of the same type.
 - [`is_increasing()`](comparisons.scad#function-is_increasing) Func – Returns true if every item in a list is greater than the previous item.
 - [`is_int()`](utility.scad#function-is_int) Func – Returns true if the argument is an integer.
-- [`is_int()`](utility.scad#function-is_int) Func – Returns true if the argument is an integer.
+- [`is_integer()`](utility.scad#function-is_int) Func – Returns true if the argument is an integer.
 - [`is_letter()`](strings.scad#function-is_letter) Func – Returns true if all characters in the string are letters.
 - [`is_lower()`](strings.scad#function-is_lower) Func – Returns true if all characters in the string are lowercase.
 - [`is_matrix()`](linalg.scad#function-is_matrix) Func – Check if input is a numeric matrix or tensor, optionally of specified size
@@ -930,7 +930,7 @@ An index of Functions, Modules, and Constants by name.
 - [`torx_mask()`](screw_drive.scad#module-torx_mask) Mod – Creates a mask for a torx drive recess. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`torx_mask2d()`](screw_drive.scad#module-torx_mask2d) Mod – Creates the 2D cross section for a torx drive recess. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`transform_desc()`](attachments.scad#function-transform_desc) Func – Applies a transformation matrix to a description
-- [`move()`](transforms.scad#functionmodule-move) Func/Mod – Translates children in an arbitrary direction. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+- [`translate()`](transforms.scad#functionmodule-move) Func/Mod – Translates children in an arbitrary direction. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`transpose()`](linalg.scad#function-transpose) Func – Transpose a matrix
 - [`trapezoid()`](shapes2d.scad#functionmodule-trapezoid) Func/Mod – Creates a trapezoid with parallel top and bottom sides. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`trapezoidal_threaded_nut()`](threading.scad#module-trapezoidal_threaded_nut) Mod – Creates a trapezoidal threaded nut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -953,7 +953,7 @@ An index of Functions, Modules, and Constants by name.
 - [`unique_approx_indexed()`](comparisons.scad#function-unique_approx_indexed) Func – Returns indices of a subset whose retained items are separated by more than a tolerance.
 - [`unique_count()`](comparisons.scad#function-unique_count) Func – Returns a sorted list of unique items with counts.
 - [`unit()`](vectors.scad#function-unit) Func – Returns the unit length of a given vector.
-- [`TOP`](constants.scad#constant-top) Const – The top-wards (Z+) direction vector constant `[0,0,1]`.
+- [`UP`](constants.scad#constant-top) Const – The top-wards (Z+) direction vector constant `[0,0,1]`.
 - [`up()`](transforms.scad#functionmodule-up) Func/Mod – Translates children upward (Z+). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`upcase()`](strings.scad#function-upcase) Func – Uppercases all characters in a string.
 
@@ -1025,7 +1025,7 @@ An index of Functions, Modules, and Constants by name.
 - [`xdistribute()`](distributors.scad#module-xdistribute) Mod – Distributes each child, individually, out along the X axis. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`xflip()`](transforms.scad#functionmodule-xflip) Func/Mod – Reflects children across the YZ plane. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`xflip_copy()`](distributors.scad#functionmodule-xflip_copy) Func/Mod – Makes a copy of children mirrored across the X axis. <sup title="Can return a list of transformation matrices.">[<abbr>MatList</abbr>]</sup> <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`right()`](transforms.scad#functionmodule-right) Func/Mod – Translates children rightward (X+). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+- [`xmove()`](transforms.scad#functionmodule-right) Func/Mod – Translates children rightward (X+). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`xrot()`](transforms.scad#functionmodule-xrot) Func/Mod – Rotates children around the X axis using the right-hand rule. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`xrot_copies()`](distributors.scad#functionmodule-xrot_copies) Func/Mod – Rotates copies of children around the X axis. <sup title="Can return a list of transformation matrices.">[<abbr>MatList</abbr>]</sup> <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`xscale()`](transforms.scad#functionmodule-xscale) Func/Mod – Scales children along the X axis. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
@@ -1042,7 +1042,7 @@ An index of Functions, Modules, and Constants by name.
 - [`ydistribute()`](distributors.scad#module-ydistribute) Mod – Distributes each child, individually, out along the Y axis. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`yflip()`](transforms.scad#functionmodule-yflip) Func/Mod – Reflects children across the XZ plane. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`yflip_copy()`](distributors.scad#functionmodule-yflip_copy) Func/Mod – Makes a copy of children mirrored across the Y axis. <sup title="Can return a list of transformation matrices.">[<abbr>MatList</abbr>]</sup> <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`back()`](transforms.scad#functionmodule-back) Func/Mod – Translates children backward (Y+). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+- [`ymove()`](transforms.scad#functionmodule-back) Func/Mod – Translates children backward (Y+). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`yrot()`](transforms.scad#functionmodule-yrot) Func/Mod – Rotates children around the Y axis using the right-hand rule. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`yrot_copies()`](distributors.scad#functionmodule-yrot_copies) Func/Mod – Rotates copies of children around the Y axis. <sup title="Can return a list of transformation matrices.">[<abbr>MatList</abbr>]</sup> <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`yscale()`](transforms.scad#functionmodule-yscale) Func/Mod – Scales children along the Y axis. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
@@ -1054,7 +1054,7 @@ An index of Functions, Modules, and Constants by name.
 - [`zdistribute()`](distributors.scad#module-zdistribute) Mod – Distributes each child, individually, out along the Z axis. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`zflip()`](transforms.scad#functionmodule-zflip) Func/Mod – Reflects children across the XY plane. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`zflip_copy()`](distributors.scad#functionmodule-zflip_copy) Func/Mod – Makes a copy of children mirrored across the Z axis. <sup title="Can return a list of transformation matrices.">[<abbr>MatList</abbr>]</sup> <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
-- [`up()`](transforms.scad#functionmodule-up) Func/Mod – Translates children upward (Z+). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
+- [`zmove()`](transforms.scad#functionmodule-up) Func/Mod – Translates children upward (Z+). <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`zrot()`](transforms.scad#functionmodule-zrot) Func/Mod – Rotates children around the Z axis using the right-hand rule. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
 - [`zrot_copies()`](distributors.scad#functionmodule-zrot_copies) Func/Mod – Rotates copies of children around the Z axis. <sup title="Can return a list of transformation matrices.">[<abbr>MatList</abbr>]</sup> <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
 - [`zscale()`](transforms.scad#functionmodule-zscale) Func/Mod – Scales children along the Z axis. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
