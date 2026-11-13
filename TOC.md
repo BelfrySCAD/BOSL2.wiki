@@ -1626,11 +1626,16 @@ Gears, racks, worms, and worm gears.
 - [Gear Assemblies](gears.scad#section-gear-assemblies)  
     - [`planetary_gears()`](gears.scad#function-planetary_gears) Func – Calculate teeth counts and angles for planetary gear assembly with specified transmission ratio.
     - [`stepped_planetary()`](gears.scad#function-stepped_planetary) Func – Calculate the tooth counts and angles for a stepped planet gear assembly with a specified transmission ratio.
+    - [`wolfrom_planetary()`](gears.scad#function-wolfrom_planetary) Func – Calculates a two-ring Wolfrom gear assembly
     
 - [Gear Attachment](gears.scad#section-gear-attachment)  
     - [`attach_gear()`](gears.scad#module-attach_gear) Mod – Positions a gear as a child of another gear with proper tooth mesh
     - [`gear_spin()`](gears.scad#module-gear_spin) Mod – Drives a rotary gear chain by an angle.
     - [`gear_travel()`](gears.scad#module-gear_travel) Mod – Drives a rack driven gear chain by a linear displacement.
+    - [`gear_carrier_frame()`](gears.scad#module-gear_carrier_frame) Mod – Establishes a rotating support for a parallel-axis gear branch.
+    - [`gear_exit_carrier()`](gears.scad#module-gear_exit_carrier) Mod – Takes a central output from a carrier branch into a fixed-axis gear train.
+    - [`gear_shaft()`](gears.scad#module-gear_shaft) Mod – Establishes a separate coaxial shaft with a specified motion.
+    - [`gear_motion()`](gears.scad#function-gear_motion) Func – Captures a shaft's motion for another shaft or a carrier.
     
 - [Computing Gear Dimensions](gears.scad#section-computing-gear-dimensions)  
     - [`circular_pitch()`](gears.scad#function-circular_pitch) Func – Returns tooth size expressed as "circular pitch".
@@ -1654,6 +1659,7 @@ Gears, racks, worms, and worm gears.
     - [`globoid_worm_max_length()`](gears.scad#function-globoid_worm_max_length) Func – Returns the maximum supported globoid worm length.
     - [`globoid_worm_root_radius()`](gears.scad#function-globoid_worm_root_radius) Func – Returns the root radius of a globoid worm at an axial position.
     - [`globoid_worm_outer_radius()`](gears.scad#function-globoid_worm_outer_radius) Func – Returns the nominal outer radius of a globoid worm at an axial position.
+    - [`globoid_worm_radius_bound()`](gears.scad#function-globoid_worm_radius_bound) Func – Returns a taper-aware upper bound on the outside radius of a globoid worm.
     - [`worm_gear_radius_bound()`](gears.scad#function-worm_gear_radius_bound) Func – Returns an upper bound on the outside radius of a cylindrical worm gear.
     - [`globoid_worm_gear_radius_bound()`](gears.scad#function-globoid_worm_gear_radius_bound) Func – Returns an upper bound on the outside radius of a globoid worm gear.
     - [`globoid_worm_pressure_angle_limit()`](gears.scad#function-globoid_worm_pressure_angle_limit) Func – Returns the permitted pressure-angle limit with the other flank fixed.

@@ -52,11 +52,16 @@ To use, add the following lines to the beginning of your file:
 5. [Section: Gear Assemblies](#section-gear-assemblies)
     - [`planetary_gears()`](#function-planetary_gears) – Calculate teeth counts and angles for planetary gear assembly with specified transmission ratio.
     - [`stepped_planetary()`](#function-stepped_planetary) – Calculate the tooth counts and angles for a stepped planet gear assembly with a specified transmission ratio.
+    - [`wolfrom_planetary()`](#function-wolfrom_planetary) – Calculates a two-ring Wolfrom gear assembly
 
 6. [Section: Gear Attachment](#section-gear-attachment)
     - [`attach_gear()`](#module-attach_gear) – Positions a gear as a child of another gear with proper tooth mesh
     - [`gear_spin()`](#module-gear_spin) – Drives a rotary gear chain by an angle.
     - [`gear_travel()`](#module-gear_travel) – Drives a rack driven gear chain by a linear displacement.
+    - [`gear_carrier_frame()`](#module-gear_carrier_frame) – Establishes a rotating support for a parallel-axis gear branch.
+    - [`gear_exit_carrier()`](#module-gear_exit_carrier) – Takes a central output from a carrier branch into a fixed-axis gear train.
+    - [`gear_shaft()`](#module-gear_shaft) – Establishes a separate coaxial shaft with a specified motion.
+    - [`gear_motion()`](#function-gear_motion) – Captures a shaft's motion for another shaft or a carrier.
 
 7. [Section: Computing Gear Dimensions](#section-computing-gear-dimensions)
     - [`circular_pitch()`](#function-circular_pitch) – Returns tooth size expressed as "circular pitch".
@@ -80,6 +85,7 @@ To use, add the following lines to the beginning of your file:
     - [`globoid_worm_max_length()`](#function-globoid_worm_max_length) – Returns the maximum supported globoid worm length.
     - [`globoid_worm_root_radius()`](#function-globoid_worm_root_radius) – Returns the root radius of a globoid worm at an axial position.
     - [`globoid_worm_outer_radius()`](#function-globoid_worm_outer_radius) – Returns the nominal outer radius of a globoid worm at an axial position.
+    - [`globoid_worm_radius_bound()`](#function-globoid_worm_radius_bound) – Returns a taper-aware upper bound on the outside radius of a globoid worm.
     - [`worm_gear_radius_bound()`](#function-worm_gear_radius_bound) – Returns an upper bound on the outside radius of a cylindrical worm gear.
     - [`globoid_worm_gear_radius_bound()`](#function-globoid_worm_gear_radius_bound) – Returns an upper bound on the outside radius of a globoid worm gear.
     - [`globoid_worm_pressure_angle_limit()`](#function-globoid_worm_pressure_angle_limit) – Returns the permitted pressure-angle limit with the other flank fixed.
@@ -658,12 +664,9 @@ be better to place the backlash entirely on the larger gear to avoid weakening t
 
 **Description:** 
 
-Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you do not give a tooth
-size, it is inherited from the parent gear if available; otherwise, an error is displayed.
-
 Creates a involute spur gear, helical gear, herringbone gear, or a mask for an internal ring gear.
 For more information about gears, see [A Quick Introduction to Gears](gears.scad#section-quick-introduction-to-gears).
-Give the number of teeth.
+Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`, or inherit it from a parent gear.
 Spur gears have straight teeth and
 mesh together on parallel shafts without creating any axial thrust.  The teeth engage suddenly across their
 entire width, creating stress and noise.  Helical gears have angled teeth and engage more gradually, so they
@@ -739,10 +742,10 @@ align the corresponding gear faces or midpoints.  Skew pairs and helical herring
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - If internal is true then the default tag is "remove"
 - Sets internal variables for gear inheritance.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -961,12 +964,9 @@ tip | anchor on the tip circle
 
 **Description:** 
 
-Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you do not give a tooth
-size, it is inherited from the parent gear if available; otherwise, an error is displayed.
-
 Creates a 2D involute spur gear, or a mask for an internal ring gear.
 For more information about gears, see [A Quick Introduction to Gears](gears.scad#section-quick-introduction-to-gears).
-Give the number of teeth.
+Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`, or inherit it from a parent gear.
 
 The module creates the gear in centered on the origin, with one tooth centered on the positive Y axis.
 In order for two gears to mesh they must have the same tooth size and `pressure_angle`
@@ -1021,10 +1021,10 @@ You can position gears directly using [`gear_dist()`](#function-gear_dist), but 
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - If internal is true then the default tag is "remove"
 - Sets internal variables for gear inheritance.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -1180,13 +1180,11 @@ tip | anchor on the tip circle
 
 **Description:** 
 
-Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you do not give a tooth
-size, it is inherited from the parent gear if available; otherwise, an error is displayed.
-
 Creates a 3D involute ring gear.
 Meshing gears must have the same tooth size, pressure angle and helical angle as usual.
 Additionally, you must have more teeth on an internal gear than its mating external gear, and
 the profile shift on the ring gear must be at least as big as the profile shift on the mating gear.
+Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`, or inherit it from a parent gear.
 The ring gear's `profile_shift` defaults to zero, even when the mating spur gear may automatically profile shift.
 You may need to use [`auto_profile_shift()`](#function-auto_profile_shift) to find the profile shift of a mating spur gear if it has a small number of teeth
 and you use the default "auto" profile shift.  The gear spacing is given by [`gear_dist()`](#function-gear_dist).
@@ -1229,9 +1227,9 @@ So for example, a TOP anchor will line up the two top faces of the parent and ch
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -1319,13 +1317,12 @@ So for example, a TOP anchor will line up the two top faces of the parent and ch
 
 **Description:** 
 
-Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you do not give a tooth
-size, it is inherited from the parent gear if available; otherwise, an error is displayed.
-
 Creates a 2D involute ring gear.
 Meshing gears must have the same tooth size, pressure angle and helical angle as usual.
 Additionally, you must have more teeth on an internal gear than its mating external gear, and
 the profile shift on the ring gear must be at least as big as the profile shift on the mating gear.
+Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`, or inherit it from a parent gear.
+
 The ring gear's `profile_shift` defaults to zero, even when the mating spur gear may automatically profile shift.
 You may need to use [`auto_profile_shift()`](#function-auto_profile_shift) to find the profile shift of a mating spur gear if it has a small number of teeth
 and you use the default "auto" profile shift.  The gear spacing is given by [`gear_dist()`](#function-gear_dist).
@@ -1362,9 +1359,9 @@ You can position gears directly using [`gear_dist()`](#function-gear_dist), but 
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -1434,11 +1431,6 @@ outside | outside edge of the gear
 
 **Description:** 
 
-Specify tooth size using `pitch`, `mod`, `circ_pitch`, or `diam_pitch`. If you do not give a tooth
-size, it is inherited from the parent gear if available; otherwise, an error is displayed.
-For a rack, `pitch=` specifies normal tooth pitch, perpendicular to the tooth lines, and `circ_pitch=` is permitted
-as a synonym for consistency and compatibility with other gears.
-
 This is used to create a 3D rack, which is a linear bar with teeth that a gear can roll along.
 A rack meshes with an external spur or helical pinion using the same normal tooth size and pressure angle.
 The helical angle of the mating gear must be the negative of the rack's helical angle for the usual planar engagement.
@@ -1446,6 +1438,9 @@ Other angles angles require engagement at a skew angle determined by the sum of 
 When called as a function, returns a 3D [VNF](vnf.scad) for the rack.
 When called as a module, creates a 3D rack shape.
 
+Specify tooth size using `pitch`, `mod`, `circ_pitch`, or `diam_pitch`, or inherit it from a parent spur gear.
+For a rack, `pitch=` specifies normal tooth pitch, perpendicular to the tooth lines, and `circ_pitch=` is permitted
+as a synonym for consistency and compatibility with other gears.
 By default the rack has a backing whose height is equal to the height of the teeth.  You can specify a different backing size
 or you can specify the total width of the rack (from the bottom of the rack to tooth tips) or the
 bottom point of the rack, which is the distance from the pitch line to the bottom of the rack.
@@ -1491,9 +1486,9 @@ aligns with the parent gear.
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
-- `$gear_travel` is set to the displacement in model units of the rack resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_travel` is set to the displacement in model units of the rack resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_travel_offset` is set to the local `gear_travel` offset in model units.
 - `$gear_travel_ratio` is set to signed linear gain: (output travel)/(input rotation) for rotational input, or (output travel)/(input travel) for travel input.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -1617,16 +1612,14 @@ Anchor Name | Position
 
 **Description:** 
 
-Specify tooth size using `pitch`, `mod`, `circ_pitch`, or `diam_pitch`. If you do not give a tooth
-size, it is inherited from the parent gear if available; otherwise, an error is displayed.
-For a rack, `pitch=` specifies normal tooth pitch, perpendicular to the tooth lines, and `circ_pitch=` is permitted
-for consistency and compatibility with other gears.
-
 Create a 2D rack, a linear bar with teeth that a gear can roll along.
 A rack can mesh with any spur gear or helical gear that has the same `circ_pitch` and `pressure_angle`.
 When called as a function, returns a 2D path for the outline of the rack.
 When called as a module, creates a 2D rack shape.
 
+Specify tooth size using `pitch`, `mod`, `circ_pitch`, or `diam_pitch`, or inherit it from a parent spur gear.
+For a rack, `pitch=` specifies normal tooth pitch, perpendicular to the tooth lines, and `circ_pitch=` is permitted
+for consistency and compatibility with other gears.
 By default the rack has a backing whose height is equal to the height of the teeth.  You can specify a different backing size
 or you can specify the total width of the rack (from the bottom of the rack to tooth tips) or the
 bottom point of the rack, which is the distance from the pitch line to the bottom of the rack.
@@ -1665,9 +1658,9 @@ control which end of the rack aligns to the parent gear.
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
-- `$gear_travel` is set to the displacement in model units of the rack resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_travel` is set to the displacement in model units of the rack resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_travel_offset` is set to the local `gear_travel` offset in model units.
 - `$gear_travel_ratio` is set to signed linear gain: (output travel)/(input rotation) for rotational input, or (output travel)/(input travel) for travel input.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -1729,6 +1722,7 @@ Anchor Name | Position
 **Description:** 
 
 Creates a crown gear, a face gear designed to mate with a (non-helical) spur gear with a specific number of teeth.
+Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`, or inherit it from a parent gear.
 Supply `mate_teeth=`, or inherit it from a spur gear parent. The pinion's profile shift and root clearance
 must match `mate_profile_shift` and `mate_clearance`. These values inherit from a spur gear parent if you don't specify them.
 
@@ -1781,9 +1775,9 @@ You can position gears directly using [`gear_dist()`](#function-gear_dist) (trea
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to a gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to a gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -1845,9 +1839,6 @@ You can position gears directly using [`gear_dist()`](#function-gear_dist) (trea
 
 **Description:** 
 
-Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`. If you do not give a tooth
-size, it is inherited from the parent gear if available; otherwise, an error is displayed.
-
 Creates a spiral, zerol, or straight bevel gear.  In straight bevel gear sets, when each tooth
 engages it impacts the corresponding tooth.  The abrupt tooth engagement causes impact stress
 which makes them more prone to breakage.  Spiral bevel gears have teeth formed along spirals so
@@ -1858,6 +1849,7 @@ Bevel gears are designed as mated pairs to work together at a chosen shaft angle
 must specify both the number of teeth on the gear and the number of teeth on its mating gear.
 Additional requirements for bevel gears to mesh are that they share the same
 tooth size and the same pressure angle and they must be of opposite handedness.
+Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`, or inherit it from a parent bevel gear.
 The pressure angle controls how much the teeth bulge at their
 sides and is almost always 20 degrees for standard bevel gears.  The ratio of `teeth` for two meshing gears
 gives how many times one will make a full
@@ -1925,9 +1917,9 @@ is reversed, the profile shift is negated, and shaft angle, face width, spiral, 
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -2166,10 +2158,10 @@ You can position gears directly using [`worm_dist()`](#function-worm_dist), but 
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
 - `$worm_length` is set to the resolved numerical worm length in model units.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -2360,10 +2352,10 @@ the tooth clipping.
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
 - `$worm_length` is set to the inherited working length of the mating worm, or undef when unspecified.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -2445,11 +2437,11 @@ the tooth clipping.
 
 **Usage:** As a Function
 
-- vnf = worm_face_gear(teeth, [backing], [face_width], mod=|circ_pitch=|diam_pitch=, worm_diam=, [shaft_offset=], [gear_diam=], [worm_starts=], [pressure_angle=], [left_handed=], [clearance=], [backlash=], [min_tip=], [bottom=|thickness=], [slices=], [search_steps=], [gear_spin=], [anchor=], [spin=], [orient=]);
+- vnf = worm_face_gear([mod=|circ_pitch=|diam_pitch=], teeth, [backing], [face_width], worm_diam=, [shaft_offset=], [gear_diam=], [worm_starts=], [pressure_angle=], [left_handed=], [clearance=], [backlash=], [min_tip=], [bottom=|thickness=], [slices=], [search_steps=], [gear_spin=], [anchor=], [spin=], [orient=]);
 
 **Usage:** As a Module
 
-- worm_face_gear(teeth, [backing], [face_width], mod=|circ_pitch=|diam_pitch=, worm_diam=, [shaft_offset=], [gear_diam=], [worm_starts=], [pressure_angle=], [left_handed=], [clearance=], [backlash=], [min_tip=], [bottom=|thickness=], [shaft_diam=], [slices=], [search_steps=], [gear_spin=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
+- worm_face_gear([mod=|circ_pitch=|diam_pitch=], teeth, [backing], [face_width], worm_diam=, [shaft_offset=], [gear_diam=], [worm_starts=], [pressure_angle=], [left_handed=], [clearance=], [backlash=], [min_tip=], [bottom=|thickness=], [shaft_diam=], [slices=], [search_steps=], [gear_spin=], [anchor=], [spin=], [orient=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -2674,10 +2666,10 @@ You can position gears directly using [`globoid_worm_dist()`](#function-globoid_
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
 - `$worm_length` is set to the length of the worm.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -2919,7 +2911,7 @@ the tooth clipping.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`mod`                | Normal module; mutually exclusive with circ_pitch and diam_pitch.
+`mod`                | Normal module.
 `diam_pitch`         | Normal diametral pitch, teeth per inch.
 `circ_pitch`         | Normal circular pitch.
 `worm_diam`          | Mating worm throat pitch diameter. Inherits when available; required otherwise.
@@ -2944,10 +2936,10 @@ the tooth clipping.
 
 **Side Effects:** 
 
-- See {{attach_gear()}} for reference frames, units, and inheritance details.
+- See [`attach_gear()`](#module-attach_gear) for reference frames, units, and inheritance details.
 - Sets internal variables for gear inheritance.
 - `$worm_length` is set to the resolved numerical working length of the mating worm in model units.
-- `$gear_rotation` is set to the total gear rotation resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set to the total gear rotation resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set to the angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
 - `$gear_ratio` is set to signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -3120,7 +3112,7 @@ If no candidate fits, increase `max_teeth`, reduce the number of planets, or rel
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`mod`                | The module of the gear, pitch diameter divided by tooth count.
+`mod`                | The module of the gear.
 `diam_pitch`         | The diametral pitch, or number of teeth per inch of pitch diameter.  The diametral pitch is a completely different thing than the pitch diameter.
 `circ_pitch`         | Normal circular pitch.
 `ring_carrier`       | set ring/carrier transmission ratio to this value in a ring driven system, must be between 1 and 2
@@ -3187,21 +3179,6 @@ If no candidate fits, increase `max_teeth`, reduce the number of planets, or rel
     color("red")move_copies(gear_data[2][4])
         spur_gear(mod=mod, teeth=gear_data[2][1], profile_shift=gear_data[2][2], helical=-helical, gear_spin=gear_data[2][3][$idx]);
 
-**Example 4:** The search finds six evenly spaced planets
-
-<img align="left" alt="planetary\_gears() Example 4" src="images/gears/planetary_gears_4.png" width="320" height="240">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data=planetary_gears(mod=1,n=6,max_teeth=139,sun_carrier=3.8,uniform=true);
-    echo(data);  // sun=49, planets=44, ring=137; actual ratio is 186/49.
-    spur_gear2d(mod=1,teeth=data[0][1],profile_shift=data[0][2])
-        attach_gear(data[2][5]) spur_gear2d(teeth=data[2][1],profile_shift=data[2][2])
-            if ($idx==0)
-                attach_gear(180) ring_gear2d(teeth=data[1][1],profile_shift=data[1][2],backing=2);
-
 ---
 
 ### Function: stepped\_planetary()
@@ -3214,19 +3191,19 @@ If no candidate fits, increase `max_teeth`, reduce the number of planets, or rel
 
 **Usage:** Specify tooth size in layer 1 and calculate size for layer 2
 
-- data = stepped_planetary(n, max_teeth, mod1=|circ_pitch1=|diam_pitch1=, [auto_size_range=], [uniform=], [min_teeth=], [exact=], [optimize=], [max_diam=], [ring_carrier=], [carrier_ring=], [sun_carrier=], [carrier_sun=], [sun_ring=], [ring_sun=], [helical=], [helical1=], [helical2=], [gear_spin=]);
+- data = stepped_planetary(n, max_teeth, mod1=|circ_pitch1=|diam_pitch1=, [auto_size_range=], [uniform=], [min_teeth=], [exact=], [max_diam=], [backing=], [ring_carrier=], [carrier_ring=], [sun_carrier=], [carrier_sun=], [sun_ring=], [ring_sun=], [helical=], [helical1=], [helical2=], [gear_spin=]);
 
 **Usage:** Specify tooth size in layer 2 and calculate size for layer 1
 
-- data = stepped_planetary(n, max_teeth, mod2=|circ_pitch2=|diam_pitch2=, [auto_size_range=], [uniform=], [min_teeth=], [exact=], [optimize=], [max_diam=], [ring_carrier=], [carrier_ring=], [sun_carrier=], [carrier_sun=], [sun_ring=], [ring_sun=], [helical=], [helical1=], [helical2=], [gear_spin=]);
+- data = stepped_planetary(n, max_teeth, mod2=|circ_pitch2=|diam_pitch2=, [auto_size_range=], [uniform=], [min_teeth=], [exact=], [max_diam=], [backing=], [ring_carrier=], [carrier_ring=], [sun_carrier=], [carrier_sun=], [sun_ring=], [ring_sun=], [helical=], [helical1=], [helical2=], [gear_spin=]);
 
 **Usage:** Fixed uniform tooth size
 
-- data = stepped_planetary(n, max_teeth, mod=|circ_pitch=|diam_pitch=, [uniform=], [min_teeth=], [exact=], [optimize=], [max_diam=], [ring_carrier=], [carrier_ring=], [sun_carrier=], [carrier_sun=], [sun_ring=], [ring_sun=], [helical=], [helical1=], [helical2=], [gear_spin=]);
+- data = stepped_planetary(n, max_teeth, mod=|circ_pitch=|diam_pitch=, [uniform=], [min_teeth=], [exact=], [max_diam=], [backing=], [ring_carrier=], [carrier_ring=], [sun_carrier=], [carrier_sun=], [sun_ring=], [ring_sun=], [helical=], [helical1=], [helical2=], [gear_spin=]);
 
 **Usage:** Fixed arbitrary pair of tooth sizes
 
-- data = stepped_planetary(n, max_teeth, mod1=|circ_pitch1=|diam_pitch1=, mod2=|circ_pitch2=|diam_pitch2=, [uniform=], [min_teeth=], [exact=], [optimize=], [max_diam=], [ring_carrier=], [carrier_ring=], [sun_carrier=], [carrier_sun=], [sun_ring=], [ring_sun=], [helical=], [helical1=], [helical2=], [gear_spin=]);
+- data = stepped_planetary(n, max_teeth, mod1=|circ_pitch1=|diam_pitch1=, mod2=|circ_pitch2=|diam_pitch2=, [uniform=], [min_teeth=], [exact=], [max_diam=], [backing=], [ring_carrier=], [carrier_ring=], [sun_carrier=], [carrier_sun=], [sun_ring=], [ring_sun=], [helical=], [helical1=], [helical2=], [gear_spin=]);
 
 **Description:** 
 
@@ -3248,8 +3225,9 @@ Each different ratio is limited to certain bounds.  For the case of the fixed ca
 This is sometimes indicated by a negative transmission ratio.  For these cases you can give a positive or negative value.
 By default you will get the closest possible match under the applied constraints.  If you set `exact=true` then your input is converted to a rational
 value using [`rational_approx()`](math.scad#function-rational_approx), and an exact match is calculated, or you get an error if no exact match is found.
-When `exact=false` you can provide a ratio interval, which specifies an allowed range of ratios.  When giving ranges for the `sun_ring` and `ring_sun` parameters
-you must use positive values.
+When `exact=false` you can provide a ratio interval, which specifies an allowed range of ratios, with endpoints in either order.
+For `sun_ring` and `ring_sun`, both endpoints may be positive magnitudes or both negative signed ratios.  Intervals with mixed sign are not permitted.
+The returned ratio is always positive.
 
 The return uses the same format as [`planetary_gears()`](#function-planetary_gears), with a list of entries describing the elements of the assembly.  The entries are:
 - ["sun", teeth, profile_shift, spin]
@@ -3262,13 +3240,11 @@ The planets in each layer have their oun tooth count and profile shift, but the 
 The ratio constraints are always primary, either finding the exact match, the closest match, or any match in the specified interval.
 Various parameters constrain the solution.  All four tooth counts are bounded by `max_teeth=`, which is a required bound.  All of the gears except
 the ring are constrained by the lower limit, `min_teeth=`, which defaults to 8.  The ring gear always has at least 12 teeth.
-When multiple designs meet the ratio requirement (either they are exactly equal or they fall within the allowed interval) then they are
-ranked based on the `optimize=` setting.  The default `optimize="balance"` first ranks them based on a gear size balance score and breaks ties
-by selecting the smallest diameter gear package.  The balance score is the ratio of the larger to the smaller pitch diameter of the two gears on each compound planet.
-A score of 1 indicates perfect balance.
-Selecting `optimize="diameter"` minimizes the enclosing diameter without a balance preference.  Final tie breaking is done based on tooth counts
-of the gears, choosing the design with the smallest ring, smallest sun, smallest first planet, or smallest second planet in that order.
-The enclosing diameter is the maximum of the ring tooth-root diameter (excluding ring backing), and the diameter of the circle that encloses the planets.
+Among equally accurate scalar-ratio designs, or all designs within a requested interval, the smallest enclosing diameter is selected.
+If diameters are equal, prefer the fewest ring teeth, then sun teeth, then first-planet teeth, then second-planet teeth.
+The enclosing diameter is the maximum of the complete ring diameter, including backing, and the circles enclosing the planets in either layer.
+The ring backing uses the same radial thickness and default as [`ring_gear()`](#module-ring_gear). Use the same `backing` when constructing the ring,
+or omit it in both calls. The default is calculated for each candidate's ring. Housing, carrier, and other supporting parts are not included.
 
 The planet gears are positioned as evenly as possible around the sun gear, but exact uniformity is not always possible because all of the teeth
 must mesh correctly in both layers. You can require exact uniformity by specifying `uniform=true`. When `uniform=false` (the default), the gear positions are
@@ -3278,6 +3254,9 @@ When constructing the gear assembly, use `helical1` on the sun and `-helical1` o
 You can also use `herringbone=true` when constructing helical gears.  If you manually assemble the gear assembly you must apply the specified spins to each
 gear.  When `gear_spin=0` the first planet will always appear at angle 0.  It may be easier to assemble your gears using [`attach_gear()`](#module-attach_gear), either starting
 at the ring and working inward or starting at the sun and working outward.
+
+You can place the gears manually using the data from the returned data structure.  You can also place them using [`attach_gear()`](#module-attach_gear), possibly
+with other supporting gear motion modules.  See the examples below.
 
 **Arguments:** 
 
@@ -3289,122 +3268,367 @@ at the ring and working inward or starting at the sun and working outward.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `mod`                / `circ_pitch`         / `diam_pitch`         | Shared normal module, normal circular pitch, or diametral pitch fixing both layers equally.  Supply only one, without numbered tooth-size arguments.
-`mod1`               / `circ_pitch1`        / `diam_pitch1`        | Normal module, normal circular pitch, or diametral pitch for the sun and first planet gear.  Supply only one.  Calculated when only layer 2's tooth size is supplied.
-`mod2`               / `circ_pitch2`        / `diam_pitch2`        | Normal module, normal circular pitch, or diametral pitch for the ring and second planet gear.  Supply only one.  Calculated when only layer 1's tooth size is supplied.
-`auto_size_range`    | Inclusive [minimum,maximum] factors for the calculated normal tooth size relative to the specified normal tooth size, measured using resolved modules.  Both factors must be positive and finite.  Applies only when one layer is calculated. Default: [0.5,2]
-`ring_carrier`       | Ring/carrier ratio with fixed sun; a finite scalar target or inclusive [minimum,maximum] interval, all values greater than 1.
-`carrier_ring`       | Carrier/ring ratio with fixed sun; a finite scalar target or inclusive [minimum,maximum] interval, all values strictly between 0 and 1.
-`sun_carrier`        | Sun/carrier ratio with fixed ring; a finite scalar target or inclusive [minimum,maximum] interval, all values greater than 1.
-`carrier_sun`        | Carrier/sun ratio with fixed ring; a finite scalar target or inclusive [minimum,maximum] interval, all values strictly between 0 and 1.
-`sun_ring`           | Sun/ring ratio with fixed carrier; a finite nonzero scalar target of either sign, or an inclusive [minimum,maximum] interval of positive magnitudes.
-`ring_sun`           | Ring/sun ratio with fixed carrier; a finite nonzero scalar target of either sign, or an inclusive [minimum,maximum] interval of positive magnitudes.
+`mod1`               / `circ_pitch1`        / `diam_pitch1`        | Normal module, normal circular pitch, or diametral pitch for the sun and first planet gear.  Supply only one.  Calculated when only layer 2's tooth size is given.
+`mod2`               / `circ_pitch2`        / `diam_pitch2`        | Normal module, normal circular pitch, or diametral pitch for the ring and second planet gear.  Supply only one.  Calculated when only layer 1's tooth size is given.
+`auto_size_range`    | [minimum,maximum] factors for the calcluted tooth size relative to the specified tooth size.  Applies only when one layer is calculated. Default: [0.5,2]
+`ring_carrier`       | Ring/carrier ratio with fixed sun; scalar or range, all values greater than 1.
+`carrier_ring`       | Carrier/ring ratio with fixed sun; scalar or range, all values strictly between 0 and 1.
+`sun_carrier`        | Sun/carrier ratio with fixed ring; scalar ro range, all values greater than 1.
+`carrier_sun`        | Carrier/sun ratio with fixed ring; scalar or range, all values strictly between 0 and 1.
+`sun_ring`           | Sun/ring ratio with fixed carrier; scalar or range (with either sign)
+`ring_sun`           | Ring/sun ratio with fixed carrier; scalar or range (with either sign)
 `min_teeth`          | Minimum tooth count on the sun and both planet gears, an integer at least 4 and no greater than max_teeth. Default: 8
-`exact`              | Require the rational ratio reconstructed from a scalar target, without approximate fallback.  Cannot be combined with an interval. Default: false
-`optimize`           | Geometric objective, "balance" or "diameter".  Ratio accuracy is primary for scalar targets; intervals optimize geometry without a nominal-ratio preference. Default: "balance"
-`max_diam`           | Inclusive maximum enclosing diameter at the resolved modules, excluding ring backing and other non-toothed parts. Default: no diameter limit
+`exact`              | If true gear must exactly match given ratio.  Otherwise returns best match
+`max_diam`           | Maximum diameter of result.  Default: no limit
+`backing`            | Ring backing thickness.  Use the same value in [`ring_gear()`](#module-ring_gear). Default: height of the ring teeth (same default as [`ring_gear()`](#module-ring_gear)
+`uniform`            | Require equally spaced planets. Default: false
+`helical`            | Helical angle.   Default: 0
+`helical1`           | Helical angle for layer 1
+`helical2`           | Helical angle for layer 2
+`gear_spin`          | Drive the assembly from specificied input by this many degrees.  Default: 0
+
+**Example 1:** Here we request an exact sun/carrier ratio of 6.  Planets rotate using [`zrot()`](transforms.scad#functionmodule-zrot) which means children will rotate with them.
+
+<img align="left" alt="stepped\_planetary() Example 1" src="images/gears/stepped_planetary.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;  $gear_steps=12;  $backlash=0.1;
+    h=4;
+    data=stepped_planetary(3,60,mod1=1,min_teeth=12,
+             sun_carrier=6,exact=true,uniform=true,gear_spin=720*$t);
+    sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
+    up(1.5*h) color_this("royalblue")
+        linear_extrude(height=h/2) stroke(planets[4],width=1,closed=true);
+    spur_gear(mod=mod[0],teeth=sun[1],profile_shift=sun[2],thickness=h,gear_spin=sun[3]);
+    up(h) color_this("lightblue")
+    ring_gear(mod=mod[1],teeth=ring[1],profile_shift=ring[2],thickness=h,gear_spin=ring[3]);
+    for(i=[0:2]) move(planets[4][i]) zrot(planets[3][i])
+        color_this("coral")
+        spur_gear(mod=mod[0],teeth=planets[1][0],profile_shift=planets[2][0],thickness=h)
+            align(TOP) color_this("mediumseagreen")
+            spur_gear(mod=mod[1],teeth=planets[1][1],profile_shift=planets[2][1]);
+
+**Example 2:** Set the ring/carrier ratio to 1.4.  Even though exact=false we get this exact ratio.  Helical on the planets must be the opposite sign of the mating sun or ring.  This version doesn't use [`zrot()`](transforms.scad#functionmodule-zrot) for the planets but `gearspin=`, which means children of the planets will not rotate with them.
+
+<img align="left" alt="stepped\_planetary() Example 2" src="images/gears/stepped_planetary_2.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48; $gear_steps=12; $backlash=0.1;
+    h=8; helical=20;
+    data=stepped_planetary(4,60,mod1=1,min_teeth=12,
+         ring_carrier=1.4,exact=false,uniform=true, helical=helical,gear_spin=1.4*90*$t);
+    sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
+    up(1.5*h) color_this("royalblue")
+        linear_extrude(height=h/2) stroke(planets[4],width=1,closed=true);
+    spur_gear(mod=mod[0],teeth=sun[1],profile_shift=sun[2],thickness=h,gear_spin=sun[3],helical=helical);
+    up(h) color_this("lightblue")
+    ring_gear(mod=mod[1],teeth=ring[1],profile_shift=ring[2],thickness=h,gear_spin=ring[3],helical=helical);
+    move_copies(planets[4])
+        color_this("coral")
+        spur_gear(mod=mod[0],teeth=planets[1][0],profile_shift=planets[2][0],thickness=h,helical=-helical,gear_spin=planets[3][$idx])
+            align(TOP) color_this("mediumseagreen")
+            spur_gear(mod=mod[1],teeth=planets[1][1],profile_shift=planets[2][1],helical=-helical,gear_spin=planets[3][$idx]);
+
+**Example 3:** Set the sun/ring ratio to an interval and create a herringbone gear set with a fixed carrier.  The sun and ring turn in opposite directions.
+
+<img align="left" alt="stepped\_planetary() Example 3" src="images/gears/stepped_planetary_3.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;   $gear_steps=12;   $backlash=0.1;
+    h=7; helical=25;
+    data=stepped_planetary(3,60,mod1=1,min_teeth=12,
+            sun_ring=[1.8,2]*PI,uniform=false, helical=helical,gear_spin=210*$t);
+    sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
+    up(1.5*h) color_this("royalblue")
+        linear_extrude(height=h/2) stroke(planets[4],width=1,closed=true);
+    spur_gear(mod=mod[0],teeth=sun[1],profile_shift=sun[2],thickness=h,gear_spin=sun[3],helical=helical,herringbone=true);
+    up(h) color_this("lightblue")
+    ring_gear(mod=mod[1],teeth=ring[1],profile_shift=ring[2],thickness=h,gear_spin=ring[3],helical=helical,herringbone=true);
+    move_copies(planets[4]) zrot(planets[3][$idx])
+        color_this("coral")
+        spur_gear(mod=mod[0],teeth=planets[1][0],profile_shift=planets[2][0],thickness=h,helical=-helical,herringbone=true)
+            align(TOP) color_this("mediumseagreen")
+            spur_gear(mod=mod[1],teeth=planets[1][1],profile_shift=planets[2][1],helical=-helical,herringbone=true);
+
+**Example 4:** Request a sun/carrier ratio of 6 with exact=false, and only 40 teeth.  We get a ratio of 5 instead of 6.  Increasing `max_teeth` or decreasing `min_teeth` improves this result and also significantly shrinks the design radius.  The sun drives the carrier and we assemble the model sun first using [`attach_gear()`](#module-attach\_gear) so that we can drive the sun from a previous gear.  The carrier stage outputs its motion to the pink gear which turns the purple gear.
+
+<img align="left" alt="stepped\_planetary() Example 4" src="images/gears/stepped_planetary_4.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;  $gear_steps=12;  $backlash=0.1;
+    h=8;
+    data=stepped_planetary(5,40,mod1=1,min_teeth=12,
+             sun_carrier=6,uniform=true,exact=false);
+    sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
+    ratio=data[3][1];
+    gear_spin($t*360)
+    spur_gear(mod=mod[0],teeth=sun[1],profile_shift=sun[2],thickness=h)
+        gear_carrier_frame(ratio){
+           // Create planets
+           attach_gear(planets[5],phase=planets[3])
+             let(planet_ind=$idx)
+             color_this("coral")
+             spur_gear(teeth=planets[1][0],profile_shift=planets[2][0])
+               align(TOP) color_this("mediumseagreen")
+               spur_gear(mod=mod[1],teeth=planets[1][1],profile_shift=planets[2][1])
+                  // create ring
+                  if(planet_ind==0) attach_gear(180)
+                     color_this("lightblue") ring_gear(teeth=ring[1],profile_shift=ring[2]);
+           // Create carrier and output gear
+           up(1.5*h) color_this("royalblue")
+              linear_extrude(h/4) for(p=planets[4]) stroke([[0,0],p],width=2);
+           up(1.5*h) color_this("royalblue") cyl(d=6,h=5,anchor=BOT)
+               align(TOP) color_this("pink")
+             spur_gear(mod=3/4,teeth=10,anchor=BOT,thickness=4)
+             attach_gear(125) color_this("mediumpurple") spur_gear(teeth=19);
+        }
+
+**Example 5:** Ring driven system with carrier output needs to be built the same way, but ring first.
+
+<img align="left" alt="stepped\_planetary() Example 5" src="images/gears/stepped_planetary_5.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;  $gear_steps=12;  $backlash=0.1;
+    h=6;
+    data=stepped_planetary(3,40,mod1=1,min_teeth=6,
+       ring_carrier=8/3,uniform=true,exact=true);
+    sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
+    ratio=data[3][1];
+    gear_spin($t*120*ratio)
+    ring_gear(mod=mod[1], teeth=ring[1], profile_shift=ring[2], thickness=h)
+      gear_carrier_frame(ratio){
+        // create planets
+        attach_gear(planets[5],phase=planets[3])
+          let(planet_ind=$idx)
+          color_this("coral")
+          spur_gear(teeth=planets[1][1],profile_shift=planets[2][1])
+            align(TOP) color_this("mediumseagreen")
+            spur_gear(mod=mod[0],teeth=planets[1][0],profile_shift=planets[2][0])
+               // create sun
+               if(planet_ind==0) attach_gear(180)
+                  recolor("lightblue") spur_gear(teeth=sun[1],profile_shift=sun[2]);
+         // Create carrier
+         up(1.5*h) color_this("red")
+         linear_extrude(h/4) stroke(planets[4],width=1,closed=true);
+      }
+
+**Example 6:** Build a carrier driven system with a sun output using gear attachment.  This requires using [`gear_carrier_frame()`](#module-gear\_carrier\_frame).
+
+<img align="left" alt="stepped\_planetary() Example 6" src="images/gears/stepped_planetary_6.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;  $gear_steps=12;  $backlash=0.1;
+    h=8;
+    data=stepped_planetary(3,27,mod1=1,min_teeth=9,
+        carrier_sun=1/7,uniform=true,exact=true);
+    sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
+    ratio=data[3][1];
+    gear_spin($t*120)
+      let(carrier_motion=gear_motion()){
+        gear_shaft()
+          color_this("lightblue") ring_gear(mod=mod[1],teeth=ring[1],profile_shift=ring[2],thickness=h)
+            gear_carrier_frame(motion=carrier_motion)
+              attach_gear(planets[5], phase=planets[3])
+              let(planet_idx=$idx)
+              spur_gear(teeth=planets[1][1], profile_shift=planets[2][1])
+                align(TOP)
+                    color_this("coral")   spur_gear(mod=mod[0], teeth=planets[1][0], profile_shift=planets[2][0])
+               if (planet_idx==0)
+               attach_gear(180) color_this("pink")
+                 spur_gear(teeth=sun[1], profile_shift=sun[2],thickness=2*h+1,anchor=BOT)
+                    gear_exit_carrier()
+                    attach_gear(0) color_this("lightgreen")spur_gear(teeth=7,thickness=h,anchor=TOP);
+      }
+
+---
+
+### Function: wolfrom\_planetary()
+
+**Synopsis:** Calculates a two-ring Wolfrom gear assembly
+
+**Topics:** [Gears](Topics#gears)
+
+**See Also:** [stepped\_planetary()](#function-stepped_planetary), [spur\_gear()](#functionmodule-spur_gear), [ring\_gear()](#module-ring_gear), [attach\_gear()](#module-attach_gear), [gear\_carrier\_frame()](#module-gear_carrier_frame)
+
+**Usage:** Calculate one layer's tooth size from the other
+
+- data = wolfrom_planetary(n, max_teeth, sun_ring=|ring_sun=|sun_carrier=|carrier_sun=|carrier_ring=|ring_carrier=, mod1=|circ_pitch1=|diam_pitch1=, [auto_size_range=], [min_teeth=], [uniform=], [exact=], [max_diam=], [backing=], [backing1=], [backing2=], [helical=], [helical1=], [helical2=], [gear_spin=]);
+- data = wolfrom_planetary(n, max_teeth, sun_ring=|ring_sun=|sun_carrier=|carrier_sun=|carrier_ring=|ring_carrier=, mod2=|circ_pitch2=|diam_pitch2=, [auto_size_range=], [min_teeth=], [uniform=], [exact=], [max_diam=], [backing=], [backing1=], [backing2=], [helical=], [helical1=], [helical2=], [gear_spin=]);
+
+**Usage:** Fix both tooth sizes
+
+- data = wolfrom_planetary(n, max_teeth, sun_ring=|ring_sun=|sun_carrier=|carrier_sun=|carrier_ring=|ring_carrier=, mod=|circ_pitch=|diam_pitch=, [min_teeth=], [uniform=], [exact=], [max_diam=], [backing=], [backing1=], [backing2=], [helical=], [helical1=], [helical2=], [gear_spin=]);
+- data = wolfrom_planetary(n, max_teeth, sun_ring=|ring_sun=|sun_carrier=|carrier_sun=|carrier_ring=|ring_carrier=, mod1=|circ_pitch1=|diam_pitch1=, mod2=|circ_pitch2=|diam_pitch2=, [min_teeth=], [uniform=], [exact=], [max_diam=], [backing=], [backing1=], [backing2=], [helical=], [helical1=], [helical2=], [gear_spin=]);
+
+**Description:** 
+
+Calculates tooth counts, tooth sizes, profile shifts, and installation angles for a Wolfrom gear assembly.
+The sun meshes with identical compound planets. In layer 1, each planet also meshes with a fixed ring.
+In layer 2, the rigidly connected second planet gear meshes with a second ring, which is the output.
+
+Select the signed input/output ratio with sun_ring, ring_sun, sun_carrier, carrier_sun, carrier_ring, or ring_carrier.
+All ratios use the first ring as the fixed member. The sign indicates relative rotation direction.
+A scalar requests the closest ratio of that sign; a pair of same-sign endpoints specifies an inclusive interval.
+Every ratio inside an interval is equally acceptable. With exact=true, a rational ratio is reconstructed using [`rational_approx()`](math.scad#function-rational_approx)
+and must be matched exactly.
+
+Supply a positive tooth size. A shared size fixes both layers equally; numbered sizes specify each layer.
+Supplying just one layer calculates the other from the common shaft spacing. Sizes cannot be changed independently afterward.
+The default profile shifts avoid external undercut, and ring shifts close the three working mesh distances.
+
+Among equally accurate results for a scalar ratio, or all results inside an interval, the smallest enclosing diameter is selected.
+Both rings' backing and both planet envelopes are included. Supply the same backing values when constructing the rings.
+Equal-diameter ties prefer fewer fixed-ring teeth, then output-ring teeth, sun teeth, first-planet teeth, and second-planet teeth.
+
+Positions are as evenly spaced as tooth alignment permits. Set uniform=true to require exact equal spacing.
+When `gear_spin=0` the first planet is on the X+ axis. All of the planets are identical to each other.
+
+The return is a list of entries describing the assembly:
+- ["sun", teeth, profile_shift, spin]
+- ["rings", [fixed_teeth, output_teeth], [fixed_shift, output_shift], [fixed_spin, output_spin]]
+- ["planets", [teeth1, teeth2], [profile_shift1, profile_shift2], spins, positions, angles]
+- ["ratio", realized_signed_ratio]
+- ["mod", [mod1, mod2]]
+- ["carrier", sun_carrier_ratio, carrier_spin]
+
+Use the returned spins and positions for manual assembly or [`attach_gear()`](#module-attach_gear) and [`gear_carrier_frame()`](#module-gear_carrier_frame) for driven assembly.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`n`                  | Number of identical compound planets; a positive integer.
+`max_teeth`          | Maximum tooth count on every gear, including both rings; integer from 12 through 4096.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`sun_ring`           / `ring_sun`           / `sun_carrier`        / `carrier_sun`        / `carrier_ring`       / `ring_carrier`       | Signed ratio of the named shafts, with the first ring fixed. Supply one finite nonzero scalar or two same-sign interval endpoints.
+`sun_carrier`        | Sun rotation / carrier rotation, with the first ring fixed.
+`carrier_sun`        | Carrier rotation / sun rotation, with the first ring fixed.
+`carrier_ring`       | Carrier rotation / output-ring rotation, with the first ring fixed.
+`ring_carrier`       | Output-ring rotation / carrier rotation, with the first ring fixed.
+`ring_sun`           | Output-ring rotation / sun rotation, with the first ring fixed.
+`sun_ring`           | Sun rotation / output-ring rotation, with the first ring fixed.
+`mod`                / `circ_pitch`         / `diam_pitch`         | Shared normal tooth size fixing both layers equally. Supply only one and do not combine with numbered sizes.
+`mod1`               / `circ_pitch1`        / `diam_pitch1`        | Normal tooth size for the sun, first planet, and fixed ring. Supply only one. Calculated when only layer 2 is specified.
+`mod2`               / `circ_pitch2`        / `diam_pitch2`        | Normal tooth size for the second planet and output ring. Supply only one. Calculated when only layer 1 is specified.
+`auto_size_range`    | Inclusive factors for calculated/supplied normal tooth size, measured with resolved modules. Applies only to a calculated layer. Default: [0.5,2]
+`min_teeth`          | Minimum sun and planet tooth count; integer at least 4 and no greater than max_teeth. Both rings have at least 12 teeth. Default: 8
 `uniform`            | Require exactly equally spaced planets. Default: false
-`helical`            | Shared default for the layer-specific helical angles. Default: 0
-`helical1`           | Signed sun-layer helix angle, strictly between -90 and 90 degrees.
-`helical2`           | Signed ring-layer helix angle, strictly between -90 and 90 degrees.
-`gear_spin`          | Rotation of the selected input from the initially assembled configuration, in degrees. Default: 0
+`exact`              | Require an exact reconstructed scalar ratio, with no approximate fallback. Default: false
+`max_diam`           | Inclusive maximum enclosing diameter, including both rings' backing. Default: no diameter limit
+`backing`            | Shared positive radial ring backing thickness. Numbered values override it. Default: each ring's tooth height
+`backing1`           | Positive radial backing thickness for the fixed ring. Default: backing, or the fixed ring's tooth height
+`backing2`           | Positive radial backing thickness for the output ring. Default: backing, or the output ring's tooth height
+`helical`            | Shared default for the layer-specific helix angles. Default: 0
+`helical1`           | Sun and fixed-ring helix angle, strictly between -90 and 90 degrees. Default: helical
+`helical2`           | Output-ring helix angle, strictly between -90 and 90 degrees. Default: helical
+`gear_spin`          | Rotation of the selected driving member (sun, output ring, or carrier), in degrees. Default: 0
 
-**Example 1:** Find a four-planet design with the ring fixed.
+**Example 1:** Construct a reversing Wolfrom gear assembly with a sun/ring ratio of 60.  Watch the purple ring carefully.
 
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data = stepped_planetary(4, 40, mod1=1, sun_carrier=6, uniform=true);
-    echo(data);
+<img align="left" alt="wolfrom\_planetary() Example 1" src="images/gears/wolfrom_planetary.png" width="480" height="360">
 
-<br clear="all" /><br/>
-
-**Example 2:** Specify the ring-layer tooth size and both helix angles.
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data = stepped_planetary(3, 40, mod2=1, sun_carrier=9/2, exact=true, helical1=20, helical2=-15);
-    echo(data[4]);
-
-<br clear="all" /><br/>
-
-**Example 3:** Minimize diameter without a planet-balance preference.
+<br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    data = stepped_planetary(4, 60, mod1=1, sun_carrier=12, exact=true, optimize="diameter");
+    $fn=64;  $gear_steps=16;  $backlash=0.1;
+    h=10;
+    data=wolfrom_planetary(3,90,mod1=1.5,min_teeth=18,
+             sun_ring=-60,exact=false,uniform=true,gear_spin=480*$t);
+    sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
+    up(1.5*h) color_this("royalblue")
+        linear_extrude(1) stroke(planets[4],width=1,closed=true);
+    spur_gear(mod=mod[0],teeth=sun[1],profile_shift=sun[2],thickness=h,gear_spin=sun[3]);
+    for(j=[0:1]) up(j*h)
+        color_this(j==0?"lightblue":"plum")
+        ring_gear(mod=mod[j],teeth=ring[1][j],profile_shift=ring[2][j],thickness=h,gear_spin=ring[3][j]);
+    move_copies(planets[4]) zrot(planets[3][$idx])
+        color_this("coral")
+        spur_gear(mod=mod[0],teeth=planets[1][0],profile_shift=planets[2][0],thickness=h)
+            align(TOP) color_this("mediumseagreen")
+            spur_gear(mod=mod[1],teeth=planets[1][1],profile_shift=planets[2][1]);
 
-<br clear="all" /><br/>
+**Example 2:** The same sun-driven assembly constructed with [`attach_gear()`](#module-attach\_gear).
 
-**Example 4:** Prefer balanced planets that fit inside the toothed-envelope allowance.
+<img align="left" alt="wolfrom\_planetary() Example 2" src="images/gears/wolfrom_planetary_2.png" width="480" height="360">
 
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data = stepped_planetary(4, 60, mod1=1, sun_carrier=6, max_diam=65);
-
-<br clear="all" /><br/>
-
-**Example 5:** Prefer balanced planets with a ratio within five percent of 6:1.
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data = stepped_planetary(4, 150, mod1=1, sun_carrier=6*[0.95,1.05], uniform=true);
-
-<br clear="all" /><br/>
-
-**Example 6:** Minimize diameter within asymmetric ratio limits.
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data = stepped_planetary(4, 150, mod1=1, sun_carrier=[11.5,12.2], optimize="diameter");
-
-<br clear="all" /><br/>
-
-**Example 7:** Specify circular pitch on layer 1 and calculate layer 2.
+<br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    data = stepped_planetary(4, 150, circ_pitch1=PI, sun_carrier=6*[0.95,1.05]);
+    $fn=64;  $gear_steps=8;  $backlash=0.1;
+    h=10;
+    data=wolfrom_planetary(3,90,mod1=1.5,min_teeth=18,sun_ring=-60,exact=true,uniform=true);
+    sun=data[0]; rings=data[1]; planets=data[2]; mod=data[4][1];
+    ratio = data[5][1];
+    gear_spin(480*$t)
+    spur_gear(mod=mod[0],teeth=sun[1],profile_shift=sun[2],thickness=h)
+        gear_carrier_frame(ratio) {
+            up(1.5*h) color_this("royalblue")
+                linear_extrude(1) stroke(planets[4],width=1,closed=true);
+            attach_gear(planets[5],phase=planets[3])
+            let(i=$idx)
+            color_this("coral") spur_gear(teeth=planets[1][0],profile_shift=planets[2][0]) {
+                if(i==0) attach_gear(180) color_this("lightblue")
+                    ring_gear(teeth=rings[1][0],profile_shift=rings[2][0]);
+                align(TOP) color_this("mediumseagreen")
+                spur_gear(mod=mod[1],teeth=planets[1][1],profile_shift=planets[2][1])
+                    if(i==0) attach_gear(180) color_this("plum")
+                        ring_gear(teeth=rings[1][1],profile_shift=rings[2][1]);
+            }
+        }
 
-<br clear="all" /><br/>
+**Example 3:** Non-reversing output selected from an interval, with separate helix angles and ring backing on the layers.  The calculated ratio is 60.
 
-**Example 8:** Specify diametral pitch on layer 2 and calculate layer 1, using millimeter lengths.
+<img align="left" alt="wolfrom\_planetary() Example 3" src="images/gears/wolfrom_planetary_3.png" width="480" height="360">
 
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data = stepped_planetary(3, 40, diam_pitch2=25.4, sun_carrier=4.5);
-
-<br clear="all" /><br/>
-
-**Example 9:** Mix tooth-size conventions while fixing both layers.
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data = stepped_planetary(4, 40, circ_pitch1=PI, diam_pitch2=50.8, sun_carrier=6, exact=true, uniform=true);
-
-<br clear="all" /><br/>
-
-**Example 10:** Use the same circular pitch in both layers.
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data = stepped_planetary(3, 40, circ_pitch=PI, sun_carrier=4);
-
-<br clear="all" /><br/>
-
-**Example 11:** Require an exact ratio written as a division expression.
+<br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    data = stepped_planetary(3, 60, mod1=1, sun_carrier=19/3, exact=true);
-
-<br clear="all" /><br/>
-
-**Example 12:** Restrict the calculated teeth to the same normal size through twice as large.
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    data = stepped_planetary(3, 40, diam_pitch1=25.4, sun_carrier=[3,5], auto_size_range=[1,2]);
-
-<br clear="all" /><br/>
+    $fn=64; $gear_steps=16;  $backlash=0.1;
+    h=15;
+    data=wolfrom_planetary(3,90,mod1=1.5,min_teeth=18,sun_ring=[59.5,60.5],uniform=true,
+        helical1=20,helical2=-15,backing1=3,backing2=2);
+    ratio = data[5][1];
+    echo(ratio=ratio);
+    sun=data[0]; rings=data[1]; planets=data[2]; mod=data[4][1];
+    gear_spin(1440*$t/3)  // One third carrier turn
+    spur_gear(mod=mod[0],teeth=sun[1],profile_shift=sun[2],thickness=h,helical=20)
+        gear_carrier_frame(ratio) {
+            up(1.5*h+1) recolor("royalblue")
+                linear_extrude(1) stroke(planets[4],width=1,closed=true);
+            attach_gear(planets[5],phase=planets[3])
+            let(i=$idx)
+            recolor("coral") spur_gear(teeth=planets[1][0],profile_shift=planets[2][0]) {
+                if(i==0) attach_gear(180) recolor("lightblue")
+                    ring_gear(teeth=rings[1][0],profile_shift=rings[2][0],backing=3);
+                align(TOP) recolor("mediumseagreen")
+                spur_gear(mod=mod[1],teeth=planets[1][1],profile_shift=planets[2][1],helical=15)
+                    if(i==0) attach_gear(180) recolor("plum")
+                        ring_gear(teeth=rings[1][1],profile_shift=rings[2][1],backing=2);
+            }
+        }
 
 ---
 
@@ -3470,6 +3694,10 @@ in the chain then it is your responsibility to ensure that the mesh is compatibl
 
 - worm(...) attach_gear([angle], [dir=], [shift=], [worm_face_pos=]) worm_face_gear();
 
+**Usage:** Selecting a rotary gear's ordinary-child frame
+
+- PARENT() attach_gear([angle], phase=, [dir=], [pos=], [shift=]) CHILD_GEAR();
+
 **Description:** 
 
 Places a child gear relative to its parent with meshing teeth, and propagates motion to the child
@@ -3482,6 +3710,8 @@ You specify the location of a child gear on the parent in one of two ways, using
 `angle` parameter or the `dir` parameter.  For planar arrangements of parallel axis gears attachment
 angles and directions use the common reference frame defined by the first gear.  Angle is measured counterclockwise from X+
 in that reference frame.
+A gear_carrier_frame() establishes a new reference for its planetary branch. Those placement directions
+rotate with the carrier; a coaxial carrier-output gear instead starts a stationary-axis output branch.
 If you provide a list of angles then a copy of the child gear will be placed
 at each angle.  Alternatively `dir=` is a direction vector lying in the XY plane or a list
 of direction vectors.  The children will appear in the directions of the listed vectors.
@@ -3661,6 +3891,7 @@ in the same order, or undef for racks. Both lists use the current child frame.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
+`phase`              | Zero-drive angular orientation, in degrees, of the attached rotary gear's ordinary-child frame in the stationary assembly reference.  Scalar or one value per placement. Does not rotate the teeth or affect meshing. Default: preserve the existing child frame.
 `dir`                | One 2D/3D direction vector, or a list of direction vectors, in the parent's stationary XY plane. Magnitude is ignored.
 `pos`                | Child gear mounting position along a parent rack's X axis (scalar or list). Default: 0
 `shift`              | Signed distance to shift child gear or worm along the parent shaft for parallel 3D spur and ring gear pairs, along the pinion shaft for a 3D rack and pinion pair or for cylindrical worms or worm face gears. Default: 0
@@ -3674,10 +3905,11 @@ in the same order, or undef for racks. Both lists use the current child frame.
 - `$ang` is set to the resolved placement angle, or undef for a rack parent.
 - `$pos` is set to the along-rack mounting position or the specified worm-face axial position; otherwise undef.
 - Sets internal variables requesting mating placement and gear inheritance.
-- `$gear_rotation` is set inside the child gear to the total gear rotation of a rotating gear resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_rotation` is set inside the child gear to the total gear rotation of a rotating gear resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_angle_offset` is set inside the child gear to its angular tooth-alignment offset in degrees, including meshing alignment and local `gear_spin`.
+- `$gear_angle_offset` includes the offset relative to any explicitly selected `phase=` child frame.
 - `$gear_ratio` is set inside the child gear to the signed angular gain: (output degrees)/(input degrees) for rotational input, or (output degrees)/(input travel) for travel input in model units.
-- `$gear_travel` is set inside the child rack to the displacement in model units of the rack resulting from {{gear_spin()}} or {{gear_travel()}} applied to the gear chain root.
+- `$gear_travel` is set inside the child rack to the displacement in model units of the rack resulting from [`gear_spin()`](#module-gear_spin) or [`gear_travel()`](#module-gear_travel) applied to the gear chain root.
 - `$gear_travel_offset` is set inside the child rack to the local `gear_travel`, in model units.
 - `$gear_travel_ratio` is set inside the child rack to signed linear gain: (out travel)/(input rotation) for rotational input, or (output travel)/(input travel) for travel input.
 - `$gear_input` is set inside the child gear to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
@@ -3786,7 +4018,7 @@ in the same order, or undef for racks. Both lists use the current child frame.
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     $fn=64;
-    gear_spin(360*$t)
+    gear_spin(135*$t)
     spur_gear(mod=2,teeth=24,thickness=6,shaft_diam=4)
         attach_gear(0)
             recolor("lightblue") spur_gear(teeth=36,shaft_diam=4)
@@ -3959,6 +4191,56 @@ in the same order, or undef for racks. Both lists use the current child frame.
             attach_gear(180)
               spur_gear2d(teeth=gear_data[0][1], profile_shift=gear_data[0][2]);
 
+**Example 18:** Two gear-cam cartridges with different phases.  Undoing the cartridge's in-plane rotation keeps the follower and guides parallel to the stationary mounting axes.
+
+<img align="left" alt="attach\_gear() Example 18" src="images/gears/attach_gear_18.png" width="640" height="480">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=64;
+    $gear_steps=20;
+    $backlash=0.15;
+    input_angle=540*$t;
+    installed_phase=[-5,85];
+    cam_radius=10;
+    eccentricity=5;
+    gear_spin(input_angle)
+      recolor("gold")
+      spur_gear(mod=2,teeth=24,thickness=6)
+        attach_gear([0,180],phase=installed_phase)
+        let(cartridge_index=$idx)
+        recolor("cornflowerblue")
+        spur_gear(teeth=36,thickness=6) {
+            align(TOP)
+            recolor("mediumseagreen")
+            spur_gear(mod=1.5,teeth=18,thickness=6) {
+                // Components of the manufactured cartridge, all in its rotating frame.
+                align(TOP) recolor("dimgray") cuboid([10,7,6])
+                  align(TOP) right(eccentricity)
+                      recolor("darkorange")
+                        cyl(r=cam_radius,h=4){
+                          align(TOP,RIGHT,inset=2)
+                        recolor("crimson") cyl(d=2.5,h=2);
+                      }
+                // Move the guide in Y as the eccentric cam turns, but NEVER rotate
+                // the stationary guide rails with the cartridge. Because these
+                // parts are here, the gear's attachment determines their X center.
+                let(cam_angle=installed_phase[cartridge_index]+$gear_rotation,
+                    cam_top=cam_radius+eccentricity*sin(cam_angle))
+                  up(11)zrot(-cam_angle) {
+                     back(cam_top) recolor("slategray") {
+                           cuboid([30,4,4],anchor=FWD);
+                           cuboid([4,24,4],anchor=FWD);
+                     }
+                     xcopies(spacing=17*2)
+                        back(25)
+                            recolor("silver") cuboid([3,36,3],anchor=CTR);
+                }
+            }
+        }
+
 ---
 
 ### Module: gear\_spin()
@@ -3975,7 +4257,10 @@ in the same order, or undef for racks. Both lists use the current child frame.
 
 **Description:** 
 
-Applies rotation to its child gear.  This rotation propagates through a chain of gears constructed with nested [`attach_gear()`](#module-attach_gear) invocations.
+Supplies a rotary input for the assembly. Normally, the first gear turns by this angle and passes motion through [`attach_gear()`](#module-attach_gear).
+Before constructing the first gear, [`gear_motion()`](#function-gear_motion) can capture the input for a carrier, and [`gear_shaft()`](#module-gear_shaft) can select a different
+motion for that first gear. For example, the central gear can stay fixed while its carrier follows the input.
+Ordinary geometry directly beneath this module is not rotated; it is a motion source, not a replacement for zrot().
 The root's `anchor`, `spin`, and `orient` place its reference frame normally.  Adding another `gear_spin()` or a [`gear_travel()`](#module-gear_travel) into
 the gear chain is not permitted.
 
@@ -4045,6 +4330,306 @@ Adding another `gear_travel()` or a [`gear_spin()`](#module-gear_spin) into the 
             attach_gear(pos=0) spur_gear2d(teeth=10);
 
 <br clear="all" /><br/>
+
+---
+
+### Module: gear\_carrier\_frame()
+
+**Synopsis:** Establishes a rotating support for a parallel-axis gear branch.
+
+**Topics:** [Gears](Topics#gears), [Attachments](Topics#attachments)
+
+**See Also:** [attach\_gear()](#module-attach_gear), [gear\_spin()](#module-gear_spin), [planetary\_gears()](#function-planetary_gears), [stepped\_planetary()](#function-stepped_planetary)
+
+**Usage:** 
+
+- PARENT_GEAR gear_carrier_frame(ratio) CHILDREN;
+- PARENT_GEAR gear_carrier_frame(0) CHILDREN;   // Stationary carrier
+
+**Usage:** Carrier motion from another shaft in the same drive
+
+- PARENT_GEAR gear_carrier_frame(motion) CHILDREN;
+
+**Description:** 
+
+Builds a rotating gear support either as a rotational gain from the parent gear or using a precalculated gear motion from [`gear_motion()`](#function-gear_motion).
+When you give a ratio value the carrier rotation is the parent rotation divided by the specified value.
+A positional motion record from [`gear_motion()`](#function-gear_motion) follows another shaft; a positional 0 holds the carrier stationary.  This is useful for planetary gear assemblies or other
+assemblies where a gear rotates around another gear instead of rotating on a fixed shaft.
+
+The carrier's `gearspin=0` X+ and Y+ axes are aligned with the parent's starting reference frame, so attached gears use those axes for placement.
+Non-gear objects inside the frame move with the carrier.  Use [`gear_exit_carrier()`](#module-gear_exit_carrier) at a central output to leave the carrier and resume a fixed-axis gear train.
+
+The supported parent is a spur or ring. Automatic mates within the moving branch must have parallel axes, and
+gear stacking must be coaxial.
+Place this module directly under its gear.
+Nested moving carrier frames, racks in the planetary branch, bevel/crossed-axis planets, and an independently
+driven carrier with a separate root input are not supported.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`ratio`              / `motion`             | If a ration, (parent rotation)/(carrier rotation).  If zero then fixed motion.  Or give a motion from [`gear_motion()`](#function-gear_motion).
+
+**Side Effects:** 
+
+- `$gear_rotation` is set to carrier angular displacement in degrees inside the frame.
+- `$gear_ratio` is set to carrier angular gain: degrees per degree of rotational input, or degrees per model-unit travel input.
+- `$gear_angle_offset` is set to zero in the tooth-aligned carrier frame.
+- `$gear_input` retains the original chain input kind.
+- `$gear_contact_dir` and `$gear_contact_angle` are re-expressed in the carrier frame.
+- `$gear_chain_locs` and `$gear_chain_axes` are re-expressed in the carrier frame; no gear is added to their histories.
+
+**Example 1:** A moving arm traces an ellipse.
+
+<img align="left" alt="gear\_carrier\_frame() Example 1" src="images/gears/gear_carrier_frame.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;  $gear_steps=8;
+    pen_radius=20;
+    spacing=gear_dist(mod=2,teeth1=36,teeth2=18);
+    arm_points=[[0,0],[spacing/2,-0.65*spacing-4],[spacing,0]];
+    major=spacing+pen_radius;
+    minor=spacing-pen_radius;
+    assert(minor>0,"\nKeep the pen offset shorter than the arm");
+    up(10) recolor("lightgray")
+      linear_extrude(height=1) stroke(ellipse([major,minor]),closed=true);
+    gear_spin(720*$t)
+    spur_gear(mod=2,teeth=36,thickness=6,helical=0,profile_shift=0)
+        gear_carrier_frame(2) {
+            recolor("slategray")down(5) linear_extrude(height=4)stroke(arm_points, width=8);
+            attach_gear(0)
+            recolor("mediumseagreen")
+            spur_gear(teeth=18,thickness=6){
+                up(5) recolor("darkorange") cyl(d=10,h=4);
+                up(7) right(pen_radius/2) recolor("darkorange")
+                    cuboid([pen_radius+6,5,3]);
+                up(9) right(pen_radius) recolor("crimson") cyl(d=3,h=6);
+            }
+        }
+
+**Example 2:** The teal blue input gear and connected shaft drives the carrier with its six purple gears, while a gear train reverses the drive direction and then drives the ring gear in the opposite direction.  The planetary assembly thus receives two different inputs, one on the ring and one on the carrier, and produces output on the red sun gear.  The construction proceeds from the input gear, through the reversal gear chain, to the ring, the planets, and then the sun, with the sun ready to pass its output on to further gears.  The gear ratio of 6 is calculated and displayed.
+
+<img align="left" alt="gear\_carrier\_frame() Example 2" src="images/gears/gear_carrier_frame_2.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48; $gear_steps=12; $backlash=0.1;
+    drive_teeth=18; upper_teeth=24; idler_teeth=12; planet_mod=1.08;
+    train_mod=9/gear_dist(mod=1,teeth1=upper_teeth,teeth2=idler_teeth);
+    sun_teeth=24; planet_teeth=18; ring_teeth=60;
+    planet_angles=[0,60,120,180,240,300];
+    orbit=gear_dist(mod=planet_mod,teeth1=sun_teeth,teeth2=planet_teeth);
+    pin_r=outer_radius(mod=planet_mod,teeth=ring_teeth,internal=true)+1;
+    sun_color = "#D95C5C";ring_color = "#70B85A";drive_color = "#48C8E8";planet_color = "#9B70C0";
+    gear_spin(60*$t) recolor(drive_color)
+      spur_gear(mod=1,teeth=drive_teeth,thickness=4) {   // Drive gear
+        align(TOP) cyl(d=4,h=25);
+        let(carrier_motion=gear_motion())
+        attach_gear(0)
+          recolor("orange") spur_gear(teeth=drive_teeth)
+            align(TOP) cyl(d=4,h=4)
+            align(TOP) spur_gear(mod=train_mod,teeth=upper_teeth)
+            attach_gear(180) recolor("yellow") spur_gear(teeth=idler_teeth)
+            attach_gear(180) recolor(ring_color) spur_gear(teeth=upper_teeth,shaft_diam=6) {
+               align(TOP) tube(od=8,wall=1,h=11)
+               align(TOP){
+                 tube(od=10,wall=2,h=2)
+                   zrot_copies([for(a=planet_angles) a+30]) {
+                      attach(RIGHT,LEFT,overlap=2) cuboid([pin_r-3,2,2]);
+                      right(pin_r) down(1) cyl(d=2,h=12,anchor=BOT);
+                   }
+               }
+               up(24)  // Up to ring gear layer
+                  ring_gear(mod=planet_mod,teeth=ring_teeth,backing=2)
+                    gear_carrier_frame(carrier_motion) {
+                      // Create carrier frame arms
+                      recolor(drive_color) {
+                        down(6) cyl(d=8,h=2);
+                        down(3)
+                          zrot_copies(planet_angles)
+                            right(orbit) cyl(d=3,h=8)
+                            align(LEFT,BOT,overlap=2) cuboid([orbit,2,2]);
+                      }
+                      // Create planet gears
+                      attach_gear(planet_angles)
+                         recolor(planet_color) spur_gear(teeth=planet_teeth,shaft_diam=3.6)
+                           if($idx==0) attach_gear(180)
+                              // Create sun gear
+                              recolor(sun_color)
+                                spur_gear(teeth=sun_teeth) {
+                                   echo(gear_ratio=$gear_ratio);
+                                   align(BOT,RIGHT,inset=3) recolor("white") cyl(d=2,h=1/2);
+                                }
+                    }
+            }
+      }
+
+---
+
+### Module: gear\_exit\_carrier()
+
+**Synopsis:** Takes a central output from a carrier branch into a fixed-axis gear train.
+
+**Topics:** [Gears](Topics#gears), [Attachments](Topics#attachments)
+
+**See Also:** [gear\_carrier\_frame()](#module-gear_carrier_frame), [gear\_motion()](#function-gear_motion), [gear\_shaft()](#module-gear_shaft), [attach\_gear()](#module-attach_gear)
+
+**Usage:** 
+
+- OUTPUT_GEAR gear_exit_carrier() CHILDREN;
+
+**Description:** 
+
+Continues a central carrier-branch output as a fixed-axis shaft, retaining its rotation.
+Its ordinary children turn with the shaft, and subsequent [`attach_gear()`](#module-attach_gear) placements use
+the stationary center as mounting reference.
+Call it directly beneath the central output gear.
+
+**Side Effects:** 
+
+- Leaves the current carrier context while retaining shaft motion, gain, tooth alignment, and spatial histories.
+
+---
+
+### Module: gear\_shaft()
+
+**Synopsis:** Establishes a separate coaxial shaft with a specified motion.
+
+**Topics:** [Gears](Topics#gears), [Attachments](Topics#attachments)
+
+**See Also:** [gear\_motion()](#function-gear_motion), [gear\_carrier\_frame()](#module-gear_carrier_frame), [gear\_exit\_carrier()](#module-gear_exit_carrier)
+
+**Usage:** 
+
+- PARENT_GEAR gear_shaft([motion]) CHILD_GEAR();
+
+**Usage:** Start with a stationary or motion-connected shaft
+
+- gear_spin(angle) gear_shaft([motion]) FIRST_GEAR();
+
+**Description:** 
+
+Starts a separate coaxial shaft for the following gear. By default, the new shaft stays stationary even when the enclosing gear turns.
+To make it follow another shaft, give a previous gear rotation from [`gear_motion()`](#function-gear_motion).
+The selected motion replaces rather than adds to inherited motion.
+The new shaft has zero initial tooth phase and its gear begins a new tree.
+Supply the new gear's tooth size explicitly.
+Construct the new gear directly beneath this module. From a carrier branch, first use [`gear_exit_carrier()`](#module-gear_exit_carrier).
+The new coaxial spur/ring shaft inherits the original drive input and mounting frame.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`motion`             | Motion returned by [`gear_motion()`](#function-gear_motion), or 0 for a stationary shaft. Default: 0
+
+**Side Effects:** 
+
+- Starts a separate shaft context without changing the original drive identity or gain units.
+- Resets inherited tooth dimensions, initial phase, and spatial histories for the next gear.
+
+**Example 1:** Without `gear_shaft()` both gears turn together.
+
+<img align="left" alt="gear\_shaft() Example 1" src="images/gears/gear_shaft.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;  $gear_steps=12;  $backlash=0.1;
+    gear_spin(360*$t)
+    spur_gear(mod=1,teeth=24,thickness=4) {
+        align(TOP,RIGHT) recolor("crimson") cyl(d=2,h=1);
+        align(TOP) recolor("mediumseagreen")
+        spur_gear(mod=1,teeth=20,thickness=4)
+          align(TOP,RIGHT,inset=3) recolor("crimson") cyl(d=2,h=1);
+    }
+
+**Example 2:** With `gear_shaft()` the upper gear stays fixed.
+
+<img align="left" alt="gear\_shaft() Example 2" src="images/gears/gear_shaft_2.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;  $gear_steps=12;  $backlash=0.1;
+    gear_spin(360*$t)
+    spur_gear(mod=1,teeth=24,thickness=4) {
+        align(TOP,RIGHT) recolor("crimson") cyl(d=2,h=1);
+        gear_shaft()
+        align(TOP) recolor("mediumseagreen")
+        spur_gear(mod=1,teeth=20,thickness=4)
+          align(TOP,RIGHT,inset=3) recolor("crimson") cyl(d=2,h=1);
+    }
+
+**Example 3:** Without `gear_shaft()` the two gears rotate together as a unit.
+
+<img align="left" alt="gear\_shaft() Example 3" src="images/gears/gear_shaft_3.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;  $gear_steps=12;
+      gear_spin(360*$t)
+      let(arm_motion=gear_motion())
+        spur_gear2d(mod=1,teeth=24)
+        gear_carrier_frame(motion=arm_motion)  {
+            attach_gear(0)
+            recolor("mediumseagreen") spur_gear2d(teeth=24)
+                              align(TOP,RIGHT,inset=2) color_this("crimson")cyl(d=1,h=1);
+            up(4) recolor("royalblue")
+                 stroke([[0,0],[24,0]],width=2);
+        }
+
+**Example 4:** With `gear_shaft()` the central gear is fixed and the equal sized planet rotates around it, making two turns for each single revolution of the arm.
+
+<img align="left" alt="gear\_shaft() Example 4" src="images/gears/gear_shaft_4.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    $fn=48;  $gear_steps=12;
+      gear_spin(360*$t)
+      let(arm_motion=gear_motion())
+        gear_shaft()
+        spur_gear2d(mod=1,teeth=24)
+        gear_carrier_frame(motion=arm_motion)  {
+            attach_gear(0)
+            recolor("mediumseagreen") spur_gear2d(teeth=24)
+                              align(RIGHT,overlap=3) color_this("crimson")cyl(d=1,h=1);
+            recolor("royalblue")
+                 stroke([[0,0],[24,0]],width=2);
+        }
+
+---
+
+### Function: gear\_motion()
+
+**Synopsis:** Captures a shaft's motion for another shaft or a carrier.
+
+**Topics:** [Gears](Topics#gears), [Attachments](Topics#attachments)
+
+**See Also:** [gear\_shaft()](#module-gear_shaft), [gear\_carrier\_frame()](#module-gear_carrier_frame), [gear\_exit\_carrier()](#module-gear_exit_carrier), [gear\_spin()](#module-gear_spin)
+
+**Usage:** 
+
+- motion = gear_motion();
+
+**Description:** 
+
+Returns the current shaft's rotation so another shaft or carrier can follow it.
+Before the first gear inside [`gear_spin()`](#module-gear_spin), it returns that input rotation.   Use the returned data object as input to  [`gear_shaft()`](#module-gear_shaft) or [`gear_carrier_frame()`](#module-gear_carrier_frame).
+Capture it with let() inside the source gear's scope, as subsequent scopes will change the motion.
 
 ---
 
@@ -5276,6 +5861,70 @@ worm. The clearance is used when calculating the maximum length.
     r=globoid_worm_outer_radius(mod=m, teeth=N, d=d, starts=s, length=L);
     globoid_worm(mod=m, d=d, length=L, mate_teeth=N, starts=s);
     %cyl(r=r+0.5, l=L);
+
+---
+
+### Function: globoid\_worm\_radius\_bound()
+
+**Synopsis:** Returns a taper-aware upper bound on the outside radius of a globoid worm.
+
+**Topics:** [Gears](Topics#gears), [Parts](Topics#parts)
+
+**See Also:** [globoid\_worm()](#functionmodule-globoid_worm), [globoid\_worm\_outer\_radius()](#function-globoid_worm_outer_radius), [globoid\_worm\_root\_radius()](#function-globoid_worm_root_radius), [globoid\_worm\_max\_length()](#function-globoid_worm_max_length)
+
+**Usage:** 
+
+- r = globoid_worm_radius_bound([mod=|circ_pitch=|diam_pitch=], [teeth], [worm_diam|d=], [worm_length=|l=|length=|h=|height=], [worm_starts=|starts=], [pressure_angle=], [clearance=], [lead_in=], [rounding=], [mesh_tol=], [steps=]);
+
+**Description:** 
+
+Returns an upper bound on the outer radius of the entire worm produced by [`globoid_worm()`](#functionmodule-globoid_worm) taking
+    into account the thread termination and tapering.
+Use this radius to size a cylindrical space around the whole worm. Unlike
+[`globoid_worm_outer_radius()`](#function-globoid_worm_outer_radius), which returns a nominal radius at an axial
+position or length, this calculation accounts for the reduced thread height
+and width near the ends.
+    .
+Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`, or inherit it
+from a parent gear. The tooth count, throat pitch diameter, and working
+length must also be supplied or inherited. Give the same pressure angle,
+clearance, lead-in, rounding, and surface-detail tolerance as the worm.  Handedness does not change the bound.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`teeth`              | Number of teeth on the mating worm gear, at least 12. Inherits when available.
+`worm_diam`          / `d`                  | Worm pitch diameter at the throat. Inherits when available.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`mod`                | Normal module; specify only one tooth-size measure.
+`circ_pitch`         | Normal circular pitch.
+`diam_pitch`         | Normal diametral pitch, teeth per inch.
+`worm_length`        / `l`                  / `length`             / `h`                  / `height`             | Working worm length, or "max" for the maximum supported length. Inherits when available.
+`worm_starts`        / `starts`             | Number of worm starts. Inherits when available. Default: 1
+`pressure_angle`     | Normal pressure angle, or [pa_bot, pa_top] pair, in degrees. Inherits when available. Default: 20
+`clearance`          | Nominal extra root depth at the throat. Inherits from a parent globoid worm or globoid worm gear when available. Default: module/4
+`lead_in`            | Length of the thread taper at each end, or zero for an abrupt cutoff. Does not inherit. Default: 2*module+clearance
+`rounding`           | Maximum crest and root rounding, matching the worm. Does not inherit. Default: 0
+`mesh_tol`           | Surface-detail tolerance used by the worm. Used here only to reproduce its thread-end inset. Does not inherit. Default: module/100
+`steps`              | Positive integer number of conservative taper intervals. Default: 32
+
+**Example 1:** Size a cylindrical space around a tapered globoid worm.
+
+<img align="left" alt="globoid\_worm\_radius\_bound() Example 1" src="images/gears/globoid_worm_radius_bound.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/gears.scad>
+    m=2; N=55; d=24; s=5; L=60; pa=20;
+    r=globoid_worm_radius_bound(mod=m, teeth=N, d=d, starts=s,
+                                length=L, pressure_angle=pa);
+    globoid_worm(mod=m, d=d, length=L, mate_teeth=N, starts=s,
+                 pressure_angle=pa);
+    %cyl(r=r+0.5, l=L);
+
+<br clear="all" /><br/>
 
 ---
 

@@ -815,7 +815,7 @@ The angle is calculated based on the radius at the base of the helix.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  / `l`                  | Height/length of helix, zero for a flat spiral
+`h`                  / `l`                  | Height/length of helix measured parallel to the Z axis.  zero for a flat spiral
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------

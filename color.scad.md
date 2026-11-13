@@ -555,7 +555,7 @@ When called as a module, sets the color using [`recolor()`](#module-recolor) wit
 
 **Side Effects:** 
 
-- The module sets `$color` through {{recolor()}}.
+- The module sets `$color` through [`recolor()`](#module-recolor).
 
 **Example 1:** 
 
