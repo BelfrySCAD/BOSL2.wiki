@@ -852,6 +852,7 @@ tip | anchor on the tip circle
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
+    motion = (1-cos(360*$t))/2;  // Move one tooth pitch out and back.
     $fn=12;
     n1 = 11; //red gear number of teeth
     n2 = 20; //green gear
@@ -866,15 +867,15 @@ tip | anchor on the tip circle
     d13 = gear_dist(circ_pitch=circ_pitch,teeth1=n1,teeth2=n3);
     d14 = gear_dist(circ_pitch=circ_pitch,teeth1=n1,teeth2=n4);
     d1r = gear_dist(circ_pitch=circ_pitch,teeth1=n1,teeth2=0);
-    a1 =  $t * 360 / n1;
-    a2 = -$t * 360 / n2 + 180/n2;
-    a3 = -$t * 360 / n3 - 3*90/n3;
-    a4 = -$t * 360 / n4 - 3.5*180/n4;
+    a1 =  motion * 360 / n1;
+    a2 = -motion * 360 / n2 + 180/n2;
+    a3 = -motion * 360 / n3 - 3*90/n3;
+    a4 = -motion * 360 / n4 - 3.5*180/n4;
     color("#f77")              zrot(a1) spur_gear(circ_pitch=circ_pitch,teeth=n1,thickness=thickness,shaft_diam=hole);
     color("#7f7") back(d12)  zrot(a2) spur_gear(circ_pitch=circ_pitch,teeth=n2,thickness=thickness,shaft_diam=hole);
     color("#77f") right(d13) zrot(a3) spur_gear(circ_pitch=circ_pitch,teeth=n3,thickness=thickness,shaft_diam=hole);
     color("#fc7") left(d14)  zrot(a4) spur_gear(circ_pitch=circ_pitch,teeth=n4,thickness=thickness,shaft_diam=hole,hide=n4-3);
-    color("#ccc") fwd(d1r) right(circ_pitch*$t)
+    color("#ccc") fwd(d1r) right(circ_pitch*motion)
         rack(circ_pitch=circ_pitch,teeth=n5,thickness=thickness,width=rack_base,anchor=CENTER,orient=BACK);
 
 **Example 7:** Helical gears meshing with non-parallel shafts
@@ -906,7 +907,7 @@ tip | anchor on the tip circle
 
 <br clear="all" /><br/>
 
-**Example 8:** Planetary Gear Assembly
+**Example 8:** Planetary Gear Assembly. Animated planetary gearing examples appear under [`planetary_gears()`](#function-planetary\_gears).
 
 <img align="left" alt="spur\_gear() Example 8" src="images/gears/spur_gear_8.png" width="640" height="480">
 
@@ -914,6 +915,7 @@ tip | anchor on the tip circle
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
+    carrier_angle=20;
     $fn=128;
     rteeth=56; pteeth=16; cteeth=24;
     circ_pitch=5; thick=10; pa=20;
@@ -924,7 +926,7 @@ tip | anchor on the tip circle
         thickness=thick,
         pressure_angle=pa);
     for (a=[0:3]) {
-        zrot($t*90+a*90) back(gd) {
+        zrot(carrier_angle+a*90) back(gd) {
             color("green")
             spur_gear(
                 circ_pitch=circ_pitch,
@@ -932,11 +934,11 @@ tip | anchor on the tip circle
                 thickness=thick,
                 shaft_diam=5,
                 pressure_angle=pa,
-                spin=-$t*90*rteeth/pteeth);
+                spin=-carrier_angle*rteeth/pteeth);
         }
     }
     color("orange")
-    zrot($t*90*rteeth/cteeth+$t*90+180/cteeth)
+    zrot(carrier_angle*rteeth/cteeth+carrier_angle+180/cteeth)
     spur_gear(
         circ_pitch=circ_pitch,
         teeth=cteeth,
@@ -1122,9 +1124,9 @@ tip | anchor on the tip circle
     left(10) { the_gear(0); the_rack(); }
     right(10) { the_gear(0.59); the_rack(); }
 
-**Example 7:** Planetary Gear Assembly
+**Example 7:** Planetary Gear Assembly.  Animated planetary assembles appear under [`planetary_gears()`](#function-planetary\_gears).
 
-<img align="left" alt="spur\_gear2d() Example 7" src="images/gears/spur_gear2d_7.png" width="320" height="240">
+<img align="left" alt="spur\_gear2d() Example 7" src="images/gears/spur_gear2d_7.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -1972,12 +1974,13 @@ Anchor Name | Position
 
 **Example 3:** Manual Spacing of Pinion and Gear.  Here conical backing has been turned off.
 
-<img align="left" alt="bevel\_gear() Example 3" src="images/gears/bevel_gear_3.png" width="320" height="240">
+<img align="left" alt="bevel\_gear() Example 3" src="images/gears/bevel_gear_3.png" width="480" height="360">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
+    $fn=56;
     t1 = 14; t2 = 28; circ_pitch=5;
     color("lightblue")back(pitch_radius(circ_pitch=circ_pitch, teeth=t2)) {
       yrot($t*360/t1)
@@ -2550,12 +2553,13 @@ on how to control the position of attached worm face gears.
 
 **Example 3:** A worm face drive animation
 
-<img align="left" alt="worm\_face\_gear() Example 3" src="images/gears/worm_face_gear_3.png" width="320" height="240">
+<img align="left" alt="worm\_face\_gear() Example 3" src="images/gears/worm_face_gear_3.png" width="480" height="360">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
+    $fn=80;
     gear_spin(360*$t)
         color_this("lightblue")
         worm(mod=2, d=20, starts=1, l=60)
@@ -2795,7 +2799,7 @@ You can position gears directly using [`globoid_worm_dist()`](#function-globoid_
 
 **Example 10:** A maximum-length worm with end shafts chosen to give a desired total length.
 
-<img align="left" alt="globoid\_worm() Example 10" src="images/gears/globoid_worm_10.png" width="320" height="240">
+<img align="left" alt="globoid\_worm() Example 10" src="images/gears/globoid_worm_10.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -3016,9 +3020,8 @@ the tooth clipping.
     teeth = 45;
     length = 40;
     sep = globoid_worm_dist(mod=mod, worm_diam=diam, teeth=teeth);
-    color("lightblue")
       globoid_worm_gear(mod=2,teeth=teeth,worm_diam=diam,worm_length=length);
-    back(sep)
+    back(sep) recolor("lightblue")
       globoid_worm(mod=2,teeth=teeth,worm_diam=diam,worm_length=length,orient=RIGHT);
 
 **Example 7:** Asymmetric worm gear
@@ -3133,6 +3136,7 @@ If no candidate fits, increase `max_teeth`, reduce the number of planets, or rel
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
+    $fn=54;
     mod=1;
     gear_data = planetary_gears(mod=mod, n=3, max_teeth=28, ring_carrier=1.341, gear_spin=4/3*360/3*$t);
     ring_gear2d(mod=mod, teeth=gear_data[1][1], profile_shift=gear_data[1][2], gear_spin=gear_data[1][3],backing=2);
@@ -3298,7 +3302,7 @@ with other supporting gear motion modules.  See the examples below.
     $fn=48;  $gear_steps=12;  $backlash=0.1;
     h=4;
     data=stepped_planetary(3,60,mod1=1,min_teeth=12,
-             sun_carrier=6,exact=true,uniform=true,gear_spin=720*$t);
+             sun_carrier=6,exact=true,uniform=true,gear_spin=120);
     sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
     up(1.5*h) color_this("royalblue")
         linear_extrude(height=h/2) stroke(planets[4],width=1,closed=true);
@@ -3322,7 +3326,7 @@ with other supporting gear motion modules.  See the examples below.
     $fn=48; $gear_steps=12; $backlash=0.1;
     h=8; helical=20;
     data=stepped_planetary(4,60,mod1=1,min_teeth=12,
-         ring_carrier=1.4,exact=false,uniform=true, helical=helical,gear_spin=1.4*90*$t);
+         ring_carrier=1.4,exact=false,uniform=true, helical=helical,gear_spin=20);
     sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
     up(1.5*h) color_this("royalblue")
         linear_extrude(height=h/2) stroke(planets[4],width=1,closed=true);
@@ -3346,7 +3350,7 @@ with other supporting gear motion modules.  See the examples below.
     $fn=48;   $gear_steps=12;   $backlash=0.1;
     h=7; helical=25;
     data=stepped_planetary(3,60,mod1=1,min_teeth=12,
-            sun_ring=[1.8,2]*PI,uniform=false, helical=helical,gear_spin=210*$t);
+            sun_ring=[1.8,2]*PI,uniform=false, helical=helical,gear_spin=30);
     sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
     up(1.5*h) color_this("royalblue")
         linear_extrude(height=h/2) stroke(planets[4],width=1,closed=true);
@@ -3367,7 +3371,7 @@ with other supporting gear motion modules.  See the examples below.
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    $fn=48;  $gear_steps=12;  $backlash=0.1;
+    $fn=60;  $gear_steps=12;  $backlash=0.1;
     h=8;
     data=stepped_planetary(5,40,mod1=1,min_teeth=12,
              sun_carrier=6,uniform=true,exact=false);
@@ -3395,7 +3399,7 @@ with other supporting gear motion modules.  See the examples below.
              attach_gear(125) color_this("mediumpurple") spur_gear(teeth=19);
         }
 
-**Example 5:** Ring driven system with carrier output needs to be built the same way, but ring first.
+**Example 5:** Build a carrier driven system with a sun output using gear attachment.  This requires [`gear_carrier_frame()`](#module-gear\_carrier\_frame).
 
 <img align="left" alt="stepped\_planetary() Example 5" src="images/gears/stepped_planetary_5.png" width="480" height="360">
 
@@ -3404,27 +3408,26 @@ with other supporting gear motion modules.  See the examples below.
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     $fn=48;  $gear_steps=12;  $backlash=0.1;
-    h=6;
-    data=stepped_planetary(3,40,mod1=1,min_teeth=6,
-       ring_carrier=8/3,uniform=true,exact=true);
+    h=8;
+    data=stepped_planetary(3,27,mod1=1,min_teeth=9,
+        carrier_sun=1/7,uniform=true,exact=true);
     sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
     ratio=data[3][1];
-    gear_spin($t*120*ratio)
-    ring_gear(mod=mod[1], teeth=ring[1], profile_shift=ring[2], thickness=h)
-      gear_carrier_frame(ratio){
-        // create planets
-        attach_gear(planets[5],phase=planets[3])
-          let(planet_ind=$idx)
-          color_this("coral")
-          spur_gear(teeth=planets[1][1],profile_shift=planets[2][1])
-            align(TOP) color_this("mediumseagreen")
-            spur_gear(mod=mod[0],teeth=planets[1][0],profile_shift=planets[2][0])
-               // create sun
-               if(planet_ind==0) attach_gear(180)
-                  recolor("lightblue") spur_gear(teeth=sun[1],profile_shift=sun[2]);
-         // Create carrier
-         up(1.5*h) color_this("red")
-         linear_extrude(h/4) stroke(planets[4],width=1,closed=true);
+    gear_spin($t*120)
+      let(carrier_motion=gear_motion()){
+        gear_shaft()
+          color_this("lightblue") ring_gear(mod=mod[1],teeth=ring[1],profile_shift=ring[2],thickness=h)
+            gear_carrier_frame(motion=carrier_motion)
+              attach_gear(planets[5], phase=planets[3])
+              let(planet_idx=$idx)
+              spur_gear(teeth=planets[1][1], profile_shift=planets[2][1])
+                align(TOP)
+                    color_this("coral")   spur_gear(mod=mod[0], teeth=planets[1][0], profile_shift=planets[2][0])
+               if (planet_idx==0)
+               attach_gear(180) color_this("pink")
+                 spur_gear(teeth=sun[1], profile_shift=sun[2],thickness=2*h+1,anchor=BOT)
+                    gear_exit_carrier()
+                    attach_gear(0) color_this("lightgreen")spur_gear(teeth=7,thickness=h,anchor=TOP);
       }
 
 **Example 6:** Build a carrier driven system with a sun output using gear attachment.  This requires using [`gear_carrier_frame()`](#module-gear\_carrier\_frame).
@@ -3551,7 +3554,7 @@ Use the returned spins and positions for manual assembly or [`attach_gear()`](#m
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    $fn=64;  $gear_steps=16;  $backlash=0.1;
+    $fn=90;  $gear_steps=16;  $backlash=0.1;
     h=10;
     data=wolfrom_planetary(3,90,mod1=1.5,min_teeth=18,
              sun_ring=-60,exact=false,uniform=true,gear_spin=480*$t);
@@ -3611,9 +3614,8 @@ Use the returned spins and positions for manual assembly or [`attach_gear()`](#m
     data=wolfrom_planetary(3,90,mod1=1.5,min_teeth=18,sun_ring=[59.5,60.5],uniform=true,
         helical1=20,helical2=-15,backing1=3,backing2=2);
     ratio = data[5][1];
-    echo(ratio=ratio);
     sun=data[0]; rings=data[1]; planets=data[2]; mod=data[4][1];
-    gear_spin(1440*$t/3)  // One third carrier turn
+    gear_spin(120)
     spur_gear(mod=mod[0],teeth=sun[1],profile_shift=sun[2],thickness=h,helical=20)
         gear_carrier_frame(ratio) {
             up(1.5*h+1) recolor("royalblue")
@@ -4017,15 +4019,15 @@ in the same order, or undef for racks. Both lists use the current child frame.
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    $fn=64;
-    gear_spin(135*$t)
+    $fn=36;
+    gear_spin(30*$t)
     spur_gear(mod=2,teeth=24,thickness=6,shaft_diam=4)
         attach_gear(0)
             recolor("lightblue") spur_gear(teeth=36,shaft_diam=4)
                 attach(TOP,BOT)
-                    recolor("orange") spur_gear(mod=1,teeth=20,thickness=5,shaft_diam=4)
+                    recolor("orange") spur_gear(mod=1,teeth=18,thickness=5,shaft_diam=4)
                         attach_gear(90)
-                            recolor("gold") spur_gear(teeth=40,shaft_diam=4);
+                            recolor("gold") spur_gear(teeth=36,shaft_diam=4);
 
 **Example 9:** A crossed-helical input drives a coaxial cylindrical worm and a second compound spur stage.
 
@@ -4081,7 +4083,7 @@ in the same order, or undef for racks. Both lists use the current child frame.
     include <BOSL2/gears.scad>
     xcopies(n=2,spacing=330)
        worm(mod=3,worm_diam=45,worm_length=85)
-           attach_gear(dir=BACK,worm_face_pos=$idx ? LEFT:RIGHT)
+           attach_gear(dir=BACK,worm_face_pos=$idx ? LEFT:RIGHT) recolor("lightblue")
                worm_face_gear(teeth=47,shaft_offset=58);
 
 **Example 12:** A skew rack starts near the LEFT end.
@@ -4092,7 +4094,7 @@ in the same order, or undef for racks. Both lists use the current child frame.
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    gear_spin(-180*8/12*(0.5+0.5*cos(360*$t)))
+    gear_spin(-30*(1-cos(360*$t)))
         spur_gear(mod=2,teeth=24,thickness=10,helical=17.5,backlash=.15,slices=32)
             attach_gear(90,rack_inset=2)
                 recolor("lightblue") rack(teeth=12,thickness=10,helical=22.5,anchor=LEFT,backlash=.15);
@@ -4105,7 +4107,7 @@ in the same order, or undef for racks. Both lists use the current child frame.
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    travel=30*sin(360*$t);
+    travel=12*sin(360*$t);
     left(travel) gear_travel(travel)
         rack2d(mod=1.5,teeth=32)
             attach_gear(pos=0)
@@ -4122,7 +4124,7 @@ in the same order, or undef for racks. Both lists use the current child frame.
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    spin=360*$t;
+    spin=30;
     zrot(-spin) gear_spin(spin)
         spur_gear2d(mod=1.5,teeth=36) {
             recolor("black") right(8) circle(d=3,$fn=16);
@@ -4142,7 +4144,7 @@ in the same order, or undef for racks. Both lists use the current child frame.
     include <BOSL2/gears.scad>
     mod=1;
     helical=25;
-    spin = 360/27*$t;
+    spin = 10;
     gear_data = planetary_gears(mod=mod, n=4, max_teeth=82, sun_ring=3, helical=helical);
     gear_spin(spin)
     ring_gear(mod=mod, teeth=gear_data[1][1], profile_shift=gear_data[1][2], helical=helical, backing=2)
@@ -4162,7 +4164,7 @@ in the same order, or undef for racks. Both lists use the current child frame.
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     gear_data = planetary_gears(mod=1, n=3, max_teeth=28, ring_carrier=1.341);
-    spin = 360*$t/3;
+    spin = 30;
     zrot(-spin) gear_spin(spin)
     spur_gear2d(mod=1, teeth=gear_data[0][1], profile_shift=gear_data[0][2])   //sun
       attach_gear(gear_data[2][5])
@@ -4181,7 +4183,7 @@ in the same order, or undef for racks. Both lists use the current child frame.
     include <BOSL2/gears.scad>
     mod=1;
     gear_data = planetary_gears(mod=mod, n=5, max_teeth=70, sun_carrier=3.6);
-    spin=360/5*$t;
+    spin=20;
     zrot(-spin) gear_spin(spin)
     ring_gear2d(mod=mod, teeth=gear_data[1][1], profile_shift=gear_data[1][2], backing=2)
       attach_gear(gear_data[2][5])
@@ -4281,10 +4283,10 @@ the gear chain is not permitted.
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     gear_spin(360*$t)
-        spur_gear2d(mod=2,teeth=24) {
-            color("red") right(12) circle(d=3,$fn=16);
-            attach_gear(0) spur_gear2d(teeth=36)
-                color("blue") right(18) circle(d=3,$fn=16);
+        spur_gear2d(mod=2,teeth=12) {
+            color("red") right(6) circle(d=3,$fn=16);
+            attach_gear(0) spur_gear2d(teeth=12)
+                color("blue") right(6) circle(d=3,$fn=16);
          }
 
 <br clear="all" /><br/>
@@ -4390,8 +4392,8 @@ driven carrier with a separate root input are not supported.
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
     $fn=48;  $gear_steps=8;
-    pen_radius=20;
-    spacing=gear_dist(mod=2,teeth1=36,teeth2=18);
+    pen_radius=20; mod=6;
+    spacing=gear_dist(mod=mod,teeth1=12,teeth2=6);
     arm_points=[[0,0],[spacing/2,-0.65*spacing-4],[spacing,0]];
     major=spacing+pen_radius;
     minor=spacing-pen_radius;
@@ -4399,12 +4401,12 @@ driven carrier with a separate root input are not supported.
     up(10) recolor("lightgray")
       linear_extrude(height=1) stroke(ellipse([major,minor]),closed=true);
     gear_spin(720*$t)
-    spur_gear(mod=2,teeth=36,thickness=6,helical=0,profile_shift=0)
+    spur_gear(mod=mod,teeth=12,thickness=6,helical=0)
         gear_carrier_frame(2) {
-            recolor("slategray")down(5) linear_extrude(height=4)stroke(arm_points, width=8);
+            recolor("slategray")down(5) linear_extrude(height=4,center=true)stroke(arm_points, width=8);
             attach_gear(0)
             recolor("mediumseagreen")
-            spur_gear(teeth=18,thickness=6){
+            spur_gear(teeth=6,thickness=6){
                 up(5) recolor("darkorange") cyl(d=10,h=4);
                 up(7) right(pen_radius/2) recolor("darkorange")
                     cuboid([pen_radius+6,5,3]);
@@ -4535,81 +4537,64 @@ The new coaxial spur/ring shaft inherits the original drive input and mounting f
 - Starts a separate shaft context without changing the original drive identity or gain units.
 - Resets inherited tooth dimensions, initial phase, and spatial histories for the next gear.
 
-**Example 1:** Without `gear_shaft()` both gears turn together.
+**Example 1:** Without `gear_shaft()` (left) both gears turn together as a stacked unit. With `gear_shaft()` (right) the upper gear stays fixed while the lower gear turns.
 
-<img align="left" alt="gear\_shaft() Example 1" src="images/gears/gear_shaft.png" width="480" height="360">
+<img align="left" alt="gear\_shaft() Example 1" src="images/gears/gear_shaft.png" width="640" height="480">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    $fn=48;  $gear_steps=12;  $backlash=0.1;
-    gear_spin(360*$t)
-    spur_gear(mod=1,teeth=24,thickness=4) {
-        align(TOP,RIGHT) recolor("crimson") cyl(d=2,h=1);
-        align(TOP) recolor("mediumseagreen")
-        spur_gear(mod=1,teeth=20,thickness=4)
-          align(TOP,RIGHT,inset=3) recolor("crimson") cyl(d=2,h=1);
+    $fn=48; $gear_steps=12; $backlash=0.1;
+    xdistribute(32) {
+        gear_spin(360*$t)
+        spur_gear(mod=2,teeth=12,thickness=4) {
+            align(TOP,RIGHT) recolor("crimson") cyl(d=2,h=1);
+            align(TOP) recolor("mediumseagreen")
+            spur_gear(mod=2,teeth=10,thickness=4)
+                align(TOP,RIGHT,inset=3) recolor("crimson") cyl(d=2,h=1);
+        }
+        gear_spin(360*$t)
+        spur_gear(mod=2,teeth=12,thickness=4) {
+            align(TOP,RIGHT) recolor("crimson") cyl(d=2,h=1);
+            gear_shaft()
+            align(TOP) recolor("mediumseagreen")
+            spur_gear(mod=2,teeth=10,thickness=4)
+                align(TOP,RIGHT,inset=3) recolor("crimson") cyl(d=2,h=1);
+        }
     }
 
-**Example 2:** With `gear_shaft()` the upper gear stays fixed.
+**Example 2:** Without `gear_shaft()` (left) the two gears rotate together as a unit. With `gear_shaft()` (right) the central gear stays fixed and the equal-sized planet turns twice for each arm revolution.
 
-<img align="left" alt="gear\_shaft() Example 2" src="images/gears/gear_shaft_2.png" width="480" height="360">
+<img align="left" alt="gear\_shaft() Example 2" src="images/gears/gear_shaft_2.png" width="640" height="480">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    $fn=48;  $gear_steps=12;  $backlash=0.1;
-    gear_spin(360*$t)
-    spur_gear(mod=1,teeth=24,thickness=4) {
-        align(TOP,RIGHT) recolor("crimson") cyl(d=2,h=1);
+    $fn=48; $gear_steps=12;
+    spacing=gear_dist(mod=2,teeth1=12,teeth2=12);
+    xdistribute(55) {
+        gear_spin(360*$t)
+        let(arm_motion=gear_motion())
+        spur_gear2d(mod=2,teeth=12)
+            gear_carrier_frame(motion=arm_motion) {
+                attach_gear(0)
+                    recolor("mediumseagreen") spur_gear2d(teeth=12)
+                        right(7) recolor("crimson") circle(d=2);
+                stroke([[0,0],[spacing,0]],width=2,color="royalblue");
+            }
+        gear_spin(360*$t)
+        let(arm_motion=gear_motion())
         gear_shaft()
-        align(TOP) recolor("mediumseagreen")
-        spur_gear(mod=1,teeth=20,thickness=4)
-          align(TOP,RIGHT,inset=3) recolor("crimson") cyl(d=2,h=1);
-    }
-
-**Example 3:** Without `gear_shaft()` the two gears rotate together as a unit.
-
-<img align="left" alt="gear\_shaft() Example 3" src="images/gears/gear_shaft_3.png" width="480" height="360">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    $fn=48;  $gear_steps=12;
-      gear_spin(360*$t)
-      let(arm_motion=gear_motion())
-        spur_gear2d(mod=1,teeth=24)
-        gear_carrier_frame(motion=arm_motion)  {
-            attach_gear(0)
-            recolor("mediumseagreen") spur_gear2d(teeth=24)
-                              align(TOP,RIGHT,inset=2) color_this("crimson")cyl(d=1,h=1);
-            up(4) recolor("royalblue")
-                 stroke([[0,0],[24,0]],width=2);
-        }
-
-**Example 4:** With `gear_shaft()` the central gear is fixed and the equal sized planet rotates around it, making two turns for each single revolution of the arm.
-
-<img align="left" alt="gear\_shaft() Example 4" src="images/gears/gear_shaft_4.png" width="480" height="360">
-
-<br clear="all" />
-
-    include <BOSL2/std.scad>
-    include <BOSL2/gears.scad>
-    $fn=48;  $gear_steps=12;
-      gear_spin(360*$t)
-      let(arm_motion=gear_motion())
-        gear_shaft()
-        spur_gear2d(mod=1,teeth=24)
-        gear_carrier_frame(motion=arm_motion)  {
-            attach_gear(0)
-            recolor("mediumseagreen") spur_gear2d(teeth=24)
-                              align(RIGHT,overlap=3) color_this("crimson")cyl(d=1,h=1);
-            recolor("royalblue")
-                 stroke([[0,0],[24,0]],width=2);
-        }
+        spur_gear2d(mod=2,teeth=12)
+            gear_carrier_frame(motion=arm_motion) {
+                attach_gear(0)
+                    recolor("mediumseagreen") spur_gear2d(teeth=12)
+                        right(7) recolor("crimson") circle(d=2);
+                stroke([[0,0],[spacing,0]],width=2,color="royalblue");
+            }
+     }
 
 ---
 

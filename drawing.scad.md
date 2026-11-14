@@ -802,25 +802,31 @@ towards Y- if the given `droop=` or `angle=` is positive.  It will arch up towar
 **Usage:** 
 
 - path = helix(l|h, [turns=], [angle=], r=|r1=|r2=, d=|d1=|d2=);
+- path = helix(arclength=, turns=|angle=|l=|h=, r=|r1=|r2=, d=|d1=|d2=);
 
 **Description:** 
 
 Returns a 3D helical path on a cone, including the degenerate case of flat spirals.
-You can specify start and end radii.  You can give the length, the helix angle, or the number of turns: two
-of these three parameters define the helix.  For a flat helix you must give length 0 and a turn count.
-Helix will be right handed if turns is positive and left handed if it is negative.
+You can specify start and end radii.  You can give the length, the helix angle, the number of turns,
+or the arclength: two of these four parameters define the helix.  For a flat helix you must give
+a turn count or arc length along with either `length=0` or `angle=0`.
+The helix will be right handed if turns is positive and left handed if it is negative.
 The angle is calculated based on the radius at the base of the helix.
+
+The arclength is the length of the ideal helical curve.  It must must be large enough for the helix to reach a requested
+length or change in radius.  A specified `angle` must be strictly between -90 and 90 when you give `arclength`.
 
 **Arguments:** 
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`h`                  / `l`                  | Height/length of helix measured parallel to the Z axis.  zero for a flat spiral
+`l`                  / `h`                  / `length`             / `height`             | Length of helix measured parallel to the Z axis.  Zero for a flat spiral.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `turns`              | Number of turns in helix, positive for right handed
 `angle`              | Helix angle at the starting radius. With length supplied, its sign relative to length determines handedness; the path still ends at the supplied length.
+`arclength`          | Length of the helical curve itself.  Must be positive.
 `r`                  | Radius of helix
 `r1`                 | Radius of bottom of helix
 `r2`                 | Radius of top of helix
@@ -852,6 +858,33 @@ The angle is calculated based on the radius at the base of the helix.
 
     include <BOSL2/std.scad>
     stroke(helix(h=0,r1=50,r2=25, turns=4));
+
+<br clear="all" /><br/>
+
+**Example 4:** Helix with specified arclength and turns, which determines the height
+
+<img align="left" alt="helix() Example 4" src="images/drawing/helix_4.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    stroke(helix(arclength=250, turns=3, r=10), dots=true, dots_color="blue");
+
+**Example 5:** Helix with specified arclength and angle, which determines the number of turns
+
+<img align="left" alt="helix() Example 5" src="images/drawing/helix_5.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    stroke(helix(arclength=200, angle=20, r=10), dots=true, dots_color="blue");
+
+**Example 6:** Tapered helix with specified arclength and height
+
+<img align="left" alt="helix() Example 6" src="images/drawing/helix_6.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    stroke(helix(arclength=300, h=60, r1=20, r2=10));
 
 <br clear="all" /><br/>
 
