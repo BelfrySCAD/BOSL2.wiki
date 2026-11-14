@@ -112,6 +112,9 @@ thickness 10, and emits a deprecation message.  The legacy default gear size, wh
 `circ_pitch=5`.  The legacy support is temporary and will be removed in July 2027 with the
 final migration.
 
+The legacy crown gear was inaccurate and didn't have a proper mesh.  An accurate model requires that the crown gear be sized to the mating spur gear.
+If you must adapt an existing model that places two different spur gears into a crown gear, try using the larger tooth count for `mate_teeth`.
+
 ## Section: Quick Introduction to Gears
 
 This section gives a quick overview of gears with a focus on the information you need
@@ -150,7 +153,7 @@ details of gears, consult the references below, which are the ones that we consu
 The term "involute" refers to the shape of the teeth:  the curves of the teeth are involutes of circles,
 which are curves that optimize gear performance.
 
-**Figure 2.1.2:** The three marked circles are key references on gear teeth.  The pitch circle, which is roughly in the middle of the teeth, is the reference used to define the pitch of teeth on the gear.  The pressure angle is the angle the tooth makes with the pitch circle.  In this example, the pressure angle is 20 degrees as shown by the red lines.
+**Figure 2.1.2:** The three marked circles are key references on gear teeth.  The pitch circle, which is roughly in the middle of the teeth, is the reference used to define the pitch of teeth on the gear.  The pressure angle is the angle the tooth makes with the pitch circle.  In this example, the pressure angle is 20° as shown by the red lines.
 
 <img align="left" alt="Involute Spur Gears Figure 2.1.2" src="images/gears/figure_2_1_2.png" width="480" height="360">
 
@@ -172,7 +175,7 @@ are specified basic OpenSCAD units, so if you work in millimeters and want to gi
 sure to multiply by `INCH`.  The diametral pitch is given based on inches under the assumption that OpenSCAD units are millimeters.
 
 You cannot directly specify the size of a gear.  The diameter of a gear depends on its tooth count
-and tooth size.  If you want a gear with a particular diameter you can get close by seeting the module to `d/teeth`,
+and tooth size.  If you want a gear with a particular diameter you can get close by setting the module to `d/teeth`,
 but that specifies the pitch circle, so the gear teeth will have a somewhat larger radius.  You should **not**
 apply scale() to gears.  Always change their size by adjusting the tooth size parameters.
 
@@ -184,7 +187,7 @@ The critical requirements for two gears to mesh are that
 Increasing pressure angle makes the tooth stronger, increases power transmission, and can reduce tooth interference for
 gears with a small number of teeth, but it also increases gear wear and meshing noise.  Higher pressure angles also
 increase the force that tries to push the gears apart, and hence the load on the gear axles.  The current standard pressure
-angle is 20 degrees.  It replaces an old 14.5 degree standard.
+angle is 20°.  It replaces an old 14.5° standard.
 
 **Figure 2.1.3:** Teeth of the same size with different pressure angles.  The industry standard is 20°.
 
@@ -206,11 +209,11 @@ are made deeper by the `clearance` distance.  This defaults to `module/4`.
 If the clearance is too large it can lead to a self-intersecting gear profile.  When this occurs, you
 will see a message indicating that the profile was clipped, and what the required clearance is to
 avoid the clipping.  This can be a starting point for adjusting the clipping.  Typical gear pressure angles,
-as noted above, are 14.5, 20, or sometimes 25 degrees, but in some cases, larger pressure angles
+as noted above, are 14.5°, 20°, or sometimes 25°, but in some cases, larger pressure angles
 may be useful.  These large pressure angles can give rise to self-intersecting gear geometry even
 with a zero clearance.  To get a valid model, such gears need a **negative** clearance value.
 
-**Figure 2.1.5:** This gear has a 55 degree pressure angle. If you don't specify clearance, the message tells you it clipped at -2.2.  Here we have used -2.3 to avoid a sharp corner in the valleys between teeth.
+**Figure 2.1.5:** This gear has a 55° pressure angle. If you don't specify clearance, the message tells you it clipped at -2.2.  Here we have used -2.3 to avoid a sharp corner in the valleys between teeth.
 
 <img align="left" alt="Involute Spur Gears Figure 2.1.5" src="images/gears/figure_2_1_5.png" width="320" height="240">
 
@@ -247,11 +250,11 @@ Profile shifting also changes the effective pressure angle of the gear engagemen
 <br clear="all" />
 
 
-The minimum number of teeth to avoid undercutting is 17 for a pressure angle of 20, but it is 32 for a pressure
-angle of 14.5 degrees.  It can be computed as `2/(sin(alpha))^2` where `alpha` is the pressure angle.
+The minimum number of teeth to avoid undercutting is 17 for a pressure angle of 20°, but it is 32 for a pressure
+angle of 14.5°.  It can be computed as `2/(sin(alpha))^2` where `alpha` is the pressure angle.
 By default, the gear modules produce corrected gears.  You can override this by specifying the profile shift
 yourself.  A small undercut may be acceptable, for example: a rule of thumb indicates that gears as small as 14
-teeth are OK with a 20 degree pressure angle, because the undercut is too small to weaken the teeth significantly.
+teeth are OK with a 20° pressure angle, because the undercut is too small to weaken the teeth significantly.
 
 **Figure 2.2.2:** Basic five tooth gear form on the left.  Corrected gear with profile shifting on the right.  The profile shifted teeth lack the weak undercut section.  The axis of the corrected gear is shifted away from the mating rack.
 
@@ -298,7 +301,7 @@ the helical angles must be opposite each other, so a gear with a helical angle o
 that has an angle of −35.  The industry convention refers to these as left-handed and right handed.  In
 this library, positive helical angles produce a left handed gear and negative angles produce a right handed gear.
 
-**Figure 2.3.2:** Left and right handed helical gears at 35 degrees.
+**Figure 2.3.2:** Left and right handed helical gears at 35°.
 
 <img align="left" alt="Helical Gears Figure 2.3.2" src="images/gears/figure_2_3_2.png" width="480" height="360">
 
@@ -406,7 +409,7 @@ automatically applied to the spur gear you want to use.
 
 A worm drive is a gear system for connecting perpendicular offset shafts.  They offer higher load capacity compared to
 crossed helical gears.  The assembly is driven by the "worm", which is a gear that resembles a screw.
-Like a screw, it can have one, or several starts.  These starts correspond to teeth on a helical gear;
+Like a screw, it can have one or more starts.  These starts correspond to teeth on a helical gear;
 in fact, the worm can be regarded as a type of helical gear at a very extreme angle, where the teeth wrap
 around the gear.  The worm mates with the "worm gear" which is also called the "worm wheel".  The worm gear
 superficially resembles a helical gear at a very slight angle, but it has a different tooth form.
@@ -490,19 +493,19 @@ but with a zero angle.  These share advantages of straight teeth and spiral teet
 straight teeth but they lack the axial thrust of spiral gears, and they can operate in both directions.
 They are also reportedly stronger than either spiral or bevel gears.
 
-**Figure 2.7.1:** Straight tooth bevel gear with 45 degree angled teeth.  To get a gear like this you must specify a spiral angle of zero and a cutter radius of zero.  This gear would mate with a copy of itself and would change direction of rotation without changing the rotation rate.
+**Figure 2.7.1:** Straight tooth bevel gear with 45° angled teeth.  To get a gear like this you must specify a spiral angle of zero and a cutter radius of zero.  This gear would mate with a copy of itself and would change direction of rotation without changing the rotation rate.
 
 <img align="left" alt="Bevel Gears Figure 2.7.1" src="images/gears/figure_2_7_1.png" width="480" height="360">
 
 <br clear="all" />
 
-**Figure 2.7.2:** Straight tooth bevel gear with 45 degree angled teeth.  A gear like this has a positive spiral angle, which determines how sloped the teeth are and a positive cutter radius, which determines how curved the teeth are.
+**Figure 2.7.2:** Straight tooth bevel gear with 45° angled teeth.  A gear like this has a positive spiral angle, which determines how sloped the teeth are and a positive cutter radius, which determines how curved the teeth are.
 
 <img align="left" alt="Bevel Gears Figure 2.7.2" src="images/gears/figure_2_7_2.png" width="480" height="360">
 
 <br clear="all" />
 
-**Figure 2.7.3:** Zerol tooth bevel gear with 45 degree angled teeth.  A gear like this has a spiral angle of zero, but a positive cutter radius, which determines how curved the teeth are.
+**Figure 2.7.3:** Zerol tooth bevel gear with 45° angled teeth.  A gear like this has a spiral angle of zero, but a positive cutter radius, which determines how curved the teeth are.
 
 <img align="left" alt="Bevel Gears Figure 2.7.3" src="images/gears/figure_2_7_3.png" width="480" height="360">
 
@@ -516,11 +519,11 @@ of two gears and the desired shaft angle, then that information completely deter
 the geometry of the gear.  You cannot simply mate two arbitary gears that have the same tooth size
 and pressure angle like you can with helical gears: the gears must be designed in pairs to work together.
 
-It is most common to design bevel gears so operate with their shafts at 90 degree angles, but
+It is most common to design bevel gears so operate with their shafts at 90° angles, but
 this is not required, and you can design pairs of bevel gears for any desired shaft angle.
 Note, however, that some shaft angles may result in extreme bevel gear configurations.
 
-**Figure 2.7.4:** Two zerol bevel gears mated with shafts at 90 degrees.
+**Figure 2.7.4:** Two zerol bevel gears mated with shafts at 90°.
 
 <img align="left" alt="Bevel Gears Figure 2.7.4" src="images/gears/figure_2_7_4.png" width="480" height="360">
 
@@ -537,11 +540,11 @@ In the above figure you can see a flat bevel gear.  Such a bevel gear is called 
 sometimes also a crown gear.  The latter term may be confusing because it also refers to a similar looking
 but very different type of gear that is described below.  A planar bevel gear can only mate with another
 compatible bevel gear.  It has a degenerate cone with its apex on the gear itself, so the mating pinion gear cannot
-mate at a 90 degree angle because if it did, its cone could not meet the center of the planar bevel gear.
+mate at a 90° angle because if it did, its cone could not meet the center of the planar bevel gear.
 If you request a larger shaft angle, the teeth of the bevel gear will tilt inward, producing an internal bevel gear.
 Gears with this design are rarely used.  The mate of an interior gear is always an exterior gear.
 
-**Figure 2.7.6:** Internal bevel gear (yellow) mated to an external bevel gear (blue) to achieve a 135 degree shaft angle.
+**Figure 2.7.6:** Internal bevel gear (yellow) mated to an external bevel gear (blue) to achieve a 135° shaft angle.
 
 <img align="left" alt="Bevel Gears Figure 2.7.6" src="images/gears/figure_2_7_6.png" width="480" height="360">
 
@@ -561,7 +564,7 @@ is that the spur gear can shift along its axis without affecting the mesh.
 <br clear="all" />
 
 
-When constructing a crown gear you need to mate it to a non-helical spur gear with a specified number of teeth.
+A crown gear is constructed to mate with a non-helical spur gear with a specified number of teeth.
 You specify the pressure angle of the mating spur gear, but the teeth of a crown gear have pressure angle that varies
 along the width of the tooth.  The vertical separation of the spur gear from the crown gear is given
 by [`gear_dist()`](#function-gear_dist) where you treat the crown gear as a rack.  The inner radius of the teeth on the
@@ -606,8 +609,8 @@ The face gear diameter will be larger when the shaft offset is smaller, as this 
 
 You can slide the worm along its axis without changing its engagement until you run out of worm length.
 Its height above the worm face gear is provided by [`worm_face_dist()`](#function-worm_face_dist).  The library supports asymmetric pressure
-angles. Helicon gears commonly use a small angle like 10 degrees on the drive side and a large
-angle like 35 degrees on the coast side.
+angles. Helicon gears commonly use a small angle like 10° on the drive side and a large
+angle like 35° on the coast side.
 
 ## Section: Backlash (Fitting Real Gears Together)
 
@@ -678,7 +681,7 @@ the sum of the helical angles of the two gears.
 The module creates the gear in the XY plane, centered on the origin, with one tooth centered on the positive Y axis.
 In order for two gears to mesh they must have the same tooth size and `pressure_angle`, and
 generally the helical angles should be of opposite sign.
-The pressure angle inherits from the parent when available; otherwise it defaults to 20 degrees. Another common value is 14.5 degrees.
+The pressure angle inherits from the parent when available; otherwise it defaults to 20°. Another common value is 14.5°.
 Ideally the teeth count of two meshing gears will be relatively prime because this ensures that
 every tooth on one gear will meet every tooth on the other, creating even wear.
 
@@ -972,7 +975,7 @@ Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`, or inherit it fro
 
 The module creates the gear in centered on the origin, with one tooth centered on the positive Y axis.
 In order for two gears to mesh they must have the same tooth size and `pressure_angle`
-The pressure angle inherits from the parent when available; otherwise it defaults to 20 degrees. Another common value is 14.5 degrees.
+The pressure angle inherits from the parent when available; otherwise it defaults to 20°. Another common value is 14.5°.
 Ideally the teeth count of two meshing gears will be relatively prime because this ensures that
 every tooth on one gear will meet every tooth on the other, creating even wear.
 
@@ -1495,7 +1498,7 @@ aligns with the parent gear.
 - `$gear_travel_ratio` is set to signed linear gain: (output travel)/(input rotation) for rotational input, or (output travel)/(input travel) for travel input.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
 - `$gear_contact_dir` is set to the engagement direction with the parent in the current child frame, which is always UP for 3D racks engaged with a parent.
-- `$gear_contact_angle` is set to the corresponding engagement angle, which is always 90 degrees for racks.
+- `$gear_contact_angle` is set to the corresponding engagement angle, which is always 90° for racks.
 - `$gear_chain_locs` is set to a list of gear center coordinates (pitch-line origins for racks) in the current child frame, with the root gear first and the current gear last.
 - `$gear_chain_axes` is set to a list of shaft-axis unit vectors (`undef` for racks) in the current child frame, with the root gear first and the current gear last.
 - `$gear_rotation` is set to zero.
@@ -1667,7 +1670,7 @@ control which end of the rack aligns to the parent gear.
 - `$gear_travel_ratio` is set to signed linear gain: (output travel)/(input rotation) for rotational input, or (output travel)/(input travel) for travel input.
 - `$gear_input` is set to "rotation" (degrees), "travel" (model units), or undef for an undriven chain.
 - `$gear_contact_dir` is set to the engagement direction with the parent in the current child frame, which is always BACK for 2D racks engaged to a parent.
-- `$gear_contact_angle` is set to the corresponding engagement angle, which is always 90 degrees for racks.
+- `$gear_contact_angle` is set to the corresponding engagement angle, which is always 90° for racks.
 - `$gear_chain_locs` is set to a list of gear center coordinates (pitch-line origins for racks) in the current child frame, with the root gear first and the current gear last.
 - `$gear_chain_axes` is set to a list of shaft-axis unit vectors (`undef` for racks) in the current child frame, with the root gear first and the current gear last.
 - `$gear_rotation` is set to zero.
@@ -1853,7 +1856,7 @@ Additional requirements for bevel gears to mesh are that they share the same
 tooth size and the same pressure angle and they must be of opposite handedness.
 Specify tooth size using `mod`, `circ_pitch`, or `diam_pitch`, or inherit it from a parent bevel gear.
 The pressure angle controls how much the teeth bulge at their
-sides and is almost always 20 degrees for standard bevel gears.  The ratio of `teeth` for two meshing gears
+sides and is almost always 20° for standard bevel gears.  The ratio of `teeth` for two meshing gears
 gives how many times one will make a full
 revolution when the other makes one full revolution.  If the two numbers are coprime (i.e.
 are not both divisible by the same number greater than 1), then every tooth on one gear will meet
@@ -2064,7 +2067,7 @@ Anchor Name | Position
     xrot(angle) back(r2) color("orange")
       bevel_gear(mod=mod, teeth=t2,mate_teeth=t1, bottom=bot, shaft_angle=angle, shaft_diam=shaft, right_handed=true, slices=12);
 
-**Example 7:** At this extreme 135 degree angle the yellow gear has internal teeth.  This is a rare configuration.
+**Example 7:** At this extreme 135° angle the yellow gear has internal teeth.  This is a rare configuration.
 
 <img align="left" alt="bevel\_gear() Example 7" src="images/gears/bevel_gear_7.png" width="320" height="240">
 
@@ -3399,7 +3402,7 @@ with other supporting gear motion modules.  See the examples below.
              attach_gear(125) color_this("mediumpurple") spur_gear(teeth=19);
         }
 
-**Example 5:** Build a carrier driven system with a sun output using gear attachment.  This requires [`gear_carrier_frame()`](#module-gear\_carrier\_frame).
+**Example 5:** Ring driven system with carrier output needs to be built the same way, but ring first.
 
 <img align="left" alt="stepped\_planetary() Example 5" src="images/gears/stepped_planetary_5.png" width="480" height="360">
 
@@ -3407,30 +3410,31 @@ with other supporting gear motion modules.  See the examples below.
 
     include <BOSL2/std.scad>
     include <BOSL2/gears.scad>
-    $fn=48;  $gear_steps=12;  $backlash=0.1;
-    h=8;
-    data=stepped_planetary(3,27,mod1=1,min_teeth=9,
-        carrier_sun=1/7,uniform=true,exact=true);
+    $fn=54;  $gear_steps=12;  $backlash=0.1;
+    h=6;
+    data=stepped_planetary(3,40,mod1=1,min_teeth=6,
+       ring_carrier=8/3,uniform=true,exact=true);
     sun=data[0]; ring=data[1]; planets=data[2]; mod=data[4][1];
     ratio=data[3][1];
-    gear_spin($t*120)
-      let(carrier_motion=gear_motion()){
-        gear_shaft()
-          color_this("lightblue") ring_gear(mod=mod[1],teeth=ring[1],profile_shift=ring[2],thickness=h)
-            gear_carrier_frame(motion=carrier_motion)
-              attach_gear(planets[5], phase=planets[3])
-              let(planet_idx=$idx)
-              spur_gear(teeth=planets[1][1], profile_shift=planets[2][1])
-                align(TOP)
-                    color_this("coral")   spur_gear(mod=mod[0], teeth=planets[1][0], profile_shift=planets[2][0])
-               if (planet_idx==0)
-               attach_gear(180) color_this("pink")
-                 spur_gear(teeth=sun[1], profile_shift=sun[2],thickness=2*h+1,anchor=BOT)
-                    gear_exit_carrier()
-                    attach_gear(0) color_this("lightgreen")spur_gear(teeth=7,thickness=h,anchor=TOP);
+    gear_spin($t*120*ratio)
+    ring_gear(mod=mod[1], teeth=ring[1], profile_shift=ring[2], thickness=h)
+      gear_carrier_frame(ratio){
+        // create planets
+        attach_gear(planets[5],phase=planets[3])
+          let(planet_ind=$idx)
+          color_this("coral")
+          spur_gear(teeth=planets[1][1],profile_shift=planets[2][1])
+            align(TOP) color_this("mediumseagreen")
+            spur_gear(mod=mod[0],teeth=planets[1][0],profile_shift=planets[2][0])
+               // create sun
+               if(planet_ind==0) attach_gear(180)
+                  recolor("lightblue") spur_gear(teeth=sun[1],profile_shift=sun[2]);
+         // Create carrier
+         up(1.5*h) color_this("red")
+         linear_extrude(h/4) stroke(planets[4],width=1,closed=true);
       }
 
-**Example 6:** Build a carrier driven system with a sun output using gear attachment.  This requires using [`gear_carrier_frame()`](#module-gear\_carrier\_frame).
+**Example 6:** Build a carrier driven system with a sun output using gear attachment.  This requires [`gear_carrier_frame()`](#module-gear\_carrier\_frame).
 
 <img align="left" alt="stepped\_planetary() Example 6" src="images/gears/stepped_planetary_6.png" width="480" height="360">
 
@@ -3824,7 +3828,7 @@ a direct translation in those cases.  Herringbone gears and skew helicals requir
 
 Worm drive pairs inherit the shared worm diameter, worm starts, pressure angle and for
 globoids, the teeth counts and working length.  They can be nested in either order and
-the child is automatically rotated 90 degrees to create the proper mesh.  The child
+the child is automatically rotated 90° to create the proper mesh.  The child
 cannot have any anchor but CENTER.  The engagement point is determined by `angle` or `dir=`.
 You can shift the child in a a cylindrical worm drive using the `shift=` parameter, which
 moves the child in the direction of the worm's shaft.
@@ -5220,7 +5224,7 @@ correction to the skew angle is needed for proper meshing.
 -------------------- | ------------
 `pressure_angle`     | Normal pressure angle in degrees. Default: 20.
 
-**Example 1:** These gears are auto profile shifted and as a result, do not mesh at the sum of their helical angles, but at 2.5 degrees more.
+**Example 1:** These gears are auto profile shifted and as a result, do not mesh at the sum of their helical angles, but at 2.5° more.
 
 <img align="left" alt="gear\_skew\_angle() Example 1" src="images/gears/gear_skew_angle.png" width="480" height="360">
 
