@@ -403,7 +403,7 @@ Create and draw 2D and 3D paths: arc, helix, turtle graphics
 - [Computing paths](drawing.scad#section-computing-paths)  
     - [`arc()`](drawing.scad#functionmodule-arc) Func/Mod – Draws a 2D pie-slice or returns 2D or 3D path forming an arc. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`catenary()`](drawing.scad#functionmodule-catenary) Func/Mod – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-    - [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path or flat spiral. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`turtle()`](drawing.scad#function-turtle) Func – Uses [turtle graphics](https://en.wikipedia.org/wiki/Turtle\_graphics) to generate a 2D path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     
 - [Debugging polygons](drawing.scad#section-debugging-polygons)  

@@ -20,7 +20,7 @@ To use, add the following lines to the beginning of your file:
 2. [Section: Computing paths](#section-computing-paths)
     - [`arc()`](#functionmodule-arc) – Draws a 2D pie-slice or returns 2D or 3D path forming an arc. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`catenary()`](#functionmodule-catenary) – Returns a 2D Catenary chain or arch path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-    - [`helix()`](#function-helix) – Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`helix()`](#function-helix) – Creates a 3D helical path or flat spiral. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`turtle()`](#function-turtle) – Uses [turtle graphics](https://en.wikipedia.org/wiki/Turtle\_graphics) to generate a 2D path. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 
 3. [Section: Debugging polygons](#section-debugging-polygons)
@@ -793,7 +793,7 @@ towards Y- if the given `droop=` or `angle=` is positive.  It will arch up towar
 
 ### Function: helix()
 
-**Synopsis:** Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+**Synopsis:** Creates a 3D helical path or flat spiral. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 
 **Topics:** [Path Generators](Topics#path-generators), [Paths](Topics#paths), [Drawing Tools](Topics#drawing-tools)
 
@@ -801,20 +801,37 @@ towards Y- if the given `droop=` or `angle=` is positive.  It will arch up towar
 
 **Usage:** 
 
-- path = helix(l|h, [turns=], [angle=], r=|r1=|r2=, d=|d1=|d2=);
-- path = helix(arclength=, turns=|angle=|l=|h=, r=|r1=|r2=, d=|d1=|d2=);
+- path = helix(l|h, [turns=], [angle=], r=|r1=|r2=, d=|d1=|d2=, [cw=|ccw=]);
+- path = helix(arclength=, turns=|angle=|l=|h=, r=|r1=|r2=, d=|d1=|d2=, [cw=|ccw=]);
 
 **Description:** 
 
 Returns a 3D helical path on a cone, including the degenerate case of flat spirals.
 You can specify start and end radii.  You can give the length, the helix angle, the number of turns,
-or the arclength: two of these four parameters define the helix.  For a flat helix you must give
-a turn count or arc length along with either `length=0` or `angle=0`.
-The helix will be right handed if turns is positive and left handed if it is negative.
-The angle is calculated based on the radius at the base of the helix.
+or the arclength: two of these four parameters define the helix.  Specify a flat helix with either
+`length=0` or `angle=0` and provide a turn count or arclength.
 
-The arclength is the length of the ideal helical curve.  It must must be large enough for the helix to reach a requested
-length or change in radius.  A specified `angle` must be strictly between -90 and 90 when you give `arclength`.
+The `turns` parameter specifies the number of turns to rotate in the counterclockwise (positive) direction as
+seen from above.  If `turns<0` then the curve spirals clockwise.
+
+The `length` parameter specifies the most extreme Z coordinate of the curve, so a positive value
+produces a curve that spirals up, above the XY plane, a negative value produces a curve below the XY plane and
+zero gives a planar curve.
+
+The `arclength` parameter specifies the length of the ideal helical curve.  When you give `turns`
+the `arclength` value can be negative to specify a helix that goes down below the XY plane.
+When you give `angle` or `length` the sign of those parameters indicates whether the curves
+is ascending or descending, and `arclength` must be positive.
+
+The angle is calculated at the starting radius (`r1`) in the vertical direction.  It does not follow the
+slope of the cone.  It must be between -90 and 90.  The degenerate helix at angle ±90 is a straight line.
+When `angle<0` this specifies a downward angle, so the helix spirals down.  If you give `length` then
+the sign of `length` must match the sign of `angle`: you cannot request a downward traveling curve
+that terminates at a positive Z value.
+
+If you give `turns` then its sign controls the direction of rotation.  When you
+do not give `turns` the helix rotates counter-clockwise by default.  Change
+its direction of rotation by giving setting `cw=` or `ccw=` to true or false.
 
 **Arguments:** 
 
@@ -824,15 +841,17 @@ length or change in radius.  A specified `angle` must be strictly between -90 an
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
-`turns`              | Number of turns in helix, positive for right handed
-`angle`              | Helix angle at the starting radius. With length supplied, its sign relative to length determines handedness; the path still ends at the supplied length.
-`arclength`          | Length of the helical curve itself.  Must be positive.
+`turns`              | Number of turns in helix in the counterclockwise direction.
+`angle`              | Helix angle at the startinfg radius, measured from the horizontal.  Negative angles descend.  (Must match the sign of `length` if they are combined.)
+`arclength`          | Length of the helical curve.  Must be positive unless you give `turns`, where a negative value makes the helix descend.
 `r`                  | Radius of helix
 `r1`                 | Radius of bottom of helix
 `r2`                 | Radius of top of helix
 `d`                  | Diameter of helix
 `d1`                 | Diameter of bottom of helix
 `d2`                 | Diameter of top of helix
+`cw`                 | If true, rotate clockwise.  If false, rotate counterclockwise.  Not allowed with `turns`.  Default: counterclockwise rotation
+`ccw`                | If true, rotate counterclockwise.  If false, rotate clockwise.  Not allowed with `turns`.  Default: counterclockwise rotation
 
 **Example 1:** 
 
@@ -861,16 +880,16 @@ length or change in radius.  A specified `angle` must be strictly between -90 an
 
 <br clear="all" /><br/>
 
-**Example 4:** Helix with specified arclength and turns, which determines the height
+**Example 4:** Specified arclength and turns, which determines the height
 
 <img align="left" alt="helix() Example 4" src="images/drawing/helix_4.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    stroke(helix(arclength=250, turns=3, r=10), dots=true, dots_color="blue");
+    stroke(helix(arclength=350, turns=2, r=20), dots=true, dots_color="blue");
 
-**Example 5:** Helix with specified arclength and angle, which determines the number of turns
+**Example 5:** Specified arclength and angle, which determines the number of turns
 
 <img align="left" alt="helix() Example 5" src="images/drawing/helix_5.png" width="320" height="240">
 
@@ -887,6 +906,24 @@ length or change in radius.  A specified `angle` must be strictly between -90 an
     stroke(helix(arclength=300, h=60, r1=20, r2=10));
 
 <br clear="all" /><br/>
+
+**Example 7:** Descending helix, using a negative arclength with turns
+
+<img align="left" alt="helix() Example 7" src="images/drawing/helix_7.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    stroke(helix(arclength=-250, turns=3, r=10), dots=true, dots_color="blue");
+
+**Example 8:** Clockwise rotation with arclength and height
+
+<img align="left" alt="helix() Example 8" src="images/drawing/helix_8.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    stroke(helix(arclength=250, h=40, r=10,cw=true), dots=true, dots_color="blue",width=0.5);
 
 ---
 

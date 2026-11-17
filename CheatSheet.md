@@ -666,8 +666,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>path = [catenary](drawing.scad#functionmodule-catenary)(width, droop=|angle=, [n=]);</code>  
 ><code>[catenary](drawing.scad#functionmodule-catenary)(width, droop=|angle=, [n=], [anchor=], [spin=]) [ATTACHMENTS];</code>  
 
-><code>path = [helix](drawing.scad#function-helix)(l|h, [turns=], [angle=], r=|r1=|r2=, d=|d1=|d2=);</code>  
-><code>path = [helix](drawing.scad#function-helix)(arclength=, turns=|angle=|l=|h=, r=|r1=|r2=, d=|d1=|d2=);</code>  
+><code>path = [helix](drawing.scad#function-helix)(l|h, [turns=], [angle=], r=|r1=|r2=, d=|d1=|d2=, [cw=|ccw=]);</code>  
+><code>path = [helix](drawing.scad#function-helix)(arclength=, turns=|angle=|l=|h=, r=|r1=|r2=, d=|d1=|d2=, [cw=|ccw=]);</code>  
 
 ><code>path = [turtle](drawing.scad#function-turtle)(commands, [state], [full\_state=], [repeat=])</code>  
 

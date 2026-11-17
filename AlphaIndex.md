@@ -415,7 +415,7 @@ An index of Functions, Modules, and Constants by name.
 - [`half_mask()`](partitions.scad#module-half_mask) Mod – Mask that when subtracted, cuts the object at the XY plane, removing the bottom half, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`half_of()`](partitions.scad#functionmodule-half_of) Func/Mod – Cuts an object at an arbitrary plane, keeping the half on one side, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
 - [`hashmap()`](fnliterals.scad#function-hashmap) Func – Creates a hashmap manipulation function.
-- [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path, including flat spirals. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path or flat spiral. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`hemicyl()`](shapes3d.scad#module-hemicyl) Mod – Creates a half cylinder, with optional rounding or chamfers on the flat face.
 - [`hex_drive_mask()`](screw_drive.scad#module-hex_drive_mask) Mod – Creates a mask for a hex drive recess. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`hex_panel()`](walls.scad#module-hex_panel) Mod – Create a hexagon braced panel of any shape <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
