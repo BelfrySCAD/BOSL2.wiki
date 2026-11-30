@@ -275,7 +275,7 @@ Attachable circles, squares, polygons, teardrop.  Can make geometry or paths.
     - [`square()`](shapes2d.scad#functionmodule-square) Func/Mod – Creates a 2D square or rectangle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
     - [`rect()`](shapes2d.scad#functionmodule-rect) Func/Mod – Creates a 2d rectangle with optional corner rounding. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`circle()`](shapes2d.scad#functionmodule-circle) Func/Mod – Creates the approximation of a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
-    - [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse or a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     
 - [Polygons](shapes2d.scad#section-polygons)  
     - [`regular_ngon()`](shapes2d.scad#functionmodule-regular_ngon) Func/Mod – Creates a regular N-sided polygon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -1542,6 +1542,16 @@ Standard bottle/jar caps and necks, and garden hose threads.
 - [PCO-1881 Bottle Threading](bottlecaps.scad#section-pco-1881-bottle-threading)  
     - [`pco1881_neck()`](bottlecaps.scad#module-pco1881_neck) Mod – Creates a neck for a PCO1881 standard bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`pco1881_cap()`](bottlecaps.scad#module-pco1881_cap) Mod – Creates a cap for a PCO1881 standard bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    
+- [Bericap 38 mm Bottle Threading](bottlecaps.scad#section-bericap-38-mm-bottle-threading)  
+    - [`bericap38hf_neck()`](bottlecaps.scad#module-bericap38hf_neck) Mod – Creates a neck for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bericap38hf_cap()`](bottlecaps.scad#module-bericap38hf_cap) Mod – Creates a cap for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bericap38cf_neck()`](bottlecaps.scad#module-bericap38cf_neck) Mod – Creates a neck for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bericap38cf_cap()`](bottlecaps.scad#module-bericap38cf_cap) Mod – Creates a cap for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    
+- [48-41 Jug Threading](bottlecaps.scad#section-48-41-jug-threading)  
+    - [`bottle4841_neck()`](bottlecaps.scad#module-bottle4841_neck) Mod – Creates a neck for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bottle4841_cap()`](bottlecaps.scad#module-bottle4841_cap) Mod – Creates a cap for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 - [Generic Bottle Connectors](bottlecaps.scad#section-generic-bottle-connectors)  
     - [`generic_bottle_neck()`](bottlecaps.scad#module-generic_bottle_neck) Mod – Creates a generic neck for a bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>

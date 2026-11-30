@@ -1,6 +1,6 @@
 # LibFile: bottlecaps.scad
 
-Caps and necks for PCO18XX standard plastic beverage bottles, SPI bottles and jars, and mason jars.
+Caps and necks for PCO18XX standard plastic beverage bottles, Bericap 38 mm bottles, 48-41 jugs, SPI bottles and jars, and mason jars.
 
 To use, add the following lines to the beginning of your file:
 
@@ -17,19 +17,29 @@ To use, add the following lines to the beginning of your file:
     - [`pco1881_neck()`](#module-pco1881_neck) – Creates a neck for a PCO1881 standard bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`pco1881_cap()`](#module-pco1881_cap) – Creates a cap for a PCO1881 standard bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
-3. [Section: Generic Bottle Connectors](#section-generic-bottle-connectors)
+3. [Section: Bericap 38 mm Bottle Threading](#section-bericap-38-mm-bottle-threading)
+    - [`bericap38hf_neck()`](#module-bericap38hf_neck) – Creates a neck for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bericap38hf_cap()`](#module-bericap38hf_cap) – Creates a cap for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bericap38cf_neck()`](#module-bericap38cf_neck) – Creates a neck for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bericap38cf_cap()`](#module-bericap38cf_cap) – Creates a cap for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+
+4. [Section: 48-41 Jug Threading](#section-48-41-jug-threading)
+    - [`bottle4841_neck()`](#module-bottle4841_neck) – Creates a neck for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bottle4841_cap()`](#module-bottle4841_cap) – Creates a cap for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+
+5. [Section: Generic Bottle Connectors](#section-generic-bottle-connectors)
     - [`generic_bottle_neck()`](#module-generic_bottle_neck) – Creates a generic neck for a bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`generic_bottle_cap()`](#module-generic_bottle_cap) – Creates a generic cap for a bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`bottle_adapter_neck_to_cap()`](#module-bottle_adapter_neck_to_cap) – Creates a generic adapter between a neck and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`bottle_adapter_cap_to_cap()`](#module-bottle_adapter_cap_to_cap) – Creates a generic adaptor between a cap and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`bottle_adapter_neck_to_neck()`](#module-bottle_adapter_neck_to_neck) – Creates a generic adaptor between a neck and a neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
-4. [Section: SPI Bottle Threading](#section-spi-bottle-threading)
+6. [Section: SPI Bottle Threading](#section-spi-bottle-threading)
     - [`sp_neck()`](#module-sp_neck) – Creates an SPI threaded bottle neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`sp_cap()`](#module-sp_cap) – Creates an SPI threaded bottle cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`sp_diameter()`](#function-sp_diameter) – Returns the base diameter of an SPI bottle neck from the nominal diameter and type number.
 
-5. [Section: Mason Jar Threading](#section-mason-jar-threading)
+7. [Section: Mason Jar Threading](#section-mason-jar-threading)
     - [`mason_neck()`](#module-mason_neck) – Creates a threaded glass mason jar neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`mason_cap()`](#module-mason_cap) – Creates a threaded mason jar cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 
@@ -345,6 +355,454 @@ Anchor Name | Position
     include <BOSL2/bottlecaps.scad>
     expose_anchors(0.5)
         pco1881_cap(texture="ribbed")
+            show_anchors(std=false);
+
+<br clear="all" /><br/>
+
+---
+
+## Section: Bericap 38 mm Bottle Threading
+
+BERICAP makes a range of 38 mm closures for still and hot-fill beverages and for large water bottles.
+Two of these finishes are modeled here:
+* **38 mm 2-start HF** (hot fill), found on 1 L juice bottles. Two thread starts with a 3.63 mm thread pitch (7.26 mm lead).
+* **38 mm 3-start CF** (BERICAP 3439 compatible), found on 5 L still water bottles. Three thread starts with a 3.0 mm thread pitch (9.0 mm lead).
+
+BERICAP does not publish detailed drawings of these finishes. The thread profiles, thread diameters, and bore
+diameters used here were measured from real bottles and caps. The other neck dimensions (thread length, tamper bead, and support ring)
+are approximations, so check them against your own bottles. The caps do not include a tamper-evident band.
+
+### Module: bericap38hf\_neck()
+
+**Synopsis:** Creates a neck for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+
+**Topics:** [Bottles](Topics#bottles), [Threading](Topics#threading)
+
+**See Also:** [bericap38hf\_cap()](#module-bericap38hf_cap), [bericap38cf\_neck()](#module-bericap38cf_neck)
+
+**Usage:** 
+
+- bericap38hf_neck([wall]) [ATTACHMENTS];
+
+**Description:** 
+
+Creates an approximation of a BERICAP-compatible 38 mm 2-start HF (hot fill) threaded bottle neck, as found on 1 L juice bottles.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`wall`               | Wall thickness in mm, measured from the base of the threads.  Default: the standard bore diameter of 32.5 mm (1.25 mm wall)
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: "support-ring"
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin). Default: 0
+`orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+
+**Named Anchors:** 
+
+Anchor Name | Position
+----------- | --------
+"tamper-ring" | Centered at the top of the tamper bead.
+"support-ring" | Centered at the bottom of the support ring.
+
+**Example 1:** 
+
+<img align="left" alt="bericap38hf\_neck() Example 1" src="images/bottlecaps/bericap38hf_neck.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bericap38hf_neck();
+
+<br clear="all" /><br/>
+
+**Example 2:** Standard anchors
+
+<img align="left" alt="bericap38hf\_neck() Example 2" src="images/bottlecaps/bericap38hf_neck_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bericap38hf_neck() show_anchors(custom=false);
+
+<br clear="all" /><br/>
+
+**Example 3:** Custom named anchors
+
+<img align="left" alt="bericap38hf\_neck() Example 3" src="images/bottlecaps/bericap38hf_neck_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    expose_anchors(0.3)
+        bericap38hf_neck()
+            show_anchors(std=false);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: bericap38hf\_cap()
+
+**Synopsis:** Creates a cap for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+
+**Topics:** [Bottles](Topics#bottles), [Threading](Topics#threading)
+
+**See Also:** [bericap38hf\_neck()](#module-bericap38hf_neck), [bericap38cf\_cap()](#module-bericap38cf_cap)
+
+**Usage:** 
+
+- bericap38hf_cap([h], [r|d], [wall], [texture], [$slop]) [ATTACHMENTS];
+
+**Description:** 
+
+Creates a basic cap for a BERICAP-compatible 38 mm 2-start HF (hot fill) threaded bottle, as found on 1 L juice bottles.
+The cap has no tamper-evident band.  The inner diameter of the cap is increased by `2 * $slop`, so you can add clearance if needed.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`h`                  | The height of the cap.  Default: tall enough to reach the tamper bead of the neck
+`r`                  | Outer radius of the cap.
+`d`                  | Outer diameter of the cap.
+`wall`               | Wall thickness in mm.  Default: 2
+`texture`            | The surface texture of the cap.  Valid values are "none", "knurled", "sharp_knurled", "ribbed", "sharp_ribbed", or "hex_faces". Default: "none"
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`$slop`              | Increase inner diameter by `2 * $slop`.
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin). Default: 0
+`orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+
+**Named Anchors:** 
+
+Anchor Name | Position
+----------- | --------
+"inside-top" | Centered on the inside top of the cap.
+
+**Example 1:** 
+
+<img align="left" alt="bericap38hf\_cap() Example 1" src="images/bottlecaps/bericap38hf_cap.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bericap38hf_cap();
+
+<br clear="all" /><br/>
+
+**Example 2:** Ribbed cap
+
+<img align="left" alt="bericap38hf\_cap() Example 2" src="images/bottlecaps/bericap38hf_cap_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bericap38hf_cap(texture="ribbed");
+
+<br clear="all" /><br/>
+
+**Example 3:** Custom named anchors
+
+<img align="left" alt="bericap38hf\_cap() Example 3" src="images/bottlecaps/bericap38hf_cap_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    expose_anchors(0.3)
+        bericap38hf_cap(texture="knurled")
+            show_anchors(std=false);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: bericap38cf\_neck()
+
+**Synopsis:** Creates a neck for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+
+**Topics:** [Bottles](Topics#bottles), [Threading](Topics#threading)
+
+**See Also:** [bericap38cf\_cap()](#module-bericap38cf_cap), [bericap38hf\_neck()](#module-bericap38hf_neck)
+
+**Usage:** 
+
+- bericap38cf_neck([wall]) [ATTACHMENTS];
+
+**Description:** 
+
+Creates an approximation of a 38 mm 3-start CF threaded bottle neck that is compatible with the BERICAP 3439 closure, as found on 5 L still water bottles.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`wall`               | Wall thickness in mm, measured from the base of the threads.  Default: the standard bore diameter of 33.4 mm (1.3 mm wall)
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: "support-ring"
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin). Default: 0
+`orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+
+**Named Anchors:** 
+
+Anchor Name | Position
+----------- | --------
+"tamper-ring" | Centered at the top of the tamper bead.
+"support-ring" | Centered at the bottom of the support ring.
+
+**Example 1:** 
+
+<img align="left" alt="bericap38cf\_neck() Example 1" src="images/bottlecaps/bericap38cf_neck.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bericap38cf_neck();
+
+<br clear="all" /><br/>
+
+**Example 2:** Standard anchors
+
+<img align="left" alt="bericap38cf\_neck() Example 2" src="images/bottlecaps/bericap38cf_neck_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bericap38cf_neck() show_anchors(custom=false);
+
+<br clear="all" /><br/>
+
+**Example 3:** Custom named anchors
+
+<img align="left" alt="bericap38cf\_neck() Example 3" src="images/bottlecaps/bericap38cf_neck_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    expose_anchors(0.3)
+        bericap38cf_neck()
+            show_anchors(std=false);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: bericap38cf\_cap()
+
+**Synopsis:** Creates a cap for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+
+**Topics:** [Bottles](Topics#bottles), [Threading](Topics#threading)
+
+**See Also:** [bericap38cf\_neck()](#module-bericap38cf_neck), [bericap38hf\_cap()](#module-bericap38hf_cap)
+
+**Usage:** 
+
+- bericap38cf_cap([h], [r|d], [wall], [texture], [$slop]) [ATTACHMENTS];
+
+**Description:** 
+
+Creates a basic cap for a 38 mm 3-start CF threaded bottle that is compatible with the BERICAP 3439 closure, as found on 5 L still water bottles.
+The cap has no tamper-evident band.  The inner diameter of the cap is increased by `2 * $slop`, so you can add clearance if needed.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`h`                  | The height of the cap.  Default: tall enough to reach the tamper bead of the neck
+`r`                  | Outer radius of the cap.
+`d`                  | Outer diameter of the cap.
+`wall`               | Wall thickness in mm.  Default: 2
+`texture`            | The surface texture of the cap.  Valid values are "none", "knurled", "sharp_knurled", "ribbed", "sharp_ribbed", or "hex_faces". Default: "none"
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`$slop`              | Increase inner diameter by `2 * $slop`.
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin). Default: 0
+`orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+
+**Named Anchors:** 
+
+Anchor Name | Position
+----------- | --------
+"inside-top" | Centered on the inside top of the cap.
+
+**Example 1:** 
+
+<img align="left" alt="bericap38cf\_cap() Example 1" src="images/bottlecaps/bericap38cf_cap.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bericap38cf_cap();
+
+<br clear="all" /><br/>
+
+**Example 2:** Knurled cap
+
+<img align="left" alt="bericap38cf\_cap() Example 2" src="images/bottlecaps/bericap38cf_cap_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bericap38cf_cap(texture="knurled");
+
+<br clear="all" /><br/>
+
+**Example 3:** Custom named anchors
+
+<img align="left" alt="bericap38cf\_cap() Example 3" src="images/bottlecaps/bericap38cf_cap_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    expose_anchors(0.3)
+        bericap38cf_cap(texture="ribbed")
+            show_anchors(std=false);
+
+<br clear="all" /><br/>
+
+---
+
+## Section: 48-41 Jug Threading
+
+The 48-41 finish is a single-start 48 mm thread with a 41 mm bore, found on 3 to 5 L jugs. It has a 3.3 mm thread pitch.
+
+The thread profiles, thread diameters, and bore diameter used here were measured from real jugs and caps.
+The other neck dimensions (thread length, tamper bead, and support ring) are approximations, so check them against your own jugs.
+The cap does not include a tamper-evident band.
+
+### Module: bottle4841\_neck()
+
+**Synopsis:** Creates a neck for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+
+**Topics:** [Bottles](Topics#bottles), [Threading](Topics#threading)
+
+**See Also:** [bottle4841\_cap()](#module-bottle4841_cap)
+
+**Usage:** 
+
+- bottle4841_neck([wall]) [ATTACHMENTS];
+
+**Description:** 
+
+Creates an approximation of a 48-41 threaded jug neck, as found on 3 to 5 L jugs.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`wall`               | Wall thickness in mm, measured from the base of the threads.  Default: the standard bore diameter of 41 mm (2 mm wall)
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: "support-ring"
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin). Default: 0
+`orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+
+**Named Anchors:** 
+
+Anchor Name | Position
+----------- | --------
+"tamper-ring" | Centered at the top of the tamper bead.
+"support-ring" | Centered at the bottom of the support ring.
+
+**Example 1:** 
+
+<img align="left" alt="bottle4841\_neck() Example 1" src="images/bottlecaps/bottle4841_neck.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bottle4841_neck();
+
+<br clear="all" /><br/>
+
+**Example 2:** Standard anchors
+
+<img align="left" alt="bottle4841\_neck() Example 2" src="images/bottlecaps/bottle4841_neck_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bottle4841_neck() show_anchors(custom=false);
+
+<br clear="all" /><br/>
+
+**Example 3:** Custom named anchors
+
+<img align="left" alt="bottle4841\_neck() Example 3" src="images/bottlecaps/bottle4841_neck_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    expose_anchors(0.3)
+        bottle4841_neck()
+            show_anchors(std=false);
+
+<br clear="all" /><br/>
+
+---
+
+### Module: bottle4841\_cap()
+
+**Synopsis:** Creates a cap for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+
+**Topics:** [Bottles](Topics#bottles), [Threading](Topics#threading)
+
+**See Also:** [bottle4841\_neck()](#module-bottle4841_neck)
+
+**Usage:** 
+
+- bottle4841_cap([h], [r|d], [wall], [texture], [$slop]) [ATTACHMENTS];
+
+**Description:** 
+
+Creates a basic cap for a 48-41 threaded jug, as found on 3 to 5 L jugs.
+The cap has no tamper-evident band.  The inner diameter of the cap is increased by `2 * $slop`, so you can add clearance if needed.
+
+**Arguments:** 
+
+<abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
+-------------------- | ------------
+`h`                  | The height of the cap.  Default: tall enough to reach the tamper bead of the neck
+`r`                  | Outer radius of the cap.
+`d`                  | Outer diameter of the cap.
+`wall`               | Wall thickness in mm.  Default: 2
+`texture`            | The surface texture of the cap.  Valid values are "none", "knurled", "sharp_knurled", "ribbed", "sharp_ribbed", or "hex_faces". Default: "none"
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`$slop`              | Increase inner diameter by `2 * $slop`.
+`anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
+`spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin). Default: 0
+`orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+
+**Named Anchors:** 
+
+Anchor Name | Position
+----------- | --------
+"inside-top" | Centered on the inside top of the cap.
+
+**Example 1:** 
+
+<img align="left" alt="bottle4841\_cap() Example 1" src="images/bottlecaps/bottle4841_cap.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bottle4841_cap();
+
+<br clear="all" /><br/>
+
+**Example 2:** Hex cap
+
+<img align="left" alt="bottle4841\_cap() Example 2" src="images/bottlecaps/bottle4841_cap_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    bottle4841_cap(texture="hex_faces");
+
+<br clear="all" /><br/>
+
+**Example 3:** Custom named anchors
+
+<img align="left" alt="bottle4841\_cap() Example 3" src="images/bottlecaps/bottle4841_cap_3.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    expose_anchors(0.3)
+        bottle4841_cap(texture="ribbed")
             show_anchors(std=false);
 
 <br clear="all" /><br/>

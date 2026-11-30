@@ -111,7 +111,7 @@ An index of topics, with related functions, modules, and constants.
 - [`cuboid()`](shapes3d.scad#module-cuboid) Mod – Creates a cube with chamfering and roundovers. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`cylinder()`](shapes3d.scad#functionmodule-cylinder) Func/Mod – Creates an attachable cylinder. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
 - [`egg()`](shapes2d.scad#functionmodule-egg) Func/Mod – Creates an egg-shaped 2d object. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse or a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`fillet()`](shapes3d.scad#module-fillet) Mod – Creates a smooth fillet between two faces. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`glued_circles()`](shapes2d.scad#functionmodule-glued_circles) Func/Mod – Creates a shape of two circles joined by a curved waist. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`hemicyl()`](shapes3d.scad#module-hemicyl) Mod – Creates a half cylinder, with optional rounding or chamfers on the flat face.
@@ -294,6 +294,12 @@ An index of topics, with related functions, modules, and constants.
 
 ### Bottles
 
+- [`bericap38cf_cap()`](bottlecaps.scad#module-bericap38cf_cap) Mod – Creates a cap for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38cf_neck()`](bottlecaps.scad#module-bericap38cf_neck) Mod – Creates a neck for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38hf_cap()`](bottlecaps.scad#module-bericap38hf_cap) Mod – Creates a cap for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38hf_neck()`](bottlecaps.scad#module-bericap38hf_neck) Mod – Creates a neck for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bottle4841_cap()`](bottlecaps.scad#module-bottle4841_cap) Mod – Creates a cap for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bottle4841_neck()`](bottlecaps.scad#module-bottle4841_neck) Mod – Creates a neck for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_cap_to_cap()`](bottlecaps.scad#module-bottle_adapter_cap_to_cap) Mod – Creates a generic adaptor between a cap and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_neck_to_cap()`](bottlecaps.scad#module-bottle_adapter_neck_to_cap) Mod – Creates a generic adapter between a neck and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_neck_to_neck()`](bottlecaps.scad#module-bottle_adapter_neck_to_neck) Mod – Creates a generic adaptor between a neck and a neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -1591,7 +1597,7 @@ An index of topics, with related functions, modules, and constants.
 
 - [`arc()`](drawing.scad#functionmodule-arc) Func/Mod – Draws a 2D pie-slice or returns 2D or 3D path forming an arc. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`egg()`](shapes2d.scad#functionmodule-egg) Func/Mod – Creates an egg-shaped 2d object. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse or a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`glued_circles()`](shapes2d.scad#functionmodule-glued_circles) Func/Mod – Creates a shape of two circles joined by a curved waist. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`helix()`](drawing.scad#function-helix) Func – Creates a 3D helical path or flat spiral. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`hexagon()`](shapes2d.scad#functionmodule-hexagon) Func/Mod – Creates a regular hexagon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -1713,7 +1719,7 @@ An index of topics, with related functions, modules, and constants.
 
 - [`arc()`](drawing.scad#functionmodule-arc) Func/Mod – Draws a 2D pie-slice or returns 2D or 3D path forming an arc. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`egg()`](shapes2d.scad#functionmodule-egg) Func/Mod – Creates an egg-shaped 2d object. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse or a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`glued_circles()`](shapes2d.scad#functionmodule-glued_circles) Func/Mod – Creates a shape of two circles joined by a curved waist. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`hexagon()`](shapes2d.scad#functionmodule-hexagon) Func/Mod – Creates a regular hexagon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`keyhole()`](shapes2d.scad#functionmodule-keyhole) Func/Mod – Creates a 2D keyhole shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -2028,7 +2034,7 @@ An index of topics, with related functions, modules, and constants.
 - [`debug_polygon()`](drawing.scad#module-debug_polygon) Mod – Draws an annotated polygon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`debug_region()`](regions.scad#module-debug_region) Mod – Draws an annotated [region](Glossary#region). <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`egg()`](shapes2d.scad#functionmodule-egg) Func/Mod – Creates an egg-shaped 2d object. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse or a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`glued_circles()`](shapes2d.scad#functionmodule-glued_circles) Func/Mod – Creates a shape of two circles joined by a curved waist. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`hexagon()`](shapes2d.scad#functionmodule-hexagon) Func/Mod – Creates a regular hexagon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`keyhole()`](shapes2d.scad#functionmodule-keyhole) Func/Mod – Creates a 2D keyhole shape. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -2250,6 +2256,12 @@ An index of topics, with related functions, modules, and constants.
 - [`acme_threaded_nut()`](threading.scad#module-acme_threaded_nut) Mod – Creates an ACME threaded nut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`acme_threaded_rod()`](threading.scad#module-acme_threaded_rod) Mod – Creates an ACME threaded rod. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`ball_screw_rod()`](threading.scad#module-ball_screw_rod) Mod – Creates a ball screw rod. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38cf_cap()`](bottlecaps.scad#module-bericap38cf_cap) Mod – Creates a cap for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38cf_neck()`](bottlecaps.scad#module-bericap38cf_neck) Mod – Creates a neck for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38hf_cap()`](bottlecaps.scad#module-bericap38hf_cap) Mod – Creates a cap for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38hf_neck()`](bottlecaps.scad#module-bericap38hf_neck) Mod – Creates a neck for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bottle4841_cap()`](bottlecaps.scad#module-bottle4841_cap) Mod – Creates a cap for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bottle4841_neck()`](bottlecaps.scad#module-bottle4841_neck) Mod – Creates a neck for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_cap_to_cap()`](bottlecaps.scad#module-bottle_adapter_cap_to_cap) Mod – Creates a generic adaptor between a cap and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_neck_to_cap()`](bottlecaps.scad#module-bottle_adapter_neck_to_cap) Mod – Creates a generic adapter between a neck and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_neck_to_neck()`](bottlecaps.scad#module-bottle_adapter_neck_to_neck) Mod – Creates a generic adaptor between a neck and a neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>

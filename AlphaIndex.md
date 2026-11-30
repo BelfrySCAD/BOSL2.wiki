@@ -78,6 +78,10 @@ An index of Functions, Modules, and Constants by name.
 - [`ball_bearing_info()`](ball_bearings.scad#function-ball_bearing_info) Func – Returns dimensional and feature information for a standardized ball bearing assembly.
 - [`ball_screw_rod()`](threading.scad#module-ball_screw_rod) Mod – Creates a ball screw rod. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bent_cutout_mask()`](rounding.scad#module-bent_cutout_mask) Mod – Create a mask for making a round-edged cutout in a cylindrical shell. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38cf_cap()`](bottlecaps.scad#module-bericap38cf_cap) Mod – Creates a cap for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38cf_neck()`](bottlecaps.scad#module-bericap38cf_neck) Mod – Creates a neck for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38hf_cap()`](bottlecaps.scad#module-bericap38hf_cap) Mod – Creates a cap for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bericap38hf_neck()`](bottlecaps.scad#module-bericap38hf_neck) Mod – Creates a neck for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bevel_gear()`](gears.scad#functionmodule-bevel_gear) Func/Mod – Creates a straight, zerol, or spiral bevel gear. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
 - [`bevel_pitch_angle()`](gears.scad#function-bevel_pitch_angle) Func – Returns the pitch cone angle for a bevel gear.
 - [`bez_begin()`](beziers.scad#function-bez_begin) Func – Calculates starting bezier path control points.
@@ -117,6 +121,8 @@ An index of Functions, Modules, and Constants by name.
 - [`bosl_version_num()`](version.scad#function-bosl_version_num) Func – Returns the BOSL2 version as a float.
 - [`bosl_version_str()`](version.scad#function-bosl_version_str) Func – Returns the BOSL2 version as a string.
 - [`BOT`](constants.scad#constant-bottom) Const – The down-wards (Z-) direction vector constant `[0,0,-1]`.
+- [`bottle4841_cap()`](bottlecaps.scad#module-bottle4841_cap) Mod – Creates a cap for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [`bottle4841_neck()`](bottlecaps.scad#module-bottle4841_neck) Mod – Creates a neck for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_cap_to_cap()`](bottlecaps.scad#module-bottle_adapter_cap_to_cap) Mod – Creates a generic adaptor between a cap and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_neck_to_cap()`](bottlecaps.scad#module-bottle_adapter_neck_to_cap) Mod – Creates a generic adapter between a neck and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`bottle_adapter_neck_to_neck()`](bottlecaps.scad#module-bottle_adapter_neck_to_neck) Mod – Creates a generic adaptor between a neck and a neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -245,7 +251,7 @@ An index of Functions, Modules, and Constants by name.
 - [`edge_profile()`](masks.scad#module-edge_profile) Mod – Extrudes a 2d edge profile into a mask on edges of the parent cuboid, prismoid or cone. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`edge_profile_asym()`](masks.scad#module-edge_profile_asym) Mod – Extrudes an asymmetric 2D profile into a mask on edges and corners of the parent cuboid. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
 - [`egg()`](shapes2d.scad#functionmodule-egg) Func/Mod – Creates an egg-shaped 2d object. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse or a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+- [`ellipse()`](shapes2d.scad#functionmodule-ellipse) Func/Mod – Creates the approximation of an ellipse. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 - [`ends_with()`](strings.scad#function-ends_with) Func – Returns true if the string ends with a given substring.
 - [`EPSILON`](math.scad#constant-epsilon) Const – A tiny value to compare floating point values.  1e-9
 - [`exclusive_or()`](regions.scad#functionmodule-exclusive_or) Func/Mod – Performs a Boolean exclusive-or operation. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>

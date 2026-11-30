@@ -19,7 +19,7 @@ To use, add the following lines to the beginning of your file:
     - [`square()`](#functionmodule-square) – Creates a 2D square or rectangle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
     - [`rect()`](#functionmodule-rect) – Creates a 2d rectangle with optional corner rounding. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     - [`circle()`](#functionmodule-circle) – Creates the approximation of a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
-    - [`ellipse()`](#functionmodule-ellipse) – Creates the approximation of an ellipse or a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`ellipse()`](#functionmodule-ellipse) – Creates the approximation of an ellipse. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 
 2. [Section: Polygons](#section-polygons)
     - [`regular_ngon()`](#functionmodule-regular_ngon) – Creates a regular N-sided polygon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -385,7 +385,7 @@ If `points=` is given three 2D points, centers and sizes the circle so that it p
 
 ### Function/Module: ellipse()
 
-**Synopsis:** Creates the approximation of an ellipse or a circle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+**Synopsis:** Creates the approximation of an ellipse. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
 
 **Topics:** [Shapes (2D)](Topics#shapes-2d), [Paths (2D)](Topics#paths-2d), [Path Generators](Topics#path-generators), [Attachable](Topics#attachable)
 
@@ -401,20 +401,30 @@ If `points=` is given three 2D points, centers and sizes the circle so that it p
 
 **Description:** 
 
-When called as a module, creates a 2D polygon that approximates a circle or ellipse of the given size.
-When called as a function, returns a 2D list of points (path) for a polygon that approximates a circle or ellipse of the given size.
+When called as a module, creates a 2D polygon that approximates an ellipse of the given size.
+When called as a function, returns a 2D list of points (path) for a polygon approximating the specified ellipse.
 By default the point list or shape is the same as the one you would get by scaling the output of [`circle()`](#functionmodule-circle), but with this module your
-attachments to the ellipse will retain their dimensions, whereas scaling a circle with attachments will also scale the attachments.
-If you set `uniform` to true then you will get a polygon with congruent sides whose vertices lie on the ellipse.  The `circum` option
-requests a polygon that circumscribes the requested ellipse (so the specified ellipse will fit into the resulting polygon).  You cannot
-combine `circum=true` and `uniform=true`.
+attachments to the ellipse retain their dimensions, whereas scaling a circle with attachments also scales the attachments.
+The `circum` option requests a polygon that circumscribes the requested ellipse (so the specified ellipse fit into the resulting polygon).
+With `uniform=true` to you get a polygon with congruent sides.
 
-When the `realign` parameter is false the shape appears with its first vertex on the X+ axis and points moving clockwise from there.
-If `realign` is true then the midpoint of an edge is on the X+ axis and the first point of the polygon is below the X+ axis.  By default,
-`realign` is false when `circum` is false and true if `circum` is true.  This means that when `$fn` is a multiple of four the ellipse always
-has exactly correct dimensions on the X and Y axes regardless of the setting for circum, and it also means that circles match "octa"
-style spheroids on any of the coordinate planes.  For circles, `realign` just rotates the circle.  But for noncircular ellipses with `uniform=true`
+When `realign=false` the shape appears with its first vertex on the X+ axis and points moving clockwise from there.
+If `realign=true` then the midpoint of an edge is on the X+ axis and the first point of the polygon is below the X+ axis.
+If `$fn` is a multiple of four and `circum=true` then the only possible result in the non-circular case is a polygon with
+vertices on each axis, so `realign` cannot be set to `true` in this case.  (The realigned case results in an overdetermined set of constraints.)
+This means that when `$fn` is a multiple of four and `circum=true` the points on the axes are always larger than the true shape.
+
+In the remaining cases, `realign` is false when `circum` is false, true if `circum` is true.  This means that in these cases, when
+`$fn` is a multiple of four the ellipse has exactly correct dimensions on the X and Y axes with the default `realign`,
+and it also means that circles match "octa" style spheroids on any of the coordinate planes
+
+For circles, `realign` just rotates the circle.  But for noncircular ellipses with `uniform=true`
 setting `realign=true` completely changes the shape compared to `realign=false`.
+
+When both `circum` and `uniform` are true:
+* When the number of sides is a multiple of 4 the desired circumscribing polygon always exists, but the solution has a vertex on each axis so `realign` does not apply.
+* When the number of sides is of the form $4k+2$ the desired polygon does not exist for extreme ellipses, and you will get an error in this situation.
+* If `$fn` is not given, the number of sides is forced to a multiple of 4 when realign is not given (which ensures that you always get a result), or the form 4k+2 if `realign=true` (since otherwise you cannot realign).
 
 **Arguments:** 
 
@@ -425,9 +435,9 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
 -------------------- | ------------
 `d`                  | Diameter of the circle or a pair giving the width and height of the ellipse.
-`realign`            | If false a vertex is on the X+ axis.  If true the midpoint of an edge is on the X+ axis.  Default: false if `circum=false` and true if `circum=true`
-`uniform`            | If true, the polygon that approximates the ellipse will have segments of equal length.  Only supported when `circum=false`.  Default: false
-`circum`             | If true, the polygon that approximates the ellipse will circumscribe the ideal ellipse.  If false, it inscribes the ideal ellipse.  If this is true then `uniform` must be false.  Default: false
+`realign`            | If false a vertex is on the X+ axis.  If true the midpoint of an edge is on the X+ axis.  Default: true if `circum=true` and `uniform=false`, otherwise false +++
+`uniform`            | If true, the polygon that approximates the ellipse will have segments of equal length.  Default: false +++
+`circum`             | If true, the polygon that approximates the ellipse will circumscribe the ideal ellipse.  If false, it inscribes the ideal ellipse.  Default: false +++
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 
@@ -445,7 +455,7 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
 <img align="left" alt="ellipse() Example 2" src="images/shapes2d/ellipse_2.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    ellipse(d=50);
+    ellipse(d=[50,40]);
 
 <br clear="all" /><br/>
 
@@ -454,7 +464,7 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
 <img align="left" alt="ellipse() Example 3" src="images/shapes2d/ellipse_3.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    ellipse(d=50, anchor=FRONT);
+    ellipse(d=[50,60], anchor=FRONT);
 
 <br clear="all" /><br/>
 
@@ -463,26 +473,29 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
 <img align="left" alt="ellipse() Example 4" src="images/shapes2d/ellipse_4.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    ellipse(d=50, anchor=FRONT, spin=45);
+    ellipse(d=[50,60], anchor=FRONT, spin=45);
 
 <br clear="all" /><br/>
 
 **Example 5:** Called as Function
 
+<img align="left" alt="ellipse() Example 5" src="images/shapes2d/ellipse_5.png" width="320" height="240">
+
     include <BOSL2/std.scad>
     path = ellipse(d=50, anchor=FRONT, spin=45);
+    stroke(path,closed=true);
 
 <br clear="all" /><br/>
 
 **Example 6:** Uniformly sampled hexagon at the top, regular non-uniform one at the bottom
 
-<img align="left" alt="ellipse() Example 6" src="images/shapes2d/ellipse_6.png" width="320" height="240">
+<img align="left" alt="ellipse() Example 6" src="images/shapes2d/ellipse_6.png" width="480" height="360">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     r=[10,3];
-    ydistribute(7){
+    ydistribute(9){
       union(){
         stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
         stroke([ellipse(r=r, $fn=6)],width=0.2,color="red");
@@ -495,13 +508,13 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
 
 **Example 7:** The realigned hexagons are even more different
 
-<img align="left" alt="ellipse() Example 7" src="images/shapes2d/ellipse_7.png" width="320" height="240">
+<img align="left" alt="ellipse() Example 7" src="images/shapes2d/ellipse_7.png" width="480" height="360">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     r=[10,3];
-    ydistribute(7){
+    ydistribute(9){
       union(){
         stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
         stroke([ellipse(r=r, $fn=6,realign=true)],width=0.2,color="red");
@@ -514,13 +527,13 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
 
 **Example 8:** For odd $fn the result may not look very elliptical:
 
-<img align="left" alt="ellipse() Example 8" src="images/shapes2d/ellipse_8.png" width="320" height="240">
+<img align="left" alt="ellipse() Example 8" src="images/shapes2d/ellipse_8.png" width="480" height="360">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     r=[10,3];
-    ydistribute(7){
+    ydistribute(9){
       union(){
         stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
         stroke([ellipse(r=r, $fn=5,realign=false)],width=0.2,color="red");
@@ -533,13 +546,13 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
 
 **Example 9:** The same ellipse, turned 90 deg, gives a very different result:
 
-<img align="left" alt="ellipse() Example 9" src="images/shapes2d/ellipse_9.png" width="320" height="240">
+<img align="left" alt="ellipse() Example 9" src="images/shapes2d/ellipse_9.png" width="480" height="360">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
     r=[3,10];
-    xdistribute(9){
+    xdistribute(13){
       union(){
         stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
         stroke([ellipse(r=r, $fn=5,realign=false)],width=0.2,color="red");
@@ -549,6 +562,96 @@ setting `realign=true` completely changes the shape compared to `realign=false`.
         stroke([ellipse(r=r, $fn=5,realign=false,uniform=true)],width=0.2,color="red");
       }
     }
+
+**Example 10:** A circumscribed ellipse with equal sides.  When `$fn` is a multiple of 4 there are vertices on all four axes.
+
+<img align="left" alt="ellipse() Example 10" src="images/shapes2d/ellipse_10.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    r=[10,3];
+    ellipse(r=r, $fn=100);
+    stroke([ellipse(r=r, $fn=12,circum=true,uniform=true)],width=0.15,color="blue",dots=true);
+
+**Example 11:** Uniform (top) and non-uniform (bottom) circumscribed polygons.  (We set `realign=false` for the non-uniform case to get matching pointy polygons.)
+
+<img align="left" alt="ellipse() Example 11" src="images/shapes2d/ellipse_11.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    r=[10,4];
+    ydistribute(10){
+      union(){
+        ellipse(r=r, $fn=100);
+        stroke([ellipse(r=r, $fn=8,circum=true,realign=false)],width=0.15,color="red");
+      }
+      union(){
+        ellipse(r=r, $fn=100);
+        stroke([ellipse(r=r, $fn=8,circum=true,uniform=true)],width=0.15,color="red");
+      }
+    }
+
+**Example 12:** With 4k+2 sides, `realign` selects between two different shapes
+
+<img align="left" alt="ellipse() Example 12" src="images/shapes2d/ellipse_12.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    r=[10,7];
+    xdistribute(25){
+      union(){
+        stroke([ellipse(r=r, $fn=100)],width=0.15,color="blue");
+        stroke([ellipse(r=r, $fn=6,circum=true,uniform=true)],width=0.15,color="red");
+      }
+      union(){
+        stroke([ellipse(r=r, $fn=100)],width=0.15,color="blue");
+        stroke([ellipse(r=r, $fn=6,realign=true,circum=true,uniform=true)],width=0.15,color="red");
+      }
+    }
+
+**Example 13:** An odd number of sides, with `realign` false (left) and true (right)
+
+<img align="left" alt="ellipse() Example 13" src="images/shapes2d/ellipse_13.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    r=[8,10];
+    xdistribute(20){
+      union(){
+        stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
+        stroke([ellipse(r=r, $fn=5,circum=true,uniform=true)],width=0.15,color="red");
+      }
+      union(){
+        stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
+        stroke([ellipse(r=r, $fn=5,realign=true,circum=true,uniform=true)],width=0.15,color="red");
+      }
+    }
+
+**Example 14:** When `$fn` is not given, but `circum=true`, the number of sides is chosen to be a multiple of 4, which works even for this elongated ellipse
+
+<img align="left" alt="ellipse() Example 14" src="images/shapes2d/ellipse_14.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    r=[20,8];
+    stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
+    stroke([ellipse(r=r, $fa=50, $fs=1,circum=true,uniform=true)],width=0.25,color="red",dots=true);
+
+**Example 15:** If you give `realign=true` without giving `$fn` then the side count is of the form 4k+2 and the above example has no solution.  Choosing a slightly less elongated ellipse gives a result.  The sides are nearly coplanar, which is why the solution fails for skinnier ellipses.
+
+<img align="left" alt="ellipse() Example 15" src="images/shapes2d/ellipse_15.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    r=[20,10];
+    stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
+    stroke([ellipse(r=r, $fa=50, $fs=1,circum=true,uniform=true,realign=true)],width=0.25,color="red",dots=true);
 
 ---
 

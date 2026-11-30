@@ -2749,6 +2749,24 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>[pco1881\_cap](bottlecaps.scad#module-pco1881_cap)(wall, [texture]) [ATTACHMENTS];</code>  
 
 
+### Section: Bericap 38 mm Bottle Threading
+
+><code>[bericap38hf\_neck](bottlecaps.scad#module-bericap38hf_neck)([wall]) [ATTACHMENTS];</code>  
+
+><code>[bericap38hf\_cap](bottlecaps.scad#module-bericap38hf_cap)([h], [r|d], [wall], [texture], [$slop]) [ATTACHMENTS];</code>  
+
+><code>[bericap38cf\_neck](bottlecaps.scad#module-bericap38cf_neck)([wall]) [ATTACHMENTS];</code>  
+
+><code>[bericap38cf\_cap](bottlecaps.scad#module-bericap38cf_cap)([h], [r|d], [wall], [texture], [$slop]) [ATTACHMENTS];</code>  
+
+
+### Section: 48-41 Jug Threading
+
+><code>[bottle4841\_neck](bottlecaps.scad#module-bottle4841_neck)([wall]) [ATTACHMENTS];</code>  
+
+><code>[bottle4841\_cap](bottlecaps.scad#module-bottle4841_cap)([h], [r|d], [wall], [texture], [$slop]) [ATTACHMENTS];</code>  
+
+
 ### Section: Generic Bottle Connectors
 
 ><code>[generic\_bottle\_neck](bottlecaps.scad#module-generic_bottle_neck)([wall], ...) [ATTACHMENTS];</code>  
