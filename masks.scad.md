@@ -1,4 +1,4 @@
-# LibFile: masks.scad
+# Masks
 
 This file provides 2D and 3D masks that you can use to add edge treatments to your models.
 You can apply 2D masking shapes with [`edge_profile()`](#module-edge_profile) to mask edges of cubes,

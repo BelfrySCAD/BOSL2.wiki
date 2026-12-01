@@ -1,4 +1,4 @@
-# LibFile: color.scad
+# Color
 
 In OpenSCAD the `color()` module sets the color immutably for its geometry subtree:
 nested `color()` calls cannot override it. In BOSL2, [`recolor()`](#module-recolor) provides mutable

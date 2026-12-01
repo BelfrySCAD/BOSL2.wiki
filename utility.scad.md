@@ -1,4 +1,4 @@
-# LibFile: utility.scad
+# Utilities
 
 Functions for type checking, handling undefs, processing function arguments,
 and testing.

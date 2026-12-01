@@ -4,44 +4,44 @@
 
 **Basic Modeling:** 
 
-- [constants.scad](#1-constantsscad) ([docs](constants.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Constants](#1-constants) ([docs](constants.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Constants provided by the library
-- [transforms.scad](#2-transformsscad) ([docs](transforms.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Shortcuts for translation, rotation, etc.  Can act on geometry, paths, or can return a matrix.
-- [attachments.scad](#3-attachmentsscad) ([docs](attachments.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Positioning objects on or relative to other objects.  Making your own objects support attachment.
-- [shapes2d.scad](#4-shapes2dscad) ([docs](shapes2d.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Transforms](#2-transforms) ([docs](transforms.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Shortcuts for translation, rotation, scale, mirror and skew; can act on geometry or data, or can return a matrix
+- [Attachments](#3-attachments) ([docs](attachments.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Position objects on or relative to other objects.  Make your own objects support attachment.
+- [2D Shapes](#4-2d-shapes) ([docs](shapes2d.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Attachable circles, squares, polygons, teardrop.  Can make geometry or paths.
-- [shapes3d.scad](#5-shapes3dscad) ([docs](shapes3d.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Attachable cubes, cylinders, spheres, ruler, and text.  Many can produce a VNF.
-- [masks.scad](#6-masksscad) ([docs](masks.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Masking shapes for edge profiling including roundover, cove, teardrop, ogee.
-- [drawing.scad](#7-drawingscad) ([docs](drawing.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Create and draw 2D and 3D paths: arc, helix, turtle graphics
-- [distributors.scad](#8-distributorsscad) ([docs](distributors.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [3D Shapes](#5-3d-shapes) ([docs](shapes3d.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Attachable cubes, cylinders, spheres, and ruler, with support for rounding.  Many can produce a VNF.
+- [Masks](#6-masks) ([docs](masks.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Edge and corner profiles and mask attachment.  Roundovers, chamfers, coves, ogees.
+- [Drawing](#7-drawing) ([docs](drawing.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Draw paths and regions as lines of specified width. Compute paths: arc, helix, turtle graphics
+- [Distributors](#8-distributors) ([docs](distributors.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Copy or distribute objects onto a line, grid, or path.  Mirror shortcuts.
-- [color.scad](#9-colorscad) ([docs](color.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-HSL, HSV, and LCh conversion; mutable colors and object modifiers.
-- [partitions.scad](#10-partitionsscad) ([docs](partitions.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Plane cuts, mating patterned cuts, and partition paths and masks.
-- [miscellaneous.scad](#11-miscellaneousscad) ([docs](miscellaneous.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Color](#9-color) ([docs](color.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Mutable color and object modifiers.  Colorspace conversion.
+- [Partitions](#10-partitions) ([docs](partitions.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Planar cuts, mating jigsaw cuts, and partition paths and masks.
+- [Miscellaneous](#11-miscellaneous) ([docs](miscellaneous.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Extrusion, bounding box, chain hull and minkowski-based transforms.
 
 **Advanced Modeling:** 
 
-- [paths.scad](#12-pathsscad) ([docs](paths.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Operations on paths: length, resampling, tangents, splitting into subpaths
-- [regions.scad](#13-regionsscad) ([docs](regions.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Offsets and Boolean geometry of 2D paths and regions.
-- [skin.scad](#14-skinscad) ([docs](skin.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Construct 3D shapes from 2D cross sections of the desired shape.
-- [vnf.scad](#15-vnfscad) ([docs](vnf.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Vertices 'n' Faces structure.  Makes polyhedron() easier to use.
-- [beziers.scad](#16-beziersscad) ([docs](beziers.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Paths](#12-paths) ([docs](paths.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Length, resampling, tangents, and splitting into subpaths.
+- [Regions](#13-regions) ([docs](regions.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Offset and Boolean geometry of 2D shapes given as point lists.
+- [Skinning and Texture](#14-skinning-and-texture) ([docs](skin.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Join cross sections, sweep profiles, and create surface textures.
+- [VNF](#15-vnf) ([docs](vnf.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Vertices 'n' Faces structure.  Construct, modify and check polyhedra.
+- [Beziers](#16-beziers) ([docs](beziers.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Bezier curves and surfaces.
 - [nurbs.scad](#17-nurbsscad) ([docs](nurbs.scad))
 NURBS and B-spline curves and surfaces.
-- [rounding.scad](#18-roundingscad) ([docs](rounding.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Rounding](#18-rounding) ([docs](rounding.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Round path corners, rounded prisms, rounded cutouts in tubes, filleted prism joints
 - [turtle3d.scad](#19-turtle3dscad) ([docs](turtle3d.scad))
 3D turtle graphics for making paths or lists of transformations.
@@ -50,33 +50,33 @@ Isosurfaces and metaballs.
 
 **Math:** 
 
-- [math.scad](#21-mathscad) ([docs](math.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Math on lists, special functions, quantization, random numbers, calculus, root finding
-- [linalg.scad](#22-linalgscad) ([docs](linalg.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Linear Algebra: solve linear systems, construct and modify matrices.
-- [vectors.scad](#23-vectorsscad) ([docs](vectors.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Vector arithmetic, angle, and searching.
-- [coords.scad](#24-coordsscad) ([docs](coords.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Math](#21-math) ([docs](math.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+List arithmetic, special functions, quantization, random numbers, calculus, and root finding.
+- [Linear Algebra](#22-linear-algebra) ([docs](linalg.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Solve linear systems; construct, factor, and invert matrices.
+- [Vectors](#23-vectors) ([docs](vectors.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Arithmetic, normalization, angles, and search.
+- [Coordinates](#24-coordinates) ([docs](coords.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Conversions between coordinate systems.
-- [geometry.scad](#25-geometryscad) ([docs](geometry.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Geometrical calculations including intersections of lines, circles and planes, circle from 3 points
-- [trigonometry.scad](#26-trigonometryscad) ([docs](trigonometry.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Trigonometry shortcuts for when you can't recall the mnemonic SOHCAHTOA.
+- [Geometry](#25-geometry) ([docs](geometry.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Intersections, distances, tangents, and measurements for lines, circles, polygons, and planes.
+- [Trigonometry](#26-trigonometry) ([docs](trigonometry.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Calculate triangle sides and angles.
 
 **Data Management:** 
 
-- [version.scad](#27-versionscad) ([docs](version.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Version](#27-version) ([docs](version.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Parse and compare semantic versions.
-- [comparisons.scad](#28-comparisonsscad) ([docs](comparisons.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Comparisons and sorting.
-- [lists.scad](#29-listsscad) ([docs](lists.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Comparisons](#28-comparisons) ([docs](comparisons.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Equality tests, ordering, sorting, and duplicate removal.
+- [Lists](#29-lists) ([docs](lists.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 List indexing, change list structure, rearrange/modify lists
-- [utility.scad](#30-utilityscad) ([docs](utility.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Utilities](#30-utilities) ([docs](utility.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Type checking, dealing with undefs, processing function args
-- [strings.scad](#31-stringsscad) ([docs](strings.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-String manipulation functions.
-- [structs.scad](#32-structsscad) ([docs](structs.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Structure/Dictionary Manipulation
+- [Strings](#31-strings) ([docs](strings.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Search, split, and join; parse and format numbers.
+- [Structs](#32-structs) ([docs](structs.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Store, retrieve, and update values by key.
 - [fnliterals.scad](#33-fnliteralsscad) ([docs](fnliterals.scad))
 Function Literal Algorithms, and factories for generating function literals for builtin functions.
 
@@ -127,7 +127,7 @@ Hooks and hook-like parts.
 
 STD = Included in std.scad  
 
-## 1. [constants.scad](constants.scad)
+## 1. [Constants](constants.scad)
 
 Constants provided by the library  
 *Included in std.scad*  
@@ -154,9 +154,9 @@ Constants provided by the library
     - [`LINE`](constants.scad#constant-line) Const – A constant for specifying an unbounded line in various geometry.scad functions.  `[false,false]`
     
 
-## 2. [transforms.scad](transforms.scad)
+## 2. [Transforms](transforms.scad)
 
-Shortcuts for translation, rotation, etc.  Can act on geometry, paths, or can return a matrix.  
+Shortcuts for translation, rotation, scale, mirror and skew; can act on geometry or data, or can return a matrix  
 *Included in std.scad*  
 - [Affine Transformations](transforms.scad#section-affine-transformations)  
     
@@ -196,9 +196,9 @@ Shortcuts for translation, rotation, etc.  Can act on geometry, paths, or can re
     - [`apply()`](transforms.scad#function-apply) Func – Applies a transformation matrix to a point, list of points, array of points, or a VNF. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a transformation matrix.">[<abbr>Mat</abbr>]</sup>
     
 
-## 3. [attachments.scad](attachments.scad)
+## 3. [Attachments](attachments.scad)
 
-Positioning objects on or relative to other objects.  Making your own objects support attachment.  
+Position objects on or relative to other objects.  Make your own objects support attachment.  
 *Included in std.scad*  
 - [Terminology and Shortcuts](attachments.scad#section-terminology-and-shortcuts)  
     - [Anchor](attachments.scad#subsection-anchor)
@@ -267,7 +267,7 @@ Positioning objects on or relative to other objects.  Making your own objects su
     - [`is_description()`](attachments.scad#function-is_description) Func – Check if its argument is a description
     
 
-## 4. [shapes2d.scad](shapes2d.scad)
+## 4. [2D Shapes](shapes2d.scad)
 
 Attachable circles, squares, polygons, teardrop.  Can make geometry or paths.  
 *Included in std.scad*  
@@ -306,9 +306,9 @@ Attachable circles, squares, polygons, teardrop.  Can make geometry or paths.
     - [`shell2d()`](shapes2d.scad#module-shell2d) Mod – Creates a shell from 2D children. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 
-## 5. [shapes3d.scad](shapes3d.scad)
+## 5. [3D Shapes](shapes3d.scad)
 
-Attachable cubes, cylinders, spheres, ruler, and text.  Many can produce a VNF.  
+Attachable cubes, cylinders, spheres, and ruler, with support for rounding.  Many can produce a VNF.  
 *Included in std.scad*  
 - [Cuboids, Prismoids and Pyramids](shapes3d.scad#section-cuboids-prismoids-and-pyramids)  
     - [`cube()`](shapes3d.scad#functionmodule-cube) Func/Mod – Creates a cube with anchors for attaching children. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Extends the OpenScad keyword of the same name.">[<abbr>Ext</abbr>]</sup>
@@ -348,9 +348,9 @@ Attachable cubes, cylinders, spheres, ruler, and text.  Many can produce a VNF.
     - [`ruler()`](shapes3d.scad#module-ruler) Mod – Creates a ruler. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 
-## 6. [masks.scad](masks.scad)
+## 6. [Masks](masks.scad)
 
-Masking shapes for edge profiling including roundover, cove, teardrop, ogee.  
+Edge and corner profiles and mask attachment.  Roundovers, chamfers, coves, ogees.  
 *Included in std.scad*  
 - [2D Masking Shapes](masks.scad#section-2d-masking-shapes)  
     - [`mask2d_roundover()`](masks.scad#functionmodule-mask2d_roundover) Func/Mod – Creates a circular mask shape for rounding edges or beading. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
@@ -392,9 +392,9 @@ Masking shapes for edge profiling including roundover, cove, teardrop, ogee.
     - [`corner_mask()`](masks.scad#module-corner_mask) Mod – Attaches a 3d mask shape to the given corners of the parent. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     
 
-## 7. [drawing.scad](drawing.scad)
+## 7. [Drawing](drawing.scad)
 
-Create and draw 2D and 3D paths: arc, helix, turtle graphics  
+Draw paths and regions as lines of specified width. Compute paths: arc, helix, turtle graphics  
 *Included in std.scad*  
 - [Line Drawing](drawing.scad#section-line-drawing)  
     - [`stroke()`](drawing.scad#module-stroke) Mod – Draws a line along a path or region boundary. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -410,7 +410,7 @@ Create and draw 2D and 3D paths: arc, helix, turtle graphics
     - [`debug_polygon()`](drawing.scad#module-debug_polygon) Mod – Draws an annotated polygon. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 
-## 8. [distributors.scad](distributors.scad)
+## 8. [Distributors](distributors.scad)
 
 Copy or distribute objects onto a line, grid, or path.  Mirror shortcuts.  
 *Included in std.scad*  
@@ -448,9 +448,9 @@ Copy or distribute objects onto a line, grid, or path.  Mirror shortcuts.
     - [`distribute()`](distributors.scad#module-distribute) Mod – Distributes each child, individually, out along an arbitrary line. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     
 
-## 9. [color.scad](color.scad)
+## 9. [Color](color.scad)
 
-HSL, HSV, and LCh conversion; mutable colors and object modifiers.  
+Mutable color and object modifiers.  Colorspace conversion.  
 *Included in std.scad*  
 - [Coloring Objects](color.scad#section-coloring-objects)  
     - [`recolor()`](color.scad#module-recolor) Mod – Sets the color for attachable children and their descendants. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
@@ -470,9 +470,9 @@ HSL, HSV, and LCh conversion; mutable colors and object modifiers.
     - [`lch()`](color.scad#functionmodule-lch) Func/Mod – Converts D65 CIE LCh to sRGB or colors children with an LCh color. <sup title="Can transform children.">[<abbr>Trans</abbr>]</sup>
     
 
-## 10. [partitions.scad](partitions.scad)
+## 10. [Partitions](partitions.scad)
 
-Plane cuts, mating patterned cuts, and partition paths and masks.  
+Planar cuts, mating jigsaw cuts, and partition paths and masks.  
 *Included in std.scad*  
 - [Cutting Objects at Planes or with Jigsaw-style Cuts](partitions.scad#section-cutting-objects-at-planes-or-with-jigsaw-style-cuts)  
     - [`half_of()`](partitions.scad#functionmodule-half_of) Func/Mod – Cuts an object at an arbitrary plane, keeping the half on one side, optionally with a jigsaw-style cut. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
@@ -493,7 +493,7 @@ Plane cuts, mating patterned cuts, and partition paths and masks.
     - [`partition()`](partitions.scad#module-partition) Mod – Cuts an object in two with matched joining edges, then separates the parts. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
     
 
-## 11. [miscellaneous.scad](miscellaneous.scad)
+## 11. [Miscellaneous](miscellaneous.scad)
 
 Extrusion, bounding box, chain hull and minkowski-based transforms.  
 *Included in std.scad*  
@@ -515,9 +515,9 @@ Extrusion, bounding box, chain hull and minkowski-based transforms.
     - [`round3d()`](miscellaneous.scad#module-round3d) Mod – Rounds arbitrary 3d objects. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 
-## 12. [paths.scad](paths.scad)
+## 12. [Paths](paths.scad)
 
-Operations on paths: length, resampling, tangents, splitting into subpaths  
+Length, resampling, tangents, and splitting into subpaths.  
 *Included in std.scad*  
 - [Utility Functions](paths.scad#section-utility-functions)  
     - [`is_path()`](paths.scad#function-is_path) Func – Returns True if 'list' is a [path](Glossary#path).
@@ -552,9 +552,9 @@ Operations on paths: length, resampling, tangents, splitting into subpaths
     - [`polygon_parts()`](paths.scad#function-polygon_parts) Func – Parses a self-intersecting polygon into a list of non-intersecting [polygons](Glossary#polygon). <sup title="Can return a list of Paths.">[<abbr>PathList</abbr>]</sup>
     
 
-## 13. [regions.scad](regions.scad)
+## 13. [Regions](regions.scad)
 
-Offsets and Boolean geometry of 2D paths and regions.  
+Offset and Boolean geometry of 2D shapes given as point lists.  
 *Included in std.scad*  
 - [Regions](regions.scad#section-regions)  
     - [`is_region()`](regions.scad#function-is_region) Func – Returns true if the input appears to be a [region](Glossary#region).
@@ -586,9 +586,9 @@ Offsets and Boolean geometry of 2D paths and regions.
     - [`fill()`](regions.scad#function-fill) Func – Remove holes from a [region](Glossary#region) <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
     
 
-## 14. [skin.scad](skin.scad)
+## 14. [Skinning and Texture](skin.scad)
 
-Construct 3D shapes from 2D cross sections of the desired shape.  
+Join cross sections, sweep profiles, and create surface textures.  
 *Included in std.scad*  
 - [Skin and sweep](skin.scad#section-skin-and-sweep)  
     - [`skin()`](skin.scad#functionmodule-skin) Func/Mod – Connect a sequence of arbitrary polygons into a 3D object. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -618,9 +618,9 @@ Construct 3D shapes from 2D cross sections of the desired shape.
     - [`texture()`](skin.scad#function-texture) Func – Produce a standard texture.
     
 
-## 15. [vnf.scad](vnf.scad)
+## 15. [VNF](vnf.scad)
 
-Vertices 'n' Faces structure.  Makes polyhedron() easier to use.  
+Vertices 'n' Faces structure.  Construct, modify and check polyhedra.  
 *Included in std.scad*  
 - [Creating Polyhedrons with VNF Structures](vnf.scad#section-creating-polyhedrons-with-vnf-structures)  
     - [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_array) Func/Mod – Returns a VNF structure from a rectangular vertex list. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup> <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
@@ -665,7 +665,7 @@ Vertices 'n' Faces structure.  Makes polyhedron() easier to use.
     - [`vnf_validate()`](vnf.scad#module-vnf_validate) Mod – Echos non-manifold VNF errors to the console. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     
 
-## 16. [beziers.scad](beziers.scad)
+## 16. [Beziers](beziers.scad)
 
 Bezier curves and surfaces.  
 *Included in std.scad*  
@@ -733,7 +733,7 @@ NURBS and B-spline curves and surfaces.
     - [`nurbs_interp_surface()`](nurbs.scad#functionmodule-nurbs_interp_surface) Func/Mod – Returns a NURBS surface that passes through a grid of 3D data points. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 
-## 18. [rounding.scad](rounding.scad)
+## 18. [Rounding](rounding.scad)
 
 Round path corners, rounded prisms, rounded cutouts in tubes, filleted prism joints  
 *Included in std.scad*  
@@ -774,9 +774,9 @@ Isosurfaces and metaballs.
     - [`contour()`](isosurface.scad#functionmodule-contour) Func/Mod – Creates a 2D contour from a function or array of values. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
     
 
-## 21. [math.scad](math.scad)
+## 21. [Math](math.scad)
 
-Math on lists, special functions, quantization, random numbers, calculus, root finding  
+List arithmetic, special functions, quantization, random numbers, calculus, and root finding.  
 *Included in std.scad*  
 - [Math Constants](math.scad#section-math-constants)  
     - [`PHI`](math.scad#constant-phi) Const – The golden ratio φ (phi).  Approximately 1.6180339887
@@ -870,9 +870,9 @@ Math on lists, special functions, quantization, random numbers, calculus, root f
     - [`root_find()`](math.scad#function-root_find) Func – Finds a root of the given continuous function.
     
 
-## 22. [linalg.scad](linalg.scad)
+## 22. [Linear Algebra](linalg.scad)
 
-Linear Algebra: solve linear systems, construct and modify matrices.  
+Solve linear systems; construct, factor, and invert matrices.  
 *Included in std.scad*  
 - [Matrices](linalg.scad#section-matrices)  
     
@@ -916,9 +916,9 @@ Linear Algebra: solve linear systems, construct and modify matrices.
     - [`matrix_trace()`](linalg.scad#function-matrix_trace) Func – Compute the trace of a square matrix.
     
 
-## 23. [vectors.scad](vectors.scad)
+## 23. [Vectors](vectors.scad)
 
-Vector arithmetic, angle, and searching.  
+Arithmetic, normalization, angles, and search.  
 *Included in std.scad*  
 - [Vector Testing](vectors.scad#section-vector-testing)  
     - [`is_vector()`](vectors.scad#function-is_vector) Func – Returns true if the given value is a vector.
@@ -953,7 +953,7 @@ Vector arithmetic, angle, and searching.
     - [`fit_to_box()`](vectors.scad#function-fit_to_box) Func – Scale the x, y, and/or z coordinates of a list of points to span a range.
     
 
-## 24. [coords.scad](coords.scad)
+## 24. [Coordinates](coords.scad)
 
 Conversions between coordinate systems.  
 *Included in std.scad*  
@@ -978,9 +978,9 @@ Conversions between coordinate systems.
     - [`xyz_to_altaz()`](coords.scad#function-xyz_to_altaz) Func – Convert 3D cartesian coordinates to [altitude,azimuth,range].
     
 
-## 25. [geometry.scad](geometry.scad)
+## 25. [Geometry](geometry.scad)
 
-Geometrical calculations including intersections of lines, circles and planes, circle from 3 points  
+Intersections, distances, tangents, and measurements for lines, circles, polygons, and planes.  
 *Included in std.scad*  
 - [Lines, Rays, and Segments](geometry.scad#section-lines-rays-and-segments)  
     - [`is_point_on_line()`](geometry.scad#function-is_point_on_line) Func – Determine if a point is on a line, ray or segment.
@@ -1050,9 +1050,9 @@ Geometrical calculations including intersections of lines, circles and planes, c
     - [`rot_decode()`](geometry.scad#function-rot_decode) Func – Extract axis and rotation angle from a rotation matrix.
     
 
-## 26. [trigonometry.scad](trigonometry.scad)
+## 26. [Trigonometry](trigonometry.scad)
 
-Trigonometry shortcuts for when you can't recall the mnemonic SOHCAHTOA.  
+Calculate triangle sides and angles.  
 *Included in std.scad*  
 - [General Triangle Functions](trigonometry.scad#section-general-triangle-functions)  
     - [`law_of_cosines()`](trigonometry.scad#function-law_of_cosines) Func – Applies the Law of Cosines for an arbitrary triangle.
@@ -1085,7 +1085,7 @@ Trigonometry shortcuts for when you can't recall the mnemonic SOHCAHTOA.
     - [`opp_adj_to_ang()`](trigonometry.scad#function-opp_adj_to_ang) Func – Returns the reference reference angle from the lengths of the opposite and adjacent sides.
     
 
-## 27. [version.scad](version.scad)
+## 27. [Version](version.scad)
 
 Parse and compare semantic versions.  
 *Included in std.scad*  
@@ -1104,9 +1104,9 @@ Parse and compare semantic versions.
     - [`assert_supported()`](version.scad#function-assert_supported) Func – Asserts that a language extension feature is supported.
     
 
-## 28. [comparisons.scad](comparisons.scad)
+## 28. [Comparisons](comparisons.scad)
 
-Comparisons and sorting.  
+Equality tests, ordering, sorting, and duplicate removal.  
 *Included in std.scad*  
 - [List comparison operations](comparisons.scad#section-list-comparison-operations)  
     - [`approx()`](comparisons.scad#function-approx) Func – Returns true if two values are equal to within a small epsilon value.
@@ -1147,7 +1147,7 @@ Comparisons and sorting.
     - [`list_largest()`](comparisons.scad#function-list_largest) Func – Returns the `k` largest values in the list, in arbitrary order.
     
 
-## 29. [lists.scad](lists.scad)
+## 29. [Lists](lists.scad)
 
 List indexing, change list structure, rearrange/modify lists  
 *Included in std.scad*  
@@ -1204,7 +1204,7 @@ List indexing, change list structure, rearrange/modify lists
     - [`set_intersection()`](lists.scad#function-set_intersection) Func – Returns a list of unique items that are in both given lists.
     
 
-## 30. [utility.scad](utility.scad)
+## 30. [Utilities](utility.scad)
 
 Type checking, dealing with undefs, processing function args  
 *Included in std.scad*  
@@ -1266,9 +1266,9 @@ Type checking, dealing with undefs, processing function args
     - [`loop_done()`](utility.scad#function-loop_done) Func – Returns true if the argument indicates the current C-style loop is finishing.
     
 
-## 31. [strings.scad](strings.scad)
+## 31. [Strings](strings.scad)
 
-String manipulation functions.  
+Search, split, and join; parse and format numbers.  
 *Included in std.scad*  
 - [Extracting substrings](strings.scad#section-extracting-substrings)  
     - [`substr()`](strings.scad#function-substr) Func – Returns a substring from a string.
@@ -1314,9 +1314,9 @@ String manipulation functions.
     - [`is_letter()`](strings.scad#function-is_letter) Func – Returns true if all characters in the string are letters.
     
 
-## 32. [structs.scad](structs.scad)
+## 32. [Structs](structs.scad)
 
-Structure/Dictionary Manipulation  
+Store, retrieve, and update values by key.  
 *Included in std.scad*  
 - [struct operations](structs.scad#section-struct-operations)  
     - [`struct_set()`](structs.scad#function-struct_set) Func – Sets one or more key-value pairs in a struct.

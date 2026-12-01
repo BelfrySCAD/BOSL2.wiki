@@ -10,47 +10,47 @@
 
 **Basic Modeling:** 
 
-- [constants.scad](constants.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [transforms.scad](transforms.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [attachments.scad](attachments.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [shapes2d.scad](shapes2d.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [shapes3d.scad](shapes3d.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [masks.scad](masks.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [drawing.scad](drawing.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [distributors.scad](distributors.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [color.scad](color.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [partitions.scad](partitions.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [miscellaneous.scad](miscellaneous.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Constants](constants.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Transforms](transforms.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Attachments](attachments.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [2D Shapes](shapes2d.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [3D Shapes](shapes3d.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Masks](masks.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Drawing](drawing.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Distributors](distributors.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Color](color.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Partitions](partitions.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Miscellaneous](miscellaneous.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 
 **Advanced Modeling:** 
 
-- [paths.scad](paths.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [regions.scad](regions.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [skin.scad](skin.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [vnf.scad](vnf.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [beziers.scad](beziers.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Paths](paths.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Regions](regions.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Skinning and Texture](skin.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [VNF](vnf.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Beziers](beziers.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 - [nurbs.scad](nurbs.scad)
-- [rounding.scad](rounding.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Rounding](rounding.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 - [turtle3d.scad](turtle3d.scad)
 - [isosurface.scad](isosurface.scad)
 
 **Math:** 
 
-- [math.scad](math.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [linalg.scad](linalg.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [vectors.scad](vectors.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [coords.scad](coords.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [geometry.scad](geometry.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [trigonometry.scad](trigonometry.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Math](math.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Linear Algebra](linalg.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Vectors](vectors.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Coordinates](coords.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Geometry](geometry.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Trigonometry](trigonometry.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 
 **Data Management:** 
 
-- [version.scad](version.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [comparisons.scad](comparisons.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [lists.scad](lists.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [utility.scad](utility.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [strings.scad](strings.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
-- [structs.scad](structs.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Version](version.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Comparisons](comparisons.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Lists](lists.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Utilities](utility.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Strings](strings.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Structs](structs.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 - [fnliterals.scad](fnliterals.scad)
 
 **Threaded Parts:** 

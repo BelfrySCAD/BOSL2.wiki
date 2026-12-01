@@ -1,4 +1,4 @@
-# LibFile: coords.scad
+# Coordinates
 
 Coordinate transformations and coordinate system conversions.
 

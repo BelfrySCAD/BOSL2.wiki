@@ -1,4 +1,4 @@
-# LibFile: distributors.scad
+# Distributors
 
 Functions and modules to distribute children or copies of children onto
 a line, a grid, or an arbitrary path.  The $idx mechanism means that

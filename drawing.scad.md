@@ -1,4 +1,4 @@
-# LibFile: drawing.scad
+# Drawing
 
 This file includes stroke(), which converts a path into a
 geometric object, like drawing with a pen.  It even works on

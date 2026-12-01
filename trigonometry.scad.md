@@ -1,4 +1,4 @@
-# LibFile: trigonometry.scad
+# Trigonometry
 
 Trigonometry shortcuts for people who can't be bothered to remember
 all the function relations, or silly acronyms like SOHCAHTOA.

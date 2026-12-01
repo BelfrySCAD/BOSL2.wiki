@@ -1,4 +1,4 @@
-# LibFile: math.scad
+# Math
 
 Assorted math functions, including linear interpolation, list operations (sums, mean, products),
 convolution, quantization, log2, hyperbolic trig functions, random numbers, derivatives,

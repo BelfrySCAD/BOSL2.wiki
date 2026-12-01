@@ -1,4 +1,4 @@
-# LibFile: comparisons.scad
+# Comparisons
 
 Functions for comparisons with lists, ordering and sorting
 

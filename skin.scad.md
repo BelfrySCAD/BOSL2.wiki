@@ -1,4 +1,4 @@
-# LibFile: skin.scad
+# Skinning and Texture
 
 This file provides functions and modules that construct shapes from a list of cross sections.
 In the case of skin() you specify each cross sectional shape yourself, and the number of

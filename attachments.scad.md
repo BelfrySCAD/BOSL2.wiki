@@ -1,4 +1,4 @@
-# LibFile: attachments.scad
+# Attachments
 
 The modules in this file allows you to attach one object to another by making one object the
 child of another object. You can place the child object in relation to its parent object and
@@ -2538,6 +2538,7 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 `parts`              | List of named attachable parts created with [`define_part()`](#function-define_part). Select a part with [`attach_part()`](#module-attach_part). Default: `[]`
 `expose_tags`        | If true then delay the decision to display or not display this object to the children, which it possible for tags to respond to operations like [`diff()`](#module-diff) used outside the attachble object. This works correctly only if everything in the attachable is also attachable.  Default: false
 `keep_color`         | If true then delay application of color to the children, which means that externally applied color is overridden by color specified within the attachable. This works properly only if everything in the attachable is also attacahble.  Default: false
+`no_children`        | If true then `attachable()` expects only one child (the shape to manage) and does not accept attached children.  Default: false
 
 **Side Effects:** 
 

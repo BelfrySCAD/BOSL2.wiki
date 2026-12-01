@@ -1,4 +1,4 @@
-# LibFile: rounding.scad
+# Rounding
 
 Routines to create rounded corners, with either circular rounding,
 or continuous curvature rounding with no sudden curvature transitions.

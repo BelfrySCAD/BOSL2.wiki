@@ -1,4 +1,4 @@
-# LibFile: vnf.scad
+# VNF
 
 The Vertices'N'Faces structure (VNF) holds the data used by polyhedron() to construct objects: a vertex
 list and a list of faces.  This library makes it easier to construct polyhedra by providing

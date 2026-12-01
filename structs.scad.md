@@ -1,4 +1,4 @@
-# LibFile: structs.scad
+# Structs
 
 This file provides manipulation of "structs".  A "struct" is a data structure that
 associates arbitrary keys with values and allows you to get and set values

@@ -1,4 +1,4 @@
-# LibFile: vectors.scad
+# Vectors
 
 This file provides some mathematical operations that apply to each
 entry in a vector.  It provides normalization and angle computation, and

@@ -1,4 +1,4 @@
-# LibFile: linalg.scad
+# Linear Algebra
 
 This file provides linear algebra, with support for matrix construction,
 solutions to linear systems of equations, QR and Cholesky factorizations, and

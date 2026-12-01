@@ -1,4 +1,4 @@
-# LibFile: shapes2d.scad
+# 2D Shapes
 
 This file includes redefinitions of the core modules to
 work with attachment, and functional forms of those modules
@@ -422,7 +422,7 @@ For circles, `realign` just rotates the circle.  But for noncircular ellipses wi
 setting `realign=true` completely changes the shape compared to `realign=false`.
 
 When both `circum` and `uniform` are true:
-* When the number of sides is a multiple of 4 the desired circumscribing polygon always exists, but the solution has a vertex on each axis so `realign` does not apply.
+* When the number of sides is a multiple of 4 circumscribing polygons always exists, but the solutions have a vertex on each axis so `realign` does not apply.  The returne polygone is chosen to limit collinearity of the polygon's edges.
 * When the number of sides is of the form $4k+2$ the desired polygon does not exist for extreme ellipses, and you will get an error in this situation.
 * If `$fn` is not given, the number of sides is forced to a multiple of 4 when realign is not given (which ensures that you always get a result), or the form 4k+2 if `realign=true` (since otherwise you cannot realign).
 
@@ -593,7 +593,7 @@ When both `circum` and `uniform` are true:
       }
     }
 
-**Example 12:** With 4k+2 sides, `realign` selects between two different shapes
+**Example 12:** With $4k+2$ sides, `realign` selects between two different shapes
 
 <img align="left" alt="ellipse() Example 12" src="images/shapes2d/ellipse_12.png" width="480" height="360">
 
@@ -601,14 +601,14 @@ When both `circum` and `uniform` are true:
 
     include <BOSL2/std.scad>
     r=[10,7];
-    xdistribute(25){
+    ydistribute(18){
       union(){
-        stroke([ellipse(r=r, $fn=100)],width=0.15,color="blue");
-        stroke([ellipse(r=r, $fn=6,circum=true,uniform=true)],width=0.15,color="red");
+        stroke([ellipse(r=r, $fn=100)],width=0.2,color="blue");
+        stroke([ellipse(r=r, $fn=6,circum=true,uniform=true)],width=0.2,color="red");
       }
       union(){
-        stroke([ellipse(r=r, $fn=100)],width=0.15,color="blue");
-        stroke([ellipse(r=r, $fn=6,realign=true,circum=true,uniform=true)],width=0.15,color="red");
+        stroke([ellipse(r=r, $fn=100)],width=0.2,color="blue");
+        stroke([ellipse(r=r, $fn=6,realign=true,circum=true,uniform=true)],width=0.2,color="red");
       }
     }
 
@@ -622,12 +622,12 @@ When both `circum` and `uniform` are true:
     r=[8,10];
     xdistribute(20){
       union(){
-        stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
-        stroke([ellipse(r=r, $fn=5,circum=true,uniform=true)],width=0.15,color="red");
+        stroke([ellipse(r=r, $fn=100)],width=0.2,color="blue");
+        stroke([ellipse(r=r, $fn=5,circum=true,uniform=true)],width=0.25,color="red");
       }
       union(){
-        stroke([ellipse(r=r, $fn=100)],width=0.1,color="blue");
-        stroke([ellipse(r=r, $fn=5,realign=true,circum=true,uniform=true)],width=0.15,color="red");
+        stroke([ellipse(r=r, $fn=100)],width=0.2,color="blue");
+        stroke([ellipse(r=r, $fn=5,realign=true,circum=true,uniform=true)],width=0.25,color="red");
       }
     }
 

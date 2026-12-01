@@ -1,4 +1,4 @@
-# LibFile: miscellaneous.scad
+# Miscellaneous
 
 Miscellaneous modules that didn't fit in anywhere else, including
 bounding box, chain hull, extrusions, and minkowski based

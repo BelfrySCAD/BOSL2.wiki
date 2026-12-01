@@ -1,4 +1,4 @@
-# LibFile: constants.scad
+# Constants
 
 Constants for directions (used with anchoring), and for specifying line termination for
 use with geometry.scad.

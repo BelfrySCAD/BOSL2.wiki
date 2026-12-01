@@ -1,4 +1,4 @@
-# LibFile: transforms.scad
+# Transforms
 
 Functions and modules that provide shortcuts for translation,
 rotation and mirror operations.  Also provided are skew and frame_map,

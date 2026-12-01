@@ -1,6 +1,6 @@
 # The Belfry OpenScad Library, v2. (BOSL2) Cheat Sheet
 
-## LibFile: constants.scad
+## Constants
 
 ### Section: General Constants
 
@@ -20,7 +20,7 @@ Constants: [`LEFT`](constants.scad#constant-left) [`RIGHT`](constants.scad#const
 
 Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#constant-ray) [`LINE`](constants.scad#constant-line)
 
-## LibFile: transforms.scad
+## Transforms
 
 ### Section: Translations
 
@@ -103,7 +103,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>pts = [apply](transforms.scad#function-apply)(transform, points);</code>  
 
 
-## LibFile: attachments.scad
+## Attachments
 
 ### Section: Attachment Positioning
 
@@ -254,7 +254,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>bool = [is\_description](attachments.scad#function-is_description)(desc);</code>  
 
 
-## LibFile: shapes2d.scad
+## 2D Shapes
 
 ### Section: 2D Primitives
 
@@ -363,7 +363,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[shell2d](shapes2d.scad#module-shell2d)(thickness, [or], [ir])</code>  
 
 
-## LibFile: shapes3d.scad
+## 3D Shapes
 
 ### Section: Cuboids, Prismoids and Pyramids
 
@@ -543,7 +543,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[ruler](shapes3d.scad#module-ruler)(length, width, [thickness=], [depth=], [labels=], [pipscale=], [maxscale=], [colors=], [alpha=], [unit=], [inch=]) [ATTACHMENTS];</code>  
 
 
-## LibFile: masks.scad
+## Masks
 
 ### Section: 2D Masking Shapes
 
@@ -641,7 +641,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>PARENT() [corner\_mask](masks.scad#module-corner_mask)([corners], [except]) CHILDREN;</code>  
 
 
-## LibFile: drawing.scad
+## Drawing
 
 ### Section: Line Drawing
 
@@ -677,7 +677,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[debug\_polygon](drawing.scad#module-debug_polygon)(points, [paths], [vertices=], [edges=], [convexity=], [size=]);</code>  
 
 
-## LibFile: distributors.scad
+## Distributors
 
 ### Section: Translating copies of all the children
 
@@ -807,7 +807,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[distribute](distributors.scad#module-distribute)(l=, [sizes=], [dir=]) CHILDREN;</code>  
 
 
-## LibFile: color.scad
+## Color
 
 ### Section: Coloring Objects
 
@@ -843,7 +843,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[lch](color.scad#functionmodule-lch)(l, c, h, [a], [clip=], [mutable=]) CHILDREN;</code>  
 
 
-## LibFile: partitions.scad
+## Partitions
 
 ### Section: Cutting Objects at Planes or with Jigsaw-style Cuts
 
@@ -909,7 +909,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[partition](partitions.scad#module-partition)(size, [spread], [cutsize], [cutpath], [gap], [spin], [$slop=]) CHILDREN;</code>  
 
 
-## LibFile: miscellaneous.scad
+## Miscellaneous
 
 ### Section: Extrusion
 
@@ -942,7 +942,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[round3d](miscellaneous.scad#module-round3d)(ir=, [size=]) CHILDREN;</code>  &nbsp; &nbsp; <code>[round3d](miscellaneous.scad#module-round3d)(or=, ir=, [size=]) CHILDREN;</code>  
 
 
-## LibFile: paths.scad
+## Paths
 
 ### Section: Utility Functions
 
@@ -1003,7 +1003,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>splitpolys = [polygon\_parts](paths.scad#function-polygon_parts)(poly, [nonzero], [eps]);</code>  
 
 
-## LibFile: regions.scad
+## Regions
 
 ### Section: Regions
 
@@ -1066,7 +1066,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[fill](regions.scad#function-fill)ed = [fill](regions.scad#function-fill)(region);</code>  
 
 
-## LibFile: skin.scad
+## Skinning and Texture
 
 ### Section: Skin and sweep
 
@@ -1119,7 +1119,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>tx = [texture](skin.scad#function-texture)(tex, [n=], [border=], [gap=], [roughness=]);</code>  
 
 
-## LibFile: vnf.scad
+## VNF
 
 ### Section: Creating Polyhedrons with VNF Structures
 
@@ -1204,7 +1204,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[vnf\_validate](vnf.scad#module-vnf_validate)(vnf, [size], [show\_warns=], [check\_isects=], [big\_face=], [opacity=], [adjacent=], [label\_verts=], [label\_faces=], [wireframe=]);</code>  
 
 
-## LibFile: beziers.scad
+## Beziers
 
 ### Section: Bezier Curves
 
@@ -1351,7 +1351,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[nurbs\_interp\_surface](nurbs.scad#functionmodule-nurbs_interp_surface)(points, degree, [splinesteps=], [row\_wrap=], [col\_wrap=], [method=], [extra\_pts=], [smooth=], ...) CHILDREN;</code>  
 
 
-## LibFile: rounding.scad
+## Rounding
 
 ### Section: Rounding Paths
 
@@ -1422,7 +1422,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>region = [contour](isosurface.scad#functionmodule-contour)(f, isovalue, bounding\_box, pixel\_size, [pixel\_count=], [use\_centers=], [smoothing=], [closed=], [show\_stats=]);</code>  
 
 
-## LibFile: math.scad
+## Math
 
 ### Section: Math Constants
 
@@ -1588,7 +1588,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>x = [root\_find](math.scad#function-root_find)(f, x0, x1, [tol])</code>  
 
 
-## LibFile: linalg.scad
+## Linear Algebra
 
 ### Section: Matrix testing and display
 
@@ -1665,7 +1665,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>[matrix\_trace](linalg.scad#function-matrix_trace)(M)</code>  
 
 
-## LibFile: vectors.scad
+## Vectors
 
 ### Section: Vector Testing
 
@@ -1729,7 +1729,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>new\_vnf = [fit\_to\_box](vectors.scad#function-fit_to_box)(vnf, [x=], [y=], [z=]);</code>  
 
 
-## LibFile: coords.scad
+## Coordinates
 
 ### Section: Coordinate Manipulation
 
@@ -1779,7 +1779,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>alt\_az\_rs = [xyz\_to\_altaz](coords.scad#function-xyz_to_altaz)([[X,Y,Z], [X,Y,Z], ...]);</code>  
 
 
-## LibFile: geometry.scad
+## Geometry
 
 ### Section: Lines, Rays, and Segments
 
@@ -1909,7 +1909,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>info = [rot\_decode](geometry.scad#function-rot_decode)(rotation,[long]); // Returns: [angle,axis,cp,translation]</code>  
 
 
-## LibFile: trigonometry.scad
+## Trigonometry
 
 ### Section: General Triangle Functions
 
@@ -1969,7 +1969,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>ang = [opp\_adj\_to\_ang](trigonometry.scad#function-opp_adj_to_ang)(opp,adj);</code>  
 
 
-## LibFile: version.scad
+## Version
 
 ### Section: BOSL Library Version Functions
 
@@ -1997,7 +1997,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>[assert\_supported](version.scad#function-assert_supported)(feature, [minlev]);</code>  
 
 
-## LibFile: comparisons.scad
+## Comparisons
 
 ### Section: List comparison operations
 
@@ -2072,7 +2072,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>big = [list\_largest](comparisons.scad#function-list_largest)(list, k)</code>  
 
 
-## LibFile: lists.scad
+## Lists
 
 ### Section: List Query Operations
 
@@ -2173,7 +2173,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>s = [set\_intersection](lists.scad#function-set_intersection)(a, b);</code>  
 
 
-## LibFile: utility.scad
+## Utilities
 
 ### Section: Type Checking
 
@@ -2285,7 +2285,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>bool = [loop\_done](utility.scad#function-loop_done)(state);</code>  
 
 
-## LibFile: strings.scad
+## Strings
 
 ### Section: Extracting substrings
 
@@ -2366,7 +2366,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 ><code>x = [is\_letter](strings.scad#function-is_letter)(s);</code>  
 
 
-## LibFile: structs.scad
+## Structs
 
 ### Section: struct operations
 

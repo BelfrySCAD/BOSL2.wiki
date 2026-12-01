@@ -1,4 +1,4 @@
-# LibFile: shapes3d.scad
+# 3D Shapes
 
 Some standard modules for making 3d shapes with attachment support, and function forms
 that produce a VNF.  Also included are shortcuts cylinders in each orientation and extended versions of

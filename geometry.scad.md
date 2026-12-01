@@ -1,4 +1,4 @@
-# LibFile: geometry.scad
+# Geometry
 
 Perform calculations on lines, polygons, planes and circles, including
 normals, intersections of objects, distance between objects, and tangent lines.

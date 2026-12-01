@@ -1,4 +1,4 @@
-# LibFile: beziers.scad
+# Beziers
 
 Bezier curves and surfaces are ways to represent smooth curves and smoothly curving
 surfaces with a set of control points.  The curve or surface is defined by

@@ -1,4 +1,4 @@
-# LibFile: regions.scad
+# Regions
 
 This file provides 2D Boolean set operations on polygons, where you can
 compute, for example, the intersection or union of the shape defined by point lists, producing

@@ -1,4 +1,4 @@
-# LibFile: strings.scad
+# Strings
 
 String manipulation and formatting functions.
 

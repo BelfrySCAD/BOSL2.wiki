@@ -1,4 +1,4 @@
-# LibFile: paths.scad
+# Paths
 
 A `path` is a list of points of the same dimensions, usually 2D or 3D, that can
 be connected together to form a sequence of line segments or a polygon.

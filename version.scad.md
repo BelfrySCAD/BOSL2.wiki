@@ -1,4 +1,4 @@
-# LibFile: version.scad
+# Version
 
 File that provides functions to manage versioning.
 
