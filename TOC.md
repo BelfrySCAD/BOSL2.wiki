@@ -35,14 +35,14 @@ Length, resampling, tangents, and splitting into subpaths.
 Offset and Boolean geometry of 2D shapes given as point lists.
 - [Skinning and Texture](#14-skinning-and-texture) ([docs](skin.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Join cross sections, sweep profiles, and create surface textures.
-- [VNF](#15-vnf) ([docs](vnf.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Vertices 'n' Faces structure.  Construct, modify and check polyhedra.
-- [Beziers](#16-beziers) ([docs](beziers.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
-Bezier curves and surfaces.
-- [nurbs.scad](#17-nurbsscad) ([docs](nurbs.scad))
-NURBS and B-spline curves and surfaces.
-- [Rounding](#18-rounding) ([docs](rounding.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+- [Rounding](#15-rounding) ([docs](rounding.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
 Round path corners, rounded prisms, rounded cutouts in tubes, filleted prism joints
+- [VNF](#16-vnf) ([docs](vnf.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Vertices 'n' Faces structure.  Construct, modify and check polyhedra.
+- [Beziers](#17-beziers) ([docs](beziers.scad)) <sup title="Included in std.scad">[STD](#file-footnotes)</sup>
+Bezier curves and surfaces.
+- [nurbs.scad](#18-nurbsscad) ([docs](nurbs.scad))
+NURBS and B-spline curves and surfaces.
 - [turtle3d.scad](#19-turtle3dscad) ([docs](turtle3d.scad))
 3D turtle graphics for making paths or lists of transformations.
 - [isosurface.scad](#20-isosurfacescad) ([docs](isosurface.scad))
@@ -618,7 +618,29 @@ Join cross sections, sweep profiles, and create surface textures.
     - [`texture()`](skin.scad#function-texture) Func – Produce a standard texture.
     
 
-## 15. [VNF](vnf.scad)
+## 15. [Rounding](rounding.scad)
+
+Round path corners, rounded prisms, rounded cutouts in tubes, filleted prism joints  
+*Included in std.scad*  
+- [Types of Roundovers](rounding.scad#section-types-of-roundovers)  
+    
+- [Rounding Paths](rounding.scad#section-rounding-paths)  
+    - [`round_corners()`](rounding.scad#function-round_corners) Func – Round or chamfer the corners of a path (clipping them off). <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`smooth_path()`](rounding.scad#function-smooth_path) Func – Create a smoothed path passing through all the points of a given path, or passing through all the segment midpoint tangents. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`path_join()`](rounding.scad#function-path_join) Func – Join paths end to end with optional rounding. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
+    - [`offset_stroke()`](rounding.scad#functionmodule-offset_stroke) Func/Mod – Draws a line along a path with options to specify angles and roundings at the ends. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
+    
+- [Three-Dimensional Rounding](rounding.scad#section-three-dimensional-rounding)  
+    - [`offset_sweep()`](rounding.scad#functionmodule-offset_sweep) Func/Mod – Make a solid from a polygon with offset that changes along its length. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`convex_offset_extrude()`](rounding.scad#module-convex_offset_extrude) Mod – Make a solid from geometry where offset changes along the object's length. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`rounded_prism()`](rounding.scad#functionmodule-rounded_prism) Func/Mod – Make a rounded 3d object by connecting two polygons with the same vertex count. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`bent_cutout_mask()`](rounding.scad#module-bent_cutout_mask) Mod – Create a mask for making a round-edged cutout in a cylindrical shell. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`join_prism()`](rounding.scad#functionmodule-join_prism) Func/Mod – Join an arbitrary prism to a plane, sphere, cylinder or another arbitrary prism with a fillet. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
+    - [`prism_connector()`](rounding.scad#module-prism_connector) Mod – Construct a filleted prism that connects objects <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`attach_prism()`](rounding.scad#module-attach_prism) Mod – Attach a filleted prism with optional rounded end <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    
+
+## 16. [VNF](vnf.scad)
 
 Vertices 'n' Faces structure.  Construct, modify and check polyhedra.  
 *Included in std.scad*  
@@ -665,7 +687,7 @@ Vertices 'n' Faces structure.  Construct, modify and check polyhedra.
     - [`vnf_validate()`](vnf.scad#module-vnf_validate) Mod – Echos non-manifold VNF errors to the console. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     
 
-## 16. [Beziers](beziers.scad)
+## 17. [Beziers](beziers.scad)
 
 Bezier curves and surfaces.  
 *Included in std.scad*  
@@ -711,7 +733,7 @@ Bezier curves and surfaces.
     - [`debug_bezier_patches()`](beziers.scad#module-debug_bezier_patches) Mod – Shows a bezier surface patch and its associated control points. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 
-## 17. [nurbs.scad](nurbs.scad)
+## 18. [nurbs.scad](nurbs.scad)
 
 NURBS and B-spline curves and surfaces.  
 - [NURBS Curves](nurbs.scad#section-nurbs-curves)  
@@ -731,28 +753,6 @@ NURBS and B-spline curves and surfaces.
     - [`nurbs_vnf()`](nurbs.scad#functionmodule-nurbs_vnf) Func/Mod – Generates a (possibly non-manifold) VNF for a single NURBS surface patch. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`nurbs_sheet()`](nurbs.scad#function-nurbs_sheet) Func – Creates a thin sheet from a NURBS patch by offsetting along the patch normals. <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
     - [`nurbs_interp_surface()`](nurbs.scad#functionmodule-nurbs_interp_surface) Func/Mod – Returns a NURBS surface that passes through a grid of 3D data points. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    
-
-## 18. [Rounding](rounding.scad)
-
-Round path corners, rounded prisms, rounded cutouts in tubes, filleted prism joints  
-*Included in std.scad*  
-- [Types of Roundovers](rounding.scad#section-types-of-roundovers)  
-    
-- [Rounding Paths](rounding.scad#section-rounding-paths)  
-    - [`round_corners()`](rounding.scad#function-round_corners) Func – Round or chamfer the corners of a path (clipping them off). <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-    - [`smooth_path()`](rounding.scad#function-smooth_path) Func – Create a smoothed path passing through all the points of a given path, or passing through all the segment midpoint tangents. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-    - [`path_join()`](rounding.scad#function-path_join) Func – Join paths end to end with optional rounding. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup>
-    - [`offset_stroke()`](rounding.scad#functionmodule-offset_stroke) Func/Mod – Draws a line along a path with options to specify angles and roundings at the ends. <sup title="Can return a Path.">[<abbr>Path</abbr>]</sup> <sup title="Can return a Region.">[<abbr>Region</abbr>]</sup>
-    
-- [Three-Dimensional Rounding](rounding.scad#section-three-dimensional-rounding)  
-    - [`offset_sweep()`](rounding.scad#functionmodule-offset_sweep) Func/Mod – Make a solid from a polygon with offset that changes along its length. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-    - [`convex_offset_extrude()`](rounding.scad#module-convex_offset_extrude) Mod – Make a solid from geometry where offset changes along the object's length. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`rounded_prism()`](rounding.scad#functionmodule-rounded_prism) Func/Mod – Make a rounded 3d object by connecting two polygons with the same vertex count. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-    - [`bent_cutout_mask()`](rounding.scad#module-bent_cutout_mask) Mod – Create a mask for making a round-edged cutout in a cylindrical shell. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`join_prism()`](rounding.scad#functionmodule-join_prism) Func/Mod – Join an arbitrary prism to a plane, sphere, cylinder or another arbitrary prism with a fillet. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup> <sup title="Can return a VNF.">[<abbr>VNF</abbr>]</sup>
-    - [`prism_connector()`](rounding.scad#module-prism_connector) Mod – Construct a filleted prism that connects objects <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`attach_prism()`](rounding.scad#module-attach_prism) Mod – Attach a filleted prism with optional rounded end <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 
 ## 19. [turtle3d.scad](turtle3d.scad)

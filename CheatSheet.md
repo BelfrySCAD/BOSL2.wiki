@@ -371,10 +371,10 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[cube](shapes3d.scad#functionmodule-cube)(size, [center|anchor=], [spin=], [orient=]) [ATTACHMENTS];</code>  
 ><code>vnf = [cube](shapes3d.scad#functionmodule-cube)(size, ...);</code>  
 
-><code>[cuboid](shapes3d.scad#module-cuboid)(size, [anchor=], [spin=], [orient=]);</code>  &nbsp; &nbsp; <code>[cuboid](shapes3d.scad#module-cuboid)(size, p1=, ...);</code>  
+><code>[cuboid](shapes3d.scad#module-cuboid)(size, [anchor=], [spin=], [orient=], [extra=]);</code>  &nbsp; &nbsp; <code>[cuboid](shapes3d.scad#module-cuboid)(size, p1=, ...);</code>  
 ><code>[cuboid](shapes3d.scad#module-cuboid)(p1=, p2=, ...);</code>  
-><code>[cuboid](shapes3d.scad#module-cuboid)(size, [chamfer=], [edges=], [except=], [trimcorners=], ...);</code>  
-><code>[cuboid](shapes3d.scad#module-cuboid)(size, [rounding=], [clip\_angle=], [teardrop=], [edges=], [except=], [trimcorners=], ...);</code>  
+><code>[cuboid](shapes3d.scad#module-cuboid)(size, [chamfer=], [edges=], [except=], [trimcorners=], [extra=], ...);</code>  
+><code>[cuboid](shapes3d.scad#module-cuboid)(size, [rounding=], [clip\_angle=], [teardrop=], [edges=], [except=], [trimcorners=], [extra=], ...);</code>  
 ><code>[cuboid](shapes3d.scad#module-cuboid)(...) ATTACHMENTS;</code>  
 
 ><code>[prismoid](shapes3d.scad#functionmodule-prismoid)(size1, size2, [h|l|height|length], [shift], [xang=], [yang=], ...) [ATTACHMENTS];</code>  
@@ -1119,6 +1119,48 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>tx = [texture](skin.scad#function-texture)(tex, [n=], [border=], [gap=], [roughness=]);</code>  
 
 
+## Rounding
+
+### Section: Rounding Paths
+
+><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, radius=|r=|cut=|joint=, [closed=], [verbose=]);</code>  
+><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, "chamfer", width=|cut=|joint=, [closed=], [verbose=]);</code>  
+><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, "smooth", cut=|joint=, [k=], [closed=], [verbose=]);</code>  
+
+><code>smoothed = [smooth\_path](rounding.scad#function-smooth_path)(path, [tangents], [size=|relsize=], [method="edges"], [splinesteps=], [closed=], [uniform=]);</code>  
+><code>smoothed = [smooth\_path](rounding.scad#function-smooth_path)(path, [size=|relsize=], method="corners", [splinesteps=], [closed=]);</code>  
+
+><code>joined\_path = [path\_join](rounding.scad#function-path_join)(paths, [joint], [k=], [relocate=], [closed=]);</code>  
+
+><code>[offset\_stroke](rounding.scad#functionmodule-offset_stroke)(path, [width], [rounded=], [chamfer=], [start=], [end=], [check\_valid=], [quality=], [closed=],...) [ATTACHMENTS];</code>  
+><code>path = [offset\_stroke](rounding.scad#functionmodule-offset_stroke)(path, [width], closed=false, [rounded=], [chamfer=], [start=], [end=], [check\_valid=], [quality=],...);</code>  
+><code>region = [offset\_stroke](rounding.scad#functionmodule-offset_stroke)(path, [width], closed=true, [rounded=], [chamfer=], [start=], [end=], [check\_valid=], [quality=],...);</code>  
+
+
+### Section: Three-Dimensional Rounding
+
+><code>[offset\_sweep](rounding.scad#functionmodule-offset_sweep)(path, [height|length=|h=|l=], [bottom], [top], [offset=], [convexity=],...) [ATTACHMENTS];</code>  
+><code>vnf = [offset\_sweep](rounding.scad#functionmodule-offset_sweep)(path, [height|length=|h=|l=], [bottom], [top], [offset=], ...);</code>  
+
+><code>[convex\_offset\_extrude](rounding.scad#module-convex_offset_extrude)(height, [bottom], [top], [offset=], [steps=], [extra=], [convexity=], ...) 2D-CHILDREN;</code>  
+
+><code>[rounded\_prism](rounding.scad#functionmodule-rounded_prism)(bottom, [top], [height=|h=|length=|l=], [joint\_top=], [joint\_bot=], [joint\_sides=], [k=], [k\_top=], [k\_bot=], [k\_sides=], [splinesteps=], [debug=], [convexity=],...) [ATTACHMENTS];</code>  
+><code>vnf = [rounded\_prism](rounding.scad#functionmodule-rounded_prism)(bottom, [top], [height=|h=|length=|l=], [joint\_top=], [joint\_bot=], [joint\_sides=], [k=], [k\_top=], [k\_bot=], [k\_sides=], [splinesteps=], [debug=]);</code>  
+
+><code>[bent\_cutout\_mask](rounding.scad#module-bent_cutout_mask)(r|radius, thickness, path);</code>  
+
+><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, base, length=|height=|l=|h=, fillet=, [base\_T=], [scale=], [prism\_end\_T=], [short=], ...) [ATTACHMENTS];</code>  
+><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, base, aux=, fillet=, [base\_T=], [aux\_T=], [scale=], [prism\_end\_T=], [short=], ...) [ATTACHMENTS];</code>  
+><code>vnf = [join\_prism](rounding.scad#functionmodule-join_prism)( ... );</code>  
+><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, "cyl", base\_r=|base\_d=, length=|height=|l=|h=, fillet=, [base\_T=], ...) [ATTACHMENTS];</code>  
+><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, "sphere", base\_r=|base\_d=, length=|height=|l=|h=, fillet=, [base\_T=], ...) [ATTACHMENTS];</code>  
+><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, "cyl", base\_r=|base\_d=, aux="sphere", aux\_r=|aux\_d=, fillet=, [base\_T=], [aux\_T=], ...) [ATTACHMENTS];</code>  
+
+><code>[prism\_connector](rounding.scad#module-prism_connector)(profile, desc1, anchor1, desc2, anchor2, [fillet=], [fillet1=], [fillet2=], [spin\_align=], [scale=], [shift1=], [shift2=], [shift=], [n=], [n1=], [n2=], [k=], [k1=], [k2=], [uniform=], [uniform1=], [uniform2=], [overlap=], [overlap1=], [overlap2=], [smooth\_normals=], [smooth\_normals1=], [smooth\_normals2=], [debug=], [debug\_pos=]);</code>  
+
+><code>PARENT() [attach\_prism](rounding.scad#module-attach_prism)(profile, anchor, [fillet], [rounding], [l=/h=/length=/height=], [endpoint=], [T=], [shift=], [scale=], [inside=], [n=], [n\_base=], [n\_end=], [k=], [k\_base=], [k\_end=], [overlap=], [uniform=], [smooth\_normals=], [edge\_r=], [edge\_joint=], [edge\_k=], [debug=] ) CHILDREN;</code>  
+
+
 ## VNF
 
 ### Section: Creating Polyhedrons with VNF Structures
@@ -1349,48 +1391,6 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ><code>nurbs\_param = [nurbs\_interp\_surface](nurbs.scad#functionmodule-nurbs_interp_surface)(points, degree, [method=], [row\_wrap=], [col\_wrap=], [normal1=], [normal2=], [flat\_edges=], [flat\_end1=], [flat\_end2=], [row\_edges=], [col\_edges=], [extra\_pts=], [smooth=], [first\_row\_deriv=], [last\_row\_deriv=], [first\_col\_deriv=], [last\_col\_deriv=]);</code>  
 ><code>[nurbs\_interp\_surface](nurbs.scad#functionmodule-nurbs_interp_surface)(points, degree, [splinesteps=], [row\_wrap=], [col\_wrap=], [method=], [extra\_pts=], [smooth=], ...) CHILDREN;</code>  
-
-
-## Rounding
-
-### Section: Rounding Paths
-
-><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, radius=|r=|cut=|joint=, [closed=], [verbose=]);</code>  
-><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, "chamfer", width=|cut=|joint=, [closed=], [verbose=]);</code>  
-><code>rounded\_path = [round\_corners](rounding.scad#function-round_corners)(path, "smooth", cut=|joint=, [k=], [closed=], [verbose=]);</code>  
-
-><code>smoothed = [smooth\_path](rounding.scad#function-smooth_path)(path, [tangents], [size=|relsize=], [method="edges"], [splinesteps=], [closed=], [uniform=]);</code>  
-><code>smoothed = [smooth\_path](rounding.scad#function-smooth_path)(path, [size=|relsize=], method="corners", [splinesteps=], [closed=]);</code>  
-
-><code>joined\_path = [path\_join](rounding.scad#function-path_join)(paths, [joint], [k=], [relocate=], [closed=]);</code>  
-
-><code>[offset\_stroke](rounding.scad#functionmodule-offset_stroke)(path, [width], [rounded=], [chamfer=], [start=], [end=], [check\_valid=], [quality=], [closed=],...) [ATTACHMENTS];</code>  
-><code>path = [offset\_stroke](rounding.scad#functionmodule-offset_stroke)(path, [width], closed=false, [rounded=], [chamfer=], [start=], [end=], [check\_valid=], [quality=],...);</code>  
-><code>region = [offset\_stroke](rounding.scad#functionmodule-offset_stroke)(path, [width], closed=true, [rounded=], [chamfer=], [start=], [end=], [check\_valid=], [quality=],...);</code>  
-
-
-### Section: Three-Dimensional Rounding
-
-><code>[offset\_sweep](rounding.scad#functionmodule-offset_sweep)(path, [height|length=|h=|l=], [bottom], [top], [offset=], [convexity=],...) [ATTACHMENTS];</code>  
-><code>vnf = [offset\_sweep](rounding.scad#functionmodule-offset_sweep)(path, [height|length=|h=|l=], [bottom], [top], [offset=], ...);</code>  
-
-><code>[convex\_offset\_extrude](rounding.scad#module-convex_offset_extrude)(height, [bottom], [top], [offset=], [steps=], [extra=], [convexity=], ...) 2D-CHILDREN;</code>  
-
-><code>[rounded\_prism](rounding.scad#functionmodule-rounded_prism)(bottom, [top], [height=|h=|length=|l=], [joint\_top=], [joint\_bot=], [joint\_sides=], [k=], [k\_top=], [k\_bot=], [k\_sides=], [splinesteps=], [debug=], [convexity=],...) [ATTACHMENTS];</code>  
-><code>vnf = [rounded\_prism](rounding.scad#functionmodule-rounded_prism)(bottom, [top], [height=|h=|length=|l=], [joint\_top=], [joint\_bot=], [joint\_sides=], [k=], [k\_top=], [k\_bot=], [k\_sides=], [splinesteps=], [debug=]);</code>  
-
-><code>[bent\_cutout\_mask](rounding.scad#module-bent_cutout_mask)(r|radius, thickness, path);</code>  
-
-><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, base, length=|height=|l=|h=, fillet=, [base\_T=], [scale=], [prism\_end\_T=], [short=], ...) [ATTACHMENTS];</code>  
-><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, base, aux=, fillet=, [base\_T=], [aux\_T=], [scale=], [prism\_end\_T=], [short=], ...) [ATTACHMENTS];</code>  
-><code>vnf = [join\_prism](rounding.scad#functionmodule-join_prism)( ... );</code>  
-><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, "cyl", base\_r=|base\_d=, length=|height=|l=|h=, fillet=, [base\_T=], ...) [ATTACHMENTS];</code>  
-><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, "sphere", base\_r=|base\_d=, length=|height=|l=|h=, fillet=, [base\_T=], ...) [ATTACHMENTS];</code>  
-><code>[join\_prism](rounding.scad#functionmodule-join_prism)(polygon, "cyl", base\_r=|base\_d=, aux="sphere", aux\_r=|aux\_d=, fillet=, [base\_T=], [aux\_T=], ...) [ATTACHMENTS];</code>  
-
-><code>[prism\_connector](rounding.scad#module-prism_connector)(profile, desc1, anchor1, desc2, anchor2, [fillet=], [fillet1=], [fillet2=], [spin\_align=], [scale=], [shift1=], [shift2=], [shift=], [n=], [n1=], [n2=], [k=], [k1=], [k2=], [uniform=], [uniform1=], [uniform2=], [overlap=], [overlap1=], [overlap2=], [smooth\_normals=], [smooth\_normals1=], [smooth\_normals2=], [debug=], [debug\_pos=]);</code>  
-
-><code>PARENT() [attach\_prism](rounding.scad#module-attach_prism)(profile, anchor, [fillet], [rounding], [l=/h=/length=/height=], [endpoint=], [T=], [shift=], [scale=], [inside=], [n=], [n\_base=], [n\_end=], [k=], [k\_base=], [k\_end=], [overlap=], [uniform=], [smooth\_normals=], [edge\_r=], [edge\_joint=], [edge\_k=], [debug=] ) CHILDREN;</code>  
 
 
 ## LibFile: turtle3d.scad

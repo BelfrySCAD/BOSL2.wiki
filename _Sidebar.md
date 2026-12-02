@@ -27,10 +27,10 @@
 - [Paths](paths.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 - [Regions](regions.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 - [Skinning and Texture](skin.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
+- [Rounding](rounding.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 - [VNF](vnf.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 - [Beziers](beziers.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 - [nurbs.scad](nurbs.scad)
-- [Rounding](rounding.scad) <sup title="Included in std.scad">[STD](#footnotes)</sup>
 - [turtle3d.scad](turtle3d.scad)
 - [isosurface.scad](isosurface.scad)
 

@@ -168,17 +168,17 @@ When called as a function, returns a [VNF](vnf.scad) for a cube.
 
 **Usage:** Standard Cubes
 
-- cuboid(size, [anchor=], [spin=], [orient=]);
+- cuboid(size, [anchor=], [spin=], [orient=], [extra=]);
 - cuboid(size, p1=, ...);
 - cuboid(p1=, p2=, ...);
 
 **Usage:** Chamfered Cubes
 
-- cuboid(size, [chamfer=], [edges=], [except=], [trimcorners=], ...);
+- cuboid(size, [chamfer=], [edges=], [except=], [trimcorners=], [extra=], ...);
 
 **Usage:** Rounded Cubes
 
-- cuboid(size, [rounding=], [clip_angle=], [teardrop=], [edges=], [except=], [trimcorners=], ...);
+- cuboid(size, [rounding=], [clip_angle=], [teardrop=], [edges=], [except=], [trimcorners=], [extra=], ...);
 
 **Usage:** Attaching children
 
@@ -189,9 +189,23 @@ When called as a function, returns a [VNF](vnf.scad) for a cube.
 Creates a cube or cuboid object, with optional chamfering or rounding of edges and corners.
 You cannot mix chamfering and rounding: just one edge treatment with the same size applies to all selected edges.
 Negative chamfers and roundings can be applied to create external fillets, but they
-apply only to edges around the top or bottom faces.  If you specify an edge set other than "ALL"
-with negative roundings or chamfers then you will get an error.  See [Specifying Edges](attachments.scad#section-specifying-edges)
-for information on how to specify edge sets.
+apply only to edges around the top or bottom faces.  If you specify an edge set other than "ALL" that
+selects any Z-aligned edges than you will get an error.  See [Specifying Edges](attachments.scad#section-specifying-edges)
+for information on how to specify edge sets.  (If you need Z aligned fillets use [`edge_profile_asym()`](masks.scad#module-edge_profile_asym).
+
+The top and/or bottom edges can be rounded using teardrop rounding or clipped circle rounding, which prevents
+angles that are difficult for 3D printing.  If teardrop is set to a number then any bottom edges roundings
+are teardrops, rounded so the bottom edge does not exceed the specified number of degrees from the vertical.
+If you seat teardrop to true then the limit angle is 45 degrees.  If you give a pair `teardrop=[bot,top]` then it
+sets teardrop rounding for top and bottom edges.  You can set bot to zero or false if you only want teardrop rounding at the top.
+The clip_angle parameter operates similarly, but simply cuts off the circular rounding once it reaches the limiting angle.
+You can apply a teardrop at one end and clip_angle at the other.  Neither of these options affect negative roundings.
+
+To facilitate unions and intersections and avoid z-fighting you can use the `extra=` parameter, which extends
+specified faces without changing the anchoring of the shape.  A face cannot be extended if a negative fillet or chamfer
+extends beyond the plane of the face.  When `extra=k` that extends all eligible faces by `k`.
+You can also set extra to a list of `[face, amount]` pairs to select a specific set of faces, and you can
+set `["ALL", amount]` and the override some to zero, so `[["ALL",1], [TOP,0]]` would add extra to all the faces except the top.
 
 **Arguments:** 
 
@@ -206,8 +220,9 @@ for information on how to specify edge sets.
 `edges`              | Edges to mask.  See [Specifying Edges](attachments.scad#section-specifying-edges).  Default: all edges.
 `except`             | Edges to explicitly NOT mask.  See [Specifying Edges](attachments.scad#section-specifying-edges).  Default: No edges.
 `trimcorners`        | If true, rounds or chamfers corners where three chamfered/rounded edges meet.  Default: `true`
-`teardrop`           | If given as a number, rounding around the bottom edge of the cuboid won't exceed this many degrees from vertical, altering to a chamfer at that angle.  If true, the limit angle is 45 degrees.  Default: `false`
-`clip_angle`         | If given as a number, rounding around the bottom edge of the cuboid won't exceed this many degrees from vertical, with the rounding stopping at the bottom of the cuboid.  Default: (no clipping)
+`teardrop`           | Limit positive rounding to this angle from vertical, continuing as a chamfer.  A scalar affects the bottom only; `[bottom, top]` sets both ends.  Each entry may be an angle in (0,90] or true for 45 degrees.  Default: `false`
+`clip_angle`         | Limit positive rounding to this angle from vertical, ending the roundover when that angle is reached.  A scalar affects the bottom only; `[bottom, top]` sets both ends.  Each entry may be an angle in (0,90] or undef to disable.  Default: no clipping
+`extra`              | Add extra distance to faces, invisible to anchoring, or differences and unions.  A scalar or list of `[face, amount]` pairs, optionally including `["all", amount]`.  Default: 0
 `p1`                 | Align the cuboid's corner at `p1`, if given.  Forces `anchor=FRONT+LEFT+BOTTOM`.
 `p2`                 | If given with `p1`, defines the top back right corner point of the cuboid, so `p1` and `p2` together specify the cuboid by its bounds.
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
@@ -313,18 +328,36 @@ for information on how to specify edge sets.
 
 <br clear="all" /><br/>
 
-**Example 12:** Rounded Edges, Untrimmed Corners
+**Example 12:** Teardrop rounding at both ends.
 
 <img align="left" alt="cuboid() Example 12" src="images/shapes3d/cuboid_12.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    cuboid([30,40,20], rounding=3, teardrop=[true,true]);
+
+<br clear="all" /><br/>
+
+**Example 13:** Clip only the top roundover.
+
+<img align="left" alt="cuboid() Example 13" src="images/shapes3d/cuboid_13.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    cuboid([30,40,20], rounding=3, clip_angle=[undef,40]);
+
+<br clear="all" /><br/>
+
+**Example 14:** Rounded Edges, Untrimmed Corners
+
+<img align="left" alt="cuboid() Example 14" src="images/shapes3d/cuboid_14.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     cuboid([30,40,50], rounding=10, trimcorners=false);
 
 <br clear="all" /><br/>
 
-**Example 13:** Chamferring Selected Edges
+**Example 15:** Chamferring Selected Edges
 
-<img align="left" alt="cuboid() Example 13" src="images/shapes3d/cuboid_13.png" width="320" height="240">
+<img align="left" alt="cuboid() Example 15" src="images/shapes3d/cuboid_15.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     cuboid(
@@ -335,9 +368,9 @@ for information on how to specify edge sets.
 
 <br clear="all" /><br/>
 
-**Example 14:** Rounding Selected Edges
+**Example 16:** Rounding Selected Edges
 
-<img align="left" alt="cuboid() Example 14" src="images/shapes3d/cuboid_14.png" width="320" height="240">
+<img align="left" alt="cuboid() Example 16" src="images/shapes3d/cuboid_16.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     cuboid(
@@ -348,38 +381,38 @@ for information on how to specify edge sets.
 
 <br clear="all" /><br/>
 
-**Example 15:** Negative Chamferring
-
-<img align="left" alt="cuboid() Example 15" src="images/shapes3d/cuboid_15.png" width="320" height="240">
-
-    include <BOSL2/std.scad>
-    cuboid(
-        [30,40,50], chamfer=-5,
-        edges=[TOP,BOT], except=RIGHT,
-        $fn=24
-    );
-
-<br clear="all" /><br/>
-
-**Example 16:** Negative Chamferring, Untrimmed Corners
-
-<img align="left" alt="cuboid() Example 16" src="images/shapes3d/cuboid_16.png" width="320" height="240">
-
-    include <BOSL2/std.scad>
-    cuboid(
-        [30,40,50], chamfer=-5,
-        edges=[TOP,BOT], except=RIGHT,
-        trimcorners=false, $fn=24
-    );
-
-<br clear="all" /><br/>
-
-**Example 17:** Negative Rounding
+**Example 17:** Negative Chamferring
 
 <img align="left" alt="cuboid() Example 17" src="images/shapes3d/cuboid_17.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     cuboid(
+        [30,40,50], chamfer=-5,
+        edges=[TOP,BOT], except=RIGHT,
+        $fn=24
+    );
+
+<br clear="all" /><br/>
+
+**Example 18:** Negative Chamferring, Untrimmed Corners
+
+<img align="left" alt="cuboid() Example 18" src="images/shapes3d/cuboid_18.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    cuboid(
+        [30,40,50], chamfer=-5,
+        edges=[TOP,BOT], except=RIGHT,
+        trimcorners=false, $fn=24
+    );
+
+<br clear="all" /><br/>
+
+**Example 19:** Negative Rounding
+
+<img align="left" alt="cuboid() Example 19" src="images/shapes3d/cuboid_19.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    cuboid(
         [30,40,50], rounding=-5,
         edges=[TOP,BOT], except=RIGHT,
         $fn=24
@@ -387,9 +420,9 @@ for information on how to specify edge sets.
 
 <br clear="all" /><br/>
 
-**Example 18:** Negative Rounding, Untrimmed Corners
+**Example 20:** Negative Rounding, Untrimmed Corners
 
-<img align="left" alt="cuboid() Example 18" src="images/shapes3d/cuboid_18.png" width="320" height="240">
+<img align="left" alt="cuboid() Example 20" src="images/shapes3d/cuboid_20.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     cuboid(
@@ -400,21 +433,48 @@ for information on how to specify edge sets.
 
 <br clear="all" /><br/>
 
-**Example 19:** Roundings and Chamfers can be as large as the full size of the cuboid, so long as the edges would not interfere.
+**Example 21:** Roundings and Chamfers can be as large as the full size of the cuboid, so long as the edges would not interfere.
 
-<img align="left" alt="cuboid() Example 19" src="images/shapes3d/cuboid_19.png" width="320" height="240">
+<img align="left" alt="cuboid() Example 21" src="images/shapes3d/cuboid_21.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     cuboid([40,20,10], rounding=20, edges=[FWD+RIGHT,BACK+LEFT]);
 
 <br clear="all" /><br/>
 
-**Example 20:** Standard anchors
+**Example 22:** Standard anchors
 
-<img align="left" alt="cuboid() Example 20" src="images/shapes3d/cuboid_20.png" width="320" height="240">
+<img align="left" alt="cuboid() Example 22" src="images/shapes3d/cuboid_22.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     cuboid(40) show_anchors();
+
+<br clear="all" /><br/>
+
+**Example 23:** Add extra to all faces
+
+<img align="left" alt="cuboid() Example 23" src="images/shapes3d/cuboid_23.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    cuboid([30,40,20], rounding=3);
+
+<br clear="all" /><br/>
+
+**Example 24:** Add different extra amounts to just two faces
+
+<img align="left" alt="cuboid() Example 24" src="images/shapes3d/cuboid_24.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    cuboid([30,40,20], chamfer=2, extra=[[LEFT,3],[RIGHT,7]]);
+
+<br clear="all" /><br/>
+
+**Example 25:** Using extra with a negative rounding
+
+<img align="left" alt="cuboid() Example 25" src="images/shapes3d/cuboid_25.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    cuboid([30,40,20], rounding=-3, edges=BOT, extra=4);
 
 <br clear="all" /><br/>
 
