@@ -333,7 +333,7 @@ set `["ALL", amount]` and the override some to zero, so `[["ALL",1], [TOP,0]]` w
 <img align="left" alt="cuboid() Example 12" src="images/shapes3d/cuboid_12.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    cuboid([30,40,20], rounding=3, teardrop=[true,true]);
+    cuboid([30,40,20], rounding=3, teardrop=[true,true],$fn=32);
 
 <br clear="all" /><br/>
 
@@ -342,7 +342,7 @@ set `["ALL", amount]` and the override some to zero, so `[["ALL",1], [TOP,0]]` w
 <img align="left" alt="cuboid() Example 13" src="images/shapes3d/cuboid_13.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    cuboid([30,40,20], rounding=3, clip_angle=[undef,40]);
+    cuboid([30,40,20], rounding=3, clip_angle=[undef,40],$fn=32);
 
 <br clear="all" /><br/>
 
@@ -456,7 +456,7 @@ set `["ALL", amount]` and the override some to zero, so `[["ALL",1], [TOP,0]]` w
 <img align="left" alt="cuboid() Example 23" src="images/shapes3d/cuboid_23.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    cuboid([30,40,20], rounding=3);
+    cuboid([30,40,20], rounding=3, $fn=32, extra=4);
 
 <br clear="all" /><br/>
 
@@ -474,7 +474,7 @@ set `["ALL", amount]` and the override some to zero, so `[["ALL",1], [TOP,0]]` w
 <img align="left" alt="cuboid() Example 25" src="images/shapes3d/cuboid_25.png" width="320" height="240">
 
     include <BOSL2/std.scad>
-    cuboid([30,40,20], rounding=-3, edges=BOT, extra=4);
+    cuboid([30,40,20], rounding=-3, $fn=32, edges=BOT, extra=4);
 
 <br clear="all" /><br/>
 
