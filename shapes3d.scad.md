@@ -4166,18 +4166,25 @@ go to the Help menu and select "Font List".
       path_text(path, "A sine wave wiggles", font="Liberation Mono", lettersize=5/1.2, size=5, normal=normal);
     }
 
-**Example 9:** The path center of curvature changes, and the text flips.
+**Example 9:** Here we compute a circular path on a cone and also the normal vectors in order to deboss text on the cone.  This example uses textmetrics, which requires a development version
 
-<img align="left" alt="path\_text() Example 9" src="images/shapes3d/path_text_9.png" width="480" height="360">
+<img align="left" alt="path\_text() Example 9" src="images/shapes3d/path_text_9.png" width="320" height="240">
 
 <br clear="all" />
 
     include <BOSL2/std.scad>
-    path =  zrot(-120,p=path3d( concat(arc(100, r=25, angle=[0,90]), back(50,p=arc(100, r=25, angle=[268, 180])))));
-    color("red")stroke(path,width=.2);
-    path_text(path, "A shorter example",  size=5, lettersize=5/1.2, font="Liberation Mono", thickness=2);
+    pts = 100;
+    r1=30;  r2=20;  h=10;
+    rmean = (r1+r2)/2;
+    normal = unit([h,0,r1-r2]);
+    path = [for(ang=lerpn(-140,50,pts,endpoint=false)) zrot(ang,[rmean,0,0])];
+    normals = [for(ang=lerpn(-140,50,pts,endpoint=false)) zrot(ang,normal)];
+    difference(){
+      cyl(r1=r1,r2=r2,h=h,$fn=pts);
+      path_text(path,font="Times","This is some text on a cone", size=4,normal=normals, textmetrics=true);
+    }
 
-**Example 10:** We can fix it with top:
+**Example 10:** The path center of curvature changes, and the text flips.
 
 <img align="left" alt="path\_text() Example 10" src="images/shapes3d/path_text_10.png" width="480" height="360">
 
@@ -4186,11 +4193,22 @@ go to the Help menu and select "Font List".
     include <BOSL2/std.scad>
     path =  zrot(-120,p=path3d( concat(arc(100, r=25, angle=[0,90]), back(50,p=arc(100, r=25, angle=[268, 180])))));
     color("red")stroke(path,width=.2);
+    path_text(path, "A shorter example",  size=5, lettersize=5/1.2, font="Liberation Mono", thickness=2);
+
+**Example 11:** We can fix it with top:
+
+<img align="left" alt="path\_text() Example 11" src="images/shapes3d/path_text_11.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    path =  zrot(-120,p=path3d( concat(arc(100, r=25, angle=[0,90]), back(50,p=arc(100, r=25, angle=[268, 180])))));
+    color("red")stroke(path,width=.2);
     path_text(path, "A shorter example",  size=5, lettersize=5/1.2, font="Liberation Mono", thickness=2, top=UP);
 
-**Example 11:** With a 2D path instead of 3D there's no ambiguity about direction and it works by default:
+**Example 12:** With a 2D path instead of 3D there's no ambiguity about direction and it works by default:
 
-<img align="left" alt="path\_text() Example 11" src="images/shapes3d/path_text_11.png" width="320" height="240">
+<img align="left" alt="path\_text() Example 12" src="images/shapes3d/path_text_12.png" width="320" height="240">
 
 <br clear="all" />
 
@@ -4199,9 +4217,9 @@ go to the Help menu and select "Font List".
     color("red")stroke(path,width=.2);
     path_text(path, "A shorter example",  size=5, lettersize=5/1.2, font="Liberation Mono");
 
-**Example 12:** The kern parameter lets you adjust the letter spacing either with a uniform value for each letter, or with an array to make adjustments throughout the text.  Here we show a case where adding some extra space gives a better look in a tight circle.  When textmetrics are off, `lettersize` can do this job, but with textmetrics, you'll need to use `kern` to make adjustments relative to the text metric sizes.
+**Example 13:** The kern parameter lets you adjust the letter spacing either with a uniform value for each letter, or with an array to make adjustments throughout the text.  Here we show a case where adding some extra space gives a better look in a tight circle.  When textmetrics are off, `lettersize` can do this job, but with textmetrics, you'll need to use `kern` to make adjustments relative to the text metric sizes.
 
-<img align="left" alt="path\_text() Example 12" src="images/shapes3d/path_text_12.png" width="320" height="240">
+<img align="left" alt="path\_text() Example 13" src="images/shapes3d/path_text_13.png" width="320" height="240">
 
 <br clear="all" />
 
