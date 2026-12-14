@@ -1086,6 +1086,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r1=|d1=, r2=|d2=, [turns=], [lead\_in1=], [lead\_in2=], [lead\_in\_shape=], [internal=], ...)[ATTACHMENTS];</code>  
 ><code>vnf = [spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r|d=, [turns], ...);</code>  
 ><code>vnf = [spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r1=|d1=, r2=|d2=, [turns=], ...);</code>  
+><code>[spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r|d=, [turns=], profile\_map=, [phase=], ...) [ATTACHMENTS];</code>  
+><code>vnf = [spiral\_sweep](skin.scad#functionmodule-spiral_sweep)(poly, h, r|d=, [turns=], profile\_map=, [phase=], ...);</code>  
 
 ><code>[path\_sweep](skin.scad#functionmodule-path_sweep)(shape, path, [method], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [tangent=], [uniform=], [relaxed=], [caps=], [style=], [convexity=], [anchor=], [cp=], [spin=], [orient=], [atype=]) [ATTACHMENTS];</code>  
 ><code>vnf = [path\_sweep](skin.scad#functionmodule-path_sweep)(shape, path, [method], [normal=], [closed=], [twist=], [twist\_by\_length=], [symmetry=], [scale=], [scale\_by\_length=], [last\_normal=], [tangent=], [uniform=], [relaxed=], [caps=], [style=], [transforms=], [anchor=], [cp=], [spin=], [orient=], [atype=]);</code>  
@@ -2735,52 +2737,28 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ## LibFile: bottlecaps.scad
 
-### Section: PCO-1810 Bottle Threading
+### Section: Bottle Threading
+
+><code>[bottle\_cap](bottlecaps.scad#module-bottle_cap)(type, [wall], [texture], ...) [ATTACHMENTS];</code>  
+
+><code>[bottle\_neck](bottlecaps.scad#module-bottle_neck)(type, [wall], ...) [ATTACHMENTS];</code>  
+
+><code>spec = [bottle\_cap\_spec](bottlecaps.scad#function-bottle_cap_spec)([type], ...);</code>  
+
+><code>spec = [bottle\_neck\_spec](bottlecaps.scad#function-bottle_neck_spec)([type], ...);</code>  
+
+><code>[bottle\_adapter](bottlecaps.scad#module-bottle_adapter)(neck1=|cap1=, neck2=|cap2=, [transition=], [extension=], ...) [ATTACHMENTS];</code>  
+
+
+### Section: Compatibility Interfaces
 
 ><code>[pco1810\_neck](bottlecaps.scad#module-pco1810_neck)([wall]) [ATTACHMENTS];</code>  
 
 ><code>[pco1810\_cap](bottlecaps.scad#module-pco1810_cap)([h], [r|d], [wall], [texture]) [ATTACHMENTS];</code>  
 
-
-### Section: PCO-1881 Bottle Threading
-
 ><code>[pco1881\_neck](bottlecaps.scad#module-pco1881_neck)([wall]) [ATTACHMENTS];</code>  
 
 ><code>[pco1881\_cap](bottlecaps.scad#module-pco1881_cap)(wall, [texture]) [ATTACHMENTS];</code>  
-
-
-### Section: Bericap 38 mm Bottle Threading
-
-><code>[bericap38hf\_neck](bottlecaps.scad#module-bericap38hf_neck)([wall]) [ATTACHMENTS];</code>  
-
-><code>[bericap38hf\_cap](bottlecaps.scad#module-bericap38hf_cap)([h], [r|d], [wall], [texture], [$slop]) [ATTACHMENTS];</code>  
-
-><code>[bericap38cf\_neck](bottlecaps.scad#module-bericap38cf_neck)([wall]) [ATTACHMENTS];</code>  
-
-><code>[bericap38cf\_cap](bottlecaps.scad#module-bericap38cf_cap)([h], [r|d], [wall], [texture], [$slop]) [ATTACHMENTS];</code>  
-
-
-### Section: 48-41 Jug Threading
-
-><code>[bottle4841\_neck](bottlecaps.scad#module-bottle4841_neck)([wall]) [ATTACHMENTS];</code>  
-
-><code>[bottle4841\_cap](bottlecaps.scad#module-bottle4841_cap)([h], [r|d], [wall], [texture], [$slop]) [ATTACHMENTS];</code>  
-
-
-### Section: Generic Bottle Connectors
-
-><code>[generic\_bottle\_neck](bottlecaps.scad#module-generic_bottle_neck)([wall], ...) [ATTACHMENTS];</code>  
-
-><code>[generic\_bottle\_cap](bottlecaps.scad#module-generic_bottle_cap)(wall, [texture], ...) [ATTACHMENTS];</code>  
-
-><code>[bottle\_adapter\_neck\_to\_cap](bottlecaps.scad#module-bottle_adapter_neck_to_cap)(wall, [texture], ...) [ATTACHMENTS];</code>  
-
-><code>[bottle\_adapter\_cap\_to\_cap](bottlecaps.scad#module-bottle_adapter_cap_to_cap)(wall, [texture]) [ATTACHMENTS];</code>  
-
-><code>[bottle\_adapter\_neck\_to\_neck](bottlecaps.scad#module-bottle_adapter_neck_to_neck)(...) [ATTACHMENTS];</code>  
-
-
-### Section: SPI Bottle Threading
 
 ><code>[sp\_neck](bottlecaps.scad#module-sp_neck)(diam, type, wall|id=, [style=], [bead=]) [ATTACHMENTS];</code>  
 
@@ -2788,12 +2766,27 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>true\_diam = [sp\_diameter](bottlecaps.scad#function-sp_diameter)(diam,type)</code>  
 
+><code>[mason\_neck](bottlecaps.scad#module-mason_neck)(diam, type, [wall], [id=], [style=], [bead=]) [ATTACHMENTS];</code>  
 
-### Section: Mason Jar Threading
+><code>[mason\_cap](bottlecaps.scad#module-mason_cap)(diam, type, [wall], [style=], [top\_adj=], [bot\_adj=], [texture=]) [ATTACHMENTS];</code>  
 
-><code>[mason\_neck](bottlecaps.scad#module-mason_neck)(diam, type, wall|id=, [style=], [bead=]) [ATTACHMENTS];</code>  
 
-><code>[mason\_cap](bottlecaps.scad#module-mason_cap)(diam, type, wall, [style=], [top\_adj=], [bot\_adj=], [texture=], [$slop]) [ATTACHMENTS];</code>  
+### Section: Generic Bottle Threading
+
+><code>[generic\_bottle\_neck](bottlecaps.scad#module-generic_bottle_neck)([wall], [id=], [neck\_od=|neck\_d=], ...) [ATTACHMENTS];</code>  
+
+><code>[generic\_bottle\_cap](bottlecaps.scad#module-generic_bottle_cap)([wall], [texture], ...) [ATTACHMENTS];</code>  
+
+><code>profile = [bottle\_thread\_profile](bottlecaps.scad#function-bottle_thread_profile)(points, pitch, [internal=]);</code>  
+
+
+### Section: Legacy Adapters
+
+><code>[bottle\_adapter\_neck\_to\_cap](bottlecaps.scad#module-bottle_adapter_neck_to_cap)(...) [ATTACHMENTS];</code>  
+
+><code>[bottle\_adapter\_cap\_to\_cap](bottlecaps.scad#module-bottle_adapter_cap_to_cap)(...) [ATTACHMENTS];</code>  
+
+><code>[bottle\_adapter\_neck\_to\_neck](bottlecaps.scad#module-bottle_adapter_neck_to_neck)(...) [ATTACHMENTS];</code>  
 
 
 ## LibFile: ball\_bearings.scad

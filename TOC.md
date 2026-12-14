@@ -89,7 +89,7 @@ ISO (metric) and UTS screws and nuts.
 - [screw\_drive.scad](#36-screw_drivescad) ([docs](screw_drive.scad))
 Masks for Phillips, Torx and square (Robertson) driver holes.
 - [bottlecaps.scad](#37-bottlecapsscad) ([docs](bottlecaps.scad))
-Standard bottle/jar caps and necks, and garden hose threads.
+Bottle and jar caps, necks, specifications, and adapters.
 
 **Parts:** 
 
@@ -1534,40 +1534,49 @@ Masks for Phillips, Torx and square (Robertson) driver holes.
 
 ## 37. [bottlecaps.scad](bottlecaps.scad)
 
-Standard bottle/jar caps and necks, and garden hose threads.  
-- [PCO-1810 Bottle Threading](bottlecaps.scad#section-pco-1810-bottle-threading)  
+Bottle and jar caps, necks, specifications, and adapters.  
+- [Bottle Threading Standards](bottlecaps.scad#section-bottle-threading-standards)  
+    - [Bottle Neck Anatomy](bottlecaps.scad#subsection-bottle-neck-anatomy)
+    - [CETIE and EN Beverage Bottle Threading](bottlecaps.scad#subsection-cetie-and-en-beverage-bottle-threading)
+    - [PCO Beverage Bottle Threading](bottlecaps.scad#subsection-pco-beverage-bottle-threading)
+    - [PCF Threading](bottlecaps.scad#subsection-pcf-threading)
+    - [SPI Threading](bottlecaps.scad#subsection-spi-threading)
+    - [Mason Jars and GPI Glass Threading](bottlecaps.scad#subsection-mason-jars-and-gpi-glass-threading)
+    - [GF316 / GME21.00 Glass Threading](bottlecaps.scad#subsection-gf316--gme2100-glass-threading)
+    - [Thread Taper Construction](bottlecaps.scad#subsection-thread-taper-construction)
+    - [Supported Types](bottlecaps.scad#subsection-supported-types)
+    - [Visual Index](bottlecaps.scad#subsection-visual-index)
+
+    
+- [Bottle Threading](bottlecaps.scad#section-bottle-threading)  
+    - [`bottle_cap()`](bottlecaps.scad#module-bottle_cap) Mod – Creates a cap for a named bottle threading. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bottle_neck()`](bottlecaps.scad#module-bottle_neck) Mod – Creates a neck for a named bottle threading. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bottle_cap_spec()`](bottlecaps.scad#function-bottle_cap_spec) Func – Builds a reusable cap specification.
+    - [`bottle_neck_spec()`](bottlecaps.scad#function-bottle_neck_spec) Func – Builds a reusable neck specification.
+    - [`bottle_adapter()`](bottlecaps.scad#module-bottle_adapter) Mod – Creates an adapter with two neck or cap ends. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    
+- [Compatibility Interfaces](bottlecaps.scad#section-compatibility-interfaces)  
     - [`pco1810_neck()`](bottlecaps.scad#module-pco1810_neck) Mod – Creates a neck for a PCO1810 standard bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`pco1810_cap()`](bottlecaps.scad#module-pco1810_cap) Mod – Creates a cap for a PCO1810 standard bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    
-- [PCO-1881 Bottle Threading](bottlecaps.scad#section-pco-1881-bottle-threading)  
     - [`pco1881_neck()`](bottlecaps.scad#module-pco1881_neck) Mod – Creates a neck for a PCO1881 standard bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`pco1881_cap()`](bottlecaps.scad#module-pco1881_cap) Mod – Creates a cap for a PCO1881 standard bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    
-- [Bericap 38 mm Bottle Threading](bottlecaps.scad#section-bericap-38-mm-bottle-threading)  
-    - [`bericap38hf_neck()`](bottlecaps.scad#module-bericap38hf_neck) Mod – Creates a neck for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`bericap38hf_cap()`](bottlecaps.scad#module-bericap38hf_cap) Mod – Creates a cap for a Bericap 38 mm 2-start HF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`bericap38cf_neck()`](bottlecaps.scad#module-bericap38cf_neck) Mod – Creates a neck for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`bericap38cf_cap()`](bottlecaps.scad#module-bericap38cf_cap) Mod – Creates a cap for a Bericap 38 mm 3-start CF bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    
-- [48-41 Jug Threading](bottlecaps.scad#section-48-41-jug-threading)  
-    - [`bottle4841_neck()`](bottlecaps.scad#module-bottle4841_neck) Mod – Creates a neck for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`bottle4841_cap()`](bottlecaps.scad#module-bottle4841_cap) Mod – Creates a cap for a 48-41 jug. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    
-- [Generic Bottle Connectors](bottlecaps.scad#section-generic-bottle-connectors)  
-    - [`generic_bottle_neck()`](bottlecaps.scad#module-generic_bottle_neck) Mod – Creates a generic neck for a bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`generic_bottle_cap()`](bottlecaps.scad#module-generic_bottle_cap) Mod – Creates a generic cap for a bottle. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`bottle_adapter_neck_to_cap()`](bottlecaps.scad#module-bottle_adapter_neck_to_cap) Mod – Creates a generic adapter between a neck and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`bottle_adapter_cap_to_cap()`](bottlecaps.scad#module-bottle_adapter_cap_to_cap) Mod – Creates a generic adaptor between a cap and a cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`bottle_adapter_neck_to_neck()`](bottlecaps.scad#module-bottle_adapter_neck_to_neck) Mod – Creates a generic adaptor between a neck and a neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    
-- [SPI Bottle Threading](bottlecaps.scad#section-spi-bottle-threading)  
     - [`sp_neck()`](bottlecaps.scad#module-sp_neck) Mod – Creates an SPI threaded bottle neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     - [`sp_cap()`](bottlecaps.scad#module-sp_cap) Mod – Creates an SPI threaded bottle cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`sp_diameter()`](bottlecaps.scad#function-sp_diameter) Func – Returns the base diameter of an SPI bottle neck from the nominal diameter and type number.
+    - [`sp_diameter()`](bottlecaps.scad#function-sp_diameter) Func – Returns the tabulated thread-crest diameter of an SP bottle neck.
+    - [`mason_neck()`](bottlecaps.scad#module-mason_neck) Mod – Creates a GPI glass neck using separate size and series arguments. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`mason_cap()`](bottlecaps.scad#module-mason_cap) Mod – Creates a GPI glass-threaded cap using separate size and series arguments. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
-- [Mason Jar Threading](bottlecaps.scad#section-mason-jar-threading)  
-    - [`mason_neck()`](bottlecaps.scad#module-mason_neck) Mod – Creates a threaded glass mason jar neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
-    - [`mason_cap()`](bottlecaps.scad#module-mason_cap) Mod – Creates a threaded mason jar cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+- [Generic Bottle Threading](bottlecaps.scad#section-generic-bottle-threading)  
+    - [`generic_bottle_neck()`](bottlecaps.scad#module-generic_bottle_neck) Mod – Creates a generic threaded bottle neck. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`generic_bottle_cap()`](bottlecaps.scad#module-generic_bottle_cap) Mod – Creates a generic threaded bottle cap. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bottle_thread_profile()`](bottlecaps.scad#function-bottle_thread_profile) Func – Converts a measured thread cross-section into a normalized thread profile.
+    
+- [Legacy Adapters](bottlecaps.scad#section-legacy-adapters)  
+    - [Migration Examples](bottlecaps.scad#subsection-migration-examples)
+
+    - [`bottle_adapter_neck_to_cap()`](bottlecaps.scad#module-bottle_adapter_neck_to_cap) Mod – Creates a legacy bottle adapter. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bottle_adapter_cap_to_cap()`](bottlecaps.scad#module-bottle_adapter_cap_to_cap) Mod – Creates a legacy bottle adapter. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
+    - [`bottle_adapter_neck_to_neck()`](bottlecaps.scad#module-bottle_adapter_neck_to_neck) Mod – Creates a legacy bottle adapter. <sup title="Can return geometry.">[<abbr>Geom</abbr>]</sup>
     
 
 ## 38. [ball\_bearings.scad](ball_bearings.scad)

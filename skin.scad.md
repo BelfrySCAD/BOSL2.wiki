@@ -1656,6 +1656,11 @@ Anchor Type | What it is
 - vnf = spiral_sweep(poly, h, r|d=, [turns], ...);
 - vnf = spiral_sweep(poly, h, r1=|d1=, r2=|d2=, [turns=], ...);
 
+**Usage:** With profile remapping
+
+- spiral_sweep(poly, h, r|d=, [turns=], profile_map=, [phase=], ...) [ATTACHMENTS];
+- vnf = spiral_sweep(poly, h, r|d=, [turns=], profile_map=, [phase=], ...);
+
 **Description:** 
 
 Takes a closed 2D polygon path, centered on the XY plane, and sweeps/extrudes it along a 3D spiral path
@@ -1673,6 +1678,23 @@ are produced.  The shape of the scaled ends can be controlled with the lead_in_s
 The inside argument changes how the extrusion lead-in sections are formed.  If it is true then they scale
 toward the outside, like would be needed for internal threading.  If internal is fale then the lead-in sections scale
 toward the inside, like would be appropriate for external threads.
+
+A `profile_map` function changes the cross section at each sample. It receives the original profile
+in clockwise order, the axial position `z` from the nominal bottom, and the actual faceted reference
+radius `ref_r`. Added end extensions can have `z` below zero or above `h`. The returned points use
+the same radial/axial coordinates as `poly`, before sweep placement and conical skew.
+
+Every returned section must have the same number of finite 2D points, clockwise winding, and
+consistent point correspondence. Consecutive coincident points are allowed. Avoid self-intersections;
+fully collinear end sections can fail during cap triangulation.
+
+Remapping replaces lead-in scaling. The lead-in lengths or angles still specify extensions and
+the regions refined by `lead_in_sample`. Do not combine a remapper with any `lead_in_shape` option.
+The `internal` switch does not change the remapper. Increase angular resolution for rapidly changing
+profiles elsewhere along the sweep. The attachment envelope is not recalculated from mapped sections.
+
+Unlike `spin`, `phase` changes the starting angle while preserving alignment with the unrotated
+reference cylinder's facet grid. It does not rotate ordinary children.
 
 **Arguments:** 
 
@@ -1699,6 +1721,8 @@ toward the inside, like would be appropriate for external threads.
 `lead_in_shape2`     | Specify the shape of the thread lead-in at the top by giving a text string or function.
 `lead_in_sample`     | Factor to increase sample rate in the lead-in section.  Default: 10
 `internal`           | if true make internal threads.  The only effect this has is to change how the extrusion lead-in section are formed. When true, the extrusion scales toward the outside; when false, it scales toward the inside.  Default: false
+`profile_map`        | Function `f(profile, z, ref_r)` returning the section at axial position `z`. Replaces lead-in scaling. Default: no remapping
+`phase`              | Starting angle in degrees without rotating the facet grid. Default: `0`
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
@@ -1710,6 +1734,18 @@ toward the inside, like would be appropriate for external threads.
     include <BOSL2/std.scad>
     poly = [[-10,0], [-3,-5], [3,-5], [10,0], [0,-30]];
     spiral_sweep(poly, h=200, r=50, turns=3, $fn=36);
+
+<br clear="all" /><br/>
+
+**Example 2:** Change cross-section width along a helix.
+
+<img align="left" alt="spiral\_sweep() Example 2" src="images/skin/spiral_sweep_2.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    p = [[0,-1],[0,1],[2,1],[2,-1]];
+    spiral_sweep(p, h=20, r=12, turns=1.2, phase=17,
+        profile_map=function(profile,z,ref_r)
+            [for(q=profile) [q.x, q.y*(1+.3*sin(18*z))]], $fn=72);
 
 <br clear="all" /><br/>
 
