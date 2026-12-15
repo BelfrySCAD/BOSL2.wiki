@@ -3035,7 +3035,20 @@ Attachable Part | What it is
 
 **Description:** 
 
-Creates a pie slice shape.
+Creates a cylindrical or tapered sector sweeping counterclockwise from RIGHT through `ang` degrees.
+CENTER, TOP and BOT are on the cylinder axis. Any XY direction within the sweep, including either
+endpoint, uses the normal cylinder/cone anchor. Outside the sweep, directions snap to the nominal
+cut faces and longitudinal edges. Snapping uses the angle in plan view, independent of taper.
+For a sweep under 180 degrees, the nearest face normal or edge bisector wins. Ties favor faces.
+At 180 degrees, the flat face and its two ends follow the [`hemicyl()`](#module-hemicyl) rule.
+For larger sweeps, the middle third of the missing angle selects the center edge. On either side,
+the sixth nearest the arc selects the outer edge and the next sixth selects the cut face.
+A full turn uses ordinary cylinder/cone anchors.
+
+Sideways edge anchors point along the outward 3D face-normal bisector, with spin along the edge
+toward its top. They supply `$edge_length` and the interior `$edge_angle`. At a reflex center
+edge the angle is greater than 180 degrees. Combining a vector with TOP or BOT selects the
+corresponding cap edge or vertex. A named edge endpoint keeps the longitudinal edge frame.
 
 **Arguments:** 
 
@@ -3043,7 +3056,7 @@ Creates a pie slice shape.
 -------------------- | ------------
 `h`                  / `l`                  / `height`             / `length`             | height of pie slice. Default: 1
 `r`                  | radius of pie slice. Default: 10
-`ang`                | pie slice angle in degrees. Default: 30
+`ang`                | pie slice angle in degrees, greater than 0 and at most 360. Default: 30
 `center`             | A true value sets `anchor=CENTER`, false sets `anchor=DOWN`.  Default: `anchor=BOTTOM`
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -3056,6 +3069,18 @@ Creates a pie slice shape.
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `BOTTOM`
 `spin`               | Rotate this many degrees around the Z axis after anchor.  See [spin](attachments.scad#subsection-spin).  Default: `0`
 `orient`             | Vector to rotate top toward, after spin.  See [orient](attachments.scad#subsection-orient).  Default: `UP`
+
+**Named Anchors:** 
+
+Anchor Name | Position
+----------- | --------
+"start_face" | Midpoint of the radial cut at 0 degrees, facing outward.
+"end_face" | Midpoint of the radial cut at `ang` degrees, facing outward.
+"start_edge", "end_edge" | Midpoints of the two edges where the cuts meet the curved wall.
+"center_edge" | Midpoint of the edge where the cuts meet. At 180 degrees it is the flat-face center and has no edge information.
+"start_edge_top", "start_edge_bot" | Endpoints of "start_edge", with its direction, spin and mask dimensions.
+"end_edge_top", "end_edge_bot" | Corresponding endpoints of "end_edge".
+"center_edge_top", "center_edge_bot" | Corresponding endpoints of "center_edge".
 
 **Example 1:** Cylindrical Pie Slice
 

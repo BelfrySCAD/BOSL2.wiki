@@ -60,12 +60,8 @@ by numerous different standards. Typically the standards specify the neck geomet
 but do not specify the mating cap geometry, which is often proprietary to individual manufacturers.
 The BOSL2 library provides bottle neck models based on the published standards
 and mating caps designed for BOSL2 to fit with the bottle necks.
-
-You can use the standard designs as provided, or you can start with a standard
-and make modifications.  The basic interface is through [`bottle_neck()`](#module-bottle_neck), [`bottle_cap()`](#module-bottle_cap)
-and [`bottle_adapter()`](#module-bottle_adapter), which joins any combination of two cap or neck ends.  More general designs or adjustments
-to the built-in designs are possible using [`bottle_neck_spec()`](#function-bottle_neck_spec) and [`bottle_cap_spec()`](#function-bottle_cap_spec),
-or using [`generic_bottle_cap()`](#module-generic_bottle_cap) and [`generic_bottle_neck()`](#module-generic_bottle_neck).
+The including threading designs feature continuous single and multi-start threads that
+mate to continuous threaded caps.  Bottles whose metal lids have lugs instead of threads
 
 ## Subsection: Bottle Neck Anatomy
 
@@ -415,7 +411,7 @@ Anchor Name | Position
 
 <br clear="all" /><br/>
 
-**Example 4:** Default and taller caps, cut away to show that increasing height extends the skirt without moving the threads.
+**Example 4:** Default cap on the left and taller cap on the right.  Increasing height extends the skirt without moving the threads.
 
 <img align="left" alt="bottle\_cap() Example 4" src="images/bottlecaps/bottle_cap_4.png" width="480" height="360">
 
@@ -638,6 +634,8 @@ The threads are shifted radially outward by `clearance + $slop`.
 
 **Example 1:** 
 
+<img align="left" alt="bottle\_cap\_spec() Example 1" src="images/bottlecaps/bottle_cap_spec.png" width="320" height="240">
+
     include <BOSL2/std.scad>
     include <BOSL2/bottlecaps.scad>
     s = bottle_cap_spec("38/33-3", wall=3, top_wall=0);
@@ -784,6 +782,8 @@ This option is only supported with `lead_in` tapering.
 `thread_taper_radius` | Radius in mm of the off-center circular arc tapering the thread ends, or `[top, bottom]` radii. Alternative to `lead_in`.
 
 **Example 1:** 
+
+<img align="left" alt="bottle\_neck\_spec() Example 1" src="images/bottlecaps/bottle_neck_spec.png" width="320" height="240">
 
     include <BOSL2/std.scad>
     include <BOSL2/bottlecaps.scad>
@@ -1714,12 +1714,12 @@ inward and are negative. The result is the nominal `profile` used before constru
 
 ## Section: Legacy Adapters
 
-These adapters retain their original dimensions, argument behavior and placement until removal in July 2027.
-New designs use [`bottle_adapter()`](#module-bottle_adapter) with named ends or specification structures.
+To improve flexibility and usability, these adapter modules have been replaced by [`bottle_adapter()`](#module-bottle_adapter),
+and will be removed in July 2027.  The legacy modules list the top first and the bottom second, so
+when translating them the first adapter listed becomes end 2 for [`bottle_adapter()`](#module-bottle_adapter) and the second listed
+end becomes end 1.
 
-Migration preserves end placement by reversing the old same-kind numbering:
-
-Legacy call | New end 1 (Z-) | New end 2 (Z+)
+Legacy call | New bottom | New top
 ----------- | -------------- | --------------
 bottle_adapter_neck_to_cap | `cap1` from old cap arguments | `neck2` from old neck arguments
 bottle_adapter_cap_to_cap | `cap1` from old end 2 | `cap2` from old end 1
@@ -1748,17 +1748,14 @@ d | `transition = d - 2 * min(taper_lead_in, d/2)`.
 `wall` (cap-to-cap) | `wall` and `top_wall` in both cap specifications; choose connector `max_wall` separately
 `neck_id` (cap-to-cap) | This argument was ignored. Set `passage_d1` and `passage_d2` explicitly.
 
-Copy inherited second-end values explicitly into the second specification. The old connector exterior
-formulas, automatic support-ring enlargement, and generic thread profiles differ from the new
-construction. The conversions express design intent; inspect the resulting fit and shoulders.
-The mixed adapter contains an unresolved cap_thread_od in one support-rounding condition.
-Its behavior is preserved. Legacy `$slop` behavior and attachment frames are also retained.
+Some of the old connector characteristics different somewhat from the new ones.  The converisons
+should produce a comparable, but not necessariliy identical part.
 
 ## Subsection: Migration Examples
 
-These examples translate dimensions and preserve which end faces Z+ and Z-. Compare the new seating
-surfaces and shoulders with the intended design. The generic construction uses the revised thread model.
-End specifications contain part geometry; `passage_d1` and `passage_d2` control only the adapter passage.
+These examples translate dimensions and preserve which end faces the top and bottom.  In the new
+module, the geometry of the parts is entirely contained in the end specifications and
+`passage_d1` and `passage_d2` control only the adapter passage.
 
 **Neck to cap**
 ```scad
@@ -1798,7 +1795,6 @@ b = bottle_neck_spec(neck_od=30,id=26,thread_od=32,height=17,
     root_d=30, flank_angle=15, lead_in=-2, thread_top_gap=.5, turns=1, support_h=1, support_r=[0,"auto"]);
 bottle_adapter(neck1=b,neck2=a,transition=8);
 ```
-
 
 ### Module: bottle\_adapter\_neck\_to\_cap()
 

@@ -2533,7 +2533,7 @@ For a step-by-step explanation of making objects attachable, see the [Attachment
 `anchors`            | If given as a list of anchor points, allows named anchor points.
 `two_d`              | If true, the attachable shape is 2D.  If false, 3D.  Default: false (3D)
 `axis`               | The vector pointing along the axis of a geometry.  Default: UP
-`override`           | Function that takes an anchor and for 3d returns a triple `[position, direction, spin]` or for 2d returns a pair `[position,direction]` to use for that anchor to override the normal one.  You can also supply a lookup table that is a list of `[anchor, [position, direction, spin]]` entries.  If the direction/position/spin that is returned is undef then the default is used.  This option applies only to the "trapezoid", "prismoid", "conoid", "ellipse", and "vnf_*"  geometry types.
+`override`           | Function taking a vector anchor and returning `[position, direction, spin, info]`, or a lookup table of `[anchor, result]` pairs. Trailing fields are optional. Omitted or undefined fields keep their defaults. In 2D, use `[position, direction]` or put `undef` in the spin slot when supplying info. The optional info struct replaces the anchor's computed information, e.g. `[["edge_length",20],["edge_angle",90]]`. Use `[]` to clear it. Supported by trapezoid, prismoid, conoid, ellipse, and both VNF geometry types.
 `geom`               | If given, uses the pre-defined geometry produced by [`attach_geom()`](#function-attach_geom).
 `parts`              | List of named attachable parts created with [`define_part()`](#function-define_part). Select a part with [`attach_part()`](#module-attach_part). Default: `[]`
 `expose_tags`        | If true then delay the decision to display or not display this object to the children, which it possible for tags to respond to operations like [`diff()`](#module-diff) used outside the attachble object. This works correctly only if everything in the attachable is also attachable.  Default: false
@@ -3206,7 +3206,7 @@ This probably doesn't ever need to be called by the end user.
 `anchors`            | If given as a list of anchor points, allows named anchor points.
 `two_d`              | If true, the attachable shape is 2D.  If false, 3D.  Default: false (3D)
 `axis`               | The vector pointing along the axis of a geometry.  Default: UP
-`override`           | Function that takes an anchor and returns a pair `[position,direction,spin]` to use for that anchor to override the normal one.  You can also supply a lookup table that is a list of `[anchor, [position, direction,spin]]` entries.  If the direction/position/spin that is returned is undef then the default is used.
+`override`           | Function or lookup table overriding vector anchors with `[position, direction, spin, info]`. See [`attachable()`](#module-attachable) for supported geometry types and optional fields.
 
 **Example 1:** Null/Point Shape
 
