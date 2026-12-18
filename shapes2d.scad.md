@@ -1057,9 +1057,9 @@ Anchor Name | Position
 
 **Usage:** As Module
 
-- octagon(r/or, [realign=], [align_tip=|align_side=], [rounding=], ...) [ATTACHMENTS];
-- octagon(d=/od=, ...) [ATTACHMENTS];
-- octagon(ir=/id=, ...) [ATTACHMENTS];
+- octagon(r|or=, [realign=], [align_tip=|align_side=], [rounding=], ...) [ATTACHMENTS];
+- octagon(d=|od=, ...) [ATTACHMENTS];
+- octagon(ir=|id=, ...) [ATTACHMENTS];
 - octagon(side=, ...) [ATTACHMENTS];
 
 **Usage:** As Function
@@ -1076,6 +1076,9 @@ When called as a module, creates a 2D regular octagon.
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `r`                  / `or`                 | Outside radius, at points.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `d`                  / `od`                 | Outside diameter, at points.
 `ir`                 | Inside radius, at center of sides.
 `id`                 | Inside diameter, at center of sides.

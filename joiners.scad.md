@@ -957,6 +957,9 @@ Anchor Name | Position
 `n`                  | number of teeth
 `ir`                 / `id`                 | inner radius or diameter
 `or`                 / `od`                 | outer radius or diameter
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `tooth_angle`        | nominal tooth angle.  Default: 60
 `cone_angle`         | raise or lower the angle of the teeth in the radial direction.  Default: 0
 `skew`               | skew the tooth shape.  Default: 0

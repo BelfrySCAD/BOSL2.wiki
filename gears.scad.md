@@ -6115,10 +6115,13 @@ are mutually exclusive. Use the same clearance for the worm, wheel and placement
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
+`worm_diam`          / `d`                  | Worm pitch diameter. Inherits when available.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `worm_root_diam`     | Positive nominal minimum worm-core diameter; alternative to worm_diam or d. Uses tooth size and clearance; does not cut a bore.
 `mod`                / `circ_pitch`         / `diam_pitch`         | Normal tooth size, required or inherited when worm_root_diam is supplied.
 `clearance`          | Root-depth allowance used when worm_root_diam is supplied. Default: inherited from the matching worm family, otherwise module/4.
-`worm_diam`          / `d`                  | Worm pitch diameter. Inherits when available.
 
 **Example 1:** 
 

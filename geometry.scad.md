@@ -939,8 +939,8 @@ Returns true if the given 3D points are on the given plane.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`plane`              | The plane to test the points on.
 `points`             | The list of 3D points to test.
+`plane`              | The plane to test the points on.
 `eps`                | Tolerance in geometric comparisons.  Default: 1e-9
 
 ---

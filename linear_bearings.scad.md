@@ -47,9 +47,9 @@ Creates a model of a clamp to hold a generic linear bearing cartridge.
 `d`                  | Diameter of linear bearing. (Default: 15)
 `l`                  | Length of linear bearing. (Default: 24)
 `tab`                | Clamp tab height. (Default: 8)
-`tabwall`            | Clamp Tab thickness. (Default: 5)
-`wall`               | Wall thickness of clamp housing. (Default: 3)
 `gap`                | Gap in clamp. (Default: 5)
+`wall`               | Wall thickness of clamp housing. (Default: 3)
+`tabwall`            | Clamp Tab thickness. (Default: 5)
 `screwsize`          | Size of screw to use to tighten clamp. (Default: 3)
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -137,9 +137,9 @@ Creates a model of a clamp to hold a standard sized lmXuu linear bearing cartrid
 -------------------- | ------------
 `size`               | Standard lmXuu inner size.  Default: 8
 `tab`                | Clamp tab height.  Default: 7
-`tabwall`            | Clamp Tab thickness.  Default: 5
-`wall`               | Wall thickness of clamp housing.  Default: 3
 `gap`                | Gap in clamp.  Default: 5
+`wall`               | Wall thickness of clamp housing.  Default: 3
+`tabwall`            | Clamp Tab thickness.  Default: 5
 `screwsize`          | Size of screw to use to tighten clamp.  Default: 3
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does

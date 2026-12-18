@@ -553,7 +553,7 @@ For unweighted B-splines the derivatives are computed exactly using the differen
 
 **Usage:** 
 
-- debug_nurbs(control, degree, [width], [splinesteps=], [type=], [mult=], [knots=], [size=], [show_weights=], [show_knots=], [show_index=]);
+- debug_nurbs(control, degree, [splinesteps], [width=], [type=], [mult=], [knots=], [size=], [show_weights=], [show_knots=], [show_index=]);
 
 **Description:** 
 
@@ -568,9 +568,13 @@ Instead of providing separate parameters you can give a first parameter of the f
 `control`            | list of control points in any dimension or a NURBS parameter list
 `degree`             | degree of NURBS
 `splinesteps`        | number of segments between each pair of knots.  Default: 16
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `width`              | width of the line.  Default: 1
 `size`               | size of text annotations.  Default: 3 times the width
 `mult`               | multiplicity vector for NURBS
+`knots`              | Knot vector for NURBS.
 `weights`            | weight vector for NURBS
 `type`               | NURBS type, one of "clamped", "open" or "closed".  Default: "clamped"
 `show_index`         | if true then display index of each control point vertex.  Default: true
@@ -2087,7 +2091,7 @@ them into faces with [`vnf_vertex_array()`](vnf.scad#functionmodule-vnf_vertex_a
 
 **Usage:** As a module, renders the surface directly:
 
-- nurbs_interp_surface(points, degree, [splinesteps=], [row_wrap=], [col_wrap=], [method=], [extra_pts=], [smooth=], ...) CHILDREN;
+- nurbs_interp_surface(points, degree, [splinesteps], [row_wrap=], [col_wrap=], [method=], [extra_pts=], [smooth=], ...) CHILDREN;
 
 **Description:** 
 

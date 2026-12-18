@@ -637,6 +637,9 @@ Function to calculate the length of a cubetruss truss.
 -------------------- | ------------
 `cubes`              | The number of cubes along the truss's length.  Default: 0
 `gaps`               | The number of extra strut widths to add in, corresponding to each time a truss butts up against another.  Default: 0
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `size`               | The length of each side of the cubetruss cubes.  Default: `$cubetruss_size` (usually 30)
 `strut`              | The width of the struts on the cubetruss cubes.  Default: `$cubetruss_strut_size` (usually 4)
 

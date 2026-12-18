@@ -2220,7 +2220,7 @@ When called as a function, *with* a `p=` argument, returns a list of transformed
 **Usage:** 
 
 - xdistribute(spacing, [sizes]) CHILDREN;
-- xdistribute(l=, [sizes=]) CHILDREN;
+- xdistribute(l=|length=, [sizes=]) CHILDREN;
 
 **Description:** 
 
@@ -2233,9 +2233,12 @@ where you only really care about the spacing between them.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`spacing`            | spacing between each child. (Default: 10.0)
+`spacing`            | Spacing to add between each child. Cannot be combined with a length. Default: 10 when no length is given.
 `sizes`              | Array containing how much space each child will need.
-`l`                  | Length to distribute copies along.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`l`                  / `length`             | Length to distribute copies along. Cannot be combined with spacing; give only one length synonym.
 
 **Side Effects:** 
 
@@ -2266,7 +2269,7 @@ where you only really care about the spacing between them.
 **Usage:** 
 
 - ydistribute(spacing, [sizes]) CHILDREN;
-- ydistribute(l=, [sizes=]) CHILDREN;
+- ydistribute(l=|length=, [sizes=]) CHILDREN;
 
 **Description:** 
 
@@ -2279,9 +2282,12 @@ where you only really care about the spacing between them.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`spacing`            | spacing between each child. (Default: 10.0)
+`spacing`            | Spacing to add between each child. Cannot be combined with a length. Default: 10 when no length is given.
 `sizes`              | Array containing how much space each child will need.
-`l`                  | Length to distribute copies along.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`l`                  / `length`             | Length to distribute copies along. Cannot be combined with spacing; give only one length synonym.
 
 **Side Effects:** 
 
@@ -2312,7 +2318,7 @@ where you only really care about the spacing between them.
 **Usage:** 
 
 - zdistribute(spacing, [sizes]) CHILDREN;
-- zdistribute(l=, [sizes=]) CHILDREN;
+- zdistribute(l=|length=|h=|height=, [sizes=]) CHILDREN;
 
 **Description:** 
 
@@ -2325,9 +2331,12 @@ where you only really care about the spacing between them.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`spacing`            | spacing between each child. (Default: 10.0)
+`spacing`            | Spacing to add between each child. Cannot be combined with a length. Default: 10 when no length is given.
 `sizes`              | Array containing how much space each child will need.
-`l`                  | Length to distribute copies along.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`l`                  / `length`             / `h`                  / `height`             | Length to distribute copies along. Cannot be combined with spacing; give only one length synonym.
 
 **Side Effects:** 
 
@@ -2358,7 +2367,7 @@ where you only really care about the spacing between them.
 **Usage:** 
 
 - distribute(spacing, sizes, dir) CHILDREN;
-- distribute(l=, [sizes=], [dir=]) CHILDREN;
+- distribute(l=|length=, [sizes=], [dir=]) CHILDREN;
 
 **Description:** 
 
@@ -2371,10 +2380,13 @@ where you only really care about the spacing between them.
 
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
-`spacing`            | Spacing to add between each child. (Default: 10.0)
+`spacing`            | Spacing to add between each child. Cannot be combined with a length. Default: 10 when no length is given.
 `sizes`              | Array containing how much space each child will need.
 `dir`                | Vector direction to distribute copies along.  Default: RIGHT
-`l`                  | Length to distribute copies along.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
+`l`                  / `length`             | Length to distribute copies along. Cannot be combined with spacing; give only one length synonym.
 
 **Side Effects:** 
 

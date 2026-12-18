@@ -818,6 +818,9 @@ If a requested source coordinate is constant, its target interval must also be c
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `pts`                | List of points, or a VNF structure.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `x`                  | `[min,max]` of rescaled x coordinates. Default: undef
 `y`                  | `[min,max]` of rescaled y coordinates. Default: undef
 `z`                  | `[min,max]` of rescaled z coordinates. Default: undef

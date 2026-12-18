@@ -184,6 +184,9 @@ the current heading for either rotation direction. Simple and compound forms use
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `commands`           | List of turtle3d commands
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `state`              | Starting turtle direction, starting turtle transformation (e.g. move(pt)), or full turtle state (from a previous call).  Default: RIGHT
 `transforms`         | If true return list of transformations instead of points.  Default: false
 `full_state`         | If true return full turtle state for continuing the path in subsequent turtle calls.  Default: false

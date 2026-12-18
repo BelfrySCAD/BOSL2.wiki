@@ -951,6 +951,9 @@ See [`bez_begin()`](#function-bez_begin) for examples.
 `pt`                 | The starting endpoint for the bezier path.
 `a`                  | If given a scalar, specifies the theta (XY plane) angle in degrees from X+.  If given a vector, specifies the direction and possibly distance of the first control point.
 `r`                  | Specifies the distance of the control point from the endpoint `pt`.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `p`                  | If given, specifies the number of degrees away from the Z+ axis.
 
 ---
@@ -1298,6 +1301,9 @@ Note that splinesteps is the same for both directions of the patch, so it cannot
 `patch`              | Patch to process
 `splinesteps`        | Number of segments to produce on each side.  Default: 16
 `reverse`            | reverse direction of faces.  Default: false
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `return_edges`       | if true return the points on the four edges of the array: [left (index zero of rows), right (last index of rows)  , top (first row), bottom (last row)].  Default: false
 
 **Example 1:** This quartic patch is degenerate at one corner, where a row of control points are equal.  Processing this degenerate patch normally produces excess triangles near the degenerate point.

@@ -1112,7 +1112,7 @@ Constructs a threaded rod compatible with 3/4-11.5NH garden hose threads as desc
 
 **Usage:** 
 
-- garden_hose_male([wall], [undersize=], ...) [ATTACHMENTS];
+- garden_hose_male([wall=], [undersize=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1153,7 +1153,7 @@ For structural integrity when 3D printing, you may want to make the wall thickne
 
 **Usage:** 
 
-- garden_hose_female([gasket_seat], [wall=], [texture=], [addl_space=], ...) [ATTACHMENTS];
+- garden_hose_female([gasket_seat=], [wall=], [texture=], [addl_space=], ...) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1950,6 +1950,7 @@ Constructs a ball screw rod.  This type of rod is used with ball bearings.
 
 **Description:** 
 
+Extended lead-in methods "scaling" and "recession" are not supported here; use [`thread_helix()`](#module-thread_helix) or [`spiral_sweep()`](skin.scad#functionmodule-spiral_sweep) for them.
 Constructs a generic threaded rod using an arbitrary thread profile that you supply.  The rod can be tapered
 (e.g. for pipe threads).  For specific thread types use other modules that supply the appropriate profile.
 
@@ -2191,7 +2192,8 @@ You can specify the length of this scaling directly with the `lead_in` parameter
 If you give a positive value, the extrusion is lengthened by the specified distance or angle; if you give a negative
 value then the scaled end is included in the extrusion length specified by `turns`.  If the value is zero then no scaled ends
 are produced.  The shape of the scaled ends can be controlled with the lead_in_shape parameter.  Supported options are "sqrt", "linear"
-"smooth" and "cut".  Lead-in works on both internal and external threads.
+"smooth" and "cut", plus cylindrical "scaling" and "recession" as described in [`spiral_sweep()`](skin.scad#functionmodule-spiral_sweep).
+Lead-in works on both internal and external threads. Recession may move the root into the supporting solid.
 
 **Figure 9.3.1:** 
 
@@ -2230,6 +2232,11 @@ are produced.  The shape of the scaled ends can be controlled with the lead_in_s
 `lead_in_ang`        | Specify angular length in degrees of the lead in section of the threading with blunt start threads
 `lead_in_ang1`       | Specify angular length in degrees of the lead in section of the threading at the bottom with blunt start threads
 `lead_in_ang2`       | Specify angular length in degrees of the lead in section of the threading at the top with blunt start threads
+`lead_in_radius`     | Circular radius for scaling/recession, alternative to length or angle. These methods require a cylindrical helix.
+`lead_in_radius1`    | Lower-end circular radius override.
+`lead_in_radius2`    | Upper-end circular radius override.
+`lead_in_shape1`     | Lower-end shape override.
+`lead_in_shape2`     | Upper-end shape override.
 `lead_in_shape`      | Specify the shape of the thread lead in by giving a text string or function.  Default: "sqrt"
 `lead_in_sample`     | Factor to increase sample rate in the lead-in section.  Default: 10
 `anchor`             | Translate so anchor point is at origin (0,0,0).  See [anchor](attachments.scad#subsection-anchor).  Default: `CENTER`

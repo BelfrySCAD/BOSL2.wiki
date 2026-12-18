@@ -518,6 +518,9 @@ Use this as a last resort.  This is so slow that no example images will be rende
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `r`                  | Radius to round all concave and convex corners to.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `or`                 | Radius to round only outside (convex) corners to.  Use instead of `r`.
 `ir`                 | Radius to round only inside (concave) corners to.  Use instead of `r`.
 `size`               | size of centered cube that contains the children.  Default: 1000

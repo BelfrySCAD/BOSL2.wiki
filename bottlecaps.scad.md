@@ -130,16 +130,17 @@ geometry below the bead. The models use a straight tube in this region.
 
 These general purpose single start threadings are widely used on glass and plastic bottles for food, cosmetics,
 pharmaceuticals and household products.  The threadings are identified by a nominal thread
-diameter and a series number.
-The SPI (Society of the Plastics Industry) SP-400, SP-410, and SP-415 standards in the
-[ISBT catalog](https://www.isbt.com/resources/isbt-threadspecs) describe
-the threads.  The 400 series has one turn, 410 has one and a half turns, and 415 has two turns.
-The longer series have taller necks. Labels such as 28-410 refer to nominal diameter and series.
+diameter in millimeters followed by a series number, e.g. 28-410.
+The SPI (Society of the Plastics Industry) SP-400, SP-410, and SP-415 drawings are available in the
+[ISBT catalog](https://www.isbt.com/resources/isbt-threadspecs). The SP-425 and SP-444 threads
+are described in ASTM D2911-94.
+The 400 series has one turn, 410 has one and a half turns, and 415 has two turns. The longer series have taller necks.
+The 425 series is a compact threading for the 13 mm and 15 mm necks and the 444 series is a taller threading compared
+to the 400 series, with 1.125 turns.  The SP-444A series, which has a pouring lip, is not supported.
 
-Two thread forms, L and M, are specified by the standard.  The L thread form is symmetric
-with 30° flanks.  The M form is a modified buttress form, with a 45° trailing flank and a 10° locking
-flank.  It may be possible for caps and necks with mismatched forms to mate, but ideally the
-cap and neck should have the same thread form.
+The standard specifies two thread forms, L and M.  The L thread form is symmetric with 30° flanks.
+The M form is a modified buttress form, with a 45° trailing flank and a 10° locking flank. It may be possible
+for caps and necks with mismatched forms to mate, but ideally the cap and neck should have the same thread form.
 
 ## Subsection: Mason Jars and GPI Glass Threading
 
@@ -147,17 +148,22 @@ The Glass Packaging Institute (GPI) specifies thread forms for glass bottles, in
 the home canning Mason Jar thread form.  Like the SPI threading, these threads have
 a diameter and a series number.  The BOSL2 library supports the 460 series for home-canning Mason
 jars and the 450 series, which is described in the standard
-as "Deep continuous thread".  These two forms are very similar and
-sometimes caps for one will work on the other.  The 460 series specifies the regular (70-460)
-and wide mouth (86-460) Mason jar threadings.  The dimensions for these
-threadings are from GPI drawings 4536 and 4614.
+as "Deep continuous thread".   The dimensions for these
+threadings are from GPI drawings 4536 and 4614.  The 460 series specifies the regular (70-460)
+and wide mouth (86-460) Mason jar threadings.  The 70-450 thread is almost identical to 70-460,
+so caps are likely to be interchangeable between these two, and container companies often
+list mason jar caps as 70-450 or they add a G somewhere, possibly a reference to glass, and
+offer 70G-450 or 70-450G cap.  Standards govern necks whereas caps are proprietary, so the cap
+makers can do whatever they want.  The wide mouth mason threading has deeper threads than
+the 86-450 threading, so caps are less likely to be interchangeable.
 
 For the 450 series only one thread profile is available for the 132 mm diameter.
 For the other three sizes you can choose the "standard" profile, which is fully rounded,
-or the B profile, which has a narrower thread with a flat crest.  The default is the standard profile.
+or the B profile, which has a narrower thread with a flat crest and according to the standard
+is "preferred for plastic closures".  The default is the standard profile.
 For the 460 series, each size has two thread profiles.
-The 70mm size has the A profile and a narrower B profile.  The 86mm size
-has a wider D profile and narrower C profile.  The default chooses the wider profile,
+The 70mm size has the A profile and the narrower B profile.  The 86mm size
+has the wider D profile and narrower C profile.  The default chooses the wider profile,
 A for 70mm and D for 86mm.  These profiles change the shape of the thread but do
 not alter the thread pitch.
 
@@ -174,18 +180,44 @@ and one full depth turn plus tapered ends.
 
 ## Subsection: Thread Taper Construction
 
-Several bottle threading standards specify circular tapers at the ends
-of the threads.  For a bottle neck, this taper is constructed by clipping
-the thread end with an off-center cylinder tangent to the thread crest.
-This reduces the thread depth while preserving its width at the root.
-The `thread_taper_radius` parameter specifies the radius of this cylinder.
-The alternative tapering method, controlled by `lead_in`, progressively
-shrinks the thread cross-section so that the thread becomes both shallower
-and narrower over a specified circumferential length.
+Thread ends taper using a circular arc with two different specification methods.
+You can give the radius of the circular arc used
+for the taper with `lead_in_radius`.  The actual length is determined by the intersection point of the
+taper circle with the thread root circle.  Many bottle threading standards specify tapering in this manner.
+Alternatively, `lead_in` directly specifies the circumferential length of the taper and
+the appropriate radius is computed for you.
+Positive `lead_in`  values extend the run, negative values taper within it, and zero disables tapering.
 
-**Figure 1.8.1:** Lead in and circular tapering with the same taper length
+**Figure 1.8.1:** The same taper specified by circumferential length (left) or circle radius (right). The yellow arc follows the taper.
 
 <img align="left" alt="Thread Taper Construction Figure 1.8.1" src="images/bottlecaps/figure_1_8_1.png" width="640" height="480">
+
+<br clear="all" />
+
+
+Tapering can be done in two ways: recession and scaling.  With `lead_in_shape="recession"` (the default)
+the thread recedes progressively into its base without changing its shape.  This means that root rounding
+gets buried.  Inspection of threads suggested that this was the typical form because thread crests
+stayed the same width all the way to the base.  The alternative is  `lead_in_shape="scaling"` where the section
+shrinks in height and width along the taper.  This tend to preserve root roundings and may
+give a more attractive thread.  You can select either shape in combination with either length control method.
+
+
+**Figure 1.8.2:** Circular scaling (left) and recession (right), using the identical trapezoidal threads.
+
+<img align="left" alt="Thread Taper Construction Figure 1.8.2" src="images/bottlecaps/figure_1_8_2.png" width="640" height="480">
+
+<br clear="all" />
+
+**Figure 1.8.3:** Rounded Mason thread ends with recession show the root fillet disappearing at the taper.
+
+<img align="left" alt="Thread Taper Construction Figure 1.8.3" src="images/bottlecaps/figure_1_8_3.png" width="480" height="360">
+
+<br clear="all" />
+
+**Figure 1.8.4:** Rounded Mason thread ends with scaling show the root fillet continuing into the taper.
+
+<img align="left" alt="Thread Taper Construction Figure 1.8.4" src="images/bottlecaps/figure_1_8_4.png" width="480" height="360">
 
 <br clear="all" />
 
@@ -228,44 +260,49 @@ Type | Aliases | Thread OD | Root OD | Neck ID | Starts | Pitch / TPI | Vents | 
 ‡ PCF-38P-1 and PCF-43P-1 leave the mouth ID to the manufacturer. Their model defaults are
 30.00 mm and 34.00 mm respectively, with a cylindrical interior below the rounded lip.
 
-The SP selectors below have the form `sp<diam>-<series>` using the nominal diameter and the
+The SP thread names have the form `sp<diam>-<series>` using the nominal diameter and the
 series number.  For example, "sp20-410" has a nominal 20mm diameter and is series 410.
-The series is determined by the length of thread: series 400 has one turn, series 410 has 1.5 turns
-and series 415 has two turns.  All SP forms have one start.
-You can add L or M to specify the thread form, with L being the default.
-The table shows the supported combinations.
+Series 400 defaults to one turn, 410 to 1.5 turns, 415 to two turns, and 444 to 1.125 turns.
+Series 425 is specfiied as at least 2 turns with a bead or at least 1.5 turns without a bead.  The library
+produces 2 turns by default in either case.  All of the SP forms have one start.
+Append L or M to specify the profile; L is the default.  Series 444 supports L only.
+The table lists the supported diameters with their teeth per inch and the supported series.
 
 Nominal OD (mm) | Thread OD (mm) | TPI | Supported Series
 --------------- | -------------- | --- | ----------------
-13              | 12.90          | 12  | 415
-15              | 14.61          | 12  | 415
+13              | 12.90          | 12  | 415, 425
+15              | 14.61          | 12  | 415, 425
 18              | 17.68          | 8   | 400, 410, 415
 20              | 19.69          | 8   | 400, 410, 415
 22              | 21.69          | 8   | 400, 410, 415
 24              | 23.67          | 8   | 400, 410, 415
-28              | 27.38          | 6   | 400, 410, 415
+24              | 23.67          | 6   | 444
+28              | 27.38          | 6   | 400, 410, 415, 444
 30              | 28.37          | 6   | 400
-33              | 31.83          | 6   | 400, 415
+33              | 31.83          | 6   | 400, 415, 444
 35              | 34.34          | 6   | 400
-38              | 37.19          | 6   | 400
+38              | 37.19          | 6   | 400, 444
 40              | 39.75          | 6   | 400
-43              | 41.63          | 6   | 400
-45              | 43.82          | 6   | 400
-48              | 47.12          | 6   | 400
-51              | 49.56          | 6   | 400
-53              | 52.07          | 6   | 400
-58              | 56.06          | 6   | 400
-60              | 59.06          | 6   | 400
-63              | 62.08          | 6   | 400
-66              | 65.07          | 6   | 400
-70              | 69.06          | 6   | 400
-75              | 73.56          | 6   | 400
-77              | 76.66          | 6   | 400
-83              | 82.58          | 5   | 400
-89              | 88.75          | 5   | 400
-100             | 99.57          | 5   | 400
-110             | 109.58         | 5   | 400
-120             | 119.56         | 5   | 400
+43              | 41.63          | 6   | 400, 444
+45              | 43.82          | 6   | 400, 444
+48              | 47.12          | 6   | 400, 444
+51              | 49.54          | 6   | 400
+53              | 52.06          | 6   | 400, 444
+56              | 54.04          | 6   | 444
+58              | 56.05          | 6   | 400, 444
+60              | 59.04          | 6   | 400
+63              | 62.06          | 6   | 400, 444
+66              | 65.06          | 6   | 400
+70              | 69.05          | 6   | 400
+70              | 69.91          | 4   | 444
+73              | 72.30          | 6   | 444
+75              | 73.55          | 6   | 400, 444
+77              | 76.64          | 6   | 400
+83              | 82.56          | 5   | 400, 444
+89              | 88.73          | 5   | 400
+100             | 99.56          | 5   | 400
+110             | 109.56         | 5   | 400
+120             | 119.55         | 5   | 400
 
 The GPI threads all have one start and 4 tpi.
 The  optional profile suffixes supported by each type appear in the table.
@@ -320,7 +357,7 @@ The visual index below shows representives of every threading type at the same s
 
 <br clear="all" />
 
-**Figure 1.10.4:** SP threading examples with support beads enabled.
+**Figure 1.10.4:** SP threading (all but one with support enabled).
 
 <img align="left" alt="Visual Index Figure 1.10.4" src="images/bottlecaps/figure_1_10_4.png" width="640" height="480">
 
@@ -366,6 +403,13 @@ Set `top_wall=0` for an open sleeve.
 `height`             | Interior `height`. Omit to use the `height` provided for `type`.
 `top_wall`           | Thickness of the top of the cap, or zero for an open sleeve.  Default: `wall`
 `clearance`          | Radial distance to shift the cap threads outward, in addition to `$slop`. Default: determined by `type` (0 for non-SP threadings).
+`lead_in`            | Common circumferential taper length at the thread root. Positive extends the run; negative tapers within it; zero disables it. Alternative to `lead_in_radius`.
+`lead_in1`           | Lower-end length override, before orientation.
+`lead_in2`           | Upper-end length override, before orientation.
+`lead_in_radius`     | Common circular taper radius, as an alternative to length. Radius-defined ends extend the run.
+`lead_in_radius1`    | Lower-end circular radius override, before orientation.
+`lead_in_radius2`    | Upper-end circular radius override, before orientation.
+`lead_in_shape`      | Section adjustment at both ends: `"recession"` or `"scaling"`. Default: `"recession"`
 `anchor`             | Attachment anchor. Default: BOTTOM
 `spin`               | Rotation about Z after anchoring. Default: 0
 `orient`             | Direction of the opening after anchoring and `spin`. Default: UP
@@ -425,6 +469,17 @@ Anchor Name | Position
             back_half()
                 bottle_cap("38/33-3", height=i==0 ? undef : 25);
 
+**Example 5:** An SP-425 M cap, shown in cutaway.
+
+<img align="left" alt="bottle\_cap() Example 5" src="images/bottlecaps/bottle_cap_5.png" width="320" height="240">
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    $fn=72;
+    back_half() bottle_cap("sp15-425m",lead_in_shape="scaling");
+
+<br clear="all" /><br/>
+
 ---
 
 ### Module: bottle\_neck()
@@ -464,6 +519,14 @@ You can override the type's value for the interior diameter using either `wall` 
 `vents`              | List of angles in degrees where vertical vent slots are cut through the threads, with each slot centered on its angle. Set to `false` for no slots. Omit to retain the selected slots.
 `vent_width`         | Width of each vent slot in mm at the thread root. Required when slots are requested.
 `base`               | Length to extend the neck at its bottom. Negative values shorten the neck without cutting into the threads. Default: 0
+`lead_in`            | Common circumferential taper length at the thread root. Positive extends the run; negative tapers within it; zero disables it. Alternative to `lead_in_radius`.
+`lead_in1`           | Lower-end length override, before orientation.
+`lead_in2`           | Upper-end length override, before orientation.
+`lead_in_radius`     | Common circular taper radius, as an alternative to length. Radius-defined ends extend the run.
+`lead_in_radius1`    | Lower-end circular radius override, before orientation.
+`lead_in_radius2`    | Upper-end circular radius override, before orientation.
+`lead_in_shape`      | Section adjustment at both ends: `"recession"` or `"scaling"`. Default: `"recession"`
+`turns`              | Override the selected full-depth thread run. SP-425 defaults to 2.
 `anchor`             | Attachment anchor. Default: `BOTTOM`
 `spin`               | Rotation about Z after anchoring. Default: 0
 `orient`             | Direction of the mouth after anchoring and `spin`. Default: UP
@@ -544,6 +607,42 @@ Anchor Name | Position
                 text(labels[i],size=3.8,font="Arial",halign="center",valign="top");
     }
 
+**Example 6:** SP-425 with its two-turn default and a shorter beadless alternative.
+
+<img align="left" alt="bottle\_neck() Example 6" src="images/bottlecaps/bottle_neck_6.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    $fn=72;
+    left(12) bottle_neck("sp15-425",support=true);
+    right(12) bottle_neck("sp15-425",support=false,turns=1.5);
+
+**Example 7:** SP-400 and SP-444 are not interchangeable (SP-400 on the left, SP-444 on the right)
+
+<img align="left" alt="bottle\_neck() Example 7" src="images/bottlecaps/bottle_neck_7.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    $fn=72;
+    fwd(45) bottle_neck("sp70-400",support=true);
+    back(45) bottle_neck("sp70-444",support=true);
+
+**Example 8:** Mason recession (left) and fuller scaling (right) with shorter tapers.
+
+<img align="left" alt="bottle\_neck() Example 8" src="images/bottlecaps/bottle_neck_8.png" width="480" height="360">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    include <BOSL2/bottlecaps.scad>
+    $fn=128;
+    left(42) bottle_neck("mason",lead_in_radius=8.5);
+    right(42) bottle_neck("mason",lead_in_radius=8.5,lead_in_shape="scaling");
+
 ---
 
 ### Function: bottle\_cap\_spec()
@@ -572,7 +671,7 @@ A threading design requires:
 * `clearance`
 * `turns` or `turn_angle` to specify the amount of thread.
 * `thread_top_gap` or `thread_helix_offset` to specify where the threads start relative to the inside top surface of the cap. The former measures to the edge of the thread and the latter measures to axial coordinate zero of the profile.
-* `lead_in` or `thread_taper_radius`.
+* `lead_in` or `lead_in_radius`.
 
 You can supply `profile` to define the shape of the threads as a list of [axial, radial] point pairs
 normalized by `pitch`. Both endpoints must lie at the thread root and bound the axial extent of the
@@ -584,17 +683,11 @@ Bottle adapters use `mate_id` to determine the corresponding neck inner diameter
 is optional. If you override the thread dimensions, pitch, number of starts, profile, flank angle or handedness then
 it will not be inherited.
 
-You can specify thread end tapers in two ways. Some thread standards specify circular clipping, where
-the thread is clipped with an off-center cylinder tangent to the thread crests. To specify circular clipping
-you set `thread_taper_radius` to the clipping radius. This form of clipping reduces the thread depth while leaving the threads
-at their full width all the way to the root. The taper is added by extending the thread length. The other type of tapering is
-controlled by `lead_in` which specifies a taper length.
-This tapering progressively shrinks the cross section of the thread so that the thread becomes both shallower and narrower over the
-taper length. Positive lengths add transitions beyond the specified thread length; negative
-lengths taper within it.
-Both controls accept a scalar or a `[top, bottom]` pair, where top is the threading at the top of the cap (which faces downward in
-the default cap orientation).
-See [Thread Taper Construction](#subsection-thread-taper-construction) for a visual comparison of the two taper types.
+Choose `lead_in_shape="recession"` (the default) or `"scaling"` for both thread ends.
+Give a circular `lead_in_radius` or a circumferential `lead_in` length, with numbered overrides
+for lower end 1 and upper end 2. Positive lengths extend the run; negative lengths taper within it.
+Zero length disables that end. A specific end overrides a common or inherited dimension.
+See [Thread Taper Construction](#subsection-thread-taper-construction) for the two methods.
 
 Without `thread_reference_d`, radial zero in the profile is at `neck_od` before clearance is applied.
 A supplied `thread_reference_d` puts radial zero on that diameter instead and permits negative radial coordinates.
@@ -627,10 +720,15 @@ The threads are shifted radially outward by `clearance + $slop`.
 `thread_top_gap`     | Axial distance from the inside top surface to the nearest edge of the thread profile at the wall.
 `thread_helix_offset` | Axial distance from the inside top surface to the helix reference endpoint. Alternative to `thread_top_gap`.
 `profile`            | Normalized `[axial, radial]` thread cross-section. Both endpoints lie at the root.
-`thread_reference_d` | Diameter at radial coordinate zero of a supplied thread profile. Only supported with `lead_in` tapering.
+`thread_reference_d` | Diameter at radial coordinate zero of a supplied thread profile.
 `flank_angle`        | Flank angle in degrees from the radial direction for a generated trapezoid. Ignored when a `profile` is supplied or inherited.
-`lead_in`            | Circumferential length in mm of a scaled-profile taper, or `[top, bottom]` lengths. Negative lengths taper within the run; positive lengths extend it.
-`thread_taper_radius` | Radius in mm of the off-center circular arc tapering the thread ends, or `[top, bottom]` radii. Alternative to `lead_in`.
+`lead_in`            | Common circumferential taper length at the thread root. Positive extends the run; negative tapers within it; zero disables it. Alternative to `lead_in_radius`.
+`lead_in1`           | Lower-end length override, before orientation.
+`lead_in2`           | Upper-end length override, before orientation.
+`lead_in_radius`     | Common circular taper radius, as an alternative to length. Radius-defined ends extend the run.
+`lead_in_radius1`    | Lower-end circular radius override, before orientation.
+`lead_in_radius2`    | Upper-end circular radius override, before orientation.
+`lead_in_shape`      | Section adjustment at both ends: `"recession"` or `"scaling"`. Default: `"recession"`
 
 **Example 1:** 
 
@@ -671,7 +769,7 @@ A threading design requires:
 * `pitch`
 * `turns` or `turn_angle` to specify the amount of thread.
 * `thread_top_gap` or `thread_helix_offset` to specify where the threads start relative to the mouth. The former measures to the edge of the thread and the latter measures to axial coordinate zero of the profile.
-* `lead_in` or `thread_taper_radius`.
+* `lead_in` or `lead_in_radius`.
 
 You can supply `profile` to define the shape of the threads as a list of [axial, radial] point pairs
 normalized by `pitch`. Both endpoints must lie at the thread root and bound the axial extent of the
@@ -719,22 +817,16 @@ or inherit `vent_width`. You can set `vents=false` to disable inherited vents.
 The signed `base` adjustment adjusts the neck, extending the bottom as a tube for positive values or
 clipping the bottom for negative values. You can clip lower neck features but you cannot clip any threads.
 
-You can specify thread end tapers in two ways. Some thread standards specify circular clipping, where
-the thread is clipped with an off-center cylinder tangent to the thread crests. To specify circular clipping
-you set `thread_taper_radius` to the clipping radius. This form of clipping reduces the thread depth while leaving the threads
-at their full width all the way to the root. The taper is added by extending the thread length. The other type of tapering is
-controlled by `lead_in` which specifies a taper length.
-This tapering progressively shrinks the cross section of the thread so that the thread becomes both shallower and narrower over the
-taper length. Positive lengths add transitions beyond the specified thread length; negative
-lengths taper within it. Set `lead_in=0` for abrupt ends.
-Both controls accept a scalar or a `[top, bottom]` pair, where top is the threading nearest the mouth.
-See [Thread Taper Construction](#subsection-thread-taper-construction) for a comparison of the two taper types.
+Choose `lead_in_shape="recession"` (the default) or `"scaling"` for both thread ends.
+Give a circular `lead_in_radius` or a circumferential `lead_in` length, with numbered overrides
+for lower end 1 and upper end 2. Positive lengths extend the run; negative lengths taper within it.
+Zero length disables that end. A specific end overrides a common or inherited dimension.
+See [Thread Taper Construction](#subsection-thread-taper-construction) for the two methods.
 
 The `root_d` parameter gives the thread root diameter. By default, radial zero in a
 supplied thread profile is at the thread root. You can instead use `thread_reference_d`
 to specify the diameter at radial coordinate zero, in which case `root_d` is
 calculated from the profile. If you also supply `root_d`, it must match the calculated value.
-This option is only supported with `lead_in` tapering.
 
 **Arguments:** 
 
@@ -776,10 +868,15 @@ This option is only supported with `lead_in` tapering.
 `thread_helix_offset` | Axial distance from the mouth to the helix reference endpoint. Alternative to `thread_top_gap`.
 `thread_top_trim`    | Clip the threading above this distance below the mouth.
 `profile`            | Normalized `[axial, radial]` thread cross-section. Both endpoints lie at the root.
-`thread_reference_d` | Diameter at radial coordinate zero of a supplied thread profile. Determines `root_d` together with `profile`. Only supported with `lead_in` tapering.
+`thread_reference_d` | Diameter at radial coordinate zero of a supplied thread profile. Determines `root_d` together with `profile`.
 `flank_angle`        | Flank angle in degrees from the radial direction for a generated trapezoid. Ignored when a `profile` is supplied or inherited.
-`lead_in`            | Circumferential length in mm of a scaled-profile taper, or `[top, bottom]` lengths. Negative lengths taper within the run; positive lengths extend it.
-`thread_taper_radius` | Radius in mm of the off-center circular arc tapering the thread ends, or `[top, bottom]` radii. Alternative to `lead_in`.
+`lead_in`            | Common circumferential taper length at the thread root. Positive extends the run; negative tapers within it; zero disables it. Alternative to `lead_in_radius`.
+`lead_in1`           | Lower-end length override, before orientation.
+`lead_in2`           | Upper-end length override, before orientation.
+`lead_in_radius`     | Common circular taper radius, as an alternative to length. Radius-defined ends extend the run.
+`lead_in_radius1`    | Lower-end circular radius override, before orientation.
+`lead_in_radius2`    | Upper-end circular radius override, before orientation.
+`lead_in_shape`      | Section adjustment at both ends: `"recession"` or `"scaling"`. Default: `"recession"`
 
 **Example 1:** 
 
@@ -1190,7 +1287,7 @@ Types](#subsection-supported-types).
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `diam`               | Nominal thread diameter in mm. See [Supported Types](#subsection-supported-types).
-`type`               | Thread series: 400, 410, or 415. See [Supported Types](#subsection-supported-types).
+`type`               | Thread series: 400, 410, 415, 425, or 444. See [Supported Types](#subsection-supported-types).
 `wall`               | Radial `wall` thickness; supply `wall` or `id`.
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -1222,7 +1319,7 @@ Types](#subsection-supported-types).
 
 **Usage:** 
 
-- sp_cap(diam, type, wall, [style=], [top_adj=], [bot_adj=], [texture=], [$slop]) [ATTACHMENTS];
+- sp_cap(diam, type, wall, [style=], [top_adj=], [bot_adj=], [texture=], [$slop=]) [ATTACHMENTS];
 
 **Description:** 
 
@@ -1237,7 +1334,7 @@ Types](#subsection-supported-types).
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `diam`               | Nominal thread diameter in mm. See [Supported Types](#subsection-supported-types).
-`type`               | Thread series: 400, 410, or 415. See [Supported Types](#subsection-supported-types).
+`type`               | Thread series: 400, 410, 415, 425, or 444. See [Supported Types](#subsection-supported-types).
 `wall`               | Radial `wall` thickness. Default: 2
 
 <abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
@@ -1283,7 +1380,7 @@ combinations and their thread extent are in [Supported Types](#subsection-suppor
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `diam`               | Nominal thread diameter in mm. See [Supported Types](#subsection-supported-types).
-`type`               | Thread series: 400, 410, or 415. See [Supported Types](#subsection-supported-types).
+`type`               | Thread series: 400, 410, 415, 425, or 444. See [Supported Types](#subsection-supported-types).
 
 **Example 1:** 
 
@@ -1318,6 +1415,9 @@ for the series and profiles, and [Supported Types](#subsection-supported-types) 
 `diam`               | Nominal glass-threading size. See [Supported Types](#subsection-supported-types).
 `type`               | GPI series, 450 or 460.
 `wall`               | Radial neck wall thickness, as an alternative to `id`.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `id`                 | Cylindrical neck inside diameter, as an alternative to `wall`.
 `style`              | GPI profile letter: A/B for 70-460, C/D for 86-460, or B for 70/86/96-450. Omit to use the selected size's default.
 `bead`               | Include the separate transfer bead. Default: true
@@ -1364,6 +1464,9 @@ and [`generic_bottle_cap()`](#module-generic_bottle_cap) for other custom constr
 `diam`               | Nominal glass-threading size. See [Supported Types](#subsection-supported-types).
 `type`               | GPI series, 450 or 460.
 `wall`               | Cap side and top-wall thickness. Default: 2
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `style`              | GPI profile letter: A/B for 70-460, C/D for 86-460, or B for 70/86/96-450. Omit to use the selected size's default.
 `top_adj`            | Axial displacement of the thread toward the inside top. Default: 0
 `bot_adj`            | Reduction in skirt height. Default: 0
@@ -1416,7 +1519,7 @@ the defaults:
 * `pitch`.
 * `turns` or `turn_angle` to specify the amount of thread.
 * `thread_top_gap` or `thread_helix_offset` to specify where the threads start relative to the mouth. The former measures to the edge of the thread and the latter measures to axial coordinate zero of the profile.
-* `lead_in` or `thread_taper_radius`.
+* `lead_in` or `lead_in_radius`.
 
 You can supply `profile` to define the shape of the threads as a list of [axial, radial] point pairs
 normalized by `pitch`. Both endpoints must lie at the thread root and bound the axial extent of the
@@ -1462,25 +1565,20 @@ inherit `vent_width`, or use its default. You can set `vents=false` to disable i
 The signed `base` adjustment adjusts the neck, extending the bottom as a tube for positive values or
 clipping the bottom for negative values. You can clip lower neck features but you cannot clip any threads.
 
-You can specify thread end tapers in two ways. Some thread standards specify circular clipping, where
-the thread is clipped with an off-center cylinder tangent to the thread crests. To specify circular clipping
-you set `thread_taper_radius` to the clipping radius. This form of clipping reduces the thread depth while leaving the threads
-at their full width all the way to the root. The taper is added by extending the thread length. The other type of tapering is
-controlled by `lead_in` which specifies a taper length.
-This tapering progressively shrinks the cross section of the thread so that the thread becomes both shallower and narrower over the
-taper length. Positive lengths add transitions beyond the specified thread length; negative
-lengths taper within it.
-Both controls accept a scalar or a `[top, bottom]` pair, where top is the threading nearest the mouth.
-See [Thread Taper Construction](#subsection-thread-taper-construction) for a comparison of the two taper types.
+Thread shape can be `lead_in_shape="recession"` (the default) or `"scaling"`.
+The amount of lead_in is given by the
+`lead_in_radius` or a circumferential `lead_in` length.
+Positive lengths extend the run; negative lengths taper within it.
+Zero length disables lead in.
+See [Thread Taper Construction](#subsection-thread-taper-construction) for details on the two methods.
 Automatic negative `lead_in` lengths are limited to one quarter of the circumferential run
-at each end. Explicit lengths are checked rather than shortened. `lead_in=0` creates abrupt ends.
+at each end.
 
 Without `thread_reference_d`, radial zero in the profile is at the neck's thread-root diameter `root_d`.
 A supplied `thread_reference_d` puts radial zero on that diameter instead and permits negative radial coordinates.
 The reference diameter and profile determine `root_d`.
-If you also supply `root_d`, it must match the calculated value. The reference diameter also
-determines the radial origin for scaling the profile during `lead_in` tapering.
-This option is only supported with `lead_in` tapering.
+If you also supply `root_d`, it must match the calculated value. Lead-in lengths are measured
+around the thread root diameter.
 The thread roots must overlap the body throughout the threaded region.
 Thread root backing is automatic. Very coarse facet settings may be increased when needed
 to fit the backing within the wall.
@@ -1525,10 +1623,15 @@ to fit the backing within the wall.
 `thread_helix_offset` | Axial distance from the mouth to the helix reference endpoint. Alternative to `thread_top_gap`.
 `thread_top_trim`    | Clip the threading above this distance below the mouth.
 `profile`            | Normalized `[axial, radial]` thread cross-section. Both endpoints lie at the root.
-`thread_reference_d` | Diameter at radial coordinate zero of a supplied thread profile. Determines `root_d` together with `profile`. Only supported with `lead_in` tapering.
+`thread_reference_d` | Diameter at radial coordinate zero of a supplied thread profile. Determines `root_d` together with `profile`.
 `flank_angle`        | Flank angle in degrees from the radial direction for a generated trapezoid. Ignored when a `profile` is supplied or inherited. Default: `15`
-`lead_in`            | Circumferential length in mm of a scaled-profile taper, or `[top, bottom]` lengths. Negative lengths taper within the run; positive lengths extend it. Default: `-(thread_od - root_d)`, shortened for short runs
-`thread_taper_radius` | Radius in mm of the off-center circular arc tapering the thread ends, or `[top, bottom]` radii. Alternative to `lead_in`.
+`lead_in`            | Common circumferential taper length at the thread root. Positive extends the run; negative tapers within it; zero disables it. Alternative to `lead_in_radius`.
+`lead_in1`           | Lower-end length override, before orientation.
+`lead_in2`           | Upper-end length override, before orientation.
+`lead_in_radius`     | Common circular taper radius, as an alternative to length. Radius-defined ends extend the run.
+`lead_in_radius1`    | Lower-end circular radius override, before orientation.
+`lead_in_radius2`    | Upper-end circular radius override, before orientation.
+`lead_in_shape`      | Section adjustment at both ends: `"recession"` or `"scaling"`. Default: `"recession"`
 `anchor`             | Attachment anchor. Default: `BOTTOM`
 `spin`               | Rotation about Z after anchoring. Default: `0`
 `orient`             | Direction of the opening after anchoring and `spin`. Default: `UP`
@@ -1584,7 +1687,7 @@ the defaults in Arguments:
 * `clearance`.
 * `turns` or `turn_angle` to specify the amount of thread.
 * `thread_top_gap` or `thread_helix_offset` to specify where the threads start relative to the inside top surface of the cap. The former measures to the edge of the thread and the latter measures to axial coordinate zero of the profile.
-* `lead_in` or `thread_taper_radius`.
+* `lead_in` or `lead_in_radius`.
 
 You can supply `profile` to define the shape of the threads as a list of [axial, radial] point pairs
 normalized by `pitch`. Both endpoints must lie at the thread root and bound the axial extent of the
@@ -1596,19 +1699,14 @@ Bottle adapters use `mate_id` to determine the corresponding neck inner diameter
 is optional. If you override the thread dimensions, pitch, number of starts, profile, flank angle or handedness then
 it will not be inherited.
 
-You can specify thread end tapers in two ways. Some thread standards specify circular clipping, where
-the thread is clipped with an off-center cylinder tangent to the thread crests. To specify circular clipping
-you set `thread_taper_radius` to the clipping radius. This form of clipping reduces the thread depth while leaving the threads
-at their full width all the way to the root. The taper is added by extending the thread length. The other type of tapering is
-controlled by `lead_in` which specifies a taper length.
-This tapering progressively shrinks the cross section of the thread so that the thread becomes both shallower and narrower over the
-taper length. Positive lengths add transitions beyond the specified thread length; negative
-lengths taper within it.
-Both controls accept a scalar or a `[top, bottom]` pair, where top is the threading at the top of the cap (which faces downward in
-the default cap orientation).
-See [Thread Taper Construction](#subsection-thread-taper-construction) for a visual comparison of the two taper types.
+Thread shape can be `lead_in_shape="recession"` (the default) or `"scaling"`.
+The amount of lead_in is given by the
+`lead_in_radius` or a circumferential `lead_in` length.
+Positive lengths extend the run; negative lengths taper within it.
+Zero length disables lead in.
+See [Thread Taper Construction](#subsection-thread-taper-construction) for details on the two methods.
 Automatic negative `lead_in` lengths are limited to one quarter of the circumferential run
-at each end. Explicit lengths are checked rather than shortened. `lead_in=0` creates abrupt ends.
+at each end.
 
 Without `thread_reference_d`, radial zero in the profile is at `neck_od` before clearance is applied.
 A supplied `thread_reference_d` puts radial zero on that diameter instead and permits negative radial coordinates.
@@ -1641,10 +1739,15 @@ The threads are shifted radially outward by `clearance + $slop`.
 `thread_top_gap`     | Axial distance from the inside top surface to the nearest edge of the thread profile at the wall. Default: `pitch / 2 + pitch * min(column(profile, 0))`
 `thread_helix_offset` | Axial distance from the inside top surface to the helix reference endpoint. Alternative to `thread_top_gap`.
 `profile`            | Normalized `[axial, radial]` thread cross-section. Both endpoints lie at the root.
-`thread_reference_d` | Diameter at radial coordinate zero of a supplied thread profile. Only supported with `lead_in` tapering.
+`thread_reference_d` | Diameter at radial coordinate zero of a supplied thread profile.
 `flank_angle`        | Flank angle in degrees from the radial direction for a generated trapezoid. Ignored when a `profile` is supplied or inherited. Default: `15`
-`lead_in`            | Circumferential length in mm of a scaled-profile taper, or `[top, bottom]` lengths. Negative lengths taper within the run; positive lengths extend it. Default: `-thread_depth`, shortened for short runs
-`thread_taper_radius` | Radius in mm of the off-center circular arc tapering the thread ends, or `[top, bottom]` radii. Alternative to `lead_in`.
+`lead_in`            | Common circumferential taper length at the thread root. Positive extends the run; negative tapers within it; zero disables it. Alternative to `lead_in_radius`.
+`lead_in1`           | Lower-end length override, before orientation.
+`lead_in2`           | Upper-end length override, before orientation.
+`lead_in_radius`     | Common circular taper radius, as an alternative to length. Radius-defined ends extend the run.
+`lead_in_radius1`    | Lower-end circular radius override, before orientation.
+`lead_in_radius2`    | Upper-end circular radius override, before orientation.
+`lead_in_shape`      | Section adjustment at both ends: `"recession"` or `"scaling"`. Default: `"recession"`
 `anchor`             | Attachment anchor. Default: `BOTTOM`
 `spin`               | Rotation about Z after anchoring. Default: `0`
 `orient`             | Direction of the opening after anchoring and `spin`. Default: `UP`

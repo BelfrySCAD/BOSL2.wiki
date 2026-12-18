@@ -539,6 +539,9 @@ If `all` is true then returns a list of all indices where the minimum value occu
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `vals`               | vector of values
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `all`                | set to true to return indices of all occurrences of the minimum.  Default: false
 
 **Example 1:** 
@@ -574,6 +577,9 @@ If `all` is true then returns a list of all indices where the maximum value occu
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `vals`               | vector of values
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `all`                | set to true to return indices of all occurrences of the maximum.  Default: false
 
 **Example 1:** 

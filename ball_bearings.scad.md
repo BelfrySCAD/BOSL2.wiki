@@ -47,6 +47,9 @@ drawing for a critical fit, particularly flange dimensions. Rounding is independ
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `trade_size`         | String name of a standard ball bearing trade size, such as "608", "6902ZZ", or "R8", or a bearing-info struct returned by `ball_bearing_info(..., struct=true)`.
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `id`                 | Inner diameter of ball bearing assembly.
 `od`                 | Outer diameter of ball bearing assembly.
 `width`              | Width of ball bearing assembly.
@@ -184,6 +187,9 @@ Key              | Type    | Description
 <abbr title="These args can be used by position or by name.">By&nbsp;Position</abbr> | What it does
 -------------------- | ------------
 `trade_size`         | String designation of a supported bearing, such as "608ZZ", "R8", or "MF105ZZ".
+
+<abbr title="These args must be used by name, ie: name=value">By&nbsp;Name</abbr> | What it does
+-------------------- | ------------
 `struct`             | If true, return a struct instead of the legacy array.  Default: false
 
 **Example 1:** Legacy array return

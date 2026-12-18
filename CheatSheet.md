@@ -288,8 +288,8 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>[hexagon](shapes2d.scad#functionmodule-hexagon)(d=/od=, ...) [ATTACHMENTS];</code>  &nbsp; &nbsp; <code>[hexagon](shapes2d.scad#functionmodule-hexagon)(ir=/id=, ...) [ATTACHMENTS];</code>  
 ><code>[hexagon](shapes2d.scad#functionmodule-hexagon)(side=, ...) [ATTACHMENTS];</code>  &nbsp; &nbsp; <code>path = [hexagon](shapes2d.scad#functionmodule-hexagon)(...);</code>  
 
-><code>[octagon](shapes2d.scad#functionmodule-octagon)(r/or, [realign=], [align\_tip=|align\_side=], [rounding=], ...) [ATTACHMENTS];</code>  
-><code>[octagon](shapes2d.scad#functionmodule-octagon)(d=/od=, ...) [ATTACHMENTS];</code>  &nbsp; &nbsp; <code>[octagon](shapes2d.scad#functionmodule-octagon)(ir=/id=, ...) [ATTACHMENTS];</code>  
+><code>[octagon](shapes2d.scad#functionmodule-octagon)(r|or=, [realign=], [align\_tip=|align\_side=], [rounding=], ...) [ATTACHMENTS];</code>  
+><code>[octagon](shapes2d.scad#functionmodule-octagon)(d=|od=, ...) [ATTACHMENTS];</code>  &nbsp; &nbsp; <code>[octagon](shapes2d.scad#functionmodule-octagon)(ir=|id=, ...) [ATTACHMENTS];</code>  
 ><code>[octagon](shapes2d.scad#functionmodule-octagon)(side=, ...) [ATTACHMENTS];</code>  &nbsp; &nbsp; <code>path = [octagon](shapes2d.scad#functionmodule-octagon)(...);</code>  
 
 ><code>[right\_triangle](shapes2d.scad#functionmodule-right_triangle)(size, [center], ...) [ATTACHMENTS];</code>  
@@ -797,14 +797,17 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 
 ### Section: Distributing children individually along a line
 
-><code>[xdistribute](distributors.scad#module-xdistribute)(spacing, [sizes]) CHILDREN;</code>  &nbsp; &nbsp; <code>[xdistribute](distributors.scad#module-xdistribute)(l=, [sizes=]) CHILDREN;</code>  
+><code>[xdistribute](distributors.scad#module-xdistribute)(spacing, [sizes]) CHILDREN;</code>  
+><code>[xdistribute](distributors.scad#module-xdistribute)(l=|length=, [sizes=]) CHILDREN;</code>  
 
-><code>[ydistribute](distributors.scad#module-ydistribute)(spacing, [sizes]) CHILDREN;</code>  &nbsp; &nbsp; <code>[ydistribute](distributors.scad#module-ydistribute)(l=, [sizes=]) CHILDREN;</code>  
+><code>[ydistribute](distributors.scad#module-ydistribute)(spacing, [sizes]) CHILDREN;</code>  
+><code>[ydistribute](distributors.scad#module-ydistribute)(l=|length=, [sizes=]) CHILDREN;</code>  
 
-><code>[zdistribute](distributors.scad#module-zdistribute)(spacing, [sizes]) CHILDREN;</code>  &nbsp; &nbsp; <code>[zdistribute](distributors.scad#module-zdistribute)(l=, [sizes=]) CHILDREN;</code>  
+><code>[zdistribute](distributors.scad#module-zdistribute)(spacing, [sizes]) CHILDREN;</code>  
+><code>[zdistribute](distributors.scad#module-zdistribute)(l=|length=|h=|height=, [sizes=]) CHILDREN;</code>  
 
 ><code>[distribute](distributors.scad#module-distribute)(spacing, sizes, dir) CHILDREN;</code>  
-><code>[distribute](distributors.scad#module-distribute)(l=, [sizes=], [dir=]) CHILDREN;</code>  
+><code>[distribute](distributors.scad#module-distribute)(l=|length=, [sizes=], [dir=]) CHILDREN;</code>  
 
 
 ## Color
@@ -1362,7 +1365,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>list = [nurbs\_curve](nurbs.scad#function-nurbs_curve)(control, degree, splinesteps, deriv=[d1,d2,...], [two\_sided=], [close\_loop=], ...);</code>  
 ><code>list = [nurbs\_curve](nurbs.scad#function-nurbs_curve)(control, degree, u=, deriv=[d1,d2,...], [two\_sided=], [close\_loop=], ...);</code>  
 
-><code>[debug\_nurbs](nurbs.scad#module-debug_nurbs)(control, degree, [width], [splinesteps=], [type=], [mult=], [knots=], [size=], [show\_weights=], [show\_knots=], [show\_index=]);</code>  
+><code>[debug\_nurbs](nurbs.scad#module-debug_nurbs)(control, degree, [splinesteps], [width=], [type=], [mult=], [knots=], [size=], [show\_weights=], [show\_knots=], [show\_index=]);</code>  
 
 ><code>nurbs\_param = [nurbs\_interp](nurbs.scad#function-nurbs_interp)(points, degree, [method=], [closed=], [start\_deriv=], [end\_deriv=], [curvature=], [start\_curvature=], [end\_curvature=], [corners=], [deriv=], [extra\_pts=], [smooth=]);</code>  
 
@@ -1392,7 +1395,7 @@ Constants: [`SEGMENT`](constants.scad#constant-segment) [`RAY`](constants.scad#c
 ><code>vnf = [nurbs\_sheet](nurbs.scad#function-nurbs_sheet)(delta, patch, degree, [splinesteps=], [edge=], [style=], [weights=], [type=], [mult=], [knots=]);</code>  
 
 ><code>nurbs\_param = [nurbs\_interp\_surface](nurbs.scad#functionmodule-nurbs_interp_surface)(points, degree, [method=], [row\_wrap=], [col\_wrap=], [normal1=], [normal2=], [flat\_edges=], [flat\_end1=], [flat\_end2=], [row\_edges=], [col\_edges=], [extra\_pts=], [smooth=], [first\_row\_deriv=], [last\_row\_deriv=], [first\_col\_deriv=], [last\_col\_deriv=]);</code>  
-><code>[nurbs\_interp\_surface](nurbs.scad#functionmodule-nurbs_interp_surface)(points, degree, [splinesteps=], [row\_wrap=], [col\_wrap=], [method=], [extra\_pts=], [smooth=], ...) CHILDREN;</code>  
+><code>[nurbs\_interp\_surface](nurbs.scad#functionmodule-nurbs_interp_surface)(points, degree, [splinesteps], [row\_wrap=], [col\_wrap=], [method=], [extra\_pts=], [smooth=], ...) CHILDREN;</code>  
 
 
 ## LibFile: turtle3d.scad
@@ -1537,7 +1540,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>points = [spherical\_random\_points](math.scad#function-spherical_random_points)([n], [radius], [seed]);</code>  
 
-><code>points = [random\_polygon](math.scad#function-random_polygon)([n], [size], [angle\_sep], [seed]);</code>  
+><code>points = [random\_polygon](math.scad#function-random_polygon)([n], [size], [angle\_sep=], [seed=]);</code>  
 
 
 ### Section: Calculus
@@ -2627,9 +2630,9 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>[garden\_hose\_threaded\_rod](threading.scad#module-garden_hose_threaded_rod)(l|length=, [internal=], [undersize=], ...) [ATTACHMENTS];</code>  
 
-><code>[garden\_hose\_male](threading.scad#module-garden_hose_male)([wall], [undersize=], ...) [ATTACHMENTS];</code>  
+><code>[garden\_hose\_male](threading.scad#module-garden_hose_male)([wall=], [undersize=], ...) [ATTACHMENTS];</code>  
 
-><code>[garden\_hose\_female](threading.scad#module-garden_hose_female)([gasket\_seat], [wall=], [texture=], [addl\_space=], ...) [ATTACHMENTS];</code>  
+><code>[garden\_hose\_female](threading.scad#module-garden_hose_female)([gasket\_seat=], [wall=], [texture=], [addl\_space=], ...) [ATTACHMENTS];</code>  
 
 ><code>[garden\_hose\_gasket](threading.scad#module-garden_hose_gasket)([od=], [id=], [thickness=]) [ATTACHMENTS];</code>  
 
@@ -2762,7 +2765,7 @@ Constants: [`PHI`](math.scad#constant-phi) [`EPSILON`](math.scad#constant-epsilo
 
 ><code>[sp\_neck](bottlecaps.scad#module-sp_neck)(diam, type, wall|id=, [style=], [bead=]) [ATTACHMENTS];</code>  
 
-><code>[sp\_cap](bottlecaps.scad#module-sp_cap)(diam, type, wall, [style=], [top\_adj=], [bot\_adj=], [texture=], [$slop]) [ATTACHMENTS];</code>  
+><code>[sp\_cap](bottlecaps.scad#module-sp_cap)(diam, type, wall, [style=], [top\_adj=], [bot\_adj=], [texture=], [$slop=]) [ATTACHMENTS];</code>  
 
 ><code>true\_diam = [sp\_diameter](bottlecaps.scad#function-sp_diameter)(diam,type)</code>  
 

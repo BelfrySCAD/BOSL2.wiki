@@ -1673,10 +1673,17 @@ You can specify the length of this scaling directly with the lead_in parameters 
 If you give a positive value, the extrusion is lengthenend by the specified distance or angle; if you give a negative
 value then the scaled end is included in the extrusion length specified by `turns`.  If the value is zero then no scaled ends
 are produced.  The shape of the scaled ends can be controlled with the lead_in_shape parameter.  Supported options are "sqrt", "linear"
-"smooth" and "cut".
+"smooth" and "cut". The extended "scaling" and "recession" methods use a circular radial descent.
+The former scales about the crown center, with axial scale `0.25+0.75*sqrt(radial_scale)`;
+the latter translates the profile radially without changing its shape.
+Both require a cylindrical sweep and accept either length, angle, or `lead_in_radius`.
+The general sweep retains 5% radial height at the terminal section; it does not know a supporting wall.
+Recession can carry the root below its original level. The caller must provide suitable supporting material.
+Bottle constructors separately bound hidden material and close their ends inside the wall.
+A specific end dimension replaces the common dimension, including its dimension type.
 
 The inside argument changes how the extrusion lead-in sections are formed.  If it is true then they scale
-toward the outside, like would be needed for internal threading.  If internal is fale then the lead-in sections scale
+toward the outside, like would be needed for internal threading.  If internal is false then the lead-in sections scale
 toward the inside, like would be appropriate for external threads.
 
 A `profile_map` function changes the cross section at each sample. It receives the original profile
@@ -1690,7 +1697,7 @@ fully collinear end sections can fail during cap triangulation.
 
 Remapping replaces lead-in scaling. The lead-in lengths or angles still specify extensions and
 the regions refined by `lead_in_sample`. Do not combine a remapper with any `lead_in_shape` option.
-The `internal` switch does not change the remapper. Increase angular resolution for rapidly changing
+Do not supply radius controls with an explicit remapper. The `internal` switch does not change the remapper. Increase angular resolution for rapidly changing
 profiles elsewhere along the sweep. The attachment envelope is not recalculated from mapped sections.
 
 Unlike `spin`, `phase` changes the starting angle while preserving alignment with the unrotated
@@ -1716,6 +1723,9 @@ reference cylinder's facet grid. It does not rotate ordinary children.
 `lead_in_ang`        | Specify angular  length of the lead-in scaled section of the spiral
 `lead_in_ang1`       | Specify angular length of the lead-in scaled section of the spiral at the bottom
 `lead_in_ang2`       | Specify angular length of the lead-in scaled section of the spiral at the top
+`lead_in_radius`     | Circular radius for the extended scaling/recession methods; alternative to length or angle.
+`lead_in_radius1`    | Lower-end circular radius override.
+`lead_in_radius2`    | Upper-end circular radius override.
 `lead_in_shape`      | Specify the shape of the thread lead in by giving a text string or function.  Default: "sqrt"
 `lead_in_shape1`     | Specify the shape of the thread lead-in at the bottom by giving a text string or function.
 `lead_in_shape2`     | Specify the shape of the thread lead-in at the top by giving a text string or function.
@@ -1748,6 +1758,26 @@ reference cylinder's facet grid. It does not rotate ordinary children.
             [for(q=profile) [q.x, q.y*(1+.3*sin(18*z))]], $fn=72);
 
 <br clear="all" /><br/>
+
+**Example 3:** Crown-centered circular scaling.
+
+<img align="left" alt="spiral\_sweep() Example 3" src="images/skin/spiral_sweep_3.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    p=[[0,-1],[1,-.3],[1,.3],[0,1]];
+    spiral_sweep(p,h=10,r=12,turns=2,lead_in_radius=4,lead_in_shape="scaling",$fn=72);
+
+**Example 4:** Recession with a specified circumferential length.
+
+<img align="left" alt="spiral\_sweep() Example 4" src="images/skin/spiral_sweep_4.png" width="320" height="240">
+
+<br clear="all" />
+
+    include <BOSL2/std.scad>
+    p=[[0,-1],[1,-.3],[1,.3],[0,1]];
+    spiral_sweep(p,h=10,r=12,turns=2,lead_in=4,lead_in_shape="recession",$fn=72);
 
 ---
 

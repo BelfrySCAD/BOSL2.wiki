@@ -1621,7 +1621,7 @@ Generate `n` 3D uniformly distributed random points lying on a sphere centered a
 
 **Usage:** 
 
-- points = random_polygon([n], [size], [angle_sep], [seed]);
+- points = random_polygon([n], [size], [angle_sep=], [seed=]);
 
 **Description:** 
 
